@@ -36,19 +36,22 @@ Any board whose own date is more than 45 days old drops out of the scores by its
 | `watchlist.json` | Expected model releases for the "Coming soon" area |
 | `history.json` | One snapshot per day; drives "What changed", moves and trends. Written by `build.py` |
 | `build.py` | Turns `raw.json`, `history.json` and `watchlist.json` into `out/*.json`. No network |
+| `build_web.py` | Wraps `index.html` and `out/*.json` into a standalone static site in `dist/` for Vercel or local hosting |
+| `vercel.json` | Vercel build configuration (`build.py` + `build_web.py` -> `dist/`) |
 | `make_docs.py` | Writes the page's data documents for upload |
 | `REFRESH.md` | The daily refresh steps |
 | `out/` | Built data the page reads: models, sources, history, changes, labs, jobs, news, upcoming |
-| `tests/` | Standard-library `unittest` suite for `build.py` and `make_docs.py` |
+| `tests/` | Standard-library `unittest` suite for `build.py`, `build_web.py` and `make_docs.py` |
 
 ## Rebuild and test
 
 ```
 python3 -I build.py
+python3 -I build_web.py
 python3 -m unittest discover -s tests
 ```
 
-Run `build.py` from the folder holding `raw.json`. It validates the inputs, writes `out/*.json` and `history.json`, and prints the top models per category, stale boards and any leader change. Python 3 standard library only.
+Run `build.py` from the folder holding `raw.json`. It validates the inputs, writes `out/*.json` and `history.json`, and prints the top models per category, stale boards and any leader change. `build_web.py` packages a standalone site into `dist/` (which Vercel builds automatically via `vercel.json`) without modifying `index.html`'s Claude artifact format. Python 3 standard library only.
 
 ## Daily refresh
 
