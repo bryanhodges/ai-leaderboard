@@ -174,8 +174,14 @@ class TestBuildEndToEnd(unittest.TestCase):
     def test_upcoming_hides_only_ranked_models_and_writes_empty_without_watchlist(self):
         with tempfile.TemporaryDirectory() as td:
             tdp = pathlib.Path(td)
-            shutil.copy(REPO / "raw.json", tdp / "raw.json")
-            # muse-glimmer-1.5 is in raw["models"] (only aa_index) but unranked -> should remain upcoming.
+            # Keep muse-glimmer-1.5 in raw["models"] with only an aa_index score, so it stays
+            # unranked whatever the daily data says -> it should remain upcoming.
+            raw = load_raw()
+            for metric, vals in raw["scores"].items():
+                if metric != "aa_index":
+                    vals.pop("muse-glimmer-1.5", None)
+            raw["price_sources"].pop("muse-glimmer-1.5", None)
+            (tdp / "raw.json").write_text(json.dumps(raw, indent=1), encoding="utf-8")
             watch = {
                 "items": [
                     {

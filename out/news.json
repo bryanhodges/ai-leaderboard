@@ -1,6 +1,16 @@
 {
  "rows": [
   {
+   "key": "2026-12-18:prime-intellect-intellect-4",
+   "date": "2026-12-18",
+   "kind": "launch",
+   "org": "Prime Intellect",
+   "title": "INTELLECT-4",
+   "detail": "A 284B-parameter mixture-of-experts model with 13B active parameters, post-trained for long-running agentic work.",
+   "source_name": "NoCode MBA release tracker, Dec 2026",
+   "url": "https://www.nocode.mba/ai-release-tracker/2026/12"
+  },
+  {
    "key": "2026-12-18:openai-gpt-live-1-2-voice-model",
    "date": "2026-12-18",
    "kind": "launch",
@@ -9,6 +19,16 @@
    "detail": "ChatGPT's voice mode now runs on this model.",
    "source_name": "SiliconANGLE, Dec 18",
    "url": "https://siliconangle.com/2026/12/18/google-openai-and-meta-release-new-ai-models"
+  },
+  {
+   "key": "2026-12-18:nvidia-nemotron-labs-cascade-3",
+   "date": "2026-12-18",
+   "kind": "launch",
+   "org": "NVIDIA",
+   "title": "Nemotron-Labs Cascade-3",
+   "detail": "An open 30B-parameter mixture-of-experts model with 3B active parameters, aimed at agentic coding.",
+   "source_name": "NoCode MBA release tracker, Dec 2026",
+   "url": "https://www.nocode.mba/ai-release-tracker/2026/12"
   },
   {
    "key": "2026-12-18:meta-muse-glimmer-1-5",
@@ -114,7 +134,7 @@
  "meta": [
   {
    "label": "Date",
-   "value": "2026-12-20"
+   "value": "2026-12-21"
   },
   {
    "label": "Window",

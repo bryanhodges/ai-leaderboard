@@ -44,7 +44,7 @@
   },
   {
    "org": "Meta",
-   "models": 4,
+   "models": 5,
    "top10_overall": 0,
    "top10_coding": 0,
    "open_models": 0,
@@ -106,7 +106,7 @@
    "open_models": 1,
    "best_model": "Qwen4 Max",
    "best_model_id": "qwen4-max",
-   "best_overall": 74.7,
+   "best_overall": 74.8,
    "best_overall_rank": 16,
    "best_coding_model": "Qwen4 Max",
    "best_coding_rank": 26,
@@ -120,8 +120,8 @@
    "open_models": 3,
    "best_model": "Mistral 5 Flash",
    "best_model_id": "mistral-5-flash",
-   "best_overall": 73.6,
-   "best_overall_rank": 19,
+   "best_overall": 73.7,
+   "best_overall_rank": 18,
    "best_coding_model": "Mistral 5 Flash",
    "best_coding_rank": 20,
    "rank": 9
@@ -191,7 +191,7 @@
    "best_model": "Inkling 2 Small",
    "best_model_id": "inkling-2-small",
    "best_overall": 63.5,
-   "best_overall_rank": 26,
+   "best_overall_rank": 27,
    "best_coding_model": "Inkling 2 Small",
    "best_coding_rank": 37,
    "rank": 14
@@ -204,8 +204,8 @@
    "open_models": 1,
    "best_model": "MiMo V2.6 Pro",
    "best_model_id": "mimo-v2.6-pro",
-   "best_overall": 62.0,
-   "best_overall_rank": 28,
+   "best_overall": 62.1,
+   "best_overall_rank": 29,
    "best_coding_model": "MiMo V2.6 Pro",
    "best_coding_rank": 39,
    "rank": 15
@@ -219,7 +219,7 @@
    "best_model": "Nemotron 3.5 Super VL",
    "best_model_id": "nemotron-3.5-super-vl",
    "best_overall": 37.6,
-   "best_overall_rank": 34,
+   "best_overall_rank": 35,
    "best_coding_model": "Nemotron 3.5 Super VL",
    "best_coding_rank": 41,
    "rank": 16
@@ -256,7 +256,7 @@
  "meta": [
   {
    "label": "Date",
-   "value": "2026-12-20"
+   "value": "2026-12-21"
   },
   {
    "label": "Made by",

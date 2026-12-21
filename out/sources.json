@@ -4,11 +4,11 @@
    "id": "aa",
    "name": "Artificial Analysis Intelligence Index",
    "url": "https://artificialanalysis.ai/leaderboards/models",
-   "board_date": "2026-12-20",
+   "board_date": "2026-12-21",
    "read_how": "browser",
    "used_for": "Overall, Value, Speed",
    "status": "used",
-   "note": "Best variant per model (usually max effort). Also cost per task (USD) and time per task (minutes). Gemini 4 Argon has had no index score since Dec 19. Muse Glimmer 1.5 appeared on Dec 20 with an index score only.",
+   "note": "Best variant per model (usually max effort). Also cost per task (USD) and time per task (minutes). Gemini 4 Argon has had no index score since Dec 19. Muse Glimmer 1.5 has an index score only. On Dec 21 index scores and costs were unchanged; time per task moved slightly.",
    "age_days": 0,
    "scored": true
   },
@@ -21,7 +21,7 @@
    "used_for": "Overall, Coding, Reasoning, Value, Open weights, Best model for\u2026",
    "status": "used",
    "note": "Overall plus the Coding, Agentic, Design, Browser Use, Data Analysis, Research and Reasoning suites, and cost per successful task. Marks open-weight models.",
-   "age_days": 4,
+   "age_days": 5,
    "scored": true
   },
   {
@@ -33,7 +33,7 @@
    "used_for": "Overall",
    "status": "partial",
    "note": "arena.ai can't be opened from here, so these are the scores from a saved copy dated Nov 22, top 15 only. They drop out of the scores once the copy is more than 45 days old.",
-   "age_days": 28,
+   "age_days": 29,
    "scored": true
   },
   {
@@ -45,7 +45,7 @@
    "used_for": "Coding",
    "status": "partial",
    "note": "arena.ai can't be opened from here, so these are the Dec 15 scores, top 15 only. They drop out of the scores once they are more than 45 days old.",
-   "age_days": 5,
+   "age_days": 6,
    "scored": true
   },
   {
@@ -57,19 +57,19 @@
    "used_for": "Reasoning, Best model for\u2026",
    "status": "used",
    "note": "Only labs' verified entries, not Kaggle winners. Every current model listed there is now included.",
-   "age_days": 6,
+   "age_days": 7,
    "scored": true
   },
   {
    "id": "vals",
    "name": "Vals Index",
    "url": "https://www.vals.ai/benchmarks/vals_index",
-   "board_date": "2026-12-17",
+   "board_date": "2026-12-20",
    "read_how": "fetch",
    "used_for": "Overall, Value, Best model for\u2026",
    "status": "used",
    "note": "Weighted blend of Vals AI's own benchmarks, with cost per test. 'Wonder' and 'Wonder Full' are read as Meta's Muse Wonder models, and the newer Ergo 1.0 run as Amazon Ergo.",
-   "age_days": 3,
+   "age_days": 1,
    "scored": true
   },
   {
@@ -81,7 +81,7 @@
    "used_for": "Coding, Best model for\u2026",
    "status": "used",
    "note": "Hard agentic tasks in a terminal, every model in the same harness. Accuracy %.",
-   "age_days": 3,
+   "age_days": 4,
    "scored": true
   },
   {
@@ -93,18 +93,18 @@
    "used_for": "Shown on model profiles, not scored (older than 45 days)",
    "status": "stale",
    "note": "Last board update Sept 17, 2026, more than 45 days old, so it is shown on model profiles but no longer scored.",
-   "age_days": 94,
+   "age_days": 95,
    "scored": false
   },
   {
    "id": "openrouter",
    "name": "OpenRouter usage rankings (weekly tokens)",
    "url": "https://openrouter.ai/rankings",
-   "board_date": "2026-12-19",
+   "board_date": "2026-12-20",
    "read_how": "cached copy",
    "used_for": "Popularity (not scored)",
    "status": "used",
-   "note": "Top 10 by tokens processed in the week to Dec 19.",
+   "note": "Top 10 by tokens processed in the week to Dec 20.",
    "age_days": 1,
    "scored": false
   },
@@ -117,14 +117,14 @@
    "used_for": "Not scored",
    "status": "partial",
    "note": "Only one score is readable as text: GPT-6.3 Astra set a record at 175 on Dec 15. The rest is an interactive chart.",
-   "age_days": 1,
+   "age_days": 2,
    "scored": false
   },
   {
    "id": "anthropic_prices",
    "name": "Anthropic API pricing",
    "url": "https://claude.com/pricing",
-   "board_date": "2026-12-20",
+   "board_date": "2026-12-21",
    "read_how": "cached copy",
    "used_for": "Token prices, cost calculator",
    "status": "used",
@@ -136,7 +136,7 @@
    "id": "deepseek_prices",
    "name": "DeepSeek API pricing",
    "url": "https://api-docs.deepseek.com/quick_start/pricing",
-   "board_date": "2026-12-20",
+   "board_date": "2026-12-21",
    "read_how": "cached copy",
    "used_for": "Token prices, cost calculator",
    "status": "used",
@@ -152,8 +152,8 @@
    "read_how": "fetch",
    "used_for": "Token prices, cost calculator",
    "status": "used",
-   "note": "OpenRouter's per-token prices for models whose makers' own price pages couldn't be read. Anthropic and DeepSeek prices come from their own pages.",
-   "age_days": 6,
+   "note": "OpenRouter's per-token prices for models whose makers' own price pages couldn't be read. Anthropic and DeepSeek prices come from their own pages. Still the Dec 14 read when checked on Dec 21.",
+   "age_days": 7,
    "scored": false
   },
   {
@@ -165,7 +165,7 @@
    "used_for": "Not used",
    "status": "stale",
    "note": "Archived by Vals AI on Sep 1, 2026 because scores saturated; no current models. SWE-Bench Pro on Scale's site is also behind (newest Muse Spark 1.1). Left out.",
-   "age_days": 110,
+   "age_days": 111,
    "scored": false
   },
   {
@@ -177,7 +177,7 @@
    "used_for": "Not used",
    "status": "stale",
    "note": "Last updated Nov 20, 2025.",
-   "age_days": 395,
+   "age_days": 396,
    "scored": false
   },
   {
@@ -208,11 +208,11 @@
  "meta": [
   {
    "label": "Read on",
-   "value": "2026-12-20"
+   "value": "2026-12-21"
   },
   {
    "label": "OpenRouter models outside this table",
-   "value": "DeepSeek V4.1 Flash (base) 11.6T; Hy4 flash (Tencent) 6.37T; Jev 1.13 4.26T"
+   "value": "DeepSeek V4.1 Flash (base) 11.6T; Hy4 flash (Tencent) 6.34T; Jev 1.13 4.25T"
   }
  ]
 }
