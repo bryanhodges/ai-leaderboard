@@ -243,5 +243,35 @@ class TestMakeDocs(unittest.TestCase):
             self.assertEqual(idx["text"], "<!-- custom cwd page -->")
 
 
+class TestBuildWeb(unittest.TestCase):
+    def test_build_web_outputs_standalone_html_and_datasets(self):
+        with tempfile.TemporaryDirectory() as td:
+            tdp = pathlib.Path(td)
+            shutil.copy(REPO / "index.html", tdp / "index.html")
+            shutil.copytree(REPO / "out", tdp / "out")
+
+            res = subprocess.run(
+                [sys.executable, "-I", str(REPO / "build_web.py")],
+                cwd=tdp,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(res.returncode, 0, res.stderr)
+            dist_html = (tdp / "dist" / "index.html").read_text(encoding="utf-8")
+            self.assertTrue(dist_html.startswith("<!DOCTYPE html>"))
+            self.assertIn('name="color-scheme" content="light dark"', dist_html)
+            self.assertIn("window.dash =", dist_html)
+            self.assertNotIn('name="dash-one-writer"', dist_html)
+            self.assertNotIn('name="dash-form"', dist_html)
+            for name in ("models", "sources", "history", "changes", "labs", "jobs", "news", "upcoming"):
+                self.assertTrue((tdp / "dist" / "out" / f"{name}.json").is_file())
+
+    def test_vercel_json_is_valid_and_matches_dist(self):
+        cfg = json.loads((REPO / "vercel.json").read_text(encoding="utf-8"))
+        self.assertEqual(cfg["outputDirectory"], "dist")
+        self.assertIn("build.py", cfg["buildCommand"])
+        self.assertIn("build_web.py", cfg["buildCommand"])
+
+
 if __name__ == "__main__":
     unittest.main()
