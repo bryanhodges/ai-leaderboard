@@ -29,16 +29,30 @@ DATASETS = {
 
 def main():
     args = sys.argv[1:]
-    if not args:
-        raise SystemExit(__doc__)
+    if not args or args[0] in ("-h", "--help"):
+        print(__doc__.strip())
+        return
     out, rest = args[0], args[1:]
-    page = "--page" in rest
-    urls = dict(a.split("=", 1) for a in rest if "=" in a)
-    for name, u in urls.items():
-        if name not in DATASETS:
-            raise SystemExit(f"unknown dataset {name}")
-        if not u.startswith("/_blob/"):
-            raise SystemExit("blob urls must start with /_blob/")
+    if out.startswith("-"):
+        raise SystemExit(f"expected output directory first, got '{out}'")
+    page = False
+    urls = {}
+    for arg in rest:
+        if arg == "--page":
+            page = True
+        elif "=" in arg:
+            name, u = arg.split("=", 1)
+            if name not in DATASETS:
+                raise SystemExit(f"unknown dataset {name}")
+            if name in urls:
+                raise SystemExit(f"duplicate dataset {name}")
+            if not u.startswith("/_blob/"):
+                raise SystemExit("blob urls must start with /_blob/")
+            urls[name] = u
+        else:
+            raise SystemExit(f"unrecognized argument '{arg}' (expected name=/_blob/... or --page)")
+    if not urls and not page:
+        raise SystemExit("nothing to write: pass at least one dataset=<url> or --page")
     os.makedirs(out, exist_ok=True)
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     with open("raw.json", encoding="utf-8") as f:
@@ -58,7 +72,7 @@ def main():
         }
     if page:
         here = os.path.dirname(os.path.abspath(__file__))
-        src = os.path.join(here, "index.html") if os.path.exists(os.path.join(here, "index.html")) else "index.html"
+        src = "index.html" if os.path.exists("index.html") else os.path.join(here, "index.html")
         with open(src, encoding="utf-8") as f:
             docs["index.json"] = {"text": f.read()}
     for name, doc in docs.items():

@@ -48,27 +48,13 @@
    "top10_overall": 0,
    "top10_coding": 0,
    "open_models": 0,
-   "best_model": "Muse Spark 1.3",
-   "best_model_id": "muse-spark-1.3",
-   "best_overall": 81.5,
+   "best_model": "Muse Wonder",
+   "best_model_id": "muse-wonder",
+   "best_overall": 79.5,
    "best_overall_rank": 11,
    "best_coding_model": "Muse Wonder Full",
    "best_coding_rank": 12,
    "rank": 4
-  },
-  {
-   "org": "DeepSeek",
-   "models": 2,
-   "top10_overall": 0,
-   "top10_coding": 0,
-   "open_models": 2,
-   "best_model": "DeepSeek V4.1 Flash 1017",
-   "best_model_id": "deepseek-v4.1-flash-1017",
-   "best_overall": 80.9,
-   "best_overall_rank": 12,
-   "best_coding_model": "DeepSeek V4.1 Flash 1214",
-   "best_coding_rank": 18,
-   "rank": 5
   },
   {
    "org": "MiniMax",
@@ -79,10 +65,10 @@
    "best_model": "MiniMax-M4",
    "best_model_id": "minimax-m4",
    "best_overall": 78.6,
-   "best_overall_rank": 14,
+   "best_overall_rank": 12,
    "best_coding_model": "MiniMax-M4",
-   "best_coding_rank": 22,
-   "rank": 6
+   "best_coding_rank": 21,
+   "rank": 5
   },
   {
    "org": "Moonshot AI",
@@ -93,9 +79,23 @@
    "best_model": "Kimi K3.1 Pro",
    "best_model_id": "kimi-k3.1-pro",
    "best_overall": 76.9,
-   "best_overall_rank": 15,
+   "best_overall_rank": 14,
    "best_coding_model": "Kimi K3.1 Pro",
-   "best_coding_rank": 14,
+   "best_coding_rank": 15,
+   "rank": 6
+  },
+  {
+   "org": "DeepSeek",
+   "models": 2,
+   "top10_overall": 0,
+   "top10_coding": 0,
+   "open_models": 2,
+   "best_model": "DeepSeek V4.1 Flash 1214",
+   "best_model_id": "deepseek-v4.1-flash-1214",
+   "best_overall": 75.7,
+   "best_overall_rank": 15,
+   "best_coding_model": "DeepSeek V4.1 Flash 1214",
+   "best_coding_rank": 18,
    "rank": 7
   },
   {
@@ -106,11 +106,25 @@
    "open_models": 1,
    "best_model": "Qwen4 Max",
    "best_model_id": "qwen4-max",
-   "best_overall": 71.9,
-   "best_overall_rank": 18,
+   "best_overall": 74.7,
+   "best_overall_rank": 16,
    "best_coding_model": "Qwen4 Max",
-   "best_coding_rank": 28,
+   "best_coding_rank": 26,
    "rank": 8
+  },
+  {
+   "org": "Mistral",
+   "models": 3,
+   "top10_overall": 0,
+   "top10_coding": 0,
+   "open_models": 3,
+   "best_model": "Mistral 5 Flash",
+   "best_model_id": "mistral-5-flash",
+   "best_overall": 73.6,
+   "best_overall_rank": 19,
+   "best_coding_model": "Mistral 5 Flash",
+   "best_coding_rank": 20,
+   "rank": 9
   },
   {
    "org": "Z.ai",
@@ -123,22 +137,22 @@
    "best_overall": 71.3,
    "best_overall_rank": 20,
    "best_coding_model": "GLM-5.4",
-   "best_coding_rank": 29,
-   "rank": 9
+   "best_coding_rank": 27,
+   "rank": 10
   },
   {
-   "org": "Mistral",
-   "models": 3,
+   "org": "StepFun",
+   "models": 1,
    "top10_overall": 0,
    "top10_coding": 0,
-   "open_models": 3,
-   "best_model": "Mistral 5 Flash",
-   "best_model_id": "mistral-5-flash",
-   "best_overall": 70.7,
-   "best_overall_rank": 21,
-   "best_coding_model": "Mistral 5 Flash",
-   "best_coding_rank": 16,
-   "rank": 10
+   "open_models": 0,
+   "best_model": "Step 5",
+   "best_model_id": "step-5",
+   "best_overall": 68.9,
+   "best_overall_rank": 22,
+   "best_coding_model": "Step 5",
+   "best_coding_rank": 33,
+   "rank": 11
   },
   {
    "org": "Amazon",
@@ -151,35 +165,21 @@
    "best_overall": 68.4,
    "best_overall_rank": 23,
    "best_coding_model": "Amazon Ergo",
-   "best_coding_rank": 17,
-   "rank": 11
-  },
-  {
-   "org": "StepFun",
-   "models": 1,
-   "top10_overall": 0,
-   "top10_coding": 0,
-   "open_models": 0,
-   "best_model": "Step 5",
-   "best_model_id": "step-5",
-   "best_overall": 65.4,
-   "best_overall_rank": 24,
-   "best_coding_model": "Step 5",
-   "best_coding_rank": 39,
+   "best_coding_rank": 16,
    "rank": 12
   },
   {
-   "org": "SpaceXAI",
+   "org": "xAI",
    "models": 1,
    "top10_overall": 0,
    "top10_coding": 0,
    "open_models": 0,
    "best_model": "Grok 4.7",
    "best_model_id": "grok-4.7",
-   "best_overall": 64.9,
-   "best_overall_rank": 25,
+   "best_overall": 68.3,
+   "best_overall_rank": 24,
    "best_coding_model": "Grok 4.7",
-   "best_coding_rank": 32,
+   "best_coding_rank": 38,
    "rank": 13
   },
   {
@@ -191,9 +191,9 @@
    "best_model": "Inkling 2 Small",
    "best_model_id": "inkling-2-small",
    "best_overall": 63.5,
-   "best_overall_rank": 27,
+   "best_overall_rank": 26,
    "best_coding_model": "Inkling 2 Small",
-   "best_coding_rank": 38,
+   "best_coding_rank": 37,
    "rank": 14
   },
   {
@@ -204,10 +204,10 @@
    "open_models": 1,
    "best_model": "MiMo V2.6 Pro",
    "best_model_id": "mimo-v2.6-pro",
-   "best_overall": 58.1,
-   "best_overall_rank": 30,
+   "best_overall": 62.0,
+   "best_overall_rank": 28,
    "best_coding_model": "MiMo V2.6 Pro",
-   "best_coding_rank": 35,
+   "best_coding_rank": 39,
    "rank": 15
   },
   {
@@ -235,7 +235,7 @@
    "best_overall": null,
    "best_overall_rank": null,
    "best_coding_model": "MAI-Code-2.1",
-   "best_coding_rank": 25,
+   "best_coding_rank": 22,
    "rank": 17
   },
   {
@@ -249,7 +249,7 @@
    "best_overall": null,
    "best_overall_rank": null,
    "best_coding_model": "Tencent Hy4",
-   "best_coding_rank": 34,
+   "best_coding_rank": 29,
    "rank": 18
   }
  ],

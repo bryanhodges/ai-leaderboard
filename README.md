@@ -23,9 +23,9 @@ Any board whose own date is more than 45 days old drops out of the scores by its
 ## How the scores work
 
 - **Overall:** AA index 30%, LiveBench 30%, Vals Index 25%, Arena Text 15%.
-- **Coding:** LiveBench Coding 35%, Terminal-Bench 35%, Arena WebDev 30%.
+- **Coding:** LiveBench Coding 35%, Terminal-Bench 4.1 35%, Arena WebDev 30%.
 - **Reasoning:** LiveBench Reasoning 40%, ARC-AGI-2 20%, ARC-AGI-3 20%, HLE 20%.
-- Weights are re-spread over the boards a model actually has. The "Best model for…" picker and the value, speed and popularity tabs are defined at the top of `build.py`.
+- Models present on every active board keep their exact weighted average. When a model is missing a full-range board, its expected score on that board is estimated linearly from overlapping models so skipping a harder board cannot inflate a score (top-15-only Arena Text still redistributes weight when missing). The "Best model for…" picker and the value, speed and popularity tabs are defined at the top of `build.py`.
 
 ## Files
 
@@ -39,14 +39,16 @@ Any board whose own date is more than 45 days old drops out of the scores by its
 | `make_docs.py` | Writes the page's data documents for upload |
 | `REFRESH.md` | The daily refresh steps |
 | `out/` | Built data the page reads: models, sources, history, changes, labs, jobs, news, upcoming |
+| `tests/` | Standard-library `unittest` suite for `build.py` and `make_docs.py` |
 
-## Rebuild
+## Rebuild and test
 
 ```
 python3 -I build.py
+python3 -m unittest discover -s tests
 ```
 
-Run it from the folder holding `raw.json`. It prints the top models per category, stale boards and any leader change. Python 3 standard library only.
+Run `build.py` from the folder holding `raw.json`. It validates the inputs, writes `out/*.json` and `history.json`, and prints the top models per category, stale boards and any leader change. Python 3 standard library only.
 
 ## Daily refresh
 

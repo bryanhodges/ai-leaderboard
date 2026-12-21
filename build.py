@@ -12,6 +12,7 @@ edits raw.json first. See REFRESH.md.
 import json
 import math
 import os
+import re
 import shutil
 from datetime import datetime, timezone
 
@@ -24,8 +25,9 @@ OUT = os.path.join(HERE, "out")
 VALUE_FLOOR = 60      # a model needs this Overall score to be ranked on Value
 SPEED_FLOOR = 45      # and this AA Intelligence Index to be ranked on Speed
 
-# Combined scores: metric -> weight. Weights are re-spread over the
-# metrics a model actually has. min_n = fewest real metrics needed to be ranked.
+# Combined scores: metric -> weight. Missing full-range boards are estimated from
+# observed boards via linear calibration so skipping a harder board cannot inflate a score.
+# min_n = fewest real metrics needed to be ranked.
 COMBOS = {
     "overall":   {"weights": {"aa_index": 0.3, "lb_overall": 0.3, "vals_index": 0.25, "arena_text": 0.15}, "min_n": 2},
     "coding":    {"weights": {"lb_coding": 0.35, "tbench": 0.35, "arena_webdev": 0.3}, "min_n": 1},
@@ -36,7 +38,7 @@ NEWS_DAYS = 30        # news items shown on the page
 # "Best model for..." jobs: metric -> weight. "cheap" is a 0-100 score for low token
 # prices (log scale, 3 parts input to 1 part output); "overall" is the Overall score.
 # Every other metric is scaled so its board leader scores 100. A model needs at least
-# MIN_JOB_COVER of a job's weight to be ranked for it; missing weight is re-spread.
+# MIN_JOB_COVER of a job's weight in real (non-imputed) boards to be ranked for it.
 JOBS = {
     "qa": {"name": "Test automation and QA", "weights": {"lb_coding": 0.25, "tbench": 0.25, "lb_browser": 0.2, "lb_agentic": 0.15, "cheap": 0.15}},
     "agents": {"name": "Coding agents", "weights": {"tbench": 0.4, "lb_agentic": 0.25, "lb_coding": 0.2, "arena_webdev": 0.15}},
@@ -53,11 +55,76 @@ METRIC_NAMES = {"aa_index": "Artificial Analysis index", "lb_overall": "LiveBenc
                 "lb_agentic": "LiveBench Agentic", "lb_research": "LiveBench Research", "lb_data": "LiveBench Data Analysis",
                 "lb_design": "LiveBench Design", "cheap": "low token price", "overall": "Overall score"}
 ELO_METRICS = {"arena_text", "arena_webdev"}
+PERCENT_METRICS = {"lb_overall", "lb_coding", "lb_agentic", "lb_reasoning", "lb_design", "lb_browser",
+                   "lb_data", "lb_research", "vals_index", "tbench", "arc_agi_2", "arc_agi_3", "hle"}
+SCORED_METRICS = (
+    {m for c in COMBOS.values() for m in c["weights"]}
+    | {m for j in JOBS.values() for m in j["weights"] if m not in ("cheap", "overall")}
+    | {"aa_cost_per_task", "aa_minutes_per_task", "lb_cost_per_success", "vals_cost_per_test"}
+)
 KEEP_DAYS = 365       # history kept, in daily snapshots
 CHANGE_TOP = 15       # rank moves are reported inside each category's top 15
 CATS = ["overall", "coding", "reasoning", "value", "speed", "open"]
 CAT_NAMES = {"overall": "Overall", "coding": "Coding", "reasoning": "Reasoning",
              "value": "Value", "speed": "Speed", "open": "Open weights"}
+
+
+def parse_date(s):
+    if not isinstance(s, str):
+        return None
+    try:
+        return datetime.strptime(s, "%Y-%m-%d")
+    except ValueError:
+        return None
+
+
+def is_number(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+
+
+def validate_raw(raw):
+    """Fail early on malformed dates, unknown models, or out-of-range numbers."""
+    if parse_date(raw.get("read_on")) is None:
+        raise SystemExit(f"raw.json: invalid read_on date '{raw.get('read_on')}'")
+    models = raw.get("models")
+    if not isinstance(models, dict) or not models:
+        raise SystemExit("raw.json: 'models' must be a non-empty object")
+    for k, m in models.items():
+        if not isinstance(m, dict) or not m.get("name") or not m.get("org") or not isinstance(m.get("open"), bool):
+            raise SystemExit(f"raw.json: model '{k}' must have name, org, and boolean open")
+    for x in raw.get("sources", []):
+        bd = x.get("board_date")
+        if bd not in (None, "") and parse_date(bd) is None:
+            raise SystemExit(f"raw.json: source '{x.get('id')}' has invalid board_date '{bd}'")
+    for metric, vals in raw.get("scores", {}).items():
+        if not isinstance(vals, dict):
+            raise SystemExit(f"raw.json: scores['{metric}'] must be an object")
+        for k, v in vals.items():
+            if k not in models:
+                raise SystemExit(f"raw.json: {metric} names unknown model '{k}'")
+            if not is_number(v) or v < 0:
+                raise SystemExit(f"raw.json: {metric}['{k}'] must be a non-negative number, got {v!r}")
+            if metric in PERCENT_METRICS and v > 100:
+                raise SystemExit(f"raw.json: {metric}['{k}'] exceeds 100 ({v})")
+    for k in raw.get("price_sources", {}):
+        if k not in models:
+            raise SystemExit(f"raw.json: price_sources names unknown model '{k}'")
+
+
+def validate_watchlist(items):
+    seen = set()
+    for i, w in enumerate(items):
+        key = w.get("key")
+        if not isinstance(key, str) or not key:
+            raise SystemExit(f"watchlist.json: item {i} is missing a string 'key'")
+        if key in seen:
+            raise SystemExit(f"watchlist.json: duplicate key '{key}'")
+        seen.add(key)
+        if not w.get("model"):
+            raise SystemExit(f"watchlist.json: item '{key}' is missing 'model'")
+        by = w.get("expected_by")
+        if by not in (None, "") and parse_date(by) is None:
+            raise SystemExit(f"watchlist.json: item '{key}' has invalid expected_by '{by}'")
 
 
 def norm(metric, values, boards):
@@ -67,28 +134,33 @@ def norm(metric, values, boards):
     Elo boards: expected win rate against the board's median listed model,
     as a percent of the leader's win rate.
     """
+    if not values:
+        return {}
     if metric in ELO_METRICS:
         med = boards[metric]["median"]
         wr = {k: 1 / (1 + 10 ** ((med - v) / 400)) for k, v in values.items()}
         top = max(wr.values())
-        return {k: 100 * w / top for k, w in wr.items()}
+        return {k: 100 * w / top for k, w in wr.items()} if top > 0 else {}
     top = max(values.values())
+    if top <= 0:
+        return {}
     return {k: 100 * v / top for k, v in values.items()}
 
 
 def log_scale(values):
-    if not values:
+    pos = {k: v for k, v in values.items() if is_number(v) and v > 0}
+    if not pos:
         return {}
-    lo, hi = min(values.values()), max(values.values())
+    lo, hi = min(pos.values()), max(pos.values())
     if hi == lo:
-        return {k: 100.0 for k in values}
+        return {k: 100.0 for k in pos}
     return {k: 100 * (math.log(v) - math.log(lo)) / (math.log(hi) - math.log(lo))
-            for k, v in values.items()}
+            for k, v in pos.items()}
 
 
 def rank(scores, reverse=False):
     sign = 1 if reverse else -1
-    order = sorted(scores, key=lambda k: sign * scores[k])
+    order = sorted(scores, key=lambda k: (sign * scores[k], k))
     out, prev, prev_rank = {}, None, 0
     for i, k in enumerate(order, 1):
         s = round(scores[k], 1)
@@ -99,10 +171,10 @@ def rank(scores, reverse=False):
 
 
 def days_between(a, b):
-    try:
-        return (datetime.strptime(b, "%Y-%m-%d") - datetime.strptime(a, "%Y-%m-%d")).days
-    except (TypeError, ValueError):
+    da, db = parse_date(a), parse_date(b)
+    if da is None or db is None:
         return None
+    return (db - da).days
 
 
 def stale_metrics(raw):
@@ -117,18 +189,78 @@ def stale_metrics(raw):
 
 def blended_price(sc, k):
     pi, po = sc.get("price_in", {}).get(k), sc.get("price_out", {}).get(k)
-    if pi is None or po is None:
+    if not (is_number(pi) and is_number(po)):
         return None
     return (3 * pi + po) / 4
 
 
+def blend_scores(normed, weights, elig, regressable=None):
+    """Weighted average with iterative OLS estimation for missing full-range boards.
+
+    Models present on every board keep their exact weighted average. When a model is
+    missing a full-range board, that board's expected score is estimated linearly from
+    the model's combined score across overlapping models (slope >= 0, clipped to 0-100),
+    preventing missing harder/wider-spread boards from inflating a model's score.
+    Non-regressable top-N-only boards (e.g., Arena Text with impute=false) redistribute
+    their weight across the remaining boards rather than extrapolating from top-15 models.
+    """
+    active = {m: w for m, w in weights.items() if m in normed and normed[m]}
+    if not active or not elig:
+        return {}
+    if regressable is None:
+        regressable = set(active)
+    scores = {}
+    for k in elig:
+        have = [m for m in active if k in normed[m]]
+        if have:
+            scores[k] = sum(normed[m][k] * active[m] for m in have) / sum(active[m] for m in have)
+    elig_keys = list(scores)
+    if not elig_keys:
+        return {}
+    for _ in range(60):
+        reg = {}
+        for m in regressable:
+            if m not in active:
+                continue
+            ks = [k for k in elig_keys if k in normed[m]]
+            if len(ks) < 2:
+                reg[m] = (1.0, 0.0)
+                continue
+            xs = [scores[k] for k in ks]
+            ys = [normed[m][k] for k in ks]
+            mx = sum(xs) / len(xs)
+            my = sum(ys) / len(ys)
+            vx = sum((x - mx) ** 2 for x in xs)
+            cov = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+            a = max(0.0, cov / vx) if vx > 1e-9 else 0.0
+            b = my - a * mx
+            reg[m] = (a, b)
+        updated = {}
+        max_diff = 0.0
+        for k in elig_keys:
+            num, den = 0.0, 0.0
+            for m, w in active.items():
+                if k in normed[m]:
+                    val = normed[m][k]
+                elif m in regressable:
+                    a, b = reg[m]
+                    val = max(0.0, min(100.0, a * scores[k] + b))
+                else:
+                    continue
+                num += val * w
+                den += w
+            updated[k] = num / den if den > 0 else scores[k]
+            max_diff = max(max_diff, abs(updated[k] - scores[k]))
+        scores = updated
+        if max_diff < 1e-7:
+            break
+    return scores
+
+
 def score(raw):
     """All combined scores and ranks for one raw.json."""
+    validate_raw(raw)
     models, boards = raw["models"], raw["arena_boards"]
-    for metric in raw["scores"]:
-        for k in raw["scores"][metric]:
-            if k not in models:
-                raise SystemExit(f"raw.json: {metric} names unknown model '{k}'")
     stale = stale_metrics(raw)
     sc = {m: v for m, v in raw["scores"].items() if m not in stale}
 
@@ -145,24 +277,30 @@ def score(raw):
                     filled[m][k] = boards[m]["cutoff"]
                     imputed[m].add(k)
         normed = {m: norm(m, filled[m], boards) for m in filled if filled[m]}
-        res = {}
+        normed = {m: v for m, v in normed.items() if v}
+        elig = {}
         for k in models:
-            have = {m: w for m, w in c["weights"].items() if k in normed.get(m, {})}
-            real = [m for m in have if k in sc.get(m, {})]
-            if len(real) < c["min_n"]:
-                continue
-            tw = sum(have.values())
-            res[k] = (sum(normed[m][k] * w for m, w in have.items()) / tw, len(real))
-        combined[name] = res
+            real_n = sum(1 for m in normed if k in sc.get(m, {}))
+            if real_n >= c["min_n"]:
+                elig[k] = real_n
+        regressable = {m for m in normed if not (m in ELO_METRICS and not boards[m].get("impute"))}
+        blended = blend_scores(normed, c["weights"], list(elig), regressable)
+        combined[name] = {k: (blended[k], elig[k]) for k in blended}
 
     overall = {k: v[0] for k, v in combined["overall"].items()}
     eligible = [k for k, v in overall.items() if v >= VALUE_FLOOR]
-    v_aa = {k: sc["aa_index"][k] / sc["aa_cost_per_task"][k] for k in eligible
-            if k in sc.get("aa_cost_per_task", {}) and k in sc.get("aa_index", {})}
-    v_lb = {k: sc["lb_overall"][k] / sc["lb_cost_per_success"][k] for k in eligible
-            if k in sc.get("lb_cost_per_success", {}) and k in sc.get("lb_overall", {})}
-    v_vals = {k: sc["vals_index"][k] / sc["vals_cost_per_test"][k] for k in eligible
-              if k in sc.get("vals_cost_per_test", {}) and k in sc.get("vals_index", {}) and sc["vals_cost_per_test"][k] > 0}
+    aa_idx = sc.get("aa_index", {})
+    aa_cost = sc.get("aa_cost_per_task", {})
+    lb_ov = sc.get("lb_overall", {})
+    lb_cost = sc.get("lb_cost_per_success", {})
+    vals_idx = sc.get("vals_index", {})
+    vals_cost = sc.get("vals_cost_per_test", {})
+    v_aa = {k: aa_idx[k] / aa_cost[k] for k in eligible
+            if k in aa_cost and k in aa_idx and aa_cost[k] > 0 and aa_idx[k] > 0}
+    v_lb = {k: lb_ov[k] / lb_cost[k] for k in eligible
+            if k in lb_cost and k in lb_ov and lb_cost[k] > 0 and lb_ov[k] > 0}
+    v_vals = {k: vals_idx[k] / vals_cost[k] for k in eligible
+              if k in vals_cost and k in vals_idx and vals_cost[k] > 0 and vals_idx[k] > 0}
     lv = [log_scale(v_aa), log_scale(v_lb), log_scale(v_vals)]
     value = {}
     for k in eligible:
@@ -170,52 +308,73 @@ def score(raw):
         if parts:
             value[k] = (sum(parts) / len(parts), len(parts))
 
-    mins = {k: v for k, v in sc.get("aa_minutes_per_task", {}).items()
-            if sc["aa_index"].get(k, 0) >= SPEED_FLOOR}
-    if not mins:  # AA rescaled its index: fall back to its top third
-        cut = sorted(sc["aa_index"].values(), reverse=True)[max(0, len(sc["aa_index"]) // 3 - 1)]
-        mins = {k: v for k, v in sc.get("aa_minutes_per_task", {}).items() if sc["aa_index"].get(k, 0) >= cut}
+    aa_mins = sc.get("aa_minutes_per_task", {})
+    mins = {k: v for k, v in aa_mins.items() if aa_idx.get(k, 0) >= SPEED_FLOOR}
+    if not mins and aa_idx and aa_mins:  # AA rescaled its index: fall back to its top third
+        cut = sorted(aa_idx.values(), reverse=True)[max(0, len(aa_idx) // 3 - 1)]
+        mins = {k: v for k, v in aa_mins.items() if aa_idx.get(k, 0) >= cut}
 
     ranks = {n: rank({k: v[0] for k, v in combined[n].items()}) for n in combined}
     ranks["value"] = rank({k: v[0] for k, v in value.items()})
     ranks["speed"] = rank(mins, reverse=True)
     # Open weights: ranked on LiveBench overall, the one board that scores them all.
-    ranks["open"] = rank({k: v for k, v in sc["lb_overall"].items() if models[k]["open"]})
+    ranks["open"] = rank({k: v for k, v in lb_ov.items() if models[k]["open"]})
     ranks["popularity"] = rank(sc.get("openrouter_tokens_t", {}))
 
     # "Best model for..." jobs.
-    pct = {}
+    base_pct, real_sets = {}, {}
     for m, vals in sc.items():
         if m in ELO_METRICS:
             if vals:
-                filled = dict(vals)
-                if boards[m].get("impute"):  # same 15th-place rule as the Coding blend
-                    for k in set(sc.get("lb_coding", {})) - set(filled):
-                        filled[k] = boards[m]["cutoff"]
-                pct[m] = norm(m, filled, boards)
-        elif isinstance(vals, dict) and vals and all(isinstance(v, (int, float)) for v in vals.values()) and max(vals.values()) > 0:
-            pct[m] = {k: 100 * v / max(vals.values()) for k, v in vals.items()}
+                real_sets[m] = set(vals)
+        elif isinstance(vals, dict) and vals and all(is_number(v) for v in vals.values()):
+            n_vals = norm(m, vals, boards)
+            if n_vals:
+                base_pct[m] = n_vals
+                real_sets[m] = set(vals)
     prices = {k: blended_price(sc, k) for k in models}
-    pct["cheap"] = {k: 100 - v for k, v in log_scale({k: p for k, p in prices.items() if p and p > 0}).items()}
-    pct["overall"] = overall
+    base_pct["cheap"] = {k: 100 - v for k, v in log_scale({k: p for k, p in prices.items() if p and p > 0}).items()}
+    real_sets["cheap"] = set(base_pct["cheap"])
+    base_pct["overall"] = overall
+    real_sets["overall"] = set(overall)
+
     jobs = {}
     for j, spec in JOBS.items():
-        res = {}
+        w_spec = spec["weights"]
+        tw = sum(w_spec.values())
+        job_pct = {m: base_pct[m] for m in w_spec if m in base_pct}
+        others = {k for m in w_spec if m not in ELO_METRICS for k in real_sets.get(m, ())}
+        for m in w_spec:
+            if m in ELO_METRICS and m in sc and sc[m]:
+                filled = dict(sc[m])
+                if boards[m].get("impute"):
+                    for k in others - set(filled):
+                        filled[k] = boards[m]["cutoff"]
+                n_vals = norm(m, filled, boards)
+                if n_vals:
+                    job_pct[m] = n_vals
+        covs = {}
         for k in models:
             if spec.get("min_overall") is not None and overall.get(k, -1) < spec["min_overall"]:
                 continue
-            have = {m: w for m, w in spec["weights"].items() if k in pct.get(m, {})}
-            cover = sum(have.values()) / sum(spec["weights"].values())
-            if cover < MIN_JOB_COVER:
-                continue
-            res[k] = (sum(pct[m][k] * w for m, w in have.items()) / sum(have.values()), cover)
-        jobs[j] = res
+            real_w = sum(w for m, w in w_spec.items() if k in real_sets.get(m, ()))
+            cover = real_w / tw if tw > 0 else 0.0
+            if cover >= MIN_JOB_COVER:
+                covs[k] = cover
+        regressable = {m for m in job_pct if not (m in ELO_METRICS and not boards[m].get("impute"))}
+        blended = blend_scores(job_pct, w_spec, list(covs), regressable)
+        jobs[j] = {k: (blended[k], covs[k]) for k in blended}
     return {"combined": combined, "value": value, "speed": mins, "ranks": ranks,
             "imputed": imputed, "stale": stale, "jobs": jobs}
 
 
 def r1(x):
     return None if x is None else round(x, 1)
+
+
+def news_key(item):
+    slug = re.sub(r"[^a-z0-9]+", "-", f"{item.get('org', '')}-{item.get('title', '')}".lower()).strip("-")
+    return f"{item.get('date', '')}:{slug[:48]}"
 
 
 def snapshot(raw, s):
@@ -252,12 +411,17 @@ def main():
         hist, prev_meta = h.get("rows", []), h.get("meta", [])
     hist = [h for h in hist if h["date"] != today] + snapshot(raw, s)
     dates = sorted({h["date"] for h in hist})[-KEEP_DAYS:]
-    hist = sorted((h for h in hist if h["date"] in dates), key=lambda h: (h["date"], h["id"]))
+    date_set = set(dates)
+    hist = sorted((h for h in hist if h["date"] in date_set), key=lambda h: (h["date"], h["id"]))
     prev_date = max((d for d in dates if d < today), default=None)
     prev = {h["id"]: h for h in hist if h["date"] == prev_date}
-    first_seen = {}
+
+    meta_val = lambda label: next((m.get("value") for m in prev_meta if m.get("label") == label), None)
+    saved_first_seen = meta_val("First seen")
+    first_seen = dict(saved_first_seen) if isinstance(saved_first_seen, dict) else {}
     for h in hist:
-        first_seen.setdefault(h["id"], h["date"])
+        if h["id"] not in first_seen or h["date"] < first_seen[h["id"]]:
+            first_seen[h["id"]] = h["date"]
 
     rows = []
     for k, m in models.items():
@@ -322,10 +486,17 @@ def main():
         for c in CATS:
             lead_now = [r for r in rows if r[c + "_rank"] == 1]
             lead_prev = [h for h in prev.values() if h.get(c + "_rank") == 1]
-            if lead_now and lead_prev and lead_now[0]["id"] != lead_prev[0]["id"]:
-                changes.append({"kind": "leader", "category": CAT_NAMES[c], "model": lead_now[0]["model"],
-                                "model_id": lead_now[0]["id"], "from_value": lead_prev[0]["model"],
-                                "to_value": 1, "weight": 90})
+            now_ids = {r["id"] for r in lead_now}
+            prev_ids = {h["id"] for h in lead_prev}
+            if now_ids and prev_ids and now_ids != prev_ids:
+                new_leaders = [r for r in lead_now if r["id"] not in prev_ids]
+                replaced = [h["model"] for h in sorted(lead_prev, key=lambda h: h["model"]) if h["id"] not in now_ids]
+                if new_leaders:
+                    from_name = ", ".join(replaced or [h["model"] for h in sorted(lead_prev, key=lambda h: h["model"])])
+                    for nl in new_leaders:
+                        changes.append({"kind": "leader", "category": CAT_NAMES[c], "model": nl["model"],
+                                        "model_id": nl["id"], "from_value": from_name,
+                                        "to_value": 1, "weight": 90})
             for r in rows:
                 cur, pr = r[c + "_rank"], r[c + "_rank_prev"]
                 if r["is_new"]:
@@ -347,14 +518,25 @@ def main():
             if k not in by_id:
                 changes.append({"kind": "dropped", "category": "", "model": h["model"], "model_id": k,
                                 "from_value": None, "to_value": None, "weight": 20})
-    prev_boards = next((m.get("value") for m in prev_meta if m.get("label") == "Board dates"), None) or {}
+
+    # Per-day board dates make same-day rebuilds idempotent.
     board_dates = {x["id"]: x.get("board_date", "") for x in raw["sources"]}
+    saved_boards_by_day = meta_val("Board dates by day")
+    boards_by_day = dict(saved_boards_by_day) if isinstance(saved_boards_by_day, dict) else {}
+    legacy_boards = meta_val("Board dates")
+    legacy_to = meta_val("To")
+    if isinstance(legacy_boards, dict) and isinstance(legacy_to, str) and legacy_to not in boards_by_day:
+        boards_by_day[legacy_to] = legacy_boards
+    prev_boards = boards_by_day.get(prev_date, {}) if prev_date else {}
+    boards_by_day[today] = board_dates
+    boards_by_day = {d: v for d, v in sorted(boards_by_day.items()) if d in date_set}
+
     for x in raw["sources"]:
         old = prev_boards.get(x["id"])
         if old is not None and x.get("board_date") and x["board_date"] != old and x.get("status") != "stale":
             changes.append({"kind": "board", "category": x.get("used_for", ""), "model": x["name"],
                             "model_id": "", "from_value": old, "to_value": x["board_date"], "weight": 30})
-    changes.sort(key=lambda c: -c["weight"])
+    changes.sort(key=lambda c: (-c["weight"], c["kind"], c["category"], c["model"]))
     for i, c in enumerate(changes, 1):
         c["n"] = i
         c["date"] = today
@@ -407,10 +589,15 @@ def main():
     for x in raw["sources"]:
         sr = {k: x.get(k, "") for k in ("id", "name", "url", "board_date", "read_how", "used_for", "status", "note")}
         sr["age_days"] = days_between(x.get("board_date"), today)
-        sr["scored"] = bool(x.get("metrics")) and not (set(x.get("metrics", [])) & s["stale"])
-        if x.get("metrics") and set(x["metrics"]) & s["stale"] and sr["status"] in ("used", "partial"):
+        src_metrics = set(x.get("metrics", []))
+        scored_m = src_metrics & SCORED_METRICS
+        sr["scored"] = bool(scored_m) and not (scored_m & s["stale"])
+        if scored_m and (scored_m & s["stale"]) and sr["status"] in ("used", "partial"):
             sr["status"] = "stale"
             sr["used_for"] = "Shown on model profiles, not scored (older than %d days)" % STALE_DAYS
+        elif src_metrics and (src_metrics & s["stale"]) and sr["status"] in ("used", "partial"):
+            sr["status"] = "stale"
+            sr["used_for"] = "Not used (older than %d days)" % STALE_DAYS
         src_rows.append(sr)
     other = "; ".join(f'{o["model"]} {o["tokens_week_t"]}T' for o in raw.get("openrouter_other", []))
     dump("sources.json", {"rows": src_rows, "meta": [{"label": "Read on", "value": today},
@@ -427,30 +614,39 @@ def main():
                              "open_weights": "Open" if m["open"] else "Closed",
                              "score": r1(val), "coverage": round(cover * 100),
                              "price_in": sc.get("price_in", {}).get(k), "price_out": sc.get("price_out", {}).get(k)})
-    job_rows.sort(key=lambda r: (list(JOBS).index(r["job"]), r["rank"]))
+    job_rows.sort(key=lambda r: (list(JOBS).index(r["job"]), r["rank"], r["model"]))
     dump("jobs.json", {"rows": job_rows, "meta": [{"label": "Date", "value": today},
                                                   {"label": "Needs at least", "value": f"{round(MIN_JOB_COVER * 100)}% of a job's weight"},
                                                   {"label": "Made by", "value": "build.py, JOBS"}]})
     news = []
-    for i, n in enumerate(raw.get("news", [])):
+    seen_news = set()
+    for n in raw.get("news", []):
         age = days_between(n.get("date"), today)
         url = n.get("url", "")
         if age is None or age > NEWS_DAYS or age < 0 or not url.startswith("https://"):
             continue
-        news.append({"key": f"n{i}", "date": n["date"], "kind": n.get("kind", "other"), "org": n.get("org", ""),
+        base_key = news_key(n)
+        key = base_key
+        suffix = 2
+        while key in seen_news:
+            key = f"{base_key}-{suffix}"
+            suffix += 1
+        seen_news.add(key)
+        news.append({"key": key, "date": n["date"], "kind": n.get("kind", "other"), "org": n.get("org", ""),
                      "title": n.get("title", ""), "detail": n.get("detail", ""),
                      "source_name": n.get("source_name", ""), "url": url})
-    news.sort(key=lambda n: n["date"], reverse=True)
+    news.sort(key=lambda n: (n["date"], n["key"]), reverse=True)
     dump("news.json", {"rows": news, "meta": [{"label": "Date", "value": today},
                                               {"label": "Window", "value": f"last {NEWS_DAYS} days"}]})
     upcoming = []
     if os.path.exists(WATCH):
         with open(WATCH, encoding="utf-8") as f:
             watch = json.load(f).get("items", [])
+        validate_watchlist(watch)
         for w in watch:
             url = w.get("url", "")
-            if not url.startswith("https://") or (w.get("model_key") and w["model_key"] in models):
-                continue  # shipped (now tracked), or no usable source
+            if not url.startswith("https://") or (w.get("model_key") and w["model_key"] in by_id):
+                continue  # shipped (now ranked), or no usable source
             by = w.get("expected_by") or ""
             left = days_between(today, by) if by else None
             upcoming.append({"key": w["key"], "model": w["model"], "org": w.get("org", ""),
@@ -460,12 +656,14 @@ def main():
                              "source_name": w.get("source_name", ""), "url": url, "added": w.get("added", "")})
         upcoming.sort(key=lambda u: (u["expected_by"] == "", u["expected_by"] or "9999",
                                      {"confirmed": 0, "reported": 1, "rumored": 2}.get(u["status"], 3), u["model"]))
-        dump("upcoming.json", {"rows": upcoming, "meta": [{"label": "Date", "value": today},
-                                                          {"label": "Made by", "value": "build.py, from watchlist.json"}]})
+    dump("upcoming.json", {"rows": upcoming, "meta": [{"label": "Date", "value": today},
+                                                      {"label": "Made by", "value": "build.py, from watchlist.json"}]})
     dump("history.json", {"rows": hist, "meta": [{"label": "Days", "value": len(dates)},
-                                                 {"label": "From", "value": dates[0]},
-                                                 {"label": "To", "value": dates[-1]},
+                                                 {"label": "From", "value": dates[0] if dates else ""},
+                                                 {"label": "To", "value": dates[-1] if dates else ""},
                                                  {"label": "Board dates", "value": board_dates},
+                                                 {"label": "Board dates by day", "value": boards_by_day},
+                                                 {"label": "First seen", "value": first_seen},
                                                  {"label": "Made by", "value": "build.py, one snapshot per daily run"}]})
     dump("changes.json", {"rows": changes, "meta": [{"label": "Date", "value": today},
                                                     {"label": "Compared with", "value": prev_date or ""}]})
@@ -475,13 +673,13 @@ def main():
 
     def top(n, key):
         return [r["model"] for r in sorted((r for r in rows if r[key + "_rank"]),
-                                           key=lambda r: r[key + "_rank"])][:n]
+                                           key=lambda r: (r[key + "_rank"], r["model"]))][:n]
     print("date", today, "compared with", prev_date, "| rows", len(rows), "| history days", len(dates))
     for key in CATS + ["popularity"]:
         print(key, top(5, key))
     print("stale (not scored):", sorted(s["stale"]))
     for j in JOBS:
-        print("job", j, [models[k]["name"] for k in sorted(s["jobs"][j], key=lambda k: -s["jobs"][j][k][0])[:3]])
+        print("job", j, [models[k]["name"] for k in sorted(s["jobs"][j], key=lambda k: (-s["jobs"][j][k][0], k))[:3]])
     for c in changes:
         if c["kind"] == "leader":
             print("LEADER CHANGE:", c["category"], "-", c["model"], "replaced", c["from_value"])
