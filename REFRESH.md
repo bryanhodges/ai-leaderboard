@@ -7,7 +7,7 @@ The refresh files are stored as assets of that artifact. Their current asset ids
 
 Files (all assets of the artifact):
 - REFRESH.md: these steps.
-- build.py: turns raw.json and history.json into out/models.json, sources.json, history.json, changes.json, labs.json, jobs.json and news.json, and copies out/history.json over ./history.json. No network.
+- build.py: turns raw.json, watchlist.json and history.json into out/models.json, sources.json, history.json, changes.json, labs.json, jobs.json, news.json and upcoming.json, and copies out/history.json over ./history.json. No network.
 - make_docs.py: writes the dashboard's store documents as JSON files for db_write_files.
 - raw.json (latest): hand-recorded scores, prices and news. The only file you edit by hand.
 - watchlist.json (latest): expected model releases for the page's "Coming soon" area. Edited by hand each run (step 1, Expected releases).

@@ -12,7 +12,9 @@
    "status": "used",
    "note": "Best variant per model (usually max effort). Also cost per task (USD) and time per task (minutes). Gemini 4 Argon has had no index score since Dec 19. Muse Glimmer 1.5 appeared on Dec 20 with an index score only.",
    "metrics": [
-    "aa_index"
+    "aa_index",
+    "aa_cost_per_task",
+    "aa_minutes_per_task"
    ]
   },
   {
@@ -32,7 +34,8 @@
     "lb_design",
     "lb_browser",
     "lb_data",
-    "lb_research"
+    "lb_research",
+    "lb_cost_per_success"
    ]
   },
   {
@@ -84,7 +87,8 @@
    "used_for": "Overall, Value, Best model for\u2026",
    "status": "used",
    "metrics": [
-    "vals_index"
+    "vals_index",
+    "vals_cost_per_test"
    ],
    "note": "Weighted blend of Vals AI's own benchmarks, with cost per test. 'Wonder' and 'Wonder Full' are read as Meta's Muse Wonder models, and the newer Ergo 1.0 run as Amazon Ergo."
   },
@@ -123,7 +127,9 @@
    "used_for": "Popularity (not scored)",
    "status": "used",
    "note": "Top 10 by tokens processed in the week to Dec 19.",
-   "metrics": []
+   "metrics": [
+    "openrouter_tokens_t"
+   ]
   },
   {
    "id": "epoch",
@@ -340,7 +346,7 @@
   },
   "grok-4.7": {
    "name": "Grok 4.7",
-   "org": "SpaceXAI",
+   "org": "xAI",
    "open": false
   },
   "tencent-hy4": {

@@ -1,27 +1,7 @@
 {
  "rows": [
   {
-   "key": "n7",
-   "date": "2026-12-18",
-   "kind": "launch",
-   "org": "Google",
-   "title": "Gemini Helium",
-   "detail": "Google says its new midrange model does some coding tasks up to 30% more cost-efficiently than the one before it.",
-   "source_name": "SiliconANGLE, Dec 18",
-   "url": "https://siliconangle.com/2026/12/18/google-openai-and-meta-release-new-ai-models"
-  },
-  {
-   "key": "n8",
-   "date": "2026-12-18",
-   "kind": "launch",
-   "org": "Meta",
-   "title": "Muse Glimmer 1.5",
-   "detail": "A 30B-parameter model released under an open-source license.",
-   "source_name": "SiliconANGLE, Dec 18",
-   "url": "https://siliconangle.com/2026/12/18/google-openai-and-meta-release-new-ai-models"
-  },
-  {
-   "key": "n9",
+   "key": "2026-12-18:openai-gpt-live-1-2-voice-model",
    "date": "2026-12-18",
    "kind": "launch",
    "org": "OpenAI",
@@ -31,17 +11,27 @@
    "url": "https://siliconangle.com/2026/12/18/google-openai-and-meta-release-new-ai-models"
   },
   {
-   "key": "n3",
-   "date": "2026-12-17",
+   "key": "2026-12-18:meta-muse-glimmer-1-5",
+   "date": "2026-12-18",
    "kind": "launch",
-   "org": "Alibaba",
-   "title": "Qwen4-35B-A3B open-weight model",
-   "detail": "An open-weight multimodal mixture-of-experts model, 35B parameters with 3B active, under the Apache 2.0 license.",
-   "source_name": "AIBriefs, Dec 17",
-   "url": "https://aibriefs.news/briefing/2026-12-17"
+   "org": "Meta",
+   "title": "Muse Glimmer 1.5",
+   "detail": "A 30B-parameter model released under an open-source license.",
+   "source_name": "SiliconANGLE, Dec 18",
+   "url": "https://siliconangle.com/2026/12/18/google-openai-and-meta-release-new-ai-models"
   },
   {
-   "key": "n4",
+   "key": "2026-12-18:google-gemini-helium",
+   "date": "2026-12-18",
+   "kind": "launch",
+   "org": "Google",
+   "title": "Gemini Helium",
+   "detail": "Google says its new midrange model does some coding tasks up to 30% more cost-efficiently than the one before it.",
+   "source_name": "SiliconANGLE, Dec 18",
+   "url": "https://siliconangle.com/2026/12/18/google-openai-and-meta-release-new-ai-models"
+  },
+  {
+   "key": "2026-12-17:stepfun-step-5",
    "date": "2026-12-17",
    "kind": "launch",
    "org": "StepFun",
@@ -51,17 +41,7 @@
    "url": "https://aibriefs.news/briefing/2026-12-17"
   },
   {
-   "key": "n5",
-   "date": "2026-12-17",
-   "kind": "launch",
-   "org": "Google",
-   "title": "Gemini Titanium",
-   "detail": "Google's first model built for cyber security work, available only to approved partners.",
-   "source_name": "AIBriefs, Dec 17",
-   "url": "https://aibriefs.news/briefing/2026-12-17"
-  },
-  {
-   "key": "n6",
+   "key": "2026-12-17:openai-and-anthropic-cryptography-weaknesses-fou",
    "date": "2026-12-17",
    "kind": "research",
    "org": "OpenAI and Anthropic",
@@ -71,7 +51,7 @@
    "url": "https://aibriefs.news/briefing/2026-12-17"
   },
   {
-   "key": "n10",
+   "key": "2026-12-17:mistral-mistral-5-nano-and-mistral-5-flash",
    "date": "2026-12-17",
    "kind": "launch",
    "org": "Mistral",
@@ -81,7 +61,27 @@
    "url": "https://aitoolly.com/ai-news/2026-12-18"
   },
   {
-   "key": "n2",
+   "key": "2026-12-17:google-gemini-titanium",
+   "date": "2026-12-17",
+   "kind": "launch",
+   "org": "Google",
+   "title": "Gemini Titanium",
+   "detail": "Google's first model built for cyber security work, available only to approved partners.",
+   "source_name": "AIBriefs, Dec 17",
+   "url": "https://aibriefs.news/briefing/2026-12-17"
+  },
+  {
+   "key": "2026-12-17:alibaba-qwen4-35b-a3b-open-weight-model",
+   "date": "2026-12-17",
+   "kind": "launch",
+   "org": "Alibaba",
+   "title": "Qwen4-35B-A3B open-weight model",
+   "detail": "An open-weight multimodal mixture-of-experts model, 35B parameters with 3B active, under the Apache 2.0 license.",
+   "source_name": "AIBriefs, Dec 17",
+   "url": "https://aibriefs.news/briefing/2026-12-17"
+  },
+  {
+   "key": "2026-12-14:openai-skydive-in-the-chatgpt-mac-app",
    "date": "2026-12-14",
    "kind": "product",
    "org": "OpenAI",
@@ -91,7 +91,7 @@
    "url": "https://goremy.ai/blog/articles/ai-news-this-week-2026-12-17"
   },
   {
-   "key": "n1",
+   "key": "2026-12-12:openai-math-manuscripts-from-an-internal-model",
    "date": "2026-12-12",
    "kind": "research",
    "org": "OpenAI",
@@ -101,7 +101,7 @@
    "url": "https://goremy.ai/blog/articles/ai-news-this-week-2026-12-17"
   },
   {
-   "key": "n0",
+   "key": "2026-12-11:openai-gpt-6-3-astra-released",
    "date": "2026-12-11",
    "kind": "launch",
    "org": "OpenAI",
