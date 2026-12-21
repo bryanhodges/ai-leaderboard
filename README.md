@@ -55,4 +55,4 @@ Run `build.py` from the folder holding `raw.json`. It validates the inputs, writ
 
 ## Daily refresh
 
-`REFRESH.md` has the full steps: re-read each board, update `raw.json` and `watchlist.json`, run `build.py`, then upload the files in `out/` to the page. The refresh runs as a scheduled Claude task, so the copy in this repo is a snapshot of the data on the day it was pushed (boards read on Dec 20, 2026).
+`REFRESH.md` has the full steps: re-read each board, update `raw.json` and `watchlist.json`, run `build.py`, and publish the updated files (to the Claude artifact and/or via a commit/PR to `main`, which triggers Vercel to rebuild `dist/` automatically). Check `raw.json`'s `read_on` field for the latest snapshot date.

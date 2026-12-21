@@ -181,20 +181,6 @@
    "source_name": "AIVerso upcoming models, Dec 20",
    "url": "https://aiverso.net/compare/upcoming-ai-models",
    "added": "2026-12-20"
-  },
-  {
-   "key": "opus-5.6",
-   "model": "Next Claude Opus (possibly Opus 5.6)",
-   "org": "Anthropic",
-   "expected": "No date given",
-   "expected_by": "",
-   "days_left": null,
-   "overdue": false,
-   "status": "rumored",
-   "basis": "Testers report an unannounced, stronger Claude in A/B tests since late November. Anthropic hasn't named it, and its CEO wrote on Nov 30 that general release of new frontier models is paused.",
-   "source_name": "TestingCatalog, Nov 25",
-   "url": "https://www.testingcatalog.com/testers-share-early-results-possible-claude-opus-5-6/",
-   "added": "2026-12-20"
   }
  ],
  "meta": [

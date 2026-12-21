@@ -34,7 +34,7 @@ Set "read_on" to today's date (UTC). For each entry in "sources", set "board_dat
 | arena_text, arena_webdev | arena.ai | do not open | arena.ai is on this browser's blocked list, so it is off-limits by every route (no WebFetch, no copies, caches or mirrors). Leave their scores and board_date as they are; they drop out of the scores by themselves after 45 days. |
 | openrouter | https://openrouter.ai/rankings | WebFetch | openrouter_tokens_t (weekly tokens, trillions); models not in "models" go in openrouter_other. |
 | epoch | https://epoch.ai/benchmarks | WebFetch | not scored; update the note if new text is readable. |
-| anthropic_prices, deepseek_prices | https://claude.com/pricing, https://api-docs.deepseek.com/quick_start/pricing | WebFetch | price_in, price_out (USD per 1M tokens) for their models; price_sources[id] = "Anthropic" or "DeepSeek". |
+| anthropic_prices, deepseek_prices | https://platform.claude.com/docs/en/about-claude/pricing, https://api-docs.deepseek.com/quick_start/pricing | WebFetch | price_in, price_out (USD per 1M tokens) for their models; price_sources[id] = "Anthropic" or "DeepSeek". |
 | openrouter_prices | https://benchlm.ai/hosts/openrouter | WebFetch, about once a week (Mondays) | price_in, price_out for every other tracked model; price_sources[id] = "OpenRouter". Set board_date to the date that page says it read OpenRouter. |
 | swebench, aider, aa_coding, openai_prices | their urls | try once a week (Mondays) | still not used. If one now lists current models, say so in the report instead of changing build.py. |
 
@@ -70,7 +70,13 @@ Rules for raw.json:
 
 It prints the date compared with, the top 5 of each category, which boards are too old to score, the top 3 for each job, any "LEADER CHANGE:" lines, the news count and the top changes. Look them over for anything odd (a model vanishing, a score over 100, dozens of changes from one board's rescale).
 
-## 3. Upload and point the dashboard at the new files
+When refreshing inside the git repository, also verify the web build and unit tests:
+
+    python3 -I build_web.py && python3 -m unittest discover -s tests
+
+## 3. Publish the new files
+
+### 3a. Claude artifact dashboard (when running as a Claude routine)
 
 1. upload_asset (slug above) with out/models.json, out/sources.json, out/history.json, out/changes.json, out/labs.json, out/jobs.json, out/news.json and out/upcoming.json (each under its own name), and raw.json and watchlist.json. Note each /_blob/... url and asset id.
 2. In a new empty subfolder, from the work folder (where raw.json is):
@@ -78,6 +84,11 @@ It prints the date compared with, the top 5 of each category, which boards are t
 3. db_list the "datasets" collection for each document's version, then one db_write_files call with op "update", the path datasets/<name>, file_path <subfolder>/datasets_<name>.json and ifVersion, for all eight. Don't write files/index.html; the page itself only changes when someone redesigns it.
 4. Update the log: replace the raw.json, history.json, changes.json, news.json and watchlist.json (latest) ids with today's (memory_str_replace), and append a dated line under Runs. If build.py printed any "LEADER CHANGE:" line for Overall or Coding, put it at the start of that line exactly as printed, so the new-leader alert can find it.
 5. Check: db_whoami for the user id, then db_get data/users/<id>/check and data/users/<id>/runs. If nobody has the page open these won't exist; that's fine. If check says failed, fix what it names.
+
+### 3b. GitHub and Vercel (standalone web site)
+
+1. Commit the updated `raw.json`, `watchlist.json`, `history.json`, and `out/*.json` on a dated branch (`refresh/YYYY-MM-DD`) and open a pull request against `main` in `bryanhodges/ai-leaderboard` (or push to `main` if configured to auto-publish).
+2. Vercel automatically builds `dist/` via `vercel.json` (`python3 -I build.py && python3 -I build_web.py`) for every PR preview and production merge to `main`.
 
 ## 4. Report
 
