@@ -1,0 +1,62 @@
+{
+ "rows": [
+  {
+   "kind": "board",
+   "category": "Overall, Value, Speed",
+   "model": "Artificial Analysis Intelligence Index",
+   "model_id": "",
+   "from_value": "2026-12-19",
+   "to_value": "2026-12-20",
+   "weight": 30,
+   "n": 1,
+   "date": "2026-12-20",
+   "since": "2026-12-19"
+  },
+  {
+   "kind": "board",
+   "category": "Popularity (not scored)",
+   "model": "OpenRouter usage rankings (weekly tokens)",
+   "model_id": "",
+   "from_value": "2026-12-17",
+   "to_value": "2026-12-19",
+   "weight": 30,
+   "n": 2,
+   "date": "2026-12-20",
+   "since": "2026-12-19"
+  },
+  {
+   "kind": "board",
+   "category": "Token prices, cost calculator",
+   "model": "Anthropic API pricing",
+   "model_id": "",
+   "from_value": "2026-12-19",
+   "to_value": "2026-12-20",
+   "weight": 30,
+   "n": 3,
+   "date": "2026-12-20",
+   "since": "2026-12-19"
+  },
+  {
+   "kind": "board",
+   "category": "Token prices, cost calculator",
+   "model": "DeepSeek API pricing",
+   "model_id": "",
+   "from_value": "2026-12-17",
+   "to_value": "2026-12-20",
+   "weight": 30,
+   "n": 4,
+   "date": "2026-12-20",
+   "since": "2026-12-19"
+  }
+ ],
+ "meta": [
+  {
+   "label": "Date",
+   "value": "2026-12-20"
+  },
+  {
+   "label": "Compared with",
+   "value": "2026-12-19"
+  }
+ ]
+}

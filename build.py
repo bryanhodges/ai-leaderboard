@@ -1,0 +1,495 @@
+"""Build the combined AI model leaderboard from raw.json (and history.json).
+
+Run:  python3 -I build.py            (from the folder holding raw.json)
+Reads  raw.json, and history.json if it is there (the previous run's history).
+Writes out/models.json, out/sources.json, out/history.json, out/changes.json,
+       out/labs.json, out/jobs.json, out/news.json, out/upcoming.json (from
+       watchlist.json, if present), and copies out/history.json over
+       ./history.json so the next run builds on it.
+No network access: a refresh session reads each public board itself and
+edits raw.json first. See REFRESH.md.
+"""
+import json
+import math
+import os
+import shutil
+from datetime import datetime, timezone
+
+HERE = os.getcwd()
+RAW = os.path.join(HERE, "raw.json")
+HIST = os.path.join(HERE, "history.json")
+WATCH = os.path.join(HERE, "watchlist.json")
+OUT = os.path.join(HERE, "out")
+
+VALUE_FLOOR = 60      # a model needs this Overall score to be ranked on Value
+SPEED_FLOOR = 45      # and this AA Intelligence Index to be ranked on Speed
+
+# Combined scores: metric -> weight. Weights are re-spread over the
+# metrics a model actually has. min_n = fewest real metrics needed to be ranked.
+COMBOS = {
+    "overall":   {"weights": {"aa_index": 0.3, "lb_overall": 0.3, "vals_index": 0.25, "arena_text": 0.15}, "min_n": 2},
+    "coding":    {"weights": {"lb_coding": 0.35, "tbench": 0.35, "arena_webdev": 0.3}, "min_n": 1},
+    "reasoning": {"weights": {"lb_reasoning": 0.4, "arc_agi_2": 0.2, "arc_agi_3": 0.2, "hle": 0.2}, "min_n": 2},
+}
+STALE_DAYS = 45       # a scored board older than this (by its own date) drops out of every score
+NEWS_DAYS = 30        # news items shown on the page
+# "Best model for..." jobs: metric -> weight. "cheap" is a 0-100 score for low token
+# prices (log scale, 3 parts input to 1 part output); "overall" is the Overall score.
+# Every other metric is scaled so its board leader scores 100. A model needs at least
+# MIN_JOB_COVER of a job's weight to be ranked for it; missing weight is re-spread.
+JOBS = {
+    "qa": {"name": "Test automation and QA", "weights": {"lb_coding": 0.25, "tbench": 0.25, "lb_browser": 0.2, "lb_agentic": 0.15, "cheap": 0.15}},
+    "agents": {"name": "Coding agents", "weights": {"tbench": 0.4, "lb_agentic": 0.25, "lb_coding": 0.2, "arena_webdev": 0.15}},
+    "bulk": {"name": "Cheap bulk work", "weights": {"overall": 0.45, "cheap": 0.55}, "min_overall": VALUE_FLOOR},
+    "reasoning": {"name": "Hard reasoning and research", "weights": {"lb_reasoning": 0.25, "arc_agi_2": 0.2, "arc_agi_3": 0.2, "lb_research": 0.2, "vals_index": 0.15}},
+    "data": {"name": "Data analysis", "weights": {"lb_data": 0.5, "vals_index": 0.3, "lb_reasoning": 0.2}},
+    "frontend": {"name": "Web and UI building", "weights": {"lb_design": 0.4, "arena_webdev": 0.35, "lb_coding": 0.25}},
+}
+MIN_JOB_COVER = 0.6
+METRIC_NAMES = {"aa_index": "Artificial Analysis index", "lb_overall": "LiveBench overall", "vals_index": "Vals Index",
+                "arena_text": "LMArena Text", "lb_coding": "LiveBench Coding", "tbench": "Terminal-Bench 4.1",
+                "arena_webdev": "LMArena WebDev", "lb_reasoning": "LiveBench Reasoning", "arc_agi_2": "ARC-AGI-2",
+                "arc_agi_3": "ARC-AGI-3", "hle": "Humanity's Last Exam", "lb_browser": "LiveBench Browser Use",
+                "lb_agentic": "LiveBench Agentic", "lb_research": "LiveBench Research", "lb_data": "LiveBench Data Analysis",
+                "lb_design": "LiveBench Design", "cheap": "low token price", "overall": "Overall score"}
+ELO_METRICS = {"arena_text", "arena_webdev"}
+KEEP_DAYS = 365       # history kept, in daily snapshots
+CHANGE_TOP = 15       # rank moves are reported inside each category's top 15
+CATS = ["overall", "coding", "reasoning", "value", "speed", "open"]
+CAT_NAMES = {"overall": "Overall", "coding": "Coding", "reasoning": "Reasoning",
+             "value": "Value", "speed": "Speed", "open": "Open weights"}
+
+
+def norm(metric, values, boards):
+    """Map each model's raw score to 0-100, where 100 is the board leader.
+
+    Percent and index boards: score / leader's score.
+    Elo boards: expected win rate against the board's median listed model,
+    as a percent of the leader's win rate.
+    """
+    if metric in ELO_METRICS:
+        med = boards[metric]["median"]
+        wr = {k: 1 / (1 + 10 ** ((med - v) / 400)) for k, v in values.items()}
+        top = max(wr.values())
+        return {k: 100 * w / top for k, w in wr.items()}
+    top = max(values.values())
+    return {k: 100 * v / top for k, v in values.items()}
+
+
+def log_scale(values):
+    if not values:
+        return {}
+    lo, hi = min(values.values()), max(values.values())
+    if hi == lo:
+        return {k: 100.0 for k in values}
+    return {k: 100 * (math.log(v) - math.log(lo)) / (math.log(hi) - math.log(lo))
+            for k, v in values.items()}
+
+
+def rank(scores, reverse=False):
+    sign = 1 if reverse else -1
+    order = sorted(scores, key=lambda k: sign * scores[k])
+    out, prev, prev_rank = {}, None, 0
+    for i, k in enumerate(order, 1):
+        s = round(scores[k], 1)
+        r = prev_rank if s == prev else i
+        out[k] = r
+        prev, prev_rank = s, r
+    return out
+
+
+def days_between(a, b):
+    try:
+        return (datetime.strptime(b, "%Y-%m-%d") - datetime.strptime(a, "%Y-%m-%d")).days
+    except (TypeError, ValueError):
+        return None
+
+
+def stale_metrics(raw):
+    """Metrics whose board is older than STALE_DAYS on this raw.json's date."""
+    out = set()
+    for x in raw["sources"]:
+        age = days_between(x.get("board_date"), raw["read_on"])
+        if age is not None and age > STALE_DAYS:
+            out.update(x.get("metrics", []))
+    return out
+
+
+def blended_price(sc, k):
+    pi, po = sc.get("price_in", {}).get(k), sc.get("price_out", {}).get(k)
+    if pi is None or po is None:
+        return None
+    return (3 * pi + po) / 4
+
+
+def score(raw):
+    """All combined scores and ranks for one raw.json."""
+    models, boards = raw["models"], raw["arena_boards"]
+    for metric in raw["scores"]:
+        for k in raw["scores"][metric]:
+            if k not in models:
+                raise SystemExit(f"raw.json: {metric} names unknown model '{k}'")
+    stale = stale_metrics(raw)
+    sc = {m: v for m, v in raw["scores"].items() if m not in stale}
+
+    combined, imputed = {}, {m: set() for m in ELO_METRICS}
+    for name, c in COMBOS.items():
+        # A model scored on this combo's other boards but missing from an
+        # Arena top-15 list is counted at the 15th-place score, where the
+        # board is current enough for that (impute: true).
+        filled = {m: dict(sc.get(m, {})) for m in c["weights"]}
+        others = {k for m in c["weights"] if m not in ELO_METRICS for k in sc.get(m, {})}
+        for m in c["weights"]:
+            if m in ELO_METRICS and m in sc and boards[m].get("impute"):
+                for k in others - set(filled[m]):
+                    filled[m][k] = boards[m]["cutoff"]
+                    imputed[m].add(k)
+        normed = {m: norm(m, filled[m], boards) for m in filled if filled[m]}
+        res = {}
+        for k in models:
+            have = {m: w for m, w in c["weights"].items() if k in normed.get(m, {})}
+            real = [m for m in have if k in sc.get(m, {})]
+            if len(real) < c["min_n"]:
+                continue
+            tw = sum(have.values())
+            res[k] = (sum(normed[m][k] * w for m, w in have.items()) / tw, len(real))
+        combined[name] = res
+
+    overall = {k: v[0] for k, v in combined["overall"].items()}
+    eligible = [k for k, v in overall.items() if v >= VALUE_FLOOR]
+    v_aa = {k: sc["aa_index"][k] / sc["aa_cost_per_task"][k] for k in eligible
+            if k in sc.get("aa_cost_per_task", {}) and k in sc.get("aa_index", {})}
+    v_lb = {k: sc["lb_overall"][k] / sc["lb_cost_per_success"][k] for k in eligible
+            if k in sc.get("lb_cost_per_success", {}) and k in sc.get("lb_overall", {})}
+    v_vals = {k: sc["vals_index"][k] / sc["vals_cost_per_test"][k] for k in eligible
+              if k in sc.get("vals_cost_per_test", {}) and k in sc.get("vals_index", {}) and sc["vals_cost_per_test"][k] > 0}
+    lv = [log_scale(v_aa), log_scale(v_lb), log_scale(v_vals)]
+    value = {}
+    for k in eligible:
+        parts = [d[k] for d in lv if k in d]
+        if parts:
+            value[k] = (sum(parts) / len(parts), len(parts))
+
+    mins = {k: v for k, v in sc.get("aa_minutes_per_task", {}).items()
+            if sc["aa_index"].get(k, 0) >= SPEED_FLOOR}
+    if not mins:  # AA rescaled its index: fall back to its top third
+        cut = sorted(sc["aa_index"].values(), reverse=True)[max(0, len(sc["aa_index"]) // 3 - 1)]
+        mins = {k: v for k, v in sc.get("aa_minutes_per_task", {}).items() if sc["aa_index"].get(k, 0) >= cut}
+
+    ranks = {n: rank({k: v[0] for k, v in combined[n].items()}) for n in combined}
+    ranks["value"] = rank({k: v[0] for k, v in value.items()})
+    ranks["speed"] = rank(mins, reverse=True)
+    # Open weights: ranked on LiveBench overall, the one board that scores them all.
+    ranks["open"] = rank({k: v for k, v in sc["lb_overall"].items() if models[k]["open"]})
+    ranks["popularity"] = rank(sc.get("openrouter_tokens_t", {}))
+
+    # "Best model for..." jobs.
+    pct = {}
+    for m, vals in sc.items():
+        if m in ELO_METRICS:
+            if vals:
+                filled = dict(vals)
+                if boards[m].get("impute"):  # same 15th-place rule as the Coding blend
+                    for k in set(sc.get("lb_coding", {})) - set(filled):
+                        filled[k] = boards[m]["cutoff"]
+                pct[m] = norm(m, filled, boards)
+        elif isinstance(vals, dict) and vals and all(isinstance(v, (int, float)) for v in vals.values()) and max(vals.values()) > 0:
+            pct[m] = {k: 100 * v / max(vals.values()) for k, v in vals.items()}
+    prices = {k: blended_price(sc, k) for k in models}
+    pct["cheap"] = {k: 100 - v for k, v in log_scale({k: p for k, p in prices.items() if p and p > 0}).items()}
+    pct["overall"] = overall
+    jobs = {}
+    for j, spec in JOBS.items():
+        res = {}
+        for k in models:
+            if spec.get("min_overall") is not None and overall.get(k, -1) < spec["min_overall"]:
+                continue
+            have = {m: w for m, w in spec["weights"].items() if k in pct.get(m, {})}
+            cover = sum(have.values()) / sum(spec["weights"].values())
+            if cover < MIN_JOB_COVER:
+                continue
+            res[k] = (sum(pct[m][k] * w for m, w in have.items()) / sum(have.values()), cover)
+        jobs[j] = res
+    return {"combined": combined, "value": value, "speed": mins, "ranks": ranks,
+            "imputed": imputed, "stale": stale, "jobs": jobs}
+
+
+def r1(x):
+    return None if x is None else round(x, 1)
+
+
+def snapshot(raw, s):
+    """One history row per ranked model for this raw.json's date."""
+    rows = []
+    for k, m in raw["models"].items():
+        row = {"date": raw["read_on"], "id": k, "model": m["name"], "org": m["org"]}
+        for n in ("overall", "coding", "reasoning"):
+            v = s["combined"][n].get(k)
+            row[n] = r1(v[0]) if v else None
+        v = s["value"].get(k)
+        row["value"] = r1(v[0]) if v else None
+        row["speed_min"] = s["speed"].get(k)
+        for c in CATS + ["popularity"]:
+            row[c + "_rank"] = s["ranks"][c].get(k)
+        if any(row[c + "_rank"] is not None for c in CATS + ["popularity"]):
+            rows.append(row)
+    return rows
+
+
+def main():
+    with open(RAW, encoding="utf-8") as f:
+        raw = json.load(f)
+    models, sc = raw["models"], raw["scores"]
+    today = raw["read_on"]
+    s = score(raw)
+    combined, value, ranks, imputed = s["combined"], s["value"], s["ranks"], s["imputed"]
+
+    # History: earlier days from history.json, today's replaced by this run.
+    hist, prev_meta = [], []
+    if os.path.exists(HIST):
+        with open(HIST, encoding="utf-8") as f:
+            h = json.load(f)
+        hist, prev_meta = h.get("rows", []), h.get("meta", [])
+    hist = [h for h in hist if h["date"] != today] + snapshot(raw, s)
+    dates = sorted({h["date"] for h in hist})[-KEEP_DAYS:]
+    hist = sorted((h for h in hist if h["date"] in dates), key=lambda h: (h["date"], h["id"]))
+    prev_date = max((d for d in dates if d < today), default=None)
+    prev = {h["id"]: h for h in hist if h["date"] == prev_date}
+    first_seen = {}
+    for h in hist:
+        first_seen.setdefault(h["id"], h["date"])
+
+    rows = []
+    for k, m in models.items():
+        row = {
+            "model": m["name"],
+            "id": k,
+            "org": m["org"],
+            "open_weights": "Open" if m["open"] else "Closed",
+        }
+        for n in ("overall", "coding", "reasoning"):
+            v = combined[n].get(k)
+            row[n] = r1(v[0]) if v else None
+            row[n + "_rank"] = ranks[n].get(k)
+            row[n + "_sources"] = v[1] if v else 0
+        v = value.get(k)
+        row["value"] = r1(v[0]) if v else None
+        row["value_rank"] = ranks["value"].get(k)
+        row["speed_min"] = s["speed"].get(k)
+        row["speed_rank"] = ranks["speed"].get(k)
+        row["open_rank"] = ranks["open"].get(k)
+        row["tokens_week_t"] = sc.get("openrouter_tokens_t", {}).get(k)
+        row["popularity_rank"] = ranks["popularity"].get(k)
+        row["arena_text_below_cutoff"] = k in imputed["arena_text"]
+        row["arena_webdev_below_cutoff"] = k in imputed["arena_webdev"]
+        for metric in ("aa_index", "lb_overall", "vals_index", "arena_text", "lb_coding", "tbench", "arena_webdev",
+                       "lb_agentic", "lb_reasoning", "lb_design", "lb_browser", "lb_data", "lb_research",
+                       "arc_agi_2", "arc_agi_3", "hle",
+                       "aa_cost_per_task", "aa_minutes_per_task", "lb_cost_per_success", "vals_cost_per_test",
+                       "price_in", "price_out"):
+            row[metric] = sc.get(metric, {}).get(k)
+        row["price_source"] = raw.get("price_sources", {}).get(k, "")
+        p = prev.get(k)
+        for c in CATS:
+            pr = p.get(c + "_rank") if p else None
+            row[c + "_rank_prev"] = pr
+            cur = row[c + "_rank"]
+            row[c + "_move"] = (pr - cur) if (pr is not None and cur is not None) else None
+        row["overall_prev"] = p.get("overall") if p else None
+        row["overall_change"] = (r1(row["overall"] - p["overall"])
+                                 if p and p.get("overall") is not None and row["overall"] is not None else None)
+        row["first_seen"] = first_seen.get(k, today)
+        row["is_new"] = prev_date is not None and row["first_seen"] == today
+        row["read_on"] = today
+        row["compared_with"] = prev_date or ""
+        row["value_floor"] = VALUE_FLOOR
+        row["speed_floor"] = SPEED_FLOOR
+        if any(row[f] is not None for f in ("overall_rank", "coding_rank", "reasoning_rank",
+                                              "value_rank", "speed_rank", "popularity_rank", "open_rank")):
+            rows.append(row)
+    rows.sort(key=lambda r: (r["overall_rank"] or 999, r["coding_rank"] or 999, r["model"]))
+    by_id = {r["id"]: r for r in rows}
+
+    # What changed since the previous day in the history.
+    changes = []
+    if prev_date:
+        for r in rows:
+            if r["is_new"]:
+                best = min(((r[c + "_rank"], c) for c in CATS if r[c + "_rank"]), default=None)
+                changes.append({"kind": "new", "category": CAT_NAMES[best[1]] if best else "",
+                                "model": r["model"], "model_id": r["id"],
+                                "from_value": None, "to_value": best[0] if best else None, "weight": 100})
+        for c in CATS:
+            lead_now = [r for r in rows if r[c + "_rank"] == 1]
+            lead_prev = [h for h in prev.values() if h.get(c + "_rank") == 1]
+            if lead_now and lead_prev and lead_now[0]["id"] != lead_prev[0]["id"]:
+                changes.append({"kind": "leader", "category": CAT_NAMES[c], "model": lead_now[0]["model"],
+                                "model_id": lead_now[0]["id"], "from_value": lead_prev[0]["model"],
+                                "to_value": 1, "weight": 90})
+            for r in rows:
+                cur, pr = r[c + "_rank"], r[c + "_rank_prev"]
+                if r["is_new"]:
+                    continue
+                if cur is None:
+                    if pr is not None and pr <= CHANGE_TOP:
+                        changes.append({"kind": "left", "category": CAT_NAMES[c], "model": r["model"],
+                                        "model_id": r["id"], "from_value": pr, "to_value": None,
+                                        "weight": 45 - pr})
+                    continue
+                if pr is None and cur <= CHANGE_TOP:
+                    changes.append({"kind": "entered", "category": CAT_NAMES[c], "model": r["model"],
+                                    "model_id": r["id"], "from_value": None, "to_value": cur, "weight": 40 - cur})
+                elif pr is not None and pr != cur and min(pr, cur) <= CHANGE_TOP:
+                    changes.append({"kind": "up" if cur < pr else "down", "category": CAT_NAMES[c],
+                                    "model": r["model"], "model_id": r["id"], "from_value": pr,
+                                    "to_value": cur, "weight": 60 - min(pr, cur) + abs(pr - cur)})
+        for k, h in prev.items():
+            if k not in by_id:
+                changes.append({"kind": "dropped", "category": "", "model": h["model"], "model_id": k,
+                                "from_value": None, "to_value": None, "weight": 20})
+    prev_boards = next((m.get("value") for m in prev_meta if m.get("label") == "Board dates"), None) or {}
+    board_dates = {x["id"]: x.get("board_date", "") for x in raw["sources"]}
+    for x in raw["sources"]:
+        old = prev_boards.get(x["id"])
+        if old is not None and x.get("board_date") and x["board_date"] != old and x.get("status") != "stale":
+            changes.append({"kind": "board", "category": x.get("used_for", ""), "model": x["name"],
+                            "model_id": "", "from_value": old, "to_value": x["board_date"], "weight": 30})
+    changes.sort(key=lambda c: -c["weight"])
+    for i, c in enumerate(changes, 1):
+        c["n"] = i
+        c["date"] = today
+        c["since"] = prev_date
+
+    # Makers: best model and depth for each lab.
+    labs = {}
+    for r in rows:
+        L = labs.setdefault(r["org"], {"org": r["org"], "models": 0, "top10_overall": 0, "top10_coding": 0,
+                                       "open_models": 0, "best_model": None, "best_model_id": None,
+                                       "best_overall": None, "best_overall_rank": None,
+                                       "best_coding_model": None, "best_coding_rank": None})
+        L["models"] += 1
+        if r["open_weights"] == "Open":
+            L["open_models"] += 1
+        if r["overall_rank"] and r["overall_rank"] <= 10:
+            L["top10_overall"] += 1
+        if r["coding_rank"] and r["coding_rank"] <= 10:
+            L["top10_coding"] += 1
+        if r["overall_rank"] and (L["best_overall_rank"] is None or r["overall_rank"] < L["best_overall_rank"]):
+            L.update(best_model=r["model"], best_model_id=r["id"], best_overall=r["overall"],
+                     best_overall_rank=r["overall_rank"])
+        if r["coding_rank"] and (L["best_coding_rank"] is None or r["coding_rank"] < L["best_coding_rank"]):
+            L.update(best_coding_model=r["model"], best_coding_rank=r["coding_rank"])
+    lab_rows = sorted(labs.values(), key=lambda L: (L["best_overall_rank"] or 999, L["best_coding_rank"] or 999,
+                                                    L["org"]))
+    for i, L in enumerate(lab_rows, 1):
+        L["rank"] = i
+
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with open(os.path.abspath(__file__), encoding="utf-8") as f:
+        script = f.read()
+    meta = [
+        {"label": "Built", "value": now},
+        {"label": "Scores read on", "value": today},
+        {"label": "Compared with", "value": prev_date or ""},
+        {"label": "Value floor (Overall)", "value": VALUE_FLOOR},
+        {"label": "Speed floor (AA index)", "value": SPEED_FLOOR},
+        {"label": "Input", "value": "raw.json, history.json"},
+        {"label": "build.py", "value": script, "type": "code", "lang": "python"},
+    ]
+    os.makedirs(OUT, exist_ok=True)
+
+    def dump(name, obj):
+        with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
+            json.dump(obj, f, indent=1)
+
+    dump("models.json", {"rows": rows, "meta": meta})
+    src_rows = []
+    for x in raw["sources"]:
+        sr = {k: x.get(k, "") for k in ("id", "name", "url", "board_date", "read_how", "used_for", "status", "note")}
+        sr["age_days"] = days_between(x.get("board_date"), today)
+        sr["scored"] = bool(x.get("metrics")) and not (set(x.get("metrics", [])) & s["stale"])
+        if x.get("metrics") and set(x["metrics"]) & s["stale"] and sr["status"] in ("used", "partial"):
+            sr["status"] = "stale"
+            sr["used_for"] = "Shown on model profiles, not scored (older than %d days)" % STALE_DAYS
+        src_rows.append(sr)
+    other = "; ".join(f'{o["model"]} {o["tokens_week_t"]}T' for o in raw.get("openrouter_other", []))
+    dump("sources.json", {"rows": src_rows, "meta": [{"label": "Read on", "value": today},
+                                                     {"label": "OpenRouter models outside this table", "value": other}]})
+    job_rows = []
+    for j, spec in JOBS.items():
+        res = s["jobs"][j]
+        rk = rank({k: v[0] for k, v in res.items()})
+        wdesc = ", ".join(f"{METRIC_NAMES.get(m, m)} {round(w * 100)}%" for m, w in spec["weights"].items())
+        for k, (val, cover) in res.items():
+            m = models[k]
+            job_rows.append({"key": f"{j}:{k}", "job": j, "job_name": spec["name"], "weights": wdesc,
+                             "rank": rk[k], "id": k, "model": m["name"], "org": m["org"],
+                             "open_weights": "Open" if m["open"] else "Closed",
+                             "score": r1(val), "coverage": round(cover * 100),
+                             "price_in": sc.get("price_in", {}).get(k), "price_out": sc.get("price_out", {}).get(k)})
+    job_rows.sort(key=lambda r: (list(JOBS).index(r["job"]), r["rank"]))
+    dump("jobs.json", {"rows": job_rows, "meta": [{"label": "Date", "value": today},
+                                                  {"label": "Needs at least", "value": f"{round(MIN_JOB_COVER * 100)}% of a job's weight"},
+                                                  {"label": "Made by", "value": "build.py, JOBS"}]})
+    news = []
+    for i, n in enumerate(raw.get("news", [])):
+        age = days_between(n.get("date"), today)
+        url = n.get("url", "")
+        if age is None or age > NEWS_DAYS or age < 0 or not url.startswith("https://"):
+            continue
+        news.append({"key": f"n{i}", "date": n["date"], "kind": n.get("kind", "other"), "org": n.get("org", ""),
+                     "title": n.get("title", ""), "detail": n.get("detail", ""),
+                     "source_name": n.get("source_name", ""), "url": url})
+    news.sort(key=lambda n: n["date"], reverse=True)
+    dump("news.json", {"rows": news, "meta": [{"label": "Date", "value": today},
+                                              {"label": "Window", "value": f"last {NEWS_DAYS} days"}]})
+    upcoming = []
+    if os.path.exists(WATCH):
+        with open(WATCH, encoding="utf-8") as f:
+            watch = json.load(f).get("items", [])
+        for w in watch:
+            url = w.get("url", "")
+            if not url.startswith("https://") or (w.get("model_key") and w["model_key"] in models):
+                continue  # shipped (now tracked), or no usable source
+            by = w.get("expected_by") or ""
+            left = days_between(today, by) if by else None
+            upcoming.append({"key": w["key"], "model": w["model"], "org": w.get("org", ""),
+                             "expected": w.get("expected", ""), "expected_by": by,
+                             "days_left": left, "overdue": left is not None and left < 0,
+                             "status": w.get("status", "rumored"), "basis": w.get("basis", ""),
+                             "source_name": w.get("source_name", ""), "url": url, "added": w.get("added", "")})
+        upcoming.sort(key=lambda u: (u["expected_by"] == "", u["expected_by"] or "9999",
+                                     {"confirmed": 0, "reported": 1, "rumored": 2}.get(u["status"], 3), u["model"]))
+        dump("upcoming.json", {"rows": upcoming, "meta": [{"label": "Date", "value": today},
+                                                          {"label": "Made by", "value": "build.py, from watchlist.json"}]})
+    dump("history.json", {"rows": hist, "meta": [{"label": "Days", "value": len(dates)},
+                                                 {"label": "From", "value": dates[0]},
+                                                 {"label": "To", "value": dates[-1]},
+                                                 {"label": "Board dates", "value": board_dates},
+                                                 {"label": "Made by", "value": "build.py, one snapshot per daily run"}]})
+    dump("changes.json", {"rows": changes, "meta": [{"label": "Date", "value": today},
+                                                    {"label": "Compared with", "value": prev_date or ""}]})
+    dump("labs.json", {"rows": lab_rows, "meta": [{"label": "Date", "value": today},
+                                                  {"label": "Made by", "value": "build.py, from the model rankings"}]})
+    shutil.copyfile(os.path.join(OUT, "history.json"), HIST)
+
+    def top(n, key):
+        return [r["model"] for r in sorted((r for r in rows if r[key + "_rank"]),
+                                           key=lambda r: r[key + "_rank"])][:n]
+    print("date", today, "compared with", prev_date, "| rows", len(rows), "| history days", len(dates))
+    for key in CATS + ["popularity"]:
+        print(key, top(5, key))
+    print("stale (not scored):", sorted(s["stale"]))
+    for j in JOBS:
+        print("job", j, [models[k]["name"] for k in sorted(s["jobs"][j], key=lambda k: -s["jobs"][j][k][0])[:3]])
+    for c in changes:
+        if c["kind"] == "leader":
+            print("LEADER CHANGE:", c["category"], "-", c["model"], "replaced", c["from_value"])
+    print("news items", len(news), "| upcoming", len(upcoming))
+    print("changes", len(changes))
+    for c in changes[:12]:
+        print("  ", c["kind"], c["category"], c["model"], c["from_value"], "->", c["to_value"])
+
+
+if __name__ == "__main__":
+    main()

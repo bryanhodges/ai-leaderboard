@@ -1,0 +1,1179 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.lb { font-family: var(--font-anthropic-sans); color: var(--color-fg); max-width: 1120px; }
+.lb h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-sm); line-height: 1.15; }
+.lb h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.lb-lede { font-size: var(--cds-font-size-body); margin: 0 0 var(--cds-gap-xs); line-height: 1.5; }
+.lb-meta { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-lg); }
+.lb-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); margin: 0 0 var(--cds-gap-lg); }
+.lb-how { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-md); line-height: 1.5; }
+.lb-muted { color: var(--color-fg-muted); }
+
+/* Leader cards */
+.lb-leads { display: grid; grid-template-columns: repeat(auto-fit, minmax(138px, 1fr)); gap: var(--cds-gap-sm); margin: 0 0 var(--cds-gap-lg); }
+.lb-lead { text-align: left; font: inherit; color: inherit; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); cursor: pointer; display: flex; flex-direction: column; gap: 4px; min-height: 108px; }
+.lb-lead:hover { border-color: var(--color-fg-muted); }
+.lb-lead:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.lb-lead-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.lb-lead-name { font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-body); line-height: 1.25; }
+.lb-lead-num { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-heading); font-variant-numeric: tabular-nums; }
+.lb-lead-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.35; }
+
+/* What changed */
+.lb-changes { list-style: none; margin: 0; padding: 0; }
+.lb-changes li { display: flex; gap: var(--cds-gap-sm); align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--color-border-line); font-size: var(--cds-font-size-caption); line-height: 1.45; }
+.lb-changes li:last-child { border-bottom: 0; }
+.lb-chip { flex: none; min-width: 52px; text-align: center; font-size: 11px; font-weight: var(--cds-font-weight-medium); border-radius: 999px; padding: 1px 8px; border: 1px solid var(--color-border-line); }
+.lb-chip-up, .lb-chip-new, .lb-chip-leader { color: var(--color-ok); border-color: var(--color-ok); }
+.lb-chip-down, .lb-chip-left { color: var(--color-bad); border-color: var(--color-bad); }
+.lb-linkish { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; text-align: left; }
+.lb-more { margin-top: var(--cds-gap-sm); font: inherit; font-size: var(--cds-font-size-caption); background: none; border: 1px solid var(--color-border-line); border-radius: 999px; padding: 4px 12px; color: var(--color-fg); cursor: pointer; }
+
+/* Filters and tabs */
+.lb-filters { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; margin: 0 0 var(--cds-gap-sm); }
+.lb-search { font: inherit; font-size: var(--cds-font-size-caption); padding: 6px 10px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background-color: var(--color-panel); color: var(--color-fg); flex: 1 1 160px; min-width: 0; }
+.lb-filters .dash-select { flex: 0 1 170px; min-width: 0; }
+.lb-check { display: flex; gap: 6px; align-items: center; font-size: var(--cds-font-size-caption); white-space: nowrap; }
+.lb-tabs { display: flex; gap: var(--cds-gap-xs); margin: 0 0 var(--cds-gap-md); overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; scrollbar-width: thin; }
+.lb-tab { flex: none; font: inherit; font-size: var(--cds-font-size-caption); padding: 6px 12px; border: 1px solid var(--color-border-line); border-radius: 999px; background-color: var(--color-panel); color: var(--color-fg); cursor: pointer; }
+.lb-tab[aria-selected="true"] { background-color: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
+.lb-tab:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+
+/* Tables */
+.lb-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; min-height: 120px; }
+.lb-table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.lb-table th, .lb-table td { padding: 8px 8px; border-bottom: 1px solid var(--color-border-line); text-align: right; white-space: nowrap; }
+.lb-table th { font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); vertical-align: bottom; }
+.lb-table th.lb-l, .lb-table td.lb-l { text-align: left; }
+.lb-table td.lb-name { white-space: normal; min-width: 130px; }
+.lb-table td.lb-name b { font-weight: var(--cds-font-weight-medium); display: block; }
+.lb-table td.lb-name span { font-size: 11px; color: var(--color-fg-muted); }
+.lb-table tbody tr { cursor: pointer; }
+.lb-table tbody tr:hover td { background: color-mix(in srgb, var(--color-fg) 4%, transparent); }
+.lb-table tbody tr:focus-visible { outline: 2px solid var(--color-fg); outline-offset: -2px; }
+.lb-table td.lb-rank { font-weight: var(--cds-font-weight-medium); width: 28px; }
+.lb-bar { display: flex; align-items: center; gap: 6px; justify-content: flex-end; }
+.lb { --lb-bar: 72px; }
+.lb-bar i { display: block; height: 6px; border-radius: 3px; background: var(--color-fg); opacity: 0.18; width: 0; flex: none; }
+.lb-bar b { font-weight: var(--cds-font-weight-medium); min-width: 34px; text-align: right; }
+.lb-up { color: var(--color-ok); }
+.lb-down { color: var(--color-bad); }
+.lb-new { color: var(--color-ok); font-weight: var(--cds-font-weight-medium); }
+.lb-src td { white-space: normal; text-align: left; vertical-align: top; }
+.lb-src td:nth-child(1) { min-width: 160px; }
+.lb-src td:nth-child(4) { min-width: 200px; }
+.lb-src th { text-align: left; }
+.lb-src tbody tr { cursor: default; }
+.lb-src a { color: var(--color-fg); }
+.lb-status-used { color: var(--color-ok); }
+.lb-status-partial { color: var(--color-warn); }
+.lb-status-stale, .lb-status-unreadable { color: var(--color-bad); }
+@media (max-width: 640px) {
+  .lb-x { display: none; }
+  .lb-card { padding: var(--cds-pad-md); }
+  .lb { --lb-bar: 36px; }
+  .lb-table th, .lb-table td { padding: 8px 5px; }
+  .lb-table td.lb-name { min-width: 0; }
+  .lb-src thead { display: none; }
+  .lb-src, .lb-src tbody, .lb-src tr, .lb-src td { display: block; width: auto; }
+  .lb-src tr { padding: 10px 0; border-bottom: 1px solid var(--color-border-line); }
+  .lb-src td { border: 0; padding: 2px 0; min-width: 0 !important; }
+  .lb-src td:nth-child(1) { font-weight: var(--cds-font-weight-medium); }
+  .lb-src td:nth-child(2)::before { content: "Board date: "; color: var(--color-fg-muted); }
+  .lb-src td:nth-child(3)::before { content: "Age: "; color: var(--color-fg-muted); }
+  .lb-src td:nth-child(4)::before { content: "Status: "; color: var(--color-fg-muted); }
+  .lb-src td:nth-child(6)::before { content: "Feeds: "; color: var(--color-fg-muted); }
+}
+
+/* Charts */
+.lb-chart { position: relative; min-height: 300px; }
+.lb-chart svg { display: block; width: 100%; overflow: visible; }
+.lb-chart text { fill: var(--cds-text-secondary); font-size: 11px; font-family: var(--font-anthropic-sans); }
+.lb-chart .lb-axis path, .lb-chart .lb-axis line { stroke: var(--cds-chart-axis); }
+.lb-chart .lb-grid line { stroke: var(--cds-chart-grid); }
+.lb-chart .lb-grid path { display: none; }
+.lb-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 9px; font-size: var(--cds-font-size-caption); line-height: 1.4; max-width: 220px; z-index: 2; }
+.lb-tip span { color: var(--cds-text-secondary); }
+.lb-legend { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: var(--cds-gap-sm); }
+.lb-legend button { font: inherit; font-size: var(--cds-font-size-caption); background: none; border: 0; padding: 2px 0; color: var(--color-fg); cursor: pointer; display: flex; gap: 6px; align-items: center; }
+.lb-legend button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 3px; }
+.lb-legend button:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.lb-legend i { width: 14px; height: 3px; border-radius: 2px; display: block; }
+.lb-row { display: flex; gap: var(--cds-gap-sm); flex-wrap: wrap; align-items: center; margin: 0 0 var(--cds-gap-sm); font-size: var(--cds-font-size-caption); }
+
+/* Model detail */
+.lb-back { font: inherit; font-size: var(--cds-font-size-caption); background: none; border: 1px solid var(--color-border-line); border-radius: 999px; padding: 4px 12px; color: var(--color-fg); cursor: pointer; margin-bottom: var(--cds-gap-md); }
+.lb-d-head { margin-bottom: var(--cds-gap-md); }
+.lb-d-name { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-title); font-weight: 400; line-height: 1.15; }
+.lb-d-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: 4px; }
+.lb-d-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--cds-gap-sm); margin-bottom: var(--cds-gap-md); }
+.lb-d-cat { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); }
+.lb-d-cat div:first-child { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.lb-d-cat .lb-d-rank { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-heading); }
+.lb-d-cat .lb-d-score { font-size: var(--cds-font-size-caption); }
+.lb-d-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--cds-gap-md); }
+.lb-d-grid h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.lb-kv { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.lb-kv td { padding: 5px 0; border-bottom: 1px solid var(--color-border-line); }
+.lb-kv td:last-child { text-align: right; }
+.lb-spark { min-height: 140px; position: relative; }
+
+/* News */
+.lb-news { list-style: none; margin: 0; padding: 0; }
+.lb-news li { padding: 9px 0; border-bottom: 1px solid var(--color-border-line); font-size: var(--cds-font-size-caption); line-height: 1.45; }
+.lb-news li:last-child { border-bottom: 0; }
+.lb-news a { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-body); text-underline-offset: 2px; }
+.lb-news .lb-chip { margin-right: 6px; }
+.lb-news p { margin: 3px 0; }
+.lb-chip-launch { color: var(--color-ok); border-color: var(--color-ok); }
+.lb-chip-price { color: var(--color-warn); border-color: var(--color-warn); }
+.lb-chip-research { color: var(--color-fg); }
+.lb-chip-confirmed { color: var(--color-ok); border-color: var(--color-ok); }
+.lb-chip-reported { color: var(--color-warn); border-color: var(--color-warn); }
+.lb-chip-rumored { color: var(--color-fg-muted); border-style: dashed; }
+.lb-up-when { font-weight: var(--cds-font-weight-medium); }
+.lb-up-left { color: var(--color-fg-muted); }
+/* Picker and calculator */
+.lb-form { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); align-items: flex-end; margin: 0 0 var(--cds-gap-md); }
+.lb-field { display: flex; flex-direction: column; gap: 4px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); flex: 1 1 150px; min-width: 0; }
+.lb-field input { font: inherit; font-size: var(--cds-font-size-body); padding: 6px 10px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background-color: var(--color-panel); color: var(--color-fg); width: 100%; box-sizing: border-box; font-variant-numeric: tabular-nums; }
+.lb-presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 var(--cds-gap-md); }
+.lb-presets button { font: inherit; font-size: var(--cds-font-size-caption); background: none; border: 1px solid var(--color-border-line); border-radius: 999px; padding: 4px 10px; color: var(--color-fg); cursor: pointer; }
+.lb-presets button:focus-visible, .lb-field input:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.lb-age { font-size: var(--cds-font-size-caption); color: var(--color-warn); margin: calc(-1 * var(--cds-gap-sm)) 0 var(--cds-gap-md); }
+.lb-notes { margin-top: var(--cds-gap-lg); font-size: var(--cds-font-size-caption); line-height: 1.55; }
+.lb-notes summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+.lb-notes ul { padding-left: 1.2em; }
+@media print {
+  .lb-tabs, .lb-filters, .lb-back, .lb-more { display: none; }
+  .lb-section { break-before: page; }
+}
+</style>
+
+<div class="lb">
+  <h1 id="title">AI model leaderboard</h1>
+  <p class="lb-lede" id="takeaway">First overall: <b data-draw="lede-overall" class="dash-skeleton" data-source="models" data-field="model" data-where="overall_rank=1">—</b>. Best for coding: <b data-draw="lede-coding" class="dash-skeleton" data-source="models" data-field="model" data-where="coding_rank=1">—</b>. Most quality per dollar among strong models: <b data-draw="lede-value" class="dash-skeleton" data-source="models" data-field="model" data-where="value_rank=1">—</b>.</p>
+  <p class="lb-meta">One ranking per category from about a dozen public leaderboards, refreshed every morning. Boards read <span data-draw="read-on">—</span>.</p>
+
+  <div class="lb-leads" id="leaders" data-embeddable>
+    <button class="lb-lead" data-tab="overall"><span class="lb-lead-label">Best overall</span><span class="lb-lead-name dash-skeleton" data-draw="lead-overall-name" data-source="models" data-field="model" data-where="overall_rank=1">—</span><span class="lb-lead-num" data-draw="lead-overall-num" data-source="models" data-field="overall" data-where="overall_rank=1">—</span><span class="lb-lead-sub" data-draw="lead-overall-sub">—</span></button>
+    <button class="lb-lead" data-tab="coding"><span class="lb-lead-label">Best for coding</span><span class="lb-lead-name dash-skeleton" data-draw="lead-coding-name" data-source="models" data-field="model" data-where="coding_rank=1">—</span><span class="lb-lead-num" data-draw="lead-coding-num" data-source="models" data-field="coding" data-where="coding_rank=1">—</span><span class="lb-lead-sub" data-draw="lead-coding-sub">—</span></button>
+    <button class="lb-lead" data-tab="reasoning"><span class="lb-lead-label">Best at reasoning</span><span class="lb-lead-name dash-skeleton" data-draw="lead-reasoning-name" data-source="models" data-field="model" data-where="reasoning_rank=1">—</span><span class="lb-lead-num" data-draw="lead-reasoning-num" data-source="models" data-field="reasoning" data-where="reasoning_rank=1">—</span><span class="lb-lead-sub" data-draw="lead-reasoning-sub">—</span></button>
+    <button class="lb-lead" data-tab="value"><span class="lb-lead-label">Best value</span><span class="lb-lead-name dash-skeleton" data-draw="lead-value-name" data-source="models" data-field="model" data-where="value_rank=1">—</span><span class="lb-lead-num" data-draw="lead-value-num" data-source="models" data-field="aa_cost_per_task" data-where="value_rank=1">—</span><span class="lb-lead-sub" data-draw="lead-value-sub">—</span></button>
+    <button class="lb-lead" data-tab="speed"><span class="lb-lead-label">Fastest strong model</span><span class="lb-lead-name dash-skeleton" data-draw="lead-speed-name" data-source="models" data-field="model" data-where="speed_rank=1">—</span><span class="lb-lead-num" data-draw="lead-speed-num" data-source="models" data-field="speed_min" data-where="speed_rank=1">—</span><span class="lb-lead-sub" data-draw="lead-speed-sub">—</span></button>
+    <button class="lb-lead" data-tab="open"><span class="lb-lead-label">Best open weights</span><span class="lb-lead-name dash-skeleton" data-draw="lead-open-name" data-source="models" data-field="model" data-where="open_rank=1">—</span><span class="lb-lead-num" data-draw="lead-open-num" data-source="models" data-field="lb_overall" data-where="open_rank=1">—</span><span class="lb-lead-sub" data-draw="lead-open-sub">—</span></button>
+    <button class="lb-lead" data-tab="bestfor" data-job="qa"><span class="lb-lead-label">Best for test automation</span><span class="lb-lead-name dash-skeleton" data-draw="lead-qa-name" data-source="jobs" data-field="model" data-where="job=qa&amp;rank=1">—</span><span class="lb-lead-num" data-draw="lead-qa-num">—</span><span class="lb-lead-sub" data-draw="lead-qa-sub">—</span></button>
+    <button class="lb-lead" data-tab="popularity"><span class="lb-lead-label">Most used</span><span class="lb-lead-name dash-skeleton" data-draw="lead-popularity-name" data-source="models" data-field="model" data-where="popularity_rank=1">—</span><span class="lb-lead-num" data-draw="lead-popularity-num" data-source="models" data-field="tokens_week_t" data-where="popularity_rank=1">—</span><span class="lb-lead-sub" data-draw="lead-popularity-sub">—</span></button>
+  </div>
+
+  <div class="lb-card" id="changes" data-embeddable>
+    <h2>What changed <span data-draw="changes-since">—</span></h2>
+    <ul class="lb-changes dash-skeleton" data-draw="changes-list" data-source="changes"></ul>
+    <div data-draw="changes-more"></div>
+  </div>
+
+  <div class="lb-card" id="news" data-embeddable>
+    <h2>Releases and news</h2>
+    <p class="lb-how">Model launches, price changes and notable research from the last 30 days, each linked to where it was reported. Claims are the companies' own.</p>
+    <ul class="lb-news dash-skeleton" data-draw="news-list" data-source="news"></ul>
+    <div data-draw="news-more"></div>
+  </div>
+
+  <div class="lb-card" id="upcoming" data-embeddable>
+    <h2>Coming soon</h2>
+    <p class="lb-how">Models expected to ship, soonest first. Confirmed means the maker or its leader said it; reported means credible press; rumored means leaks, testers or betting markets. A model leaves this list once it ships and shows up in the rankings.</p>
+    <ul class="lb-news dash-skeleton" data-draw="upcoming-list" data-source="upcoming"></ul>
+    <div data-draw="upcoming-more"></div>
+  </div>
+
+  <div class="lb-filters" id="filters">
+    <input class="lb-search" type="search" placeholder="Find a model" aria-label="Find a model">
+    <select class="dash-select" data-draw="maker-select" aria-label="Maker" data-source="models"></select>
+    <label class="lb-check"><input type="checkbox" class="lb-open-only"> Open weights only</label>
+  </div>
+
+  <nav class="lb-tabs" role="tablist" aria-label="Rankings">
+    <button class="lb-tab" role="tab" data-tab="overall" aria-selected="true">Overall</button>
+    <button class="lb-tab" role="tab" data-tab="coding" aria-selected="false">Coding</button>
+    <button class="lb-tab" role="tab" data-tab="bestfor" aria-selected="false">Best for…</button>
+    <button class="lb-tab" role="tab" data-tab="cost" aria-selected="false">Cost</button>
+    <button class="lb-tab" role="tab" data-tab="reasoning" aria-selected="false">Reasoning</button>
+    <button class="lb-tab" role="tab" data-tab="value" aria-selected="false">Value</button>
+    <button class="lb-tab" role="tab" data-tab="speed" aria-selected="false">Speed</button>
+    <button class="lb-tab" role="tab" data-tab="open" aria-selected="false">Open weights</button>
+    <button class="lb-tab" role="tab" data-tab="popularity" aria-selected="false">Popularity</button>
+    <button class="lb-tab" role="tab" data-tab="makers" aria-selected="false">Makers</button>
+    <button class="lb-tab" role="tab" data-tab="trends" aria-selected="false">Trends</button>
+    <button class="lb-tab" role="tab" data-tab="sources" aria-selected="false">Sources</button>
+  </nav>
+
+  <section class="lb-section lb-card" id="overall" data-embeddable>
+    <h2>Overall</h2>
+    <p class="lb-how">Blend of the Artificial Analysis Intelligence Index (30%), LiveBench overall (30%), the Vals Index (25%) and LMArena Text human-preference Elo (15%), each scaled so its leader scores 100. A model needs at least two of these to be ranked. Tap a model for its full profile.</p>
+    <p class="lb-age" data-draw="age-overall"></p>
+    <div class="lb-wrap">
+      <table class="lb-table" data-source="models" data-row-key="id">
+        <thead><tr>
+          <th data-field="overall_rank">#</th>
+          <th class="lb-l" data-field="model">Model</th>
+          <th data-field="overall">Score</th>
+          <th data-field="overall_move">Move</th>
+          <th class="lb-x" data-field="aa_index">AA index</th>
+          <th class="lb-x" data-field="lb_overall">LiveBench</th>
+          <th class="lb-x" data-field="vals_index">Vals</th>
+          <th class="lb-x" data-field="arena_text">Arena Elo</th>
+        </tr></thead>
+        <tbody class="dash-skeleton" data-draw="t-overall"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="lb-section lb-card" id="coding" hidden data-embeddable>
+    <h2>Coding</h2>
+    <p class="lb-how">Blend of LiveBench Coding (35%), Terminal-Bench 4.1 agentic terminal tasks (35%) and LMArena WebDev Elo (30%), each scaled so its leader scores 100. WebDev lists only its top 15, so a model missing from it is counted at the 15th-place score. SWE-bench Verified, SWE-Bench Pro and Aider are left out because their boards have no current models.</p>
+    <p class="lb-age" data-draw="age-coding"></p>
+    <div class="lb-wrap">
+      <table class="lb-table" data-source="models" data-row-key="id">
+        <thead><tr>
+          <th data-field="coding_rank">#</th>
+          <th class="lb-l" data-field="model">Model</th>
+          <th data-field="coding">Score</th>
+          <th data-field="coding_move">Move</th>
+          <th class="lb-x" data-field="lb_coding">LiveBench Coding</th>
+          <th class="lb-x" data-field="tbench">Terminal-Bench %</th>
+          <th class="lb-x" data-field="arena_webdev">WebDev Elo</th>
+        </tr></thead>
+        <tbody class="dash-skeleton" data-draw="t-coding"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="lb-section lb-card" id="bestfor" hidden data-embeddable>
+    <h2>Best model for…</h2>
+    <p class="lb-how">Pick a job to rank models for it. Each job blends the boards that test that kind of work, each scaled so its leader scores 100. A model needs at least <span data-draw="job-min">—</span> of a job's weight to be ranked, and its missing boards are spread over the rest.</p>
+    <div class="lb-row">
+      <label for="lb-job">Job</label>
+      <select class="dash-select" id="lb-job" data-draw="job-select" aria-label="Job" data-source="jobs"></select>
+    </div>
+    <p class="lb-how" data-draw="job-weights">—</p>
+    <div class="lb-wrap">
+      <table class="lb-table" data-source="jobs" data-row-key="key">
+        <thead><tr>
+          <th data-field="rank">#</th>
+          <th class="lb-l" data-field="model">Model</th>
+          <th data-field="score">Fit</th>
+          <th class="lb-x" data-field="coverage">Boards found</th>
+          <th class="lb-x" data-field="price_in">$ in / 1M</th>
+          <th class="lb-x" data-field="price_out">$ out / 1M</th>
+        </tr></thead>
+        <tbody class="dash-skeleton" data-draw="t-job"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="lb-section lb-card" id="cost" hidden data-embeddable>
+    <h2>Cost calculator</h2>
+    <p class="lb-how">Enter how many tokens you use a month to see what each model would cost at its list price. Prices come from the makers' own pages for Anthropic and DeepSeek, and from OpenRouter for the rest. Reasoning models also bill their thinking as output, so heavy-thinking settings cost more than this shows.</p>
+    <div class="lb-presets">
+      <button type="button" data-in="5" data-out="1">Light: 5M in, 1M out</button>
+      <button type="button" data-in="50" data-out="10">Team: 50M in, 10M out</button>
+      <button type="button" data-in="500" data-out="100">Heavy: 500M in, 100M out</button>
+    </div>
+    <div class="lb-form">
+      <label class="lb-field">Input tokens a month (millions)<input type="number" class="lb-calc-in" min="0" step="any" value="50" inputmode="decimal"></label>
+      <label class="lb-field">Output tokens a month (millions)<input type="number" class="lb-calc-out" min="0" step="any" value="10" inputmode="decimal"></label>
+      <label class="lb-check"><input type="checkbox" class="lb-calc-strong" checked> Only models scoring 80+ overall</label>
+    </div>
+    <div class="lb-wrap">
+      <table class="lb-table" data-source="models" data-row-key="id">
+        <thead><tr>
+          <th>#</th>
+          <th class="lb-l" data-field="model">Model</th>
+          <th>Per month</th>
+          <th data-field="overall">Overall</th>
+          <th class="lb-x" data-field="price_in">$ in / 1M</th>
+          <th class="lb-x" data-field="price_out">$ out / 1M</th>
+          <th class="lb-x lb-l" data-field="price_source">Price from</th>
+        </tr></thead>
+        <tbody class="dash-skeleton" data-draw="t-cost"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="lb-section lb-card" id="reasoning" hidden data-embeddable>
+    <h2>Reasoning</h2>
+    <p class="lb-how">Blend of LiveBench Reasoning (40%), ARC-AGI-2 (20%), ARC-AGI-3 (20%) and Humanity's Last Exam (20%), each scaled so its leader scores 100. Only models with at least two of these are ranked. A board drops out of every score once its newest results are more than 45 days old, which is why Humanity's Last Exam (last updated Sep 17) shows but isn't counted.</p>
+    <div class="lb-wrap">
+      <table class="lb-table" data-source="models" data-row-key="id">
+        <thead><tr>
+          <th data-field="reasoning_rank">#</th>
+          <th class="lb-l" data-field="model">Model</th>
+          <th data-field="reasoning">Score</th>
+          <th data-field="reasoning_move">Move</th>
+          <th class="lb-x" data-field="lb_reasoning">LiveBench Reasoning</th>
+          <th class="lb-x" data-field="arc_agi_2">ARC-AGI-2 %</th>
+          <th class="lb-x" data-field="arc_agi_3">ARC-AGI-3 %</th>
+          <th class="lb-x" data-field="hle">HLE %</th>
+        </tr></thead>
+        <tbody class="dash-skeleton" data-draw="t-reasoning"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="lb-section lb-card" id="value" hidden data-embeddable>
+    <h2>Value</h2>
+    <p class="lb-how">The chart puts each model's Overall score against what one Artificial Analysis test run costs it. Models on the line give the best score for their price: nothing scores higher for less. Point at or tap a dot for its numbers.</p>
+    <div class="lb-chart" data-draw="value-chart" data-source="models"></div>
+    <p class="lb-how" style="margin-top: var(--cds-gap-md)">The Value score is quality per dollar of real work: Artificial Analysis index points per dollar of its test run, LiveBench score per dollar per solved task, and Vals Index points per dollar per test, each on a log scale where the best model scores 100 and the worst 0, then averaged. Only models with an Overall score of at least <span data-draw="value-floor">—</span> are ranked, so cheap but weak models don't win. API prices are per million tokens, input and output, where the maker's page listed them.</p>
+    <div class="lb-wrap">
+      <table class="lb-table" data-source="models" data-row-key="id">
+        <thead><tr>
+          <th data-field="value_rank">#</th>
+          <th class="lb-l" data-field="model">Model</th>
+          <th data-field="value">Value</th>
+          <th data-field="value_move">Move</th>
+          <th data-field="aa_cost_per_task">$ per run</th>
+          <th class="lb-x" data-field="overall">Overall</th>
+          <th class="lb-x" data-field="lb_cost_per_success">LiveBench $ per task</th>
+          <th class="lb-x" data-field="price_in">$ in / 1M</th>
+          <th class="lb-x" data-field="price_out">$ out / 1M</th>
+        </tr></thead>
+        <tbody class="dash-skeleton" data-draw="t-value"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="lb-section lb-card" id="speed" hidden data-embeddable>
+    <h2>Speed</h2>
+    <p class="lb-how">Average minutes per task on the Artificial Analysis test run, fastest first. Only models scoring at least <span data-draw="speed-floor">—</span> on its index are ranked, so the list holds models you'd actually pick for hard work.</p>
+    <div class="lb-wrap">
+      <table class="lb-table" data-source="models" data-row-key="id">
+        <thead><tr>
+          <th data-field="speed_rank">#</th>
+          <th class="lb-l" data-field="model">Model</th>
+          <th data-field="speed_min">Minutes</th>
+          <th data-field="speed_move">Move</th>
+          <th class="lb-x" data-field="aa_index">AA index</th>
+          <th class="lb-x" data-field="overall">Overall</th>
+        </tr></thead>
+        <tbody class="dash-skeleton" data-draw="t-speed"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="lb-section lb-card" id="open" hidden data-embeddable>
+    <h2>Open weights</h2>
+    <p class="lb-how">Models whose weights you can download and run yourself, ranked by LiveBench overall, the one board that tests all of them.</p>
+    <div class="lb-wrap">
+      <table class="lb-table" data-source="models" data-row-key="id">
+        <thead><tr>
+          <th data-field="open_rank">#</th>
+          <th class="lb-l" data-field="model">Model</th>
+          <th data-field="lb_overall">LiveBench</th>
+          <th data-field="open_move">Move</th>
+          <th class="lb-x" data-field="overall">Overall</th>
+          <th class="lb-x" data-field="lb_coding">LiveBench Coding</th>
+          <th class="lb-x" data-field="lb_cost_per_success">LiveBench $ per task</th>
+        </tr></thead>
+        <tbody class="dash-skeleton" data-draw="t-open"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="lb-section lb-card" id="popularity" hidden data-embeddable>
+    <h2>Popularity</h2>
+    <p class="lb-how">Tokens processed on OpenRouter in the latest week, in trillions. It shows what developers actually run, not how good a model is, so it isn't part of any score.</p>
+    <div class="lb-wrap">
+      <table class="lb-table" data-source="models" data-row-key="id">
+        <thead><tr>
+          <th data-field="popularity_rank">#</th>
+          <th class="lb-l" data-field="model">Model</th>
+          <th data-field="tokens_week_t">Tokens / week</th>
+          <th class="lb-x" data-field="overall">Overall</th>
+          <th class="lb-x" data-field="value">Value</th>
+        </tr></thead>
+        <tbody class="dash-skeleton" data-draw="t-popularity"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="lb-section lb-card" id="makers" hidden data-embeddable>
+    <h2>Makers</h2>
+    <p class="lb-how">Each lab's best model and how deep its lineup is: how many of its models sit in the top 10 for Overall and for Coding.</p>
+    <div class="lb-wrap">
+      <table class="lb-table" data-source="labs" data-row-key="org">
+        <thead><tr>
+          <th data-field="rank">#</th>
+          <th class="lb-l" data-field="org">Maker</th>
+          <th class="lb-l lb-x" data-field="best_model">Best model</th>
+          <th data-field="best_overall_rank">Its rank</th>
+          <th data-field="top10_overall">Top 10 overall</th>
+          <th class="lb-x" data-field="top10_coding">Top 10 coding</th>
+          <th class="lb-x" data-field="models">Models tracked</th>
+        </tr></thead>
+        <tbody class="dash-skeleton" data-draw="t-makers"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="lb-section lb-card" id="trends" hidden data-embeddable>
+    <h2>Trends</h2>
+    <p class="lb-how">How the current top models' scores have moved, one point per daily refresh. The history starts on <span data-draw="history-start">—</span> and grows each morning.</p>
+    <div class="lb-row">
+      <label for="lb-trend-metric">Show</label>
+      <select class="dash-select" id="lb-trend-metric" aria-label="Score to show">
+        <option value="overall">Overall score</option>
+        <option value="coding">Coding score</option>
+        <option value="reasoning">Reasoning score</option>
+        <option value="overall_rank">Overall rank</option>
+      </select>
+    </div>
+    <div class="lb-chart" data-draw="trend-chart" data-source="history"></div>
+  </section>
+
+  <section class="lb-section lb-card" id="sources" hidden data-embeddable>
+    <h2>Sources</h2>
+    <p class="lb-how">Every board checked, when its scores were last updated, and what it feeds. Boards marked stale or unreadable are left out of the scores.</p>
+    <div class="lb-wrap">
+      <table class="lb-table lb-src" data-source="sources" data-row-key="id">
+        <thead><tr>
+          <th data-field="name">Board</th>
+          <th data-field="board_date">Board date</th>
+          <th data-field="age_days">Age</th>
+          <th data-field="status">Status</th>
+          <th data-field="note">Note</th>
+          <th data-field="used_for">Feeds</th>
+        </tr></thead>
+        <tbody class="dash-skeleton" data-draw="t-sources"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="lb-card" id="model" hidden>
+    <button class="lb-back" type="button">Back to rankings</button>
+    <div data-draw="model-detail" data-source="models"></div>
+    <h3 class="lb-muted" style="font-size: var(--cds-font-size-caption); font-weight: 400; margin: var(--cds-gap-md) 0 var(--cds-gap-xs)">Overall score by day</h3>
+    <div class="lb-spark" data-draw="model-spark" data-source="history"></div>
+  </section>
+
+  <details class="lb-notes" id="method">
+    <summary>How the scores are worked out</summary>
+    <ul>
+      <li>Each board is scaled so its leader scores 100. For percentage and index boards that is the model's score divided by the leader's.</li>
+      <li>For LMArena's Elo boards, a model's expected win rate against the middle model on the board is divided by the leader's win rate, so a 30-point Elo gap counts for a few points, not a cliff.</li>
+      <li>When a model is missing from a board, its weights are spread over the boards it is on. The Coding blend is the exception: a model absent from WebDev's top 15 is counted at the 15th-place score, the most it could have.</li>
+      <li>Model versions are matched by name across boards. Where a board lists several effort settings, the best one is used, which is usually the highest effort.</li>
+      <li>Move compares each rank with the previous daily refresh. "What changed" lists new models, new leaders, rank moves inside each top 15, and boards that published new results.</li>
+      <li>LMArena can't be opened from here, so its Text scores come from a saved copy dated Nov 22, 2026 and its WebDev scores from Dec 15. Each drops out of the scores once it is more than 45 days old, and the Overall and Coding tabs show how old they are.</li>
+      <li>"Best model for…" weights: Test automation and QA uses LiveBench Coding 25%, Terminal-Bench 25%, LiveBench Browser Use 20%, LiveBench Agentic 15% and low token price 15%. The other jobs list their weights when you pick them.</li>
+      <li>Low token price is scored on a log scale from the priciest model (0) to the cheapest (100), counting input three times as much as output, which matches a typical mix.</li>
+      <li>Scores are hand-read from each board's public page every morning, then recomputed by a short script that is attached to the rankings file in Sources.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+window.LB = window.LB || {};
+LB.state = LB.state || { q: '', org: '', openOnly: false, selected: null, showAllChanges: false, showAllNews: false, showAllUpcoming: false, trend: 'overall', trendPick: [], job: 'qa', calcIn: 50, calcOut: 10, calcStrong: true };
+LB.isNum = (v) => v !== null && v !== undefined && v !== '' && !Number.isNaN(Number(v));
+LB.num = (v, d) => LB.isNum(v) ? Number(v).toFixed(d) : '—';
+LB.money = (v) => {
+  if (!LB.isNum(v)) return '—';
+  const n = Number(v);
+  return '$' + (n < 0.1 ? n.toFixed(3) : n.toFixed(2));
+};
+LB.date = (v) => v ? d3.utcFormat('%b %-d, %Y')(new Date(v + 'T00:00:00Z')) : '—';
+LB.shortDate = (v) => v ? d3.utcFormat('%b %-d')(new Date(v + 'T00:00:00Z')) : '—';
+LB.ok = (id) => dash.data(id).status === 'ok';
+LB.rows = (id) => { const d = dash.data(id); return d.status === 'ok' && Array.isArray(d.data) ? d.data : []; };
+LB.byRank = (key) => LB.rows('models').filter((r) => LB.isNum(r[key])).sort((a, b) => a[key] - b[key]);
+LB.first = (key) => LB.byRank(key)[0] || null;
+LB.second = (key) => LB.byRank(key)[1] || null;
+LB.pass = (r) => {
+  const s = LB.state;
+  if (s.openOnly && r.open_weights !== 'Open') return false;
+  if (s.org && r.org !== s.org) return false;
+  if (s.q) {
+    const q = s.q.toLowerCase();
+    if (!String(r.model || '').toLowerCase().includes(q) && !String(r.org || '').toLowerCase().includes(q)) return false;
+  }
+  return true;
+};
+LB.skel = (el, ids) => {
+  const loading = ids.some((id) => dash.data(id).status === 'loading');
+  el.classList.toggle('dash-skeleton', loading);
+  return loading;
+};
+LB.text = (el, ids, fn) => {
+  LB.skel(el, ids);
+  if (!ids.every(LB.ok)) { el.textContent = '—'; return; }
+  const v = fn();
+  el.textContent = (v === null || v === undefined || v === '') ? '—' : String(v);
+};
+LB.move = (v, r, isNew) => {
+  const span = document.createElement('span');
+  if (r && r.is_new) { span.className = 'lb-new'; span.textContent = 'new'; return span; }
+  if (!LB.isNum(v) || Number(v) === 0) { span.className = 'lb-muted'; span.textContent = '–'; return span; }
+  const n = Number(v);
+  span.className = n > 0 ? 'lb-up' : 'lb-down';
+  span.textContent = (n > 0 ? '▲' : '▼') + Math.abs(n);
+  span.setAttribute('aria-label', (n > 0 ? 'up ' : 'down ') + Math.abs(n));
+  return span;
+};
+LB.name = (v, r) => {
+  const f = document.createDocumentFragment();
+  const b = document.createElement('b'); b.textContent = v;
+  const s = document.createElement('span'); s.textContent = r.org + (r.open_weights === 'Open' ? ' · open weights' : '');
+  f.append(b, s);
+  return f;
+};
+LB.bar = (d, max) => (v) => {
+  const w = document.createElement('span'); w.className = 'lb-bar';
+  const i = document.createElement('i');
+  const b = document.createElement('b');
+  if (LB.isNum(v)) { i.style.width = `calc(var(--lb-bar) * ${Math.max(0.03, Math.min(1, Number(v) / max)).toFixed(3)})`; b.textContent = Number(v).toFixed(d); }
+  else b.textContent = '—';
+  w.append(i, b);
+  return w;
+};
+LB.openModel = (id) => {
+  LB.state.selected = id;
+  LB.lastTab = LB.currentTab || 'overall';
+  document.querySelectorAll('.lb-section').forEach((s) => { s.hidden = true; });
+  document.querySelectorAll('#model').forEach((s) => { s.hidden = false; });
+  document.querySelectorAll('.lb-tab').forEach((t) => t.setAttribute('aria-selected', 'false'));
+  dash.draw('model-detail');
+  dash.draw('model-spark');
+  document.querySelectorAll('#model').forEach((s) => s.scrollIntoView({ block: 'start', behavior: 'smooth' }));
+};
+// cols: [field, formatter, className]
+LB.table = (el, sourceId, rankKey, cols, opts) => {
+  const d = opts && opts.rows ? opts.rows : dash.data(sourceId);
+  el.classList.toggle('dash-skeleton', d.status === 'loading');
+  const msgRow = (msg) => {
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
+    td.colSpan = cols.length; td.className = 'lb-l lb-muted'; td.textContent = msg;
+    tr.appendChild(td); return tr;
+  };
+  if (d.status !== 'ok') {
+    el.replaceChildren(...(d.status === 'error' ? [msgRow('These rankings could not be loaded.')] : []));
+    return;
+  }
+  let rows = d.data.slice();
+  if (rankKey) rows = rows.filter((r) => LB.isNum(r[rankKey])).sort((a, b) => a[rankKey] - b[rankKey]);
+  if (!(opts && opts.noFilter)) rows = rows.filter(LB.pass);
+  const out = rows.map((r) => {
+    const tr = document.createElement('tr');
+    const key = opts && opts.key ? r[opts.key] : r.id;
+    tr.dataset.key = encodeURIComponent(key);
+    if (!(opts && opts.noClick)) {
+      const target = opts && opts.modelKey ? r[opts.modelKey] : r.id;
+      if (target) {
+        tr.tabIndex = 0;
+        tr.onclick = () => LB.openModel(target);
+        tr.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); LB.openModel(target); } };
+      }
+    }
+    cols.forEach(([field, fmt, cls]) => {
+      const td = document.createElement('td');
+      const v = fmt ? fmt(r[field], r) : (r[field] ?? '—');
+      if (v instanceof Node) td.appendChild(v); else td.textContent = String(v);
+      const c = typeof cls === 'function' ? cls(r) : cls;
+      if (c) td.className = c;
+      tr.appendChild(td);
+    });
+    return tr;
+  });
+  el.replaceChildren(...(out.length ? out : [msgRow('No models match the filters.')]));
+};
+LB.rank = (v) => (LB.isNum(v) ? String(v) : '—');
+LB.s1 = (v) => LB.num(v, 1);
+LB.s0 = (v) => LB.num(v, 0);
+LB.redrawAll = () => {
+  ['t-overall', 't-coding', 't-reasoning', 't-value', 't-speed', 't-open', 't-popularity', 't-job', 't-cost', 'value-chart', 'trend-chart'].forEach((n) => dash.draw(n));
+};
+</script>
+
+<script>
+/* Headline words and leader cards */
+dash.draw('lede-overall', (el) => LB.text(el, ['models'], () => (LB.first('overall_rank') || {}).model));
+dash.draw('lede-coding', (el) => LB.text(el, ['models'], () => (LB.first('coding_rank') || {}).model));
+dash.draw('lede-value', (el) => LB.text(el, ['models'], () => (LB.first('value_rank') || {}).model));
+dash.draw('read-on', (el) => LB.text(el, ['models'], () => {
+  const r = LB.rows('models')[0];
+  if (!r) return null;
+  return LB.date(r.read_on) + (r.compared_with ? ', compared with ' + LB.date(r.compared_with) : '');
+}));
+dash.draw('value-floor', (el) => LB.text(el, ['models'], () => (LB.rows('models')[0] || {}).value_floor));
+dash.draw('speed-floor', (el) => LB.text(el, ['models'], () => (LB.rows('models')[0] || {}).speed_floor));
+dash.draw('history-start', (el) => LB.text(el, ['history'], () => {
+  const ds = LB.rows('history').map((h) => h.date).sort();
+  return ds.length ? LB.date(ds[0]) : null;
+}));
+
+const LEADS = {
+  overall: { rank: 'overall_rank', num: (r) => LB.num(r.overall, 1), sub: (a, b) => b ? `2nd: ${b.model}, ${LB.num(a.overall - b.overall, 1)} behind` : '' },
+  coding: { rank: 'coding_rank', num: (r) => LB.num(r.coding, 1), sub: (a, b) => b ? `2nd: ${b.model}, ${LB.num(a.coding - b.coding, 1)} behind` : '' },
+  reasoning: { rank: 'reasoning_rank', num: (r) => LB.num(r.reasoning, 1), sub: (a, b) => b ? `2nd: ${b.model}, ${LB.num(a.reasoning - b.reasoning, 1)} behind` : '' },
+  value: { rank: 'value_rank', num: (r) => LB.money(r.aa_cost_per_task) + ' per run', sub: (a) => `Overall ${LB.num(a.overall, 1)}, #${a.overall_rank} overall` },
+  speed: { rank: 'speed_rank', num: (r) => LB.num(r.speed_min, 1) + ' min per task', sub: (a, b) => b ? `2nd: ${b.model}, ${LB.num(b.speed_min, 1)} min` : '' },
+  open: { rank: 'open_rank', num: (r) => LB.num(r.lb_overall, 1) + ' on LiveBench', sub: (a, b) => b ? `2nd: ${b.model}, ${LB.num(b.lb_overall, 1)}` : '' },
+  popularity: { rank: 'popularity_rank', num: (r) => LB.num(r.tokens_week_t, 1) + 'T tokens a week', sub: (a, b) => b ? `2nd: ${b.model}, ${LB.num(b.tokens_week_t, 1)}T` : '' },
+};
+Object.entries(LEADS).forEach(([cat, c]) => {
+  dash.draw(`lead-${cat}-name`, (el) => LB.text(el, ['models'], () => (LB.first(c.rank) || {}).model));
+  dash.draw(`lead-${cat}-num`, (el) => LB.text(el, ['models'], () => { const a = LB.first(c.rank); return a ? c.num(a) : null; }));
+  dash.draw(`lead-${cat}-sub`, (el) => LB.text(el, ['models'], () => { const a = LB.first(c.rank); return a ? c.sub(a, LB.second(c.rank)) : null; }));
+});
+
+/* What changed */
+dash.draw('changes-since', (el) => {
+  if (!LB.ok('changes') || !LB.ok('models')) { el.textContent = '—'; return; }
+  const r = LB.rows('models')[0];
+  el.textContent = r && r.compared_with ? 'since ' + LB.shortDate(r.compared_with) : 'today';
+});
+LB.changeLine = (c) => {
+  const f = document.createDocumentFragment();
+  const chip = document.createElement('span');
+  const labels = { new: 'new', leader: 'leader', up: 'up', down: 'down', entered: 'in', left: 'out', dropped: 'gone', board: 'board' };
+  chip.className = 'lb-chip lb-chip-' + c.kind; chip.textContent = labels[c.kind] || c.kind;
+  const body = document.createElement('span');
+  let name;
+  if (c.model_id) {
+    name = document.createElement('button');
+    name.className = 'lb-linkish'; name.type = 'button'; name.textContent = c.model;
+    name.onclick = () => LB.openModel(c.model_id);
+  } else {
+    name = document.createElement('b'); name.textContent = c.model;
+  }
+  const t = (s) => document.createTextNode(s);
+  const kind = c.kind;
+  if (kind === 'new') body.append(name, t(` is new on the boards and enters ${c.category} at #${c.to_value}.`));
+  else if (kind === 'leader') body.append(name, t(` took first place in ${c.category} from ${c.from_value}.`));
+  else if (kind === 'up') body.append(name, t(` moved up from #${c.from_value} to #${c.to_value} in ${c.category}.`));
+  else if (kind === 'down') body.append(name, t(` slipped from #${c.from_value} to #${c.to_value} in ${c.category}.`));
+  else if (kind === 'entered') body.append(name, t(` entered the ${c.category} ranking at #${c.to_value}.`));
+  else if (kind === 'left') body.append(name, t(` dropped out of the ${c.category} ranking, where it was #${c.from_value}.`));
+  else if (kind === 'dropped') body.append(name, t(' is no longer ranked anywhere.'));
+  else if (kind === 'board') body.append(name, t(` published new results (${LB.shortDate(c.from_value)} to ${LB.shortDate(c.to_value)}).`));
+  else body.append(name);
+  f.append(chip, body);
+  return f;
+};
+dash.draw('changes-list', (el) => {
+  const d = dash.data('changes');
+  el.classList.toggle('dash-skeleton', d.status === 'loading');
+  if (d.status !== 'ok') {
+    if (d.status === 'error') { const li = document.createElement('li'); li.textContent = 'The list of changes could not be loaded.'; el.replaceChildren(li); }
+    else el.replaceChildren();
+    return;
+  }
+  const rows = d.data.slice().sort((a, b) => a.n - b.n);
+  if (!rows.length) { const li = document.createElement('li'); li.textContent = 'No rank changes since the last refresh.'; el.replaceChildren(li); return; }
+  const shown = LB.state.showAllChanges ? rows : rows.slice(0, 8);
+  el.replaceChildren(...shown.map((c) => { const li = document.createElement('li'); li.append(LB.changeLine(c)); return li; }));
+});
+dash.draw('changes-more', (el) => {
+  const rows = LB.rows('changes');
+  if (rows.length <= 8) { el.replaceChildren(); return; }
+  const b = document.createElement('button');
+  b.className = 'lb-more'; b.type = 'button';
+  b.textContent = LB.state.showAllChanges ? 'Show fewer' : `Show all ${rows.length} changes`;
+  b.onclick = () => { LB.state.showAllChanges = !LB.state.showAllChanges; dash.draw('changes-list'); dash.draw('changes-more'); };
+  el.replaceChildren(b);
+});
+
+/* Maker filter */
+dash.draw('maker-select', (sel) => {
+  const orgs = Array.from(new Set(LB.rows('models').map((r) => r.org))).sort();
+  sel.replaceChildren(new Option('All makers', ''), ...orgs.map((o) => new Option(o, o)));
+  sel.value = LB.state.org && orgs.includes(LB.state.org) ? LB.state.org : '';
+  sel.onchange = () => { LB.state.org = sel.value; LB.redrawAll(); };
+});
+</script>
+
+<script>
+/* Ranking tables */
+const mv = (key) => [key + '_move', (v, r) => LB.move(v, r)];
+dash.draw('t-overall', (el) => LB.table(el, 'models', 'overall_rank', [
+  ['overall_rank', LB.rank, 'lb-rank'], ['model', LB.name, 'lb-l lb-name'],
+  ['overall', LB.bar(1, 100)], mv('overall'),
+  ['aa_index', LB.s0, 'lb-x'], ['lb_overall', LB.s1, 'lb-x'], ['vals_index', LB.s1, 'lb-x'], ['arena_text', LB.s0, 'lb-x']
+]));
+dash.draw('t-coding', (el) => LB.table(el, 'models', 'coding_rank', [
+  ['coding_rank', LB.rank, 'lb-rank'], ['model', LB.name, 'lb-l lb-name'],
+  ['coding', LB.bar(1, 100)], mv('coding'),
+  ['lb_coding', LB.s1, 'lb-x'], ['tbench', LB.s1, 'lb-x'],
+  ['arena_webdev', (v, r) => LB.isNum(v) ? String(v) : (r.arena_webdev_below_cutoff ? 'not in top 15' : '—'), 'lb-x']
+]));
+dash.draw('t-reasoning', (el) => LB.table(el, 'models', 'reasoning_rank', [
+  ['reasoning_rank', LB.rank, 'lb-rank'], ['model', LB.name, 'lb-l lb-name'],
+  ['reasoning', LB.bar(1, 100)], mv('reasoning'),
+  ['lb_reasoning', LB.s1, 'lb-x'], ['arc_agi_2', LB.s1, 'lb-x'], ['arc_agi_3', LB.s1, 'lb-x'], ['hle', LB.s1, 'lb-x']
+]));
+dash.draw('t-value', (el) => LB.table(el, 'models', 'value_rank', [
+  ['value_rank', LB.rank, 'lb-rank'], ['model', LB.name, 'lb-l lb-name'],
+  ['value', LB.bar(1, 100)], mv('value'),
+  ['aa_cost_per_task', LB.money], ['overall', LB.s1, 'lb-x'],
+  ['lb_cost_per_success', LB.money, 'lb-x'], ['price_in', LB.money, 'lb-x'], ['price_out', LB.money, 'lb-x']
+]));
+dash.draw('t-speed', (el) => {
+  const max = d3.max(LB.rows('models'), (r) => LB.isNum(r.speed_min) ? Number(r.speed_min) : 0) || 1;
+  LB.table(el, 'models', 'speed_rank', [
+    ['speed_rank', LB.rank, 'lb-rank'], ['model', LB.name, 'lb-l lb-name'],
+    ['speed_min', LB.bar(1, max)], mv('speed'),
+    ['aa_index', LB.s0, 'lb-x'], ['overall', LB.s1, 'lb-x']
+  ]);
+});
+dash.draw('t-open', (el) => LB.table(el, 'models', 'open_rank', [
+  ['open_rank', LB.rank, 'lb-rank'], ['model', LB.name, 'lb-l lb-name'],
+  ['lb_overall', LB.bar(1, 100)], mv('open'),
+  ['overall', LB.s1, 'lb-x'], ['lb_coding', LB.s1, 'lb-x'], ['lb_cost_per_success', LB.money, 'lb-x']
+]));
+dash.draw('t-popularity', (el) => {
+  const max = d3.max(LB.rows('models'), (r) => LB.isNum(r.tokens_week_t) ? Number(r.tokens_week_t) : 0) || 1;
+  LB.table(el, 'models', 'popularity_rank', [
+    ['popularity_rank', LB.rank, 'lb-rank'], ['model', LB.name, 'lb-l lb-name'],
+    ['tokens_week_t', (v) => { const w = LB.bar(1, max)(v); const b = w.querySelector('b'); if (LB.isNum(v)) b.textContent = Number(v).toFixed(1) + 'T'; return w; }],
+    ['overall', LB.s1, 'lb-x'], ['value', LB.s1, 'lb-x']
+  ]);
+});
+dash.draw('t-makers', (el) => LB.table(el, 'labs', 'rank', [
+  ['rank', LB.rank, 'lb-rank'],
+  ['org', (v, r) => { const f = document.createDocumentFragment(); const b = document.createElement('b'); b.textContent = v; const s = document.createElement('span'); s.textContent = r.best_model ? 'Best: ' + r.best_model : 'No Overall rank yet'; f.append(b, s); return f; }, 'lb-l lb-name'],
+  ['best_model', (v) => v || '—', 'lb-l lb-x'], ['best_overall_rank', (v) => LB.isNum(v) ? '#' + v : '—'],
+  ['top10_overall', LB.s0], ['top10_coding', LB.s0, 'lb-x'], ['models', LB.s0, 'lb-x']
+], { noFilter: true, key: 'org', modelKey: 'best_model_id' }));
+dash.draw('t-sources', (el) => LB.table(el, 'sources', null, [
+  ['name', (v, r) => {
+    if (typeof r.url === 'string' && r.url.startsWith('https://')) {
+      const a = document.createElement('a');
+      a.href = r.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.textContent = v;
+      return a;
+    }
+    return v;
+  }],
+  ['board_date', (v) => v ? LB.date(v) : 'unknown'],
+  ['age_days', (v) => LB.isNum(v) ? (Number(v) === 0 ? 'today' : v + (Number(v) === 1 ? ' day' : ' days')) : '—'],
+  ['status', (v) => v || '—', (r) => 'lb-status-' + r.status],
+  ['note'],
+  ['used_for']
+], { noFilter: true, noClick: true }));
+</script>
+
+<script>
+/* Value chart: Overall score against cost per test run */
+dash.draw('value-chart', (el) => {
+  const d = dash.data('models');
+  el.classList.toggle('dash-skeleton', d.status === 'loading');
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'The chart could not be loaded.' : ''; return; }
+  const pts = d.data.filter((r) => LB.isNum(r.overall) && LB.isNum(r.aa_cost_per_task) && Number(r.aa_cost_per_task) > 0).filter(LB.pass)
+    .map((r) => ({ r, x: Number(r.aa_cost_per_task), y: Number(r.overall) }));
+  el.replaceChildren();
+  if (!pts.length) { el.textContent = 'No models match the filters.'; return; }
+  const W = el.clientWidth || 340, H = Math.max(260, Math.min(380, W * 0.62));
+  const m = { t: 12, r: 14, b: 38, l: 36 };
+  const x = d3.scaleLog().domain([d3.min(pts, (p) => p.x) / 1.4, d3.max(pts, (p) => p.x) * 1.4]).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain([Math.max(0, Math.floor((d3.min(pts, (p) => p.y) - 4) / 5) * 5), 100]).range([H - m.b, m.t]);
+  // Frontier: cheapest-first, keep each model that beats every cheaper one.
+  const sorted = pts.slice().sort((a, b) => a.x - b.x);
+  const front = []; let best = -Infinity;
+  sorted.forEach((p) => { if (p.y > best) { front.push(p); best = p.y; } });
+  const fset = new Set(front.map((p) => p.r.id));
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Overall score against cost per test run. Best for the money: ' + front.map((p) => p.r.model).join(', '));
+  const ticks = [0.1, 0.3, 1, 3, 10, 30, 100].filter((t) => t >= x.domain()[0] && t <= x.domain()[1]);
+  svg.append('g').attr('class', 'lb-grid').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(ticks).tickSize(-(H - m.t - m.b)).tickFormat(''));
+  svg.append('g').attr('class', 'lb-axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(ticks).tickFormat((t) => '$' + t));
+  svg.append('g').attr('class', 'lb-axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5));
+  svg.append('text').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').text('Cost per test run (log scale)');
+  svg.append('text').attr('x', m.l + 4).attr('y', m.t + 10).text('Overall score');
+  svg.append('path').datum(front).attr('fill', 'none').style('stroke', dash.colors[0]).attr('stroke-width', 1.5).attr('stroke-dasharray', '4 3')
+    .attr('d', d3.line().x((p) => x(p.x)).y((p) => y(p.y)));
+  const tip = document.createElement('div'); tip.className = 'lb-tip'; tip.hidden = true; el.appendChild(tip);
+  const show = (p) => {
+    tip.replaceChildren();
+    const b = document.createElement('b'); b.textContent = p.r.model;
+    const s = document.createElement('div'); s.textContent = `Overall ${LB.num(p.y, 1)} · ${LB.money(p.x)} per run`;
+    const s2 = document.createElement('span'); s2.textContent = p.r.org + (fset.has(p.r.id) ? ' · best for its price' : '') + ' · tap for profile';
+    tip.append(b, s, s2);
+    tip.hidden = false;
+    const tx = Math.min(Math.max(x(p.x) + 10, 0), W - 230);
+    tip.style.left = Math.max(0, tx) + 'px';
+    tip.style.top = Math.max(0, y(p.y) - 10) + 'px';
+  };
+  svg.append('g').selectAll('circle').data(pts).join('circle')
+    .attr('cx', (p) => x(p.x)).attr('cy', (p) => y(p.y)).attr('r', (p) => fset.has(p.r.id) ? 6 : 4.5)
+    .style('fill', (p) => p.r.open_weights === 'Open' ? dash.colors[1] : dash.colors[0])
+    .style('fill-opacity', (p) => fset.has(p.r.id) ? 1 : 0.55)
+    .style('cursor', 'pointer')
+    .on('mouseenter', (e, p) => show(p)).on('mouseleave', () => { tip.hidden = true; })
+    .on('click', (e, p) => LB.openModel(p.r.id));
+  // Label the frontier models, skipping labels that would overlap.
+  const placed = [];
+  front.slice().sort((a, b) => b.y - a.y).forEach((p) => {
+    const lx = x(p.x), ly = y(p.y) - 9;
+    if (placed.some((q) => Math.abs(q[1] - ly) < 13 && Math.abs(q[0] - lx) < 110)) return;
+    const right = lx < W * 0.6;
+    svg.append('text').attr('x', right ? lx + 8 : lx - 8).attr('y', ly).attr('text-anchor', right ? 'start' : 'end')
+      .style('fill', 'var(--color-fg)').text(p.r.model);
+    placed.push([lx, ly]);
+  });
+  const leg = document.createElement('div'); leg.className = 'lb-legend';
+  [['Closed weights', dash.colors[0]], ['Open weights', dash.colors[1]]].forEach(([t, c]) => {
+    const s = document.createElement('span'); s.style.display = 'flex'; s.style.gap = '6px'; s.style.alignItems = 'center'; s.style.fontSize = '12px';
+    const i = document.createElement('i'); i.style.width = '9px'; i.style.height = '9px'; i.style.borderRadius = '50%'; i.style.display = 'block'; i.style.background = c;
+    s.append(i, document.createTextNode(t)); leg.appendChild(s);
+  });
+  el.appendChild(leg);
+});
+
+/* Trends chart */
+dash.draw('trend-chart', (el) => {
+  const d = dash.data('history');
+  el.classList.toggle('dash-skeleton', d.status === 'loading' || dash.data('models').status === 'loading');
+  if (d.status !== 'ok' || !LB.ok('models')) { el.textContent = d.status === 'error' ? 'The history could not be loaded.' : ''; return; }
+  el.replaceChildren();
+  const metric = LB.state.trend;
+  const isRank = metric.endsWith('_rank');
+  const rankKey = isRank ? metric : metric + '_rank';
+  const top = LB.byRank(rankKey).filter(LB.pass).slice(0, 8).map((r) => r.id);
+  if (!top.length) { el.textContent = 'No models match the filters.'; return; }
+  const dates = Array.from(new Set(d.data.map((h) => h.date))).sort();
+  const series = top.map((id, i) => ({
+    id, color: dash.colors[i % dash.colors.length],
+    name: (LB.rows('models').find((r) => r.id === id) || {}).model || id,
+    pts: d.data.filter((h) => h.id === id && LB.isNum(h[metric])).map((h) => ({ date: h.date, v: Number(h[metric]) })).sort((a, b) => a.date < b.date ? -1 : 1),
+  }));
+  const W = el.clientWidth || 340, H = Math.max(240, Math.min(340, W * 0.58));
+  const m = { t: 12, r: 16, b: 30, l: 36 };
+  const parse = (s) => new Date(s + 'T00:00:00Z');
+  const x = dates.length > 1 ? d3.scaleUtc().domain([parse(dates[0]), parse(dates[dates.length - 1])]).range([m.l, W - m.r])
+    : d3.scaleUtc().domain([new Date(parse(dates[0]) - 864e5), new Date(+parse(dates[0]) + 864e5)]).range([m.l, W - m.r]);
+  const all = series.flatMap((s) => s.pts.map((p) => p.v));
+  const y = isRank ? d3.scaleLinear().domain([d3.max(all) + 0.5, 0.5]).range([H - m.b, m.t])
+    : d3.scaleLinear().domain([Math.floor((d3.min(all) - 2) / 2) * 2, Math.min(100, Math.ceil((d3.max(all) + 1) / 2) * 2)]).range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+    .attr('aria-label', `${isRank ? 'Overall rank' : metric + ' score'} by day for the current top ${series.length} models`);
+  svg.append('g').attr('class', 'lb-grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(''));
+  svg.append('g').attr('class', 'lb-axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(isRank ? Math.min(8, d3.max(all)) : 5).tickFormat(isRank ? ((v) => '#' + v) : d3.format('d')));
+  svg.append('g').attr('class', 'lb-axis').attr('transform', `translate(0,${H - m.b})`)
+    .call(d3.axisBottom(x).tickValues(dates.map(parse).filter((_, i, a) => a.length <= 7 || i % Math.ceil(a.length / 7) === 0)).tickFormat(d3.utcFormat('%b %-d')));
+  const pick = new Set(LB.state.trendPick.filter((id) => top.includes(id)));
+  const op = (s) => (pick.size && !pick.has(s.id) ? 0.2 : 1);
+  const g = svg.append('g');
+  series.forEach((s) => {
+    g.append('path').datum(s.pts).attr('fill', 'none').style('stroke', s.color).attr('stroke-width', pick.has(s.id) ? 3 : 2).style('opacity', op(s))
+      .attr('d', d3.line().x((p) => x(parse(p.date))).y((p) => y(p.v)));
+    g.selectAll(null).data(s.pts).join('circle').attr('cx', (p) => x(parse(p.date))).attr('cy', (p) => y(p.v)).attr('r', 3)
+      .style('fill', s.color).style('opacity', op(s))
+      .on('mouseenter', (e, p) => { tip.replaceChildren(); const b = document.createElement('b'); b.textContent = s.name; const t = document.createElement('div'); t.textContent = `${LB.shortDate(p.date)}: ${isRank ? '#' + p.v : LB.num(p.v, 1)}`; tip.append(b, t); tip.hidden = false; tip.style.left = Math.min(x(parse(p.date)) + 8, W - 200) + 'px'; tip.style.top = Math.max(0, y(p.v) - 10) + 'px'; })
+      .on('mouseleave', () => { tip.hidden = true; });
+  });
+  const tip = document.createElement('div'); tip.className = 'lb-tip'; tip.hidden = true; el.appendChild(tip);
+  const leg = document.createElement('div'); leg.className = 'lb-legend';
+  series.forEach((s) => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', pick.has(s.id) ? 'true' : 'false');
+    const i = document.createElement('i'); i.style.background = s.color;
+    b.append(i, document.createTextNode(s.name));
+    b.onclick = () => { const p = new Set(LB.state.trendPick); p.has(s.id) ? p.delete(s.id) : p.add(s.id); LB.state.trendPick = Array.from(p); dash.draw('trend-chart'); };
+    leg.appendChild(b);
+  });
+  el.appendChild(leg);
+  if (dates.length < 3) {
+    const n = document.createElement('p'); n.className = 'lb-how'; n.style.marginTop = '8px';
+    n.textContent = `Only ${dates.length} day${dates.length === 1 ? '' : 's'} of history so far, so the lines are short.`;
+    el.appendChild(n);
+  }
+});
+</script>
+
+<script>
+/* Model profile */
+dash.draw('model-detail', (el) => {
+  const d = dash.data('models');
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'The rankings could not be loaded.' : ''; return; }
+  const r = d.data.find((x) => x.id === LB.state.selected);
+  if (!r) { el.textContent = 'Pick a model in any ranking to see its profile.'; return; }
+  const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+  const mark = (e, field) => { e.dataset.source = 'models'; e.dataset.field = field; e.dataset.where = 'id=' + encodeURIComponent(r.id); return e; };
+  const head = mk('div', 'lb-d-head');
+  head.append(mark(mk('div', 'lb-d-name', r.model), 'model'),
+    mk('div', 'lb-d-sub', `${r.org} · ${r.open_weights === 'Open' ? 'open weights' : 'closed weights'} · tracked since ${LB.date(r.first_seen)}`));
+  const cats = mk('div', 'lb-d-cats');
+  [['Overall', 'overall'], ['Coding', 'coding'], ['Reasoning', 'reasoning'], ['Value', 'value'], ['Speed', 'speed'], ['Open weights', 'open'], ['Popularity', 'popularity']]
+    .forEach(([label, k]) => {
+      const rk = r[k + '_rank'];
+      if (!LB.isNum(rk)) return;
+      const c = mk('div', 'lb-d-cat');
+      const rank = mark(mk('span', 'lb-d-rank', '#' + rk), k + '_rank');
+      const rankLine = mk('div'); rankLine.append(rank, document.createTextNode(' '));
+      if (k !== 'popularity') rankLine.append(LB.move(r[k + '_move'], r));
+      const scoreText = k === 'speed' ? `${LB.num(r.speed_min, 1)} min per task`
+        : k === 'open' ? `LiveBench ${LB.num(r.lb_overall, 1)}`
+        : k === 'popularity' ? `${LB.num(r.tokens_week_t, 1)}T tokens a week`
+        : `Score ${LB.num(r[k], 1)}`;
+      c.append(mk('div', null, label), rankLine, mk('div', 'lb-d-score', scoreText));
+      cats.appendChild(c);
+    });
+  const kv = (title, rowsSpec) => {
+    const box = mk('div');
+    box.appendChild(mk('h3', null, title));
+    const t = mk('table', 'lb-kv');
+    rowsSpec.forEach(([label, field, fmt]) => {
+      const v = r[field];
+      if (!LB.isNum(v)) return;
+      const tr = mk('tr');
+      tr.append(mk('td', null, label), mark(mk('td', null, fmt(v)), field));
+      t.appendChild(tr);
+    });
+    if (!t.children.length) { const tr = mk('tr'); tr.append(mk('td', 'lb-muted', 'Not on these boards yet'), mk('td')); t.appendChild(tr); }
+    box.appendChild(t);
+    return box;
+  };
+  const grid = mk('div', 'lb-d-grid');
+  grid.append(
+    kv('Benchmarks', [['Artificial Analysis index', 'aa_index', LB.s0], ['Vals Index', 'vals_index', LB.s1], ['LiveBench overall', 'lb_overall', LB.s1], ['LiveBench coding', 'lb_coding', LB.s1],
+      ['Terminal-Bench 4.1 %', 'tbench', LB.s1], ['LiveBench agentic', 'lb_agentic', LB.s1], ['LiveBench browser use', 'lb_browser', LB.s1], ['LiveBench design', 'lb_design', LB.s1],
+      ['LiveBench data analysis', 'lb_data', LB.s1], ['LiveBench research', 'lb_research', LB.s1], ['LiveBench reasoning', 'lb_reasoning', LB.s1], ['ARC-AGI-2 %', 'arc_agi_2', LB.s1],
+      ['ARC-AGI-3 %', 'arc_agi_3', LB.s1], ["Humanity's Last Exam %", 'hle', LB.s1], ['LMArena Text Elo', 'arena_text', LB.s0], ['LMArena WebDev Elo', 'arena_webdev', LB.s0]]),
+    kv('Cost and speed', [['Cost per AA test run', 'aa_cost_per_task', LB.money], ['LiveBench $ per solved task', 'lb_cost_per_success', LB.money], ['Vals $ per test', 'vals_cost_per_test', LB.money],
+      ['Minutes per AA task', 'aa_minutes_per_task', LB.s1], ['$ per 1M input tokens', 'price_in', LB.money], ['$ per 1M output tokens', 'price_out', LB.money],
+      ['OpenRouter tokens a week (T)', 'tokens_week_t', LB.s1]])
+  );
+  el.replaceChildren(head, cats, grid);
+});
+dash.draw('model-spark', (el) => {
+  const d = dash.data('history');
+  if (d.status !== 'ok' || !LB.state.selected) { el.replaceChildren(); return; }
+  const pts = d.data.filter((h) => h.id === LB.state.selected && LB.isNum(h.overall)).map((h) => ({ date: h.date, v: Number(h.overall), rank: h.overall_rank })).sort((a, b) => a.date < b.date ? -1 : 1);
+  el.replaceChildren();
+  if (!pts.length) { el.textContent = 'No Overall score in the history yet.'; return; }
+  const W = el.clientWidth || 320, H = 140, m = { t: 14, r: 40, b: 24, l: 36 };
+  const parse = (s) => new Date(s + 'T00:00:00Z');
+  const x = pts.length > 1 ? d3.scaleUtc().domain(d3.extent(pts, (p) => parse(p.date))).range([m.l, W - m.r])
+    : d3.scaleUtc().domain([new Date(+parse(pts[0].date) - 864e5), new Date(+parse(pts[0].date) + 864e5)]).range([m.l, W - m.r]);
+  const lo = d3.min(pts, (p) => p.v), hi = d3.max(pts, (p) => p.v);
+  const y = d3.scaleLinear().domain([Math.floor(lo - 2), Math.min(100, Math.ceil(hi + 2))]).range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Overall score by day for the selected model');
+  svg.append('g').attr('class', 'lb-axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(3));
+  svg.append('g').attr('class', 'lb-axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(pts.map((p) => parse(p.date)).filter((_, i, a) => a.length <= 6 || i % Math.ceil(a.length / 6) === 0)).tickFormat(d3.utcFormat('%b %-d')));
+  svg.append('path').datum(pts).attr('fill', 'none').style('stroke', dash.colors[0]).attr('stroke-width', 2).attr('d', d3.line().x((p) => x(parse(p.date))).y((p) => y(p.v)));
+  svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx', (p) => x(parse(p.date))).attr('cy', (p) => y(p.v)).attr('r', 3).style('fill', dash.colors[0]);
+  const last = pts[pts.length - 1];
+  svg.append('text').attr('x', x(parse(last.date)) + 6).attr('y', y(last.v) + 4).style('fill', 'var(--color-fg)').text(LB.num(last.v, 1));
+});
+</script>
+
+<script>
+/* Leader card for test automation, news, best-for picker, cost calculator, board ages */
+LB.jobRows = (job) => LB.rows('jobs').filter((r) => r.job === job).sort((a, b) => a.rank - b.rank);
+dash.draw('lead-qa-name', (el) => LB.text(el, ['jobs'], () => (LB.jobRows('qa')[0] || {}).model));
+dash.draw('lead-qa-num', (el) => LB.text(el, ['jobs'], () => { const a = LB.jobRows('qa')[0]; return a ? 'Fit ' + LB.num(a.score, 1) : null; }));
+dash.draw('lead-qa-sub', (el) => LB.text(el, ['jobs'], () => { const r = LB.jobRows('qa'); return r[1] ? `2nd: ${r[1].model}, ${LB.num(r[0].score - r[1].score, 1)} behind` : ''; }));
+dash.draw('job-min', (el) => LB.text(el, ['jobs'], () => {
+  const m = (dash.data('jobs').meta || []).find((x) => x && x.label === 'Needs at least');
+  return m ? String(m.value).replace(" of a job's weight", '') : '60%';
+}));
+dash.draw('job-select', (sel) => {
+  const seen = new Map();
+  LB.rows('jobs').forEach((r) => { if (!seen.has(r.job)) seen.set(r.job, r.job_name); });
+  sel.replaceChildren(...Array.from(seen, ([k, v]) => new Option(v, k)));
+  if (!seen.has(LB.state.job) && seen.size) LB.state.job = seen.keys().next().value;
+  sel.value = LB.state.job;
+  sel.onchange = () => { LB.state.job = sel.value; dash.draw('t-job'); dash.draw('job-weights'); };
+});
+dash.draw('job-weights', (el) => LB.text(el, ['jobs'], () => {
+  const r = LB.rows('jobs').find((x) => x.job === LB.state.job);
+  return r ? 'Built from: ' + r.weights + '.' : null;
+}));
+dash.draw('t-job', (el) => {
+  const d = dash.data('jobs');
+  el.classList.toggle('dash-skeleton', d.status === 'loading');
+  if (d.status !== 'ok') { el.replaceChildren(); return; }
+  const models = new Map(LB.rows('models').map((m) => [m.id, m]));
+  const fake = { status: 'ok', data: d.data.filter((r) => r.job === LB.state.job) };
+  LB.table(el, '__job', 'rank', [
+    ['rank', LB.rank, 'lb-rank'], ['model', (v, r) => LB.name(v, models.get(r.id) || r), 'lb-l lb-name'],
+    ['score', LB.bar(1, 100)], ['coverage', (v) => LB.isNum(v) ? v + '%' : '—', 'lb-x'],
+    ['price_in', LB.money, 'lb-x'], ['price_out', LB.money, 'lb-x']
+  ], { key: 'key', modelKey: 'id', rows: fake });
+});
+LB.calcCost = (r) => {
+  if (!LB.isNum(r.price_in) || !LB.isNum(r.price_out)) return null;
+  return Number(r.price_in) * LB.state.calcIn + Number(r.price_out) * LB.state.calcOut;
+};
+LB.usd = (v) => !LB.isNum(v) ? '—' : (v >= 100 ? '$' + d3.format(',.0f')(v) : '$' + d3.format(',.2f')(v));
+dash.draw('t-cost', (el) => {
+  const d = dash.data('models');
+  el.classList.toggle('dash-skeleton', d.status === 'loading');
+  if (d.status !== 'ok') { el.replaceChildren(); return; }
+  const rows = d.data.filter((r) => LB.calcCost(r) !== null)
+    .filter((r) => !LB.state.calcStrong || (LB.isNum(r.overall) && Number(r.overall) >= 80))
+    .map((r) => Object.assign({}, r, { __cost: LB.calcCost(r) }))
+    .sort((a, b) => a.__cost - b.__cost);
+  rows.forEach((r, i) => { r.__rank = i + 1; });
+  LB.table(el, '__cost', '__rank', [
+    ['__rank', LB.rank, 'lb-rank'], ['model', LB.name, 'lb-l lb-name'],
+    ['__cost', LB.usd, 'lb-score'], ['overall', LB.s1],
+    ['price_in', LB.money, 'lb-x'], ['price_out', LB.money, 'lb-x'], ['price_source', (v) => v || '—', 'lb-x lb-l']
+  ], { rows: { status: 'ok', data: rows } });
+});
+LB.ageNote = (el, ids, label) => {
+  if (!LB.ok('sources')) { el.textContent = ''; el.hidden = true; return; }
+  const parts = LB.rows('sources').filter((x) => ids.includes(x.id) && LB.isNum(x.age_days) && Number(x.age_days) > 7)
+    .map((x) => `${x.name.replace(/ \(.*\)$/, '')} is ${x.age_days} days old`);
+  el.textContent = parts.length ? parts.join('; ') + '. ' + label : '';
+  el.hidden = !parts.length;
+};
+dash.draw('age-overall', (el) => LB.ageNote(el, ['arena_text', 'aa', 'lb', 'vals'], "LMArena can't be read from here, so its scores age until it can."));
+dash.draw('age-coding', (el) => LB.ageNote(el, ['arena_webdev', 'lb', 'tbench'], "LMArena can't be read from here, so its scores age until it can."));
+dash.draw('news-list', (el) => {
+  const d = dash.data('news');
+  el.classList.toggle('dash-skeleton', d.status === 'loading');
+  if (d.status !== 'ok') {
+    if (d.status === 'error') { const li = document.createElement('li'); li.textContent = 'The news could not be loaded.'; el.replaceChildren(li); }
+    else el.replaceChildren();
+    return;
+  }
+  const rows = d.data.slice().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  if (!rows.length) { const li = document.createElement('li'); li.textContent = 'No releases or news in the last 30 days.'; el.replaceChildren(li); return; }
+  const labels = { launch: 'launch', price: 'price', research: 'research', product: 'product', other: 'news' };
+  const shown = LB.state.showAllNews ? rows : rows.slice(0, 6);
+  el.replaceChildren(...shown.map((n) => {
+    const li = document.createElement('li');
+    const head = document.createElement('div');
+    const chip = document.createElement('span'); chip.className = 'lb-chip lb-chip-' + n.kind; chip.textContent = labels[n.kind] || 'news';
+    let title;
+    if (typeof n.url === 'string' && n.url.startsWith('https://')) {
+      title = document.createElement('a'); title.href = n.url; title.target = '_blank'; title.rel = 'noopener noreferrer';
+    } else title = document.createElement('b');
+    title.textContent = n.title;
+    head.append(chip, title);
+    const p = document.createElement('p'); p.textContent = n.detail;
+    const meta = document.createElement('div'); meta.className = 'lb-muted';
+    meta.textContent = `${n.org} · ${LB.shortDate(n.date)} · ${n.source_name}`;
+    li.append(head, p, meta);
+    return li;
+  }));
+});
+dash.draw('upcoming-list', (el) => {
+  const d = dash.data('upcoming');
+  el.classList.toggle('dash-skeleton', d.status === 'loading');
+  if (d.status !== 'ok') {
+    if (d.status === 'error') { const li = document.createElement('li'); li.textContent = 'The list of expected releases could not be loaded.'; el.replaceChildren(li); }
+    else el.replaceChildren();
+    return;
+  }
+  const rows = d.data.slice();
+  if (!rows.length) { const li = document.createElement('li'); li.textContent = 'No expected releases on the list right now.'; el.replaceChildren(li); return; }
+  const shown = LB.state.showAllUpcoming ? rows : rows.slice(0, 6);
+  el.replaceChildren(...shown.map((u) => {
+    const li = document.createElement('li');
+    const head = document.createElement('div');
+    const chip = document.createElement('span'); chip.className = 'lb-chip lb-chip-' + u.status; chip.textContent = u.status;
+    const name = document.createElement('b'); name.textContent = u.model;
+    name.style.fontSize = 'var(--cds-font-size-body)';
+    head.append(chip, name);
+    const when = document.createElement('div');
+    const w = document.createElement('span'); w.className = 'lb-up-when'; w.textContent = `${u.org} · ${u.expected}`;
+    when.appendChild(w);
+    if (LB.isNum(u.days_left) && Number(u.days_left) <= 90) {
+      const n = Number(u.days_left);
+      const l = document.createElement('span'); l.className = 'lb-up-left';
+      l.textContent = n < 0 ? ` · window passed ${-n} day${n === -1 ? '' : 's'} ago` : n === 0 ? ' · window ends today' : ` · window ends in ${n} day${n === 1 ? '' : 's'}`;
+      when.appendChild(l);
+    }
+    const p = document.createElement('p'); p.textContent = u.basis;
+    const src = document.createElement('div'); src.className = 'lb-muted';
+    if (typeof u.url === 'string' && u.url.startsWith('https://')) {
+      const a = document.createElement('a'); a.href = u.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.textContent = u.source_name || 'Source'; a.style.fontWeight = '400'; a.style.fontSize = 'var(--cds-font-size-caption)'; a.style.color = 'var(--color-fg-muted)';
+      src.append(document.createTextNode('Source: '), a);
+    }
+    li.append(head, when, p, src);
+    return li;
+  }));
+});
+dash.draw('upcoming-more', (el) => {
+  const rows = LB.rows('upcoming');
+  if (rows.length <= 6) { el.replaceChildren(); return; }
+  const b = document.createElement('button');
+  b.className = 'lb-more'; b.type = 'button';
+  b.textContent = LB.state.showAllUpcoming ? 'Show fewer' : `Show all ${rows.length} expected releases`;
+  b.onclick = () => { LB.state.showAllUpcoming = !LB.state.showAllUpcoming; dash.draw('upcoming-list'); dash.draw('upcoming-more'); };
+  el.replaceChildren(b);
+});
+dash.draw('news-more', (el) => {
+  const rows = LB.rows('news');
+  if (rows.length <= 6) { el.replaceChildren(); return; }
+  const b = document.createElement('button');
+  b.className = 'lb-more'; b.type = 'button';
+  b.textContent = LB.state.showAllNews ? 'Show fewer' : `Show all ${rows.length} items`;
+  b.onclick = () => { LB.state.showAllNews = !LB.state.showAllNews; dash.draw('news-list'); dash.draw('news-more'); };
+  el.replaceChildren(b);
+});
+</script>
+
+<script>
+/* Tabs, filters, leader cards, back button, print */
+(() => {
+  const tabs = () => Array.from(document.querySelectorAll('.lb-tab'));
+  const sections = () => Array.from(document.querySelectorAll('.lb-section'));
+  const models = () => Array.from(document.querySelectorAll('#model'));
+  const show = (id, link) => {
+    if (!sections().some((s) => s.id === id)) return;
+    LB.currentTab = id;
+    models().forEach((s) => { s.hidden = true; });
+    sections().forEach((s) => { s.hidden = s.id !== id; });
+    tabs().forEach((t) => t.setAttribute('aria-selected', t.dataset.tab === id ? 'true' : 'false'));
+    if (link) dash.setLink(id);
+  };
+  LB.showTab = show;
+  tabs().forEach((t) => t.addEventListener('click', () => show(t.dataset.tab, true)));
+  document.querySelectorAll('.lb-lead').forEach((b) => b.addEventListener('click', () => {
+    show(b.dataset.tab, true);
+    document.querySelectorAll('.lb-tabs').forEach((n) => n.scrollIntoView({ block: 'start', behavior: 'smooth' }));
+  }));
+  document.querySelectorAll('.lb-back').forEach((b) => b.addEventListener('click', () => {
+    show(LB.lastTab || 'overall', false);
+    document.querySelectorAll('.lb-tabs').forEach((n) => n.scrollIntoView({ block: 'start', behavior: 'smooth' }));
+  }));
+  document.querySelectorAll('.lb-search').forEach((i) => i.addEventListener('input', () => { LB.state.q = i.value.trim(); LB.redrawAll(); }));
+  document.querySelectorAll('.lb-open-only').forEach((c) => c.addEventListener('change', () => { LB.state.openOnly = c.checked; LB.redrawAll(); }));
+  const calcSync = () => {
+    document.querySelectorAll('.lb-calc-in').forEach((i) => { const v = parseFloat(i.value); LB.state.calcIn = Number.isFinite(v) && v >= 0 ? v : 0; });
+    document.querySelectorAll('.lb-calc-out').forEach((i) => { const v = parseFloat(i.value); LB.state.calcOut = Number.isFinite(v) && v >= 0 ? v : 0; });
+    document.querySelectorAll('.lb-calc-strong').forEach((c) => { LB.state.calcStrong = c.checked; });
+    dash.draw('t-cost');
+  };
+  document.querySelectorAll('.lb-calc-in, .lb-calc-out').forEach((i) => i.addEventListener('input', calcSync));
+  document.querySelectorAll('.lb-calc-strong').forEach((c) => c.addEventListener('change', calcSync));
+  document.querySelectorAll('.lb-presets button').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.lb-calc-in').forEach((i) => { i.value = b.dataset.in; });
+    document.querySelectorAll('.lb-calc-out').forEach((i) => { i.value = b.dataset.out; });
+    calcSync();
+  }));
+  document.querySelectorAll('.lb-lead[data-job]').forEach((b) => b.addEventListener('click', () => {
+    LB.state.job = b.dataset.job; dash.draw('job-select'); dash.draw('job-weights'); dash.draw('t-job');
+  }));
+  document.querySelectorAll('#lb-trend-metric').forEach((s) => s.addEventListener('change', () => { LB.state.trend = s.value; dash.draw('trend-chart'); }));
+  const start = (location.hash || '').replace('#', '');
+  if (start) show(start, false); else LB.currentTab = 'overall';
+  let before = null;
+  window.addEventListener('beforeprint', () => {
+    if (before === null) before = sections().map((s) => s.hidden).concat(models().map((s) => s.hidden));
+    sections().forEach((s) => { s.hidden = false; });
+    models().forEach((s) => { s.hidden = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    if (before === null) return;
+    const all = sections().concat(models());
+    all.forEach((s, i) => { s.hidden = before[i] ?? s.hidden; });
+    before = null;
+  });
+})();
+</script>
