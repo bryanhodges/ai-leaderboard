@@ -1,6 +1,36 @@
 {
  "rows": [
   {
+   "key": "2026-12-21:openai-gpt-ada-voyager-preview",
+   "date": "2026-12-21",
+   "kind": "launch",
+   "org": "OpenAI",
+   "title": "GPT-Ada (Voyager preview)",
+   "detail": "OpenAI launched Voyager, an invite-only partner program giving vetted enterprises and researchers access to GPT-Ada, an unreleased frontier model with no public API pricing yet. OpenAI says GPT-Ada topped the Vals RSI Index and handled chip-design and kernel-optimization benchmarks.",
+   "source_name": "TechCrunch, Dec 21",
+   "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/"
+  },
+  {
+   "key": "2026-12-21:openai-gpt-ada-physics-preprints",
+   "date": "2026-12-21",
+   "kind": "research",
+   "org": "OpenAI",
+   "title": "GPT-Ada physics preprints",
+   "detail": "OpenAI highlighted two physics preprints in which researchers worked with GPT-Ada to build a simpler M-theory model of an accelerating universe and a spatial-lattice proof of principle for real-time Standard Model simulations.",
+   "source_name": "OpenAI, Dec 21",
+   "url": "https://openai.com/index/gpt-ada-physics/"
+  },
+  {
+   "key": "2026-12-21:anthropic-claude-opus-5-6-and-sonnet-5-6",
+   "date": "2026-12-21",
+   "kind": "launch",
+   "org": "Anthropic",
+   "title": "Claude Opus 5.6 and Sonnet 5.6",
+   "detail": "Anthropic released Claude Opus 5.6 ($4/$20 per 1M tokens) and Sonnet 5.6 ($2/$10, now the Free plan default) at flat API prices alongside a Claude 3D Builds beta and Constitution v2. Anthropic says both improve agentic coding, legal, healthcare and robotics performance.",
+   "source_name": "VentureBeat, Dec 21",
+   "url": "https://venturebeat.com/technology/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-at-flat-api-prices-debuts-claude-3d-builds-and-new-multi-agent-constitution"
+  },
+  {
    "key": "2026-12-18:prime-intellect-intellect-4",
    "date": "2026-12-18",
    "kind": "launch",
