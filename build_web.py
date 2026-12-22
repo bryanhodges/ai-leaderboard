@@ -25,15 +25,18 @@ SHELL_HEAD = """<!DOCTYPE html>
   <meta name="color-scheme" content="light dark">
   <title>AI Model Leaderboard</title>
   <meta name="description" content="Combined public AI model rankings across overall capability, coding, reasoning, value, speed, open weights, and popularity.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light dark;
 
-      --font-anthropic-sans: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-anthropic-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --font-anthropic-serif: "Newsreader", "Iowan Old Style", Georgia, Cambria, "Times New Roman", serif;
 
-      --cds-font-size-title: clamp(1.75rem, 3vw, 2.25rem);
-      --cds-font-size-heading: 1.2rem;
+      --cds-font-size-title: clamp(2.1rem, 3.8vw, 2.75rem);
+      --cds-font-size-heading: 1.25rem;
       --cds-font-size-body: 0.95rem;
       --cds-font-size-caption: 0.83rem;
       --cds-font-weight-medium: 600;
@@ -45,7 +48,7 @@ SHELL_HEAD = """<!DOCTYPE html>
       --cds-pad-sm: 8px;
       --cds-pad-md: 14px;
       --cds-pad-lg: 20px;
-      --cds-radius: 10px;
+      --cds-radius: 12px;
 
       /* Light/dark palette pairs */
       --bg-light: #faf9f5;
@@ -140,9 +143,9 @@ SHELL_HEAD = """<!DOCTYPE html>
       text-rendering: optimizeLegibility;
     }
     main.lb-shell {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: clamp(18px, 3vw, 36px) clamp(14px, 3vw, 24px) 64px;
+      padding: clamp(20px, 3.5vw, 40px) clamp(16px, 3vw, 28px) 72px;
     }
     .dash-select {
       font: inherit;
