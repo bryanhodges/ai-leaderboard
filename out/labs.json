@@ -95,7 +95,7 @@
    "best_overall": 74.7,
    "best_overall_rank": 17,
    "best_coding_model": "DeepSeek V4.1 Flash 1214",
-   "best_coding_rank": 20,
+   "best_coding_rank": 21,
    "rank": 7
   },
   {
@@ -106,7 +106,7 @@
    "open_models": 1,
    "best_model": "Qwen4 Max",
    "best_model_id": "qwen4-max",
-   "best_overall": 73.7,
+   "best_overall": 73.8,
    "best_overall_rank": 18,
    "best_coding_model": "Qwen4 Max",
    "best_coding_rank": 28,
@@ -120,10 +120,10 @@
    "open_models": 3,
    "best_model": "Mistral 5 Flash",
    "best_model_id": "mistral-5-flash",
-   "best_overall": 72.7,
-   "best_overall_rank": 20,
+   "best_overall": 73.6,
+   "best_overall_rank": 19,
    "best_coding_model": "Mistral 5 Flash",
-   "best_coding_rank": 21,
+   "best_coding_rank": 20,
    "rank": 9
   },
   {
@@ -135,7 +135,7 @@
    "best_model": "GLM-5.4",
    "best_model_id": "glm-5.4",
    "best_overall": 70.3,
-   "best_overall_rank": 22,
+   "best_overall_rank": 21,
    "best_coding_model": "GLM-5.4",
    "best_coding_rank": 29,
    "rank": 10
@@ -149,10 +149,24 @@
    "best_model": "Step 5",
    "best_model_id": "step-5",
    "best_overall": 67.9,
-   "best_overall_rank": 24,
+   "best_overall_rank": 25,
    "best_coding_model": "Step 5",
    "best_coding_rank": 36,
    "rank": 11
+  },
+  {
+   "org": "xAI",
+   "models": 1,
+   "top10_overall": 0,
+   "top10_coding": 0,
+   "open_models": 0,
+   "best_model": "Grok 4.7",
+   "best_model_id": "grok-4.7",
+   "best_overall": 67.6,
+   "best_overall_rank": 26,
+   "best_coding_model": "Grok 4.7",
+   "best_coding_rank": 41,
+   "rank": 12
   },
   {
    "org": "Amazon",
@@ -163,23 +177,9 @@
    "best_model": "Amazon Ergo",
    "best_model_id": "amazon-ergo",
    "best_overall": 67.5,
-   "best_overall_rank": 25,
+   "best_overall_rank": 27,
    "best_coding_model": "Amazon Ergo",
    "best_coding_rank": 19,
-   "rank": 12
-  },
-  {
-   "org": "xAI",
-   "models": 1,
-   "top10_overall": 0,
-   "top10_coding": 0,
-   "open_models": 0,
-   "best_model": "Grok 4.7",
-   "best_model_id": "grok-4.7",
-   "best_overall": 67.4,
-   "best_overall_rank": 26,
-   "best_coding_model": "Grok 4.7",
-   "best_coding_rank": 41,
    "rank": 13
   },
   {
@@ -204,7 +204,7 @@
    "open_models": 1,
    "best_model": "MiMo V2.6 Pro",
    "best_model_id": "mimo-v2.6-pro",
-   "best_overall": 61.4,
+   "best_overall": 61.6,
    "best_overall_rank": 31,
    "best_coding_model": "MiMo V2.6 Pro",
    "best_coding_rank": 42,
@@ -249,14 +249,14 @@
    "best_overall": null,
    "best_overall_rank": null,
    "best_coding_model": "Tencent Hy4",
-   "best_coding_rank": 32,
+   "best_coding_rank": 31,
    "rank": 18
   }
  ],
  "meta": [
   {
    "label": "Date",
-   "value": "2026-12-21"
+   "value": "2026-12-22"
   },
   {
    "label": "Made by",

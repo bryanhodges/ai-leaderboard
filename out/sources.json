@@ -4,7 +4,7 @@
    "id": "aa",
    "name": "Artificial Analysis Intelligence Index",
    "url": "https://artificialanalysis.ai/leaderboards/models",
-   "board_date": "2026-12-21",
+   "board_date": "2026-12-22",
    "read_how": "browser",
    "used_for": "Overall, Value, Speed",
    "status": "used",
@@ -21,7 +21,7 @@
    "used_for": "Overall, Coding, Reasoning, Value, Open weights, Best model for\u2026",
    "status": "used",
    "note": "Overall plus the Coding, Agentic, Design, Browser Use, Data Analysis, Research and Reasoning suites, and cost per successful task. Marks open-weight models.",
-   "age_days": 5,
+   "age_days": 6,
    "scored": true
   },
   {
@@ -33,7 +33,7 @@
    "used_for": "Overall",
    "status": "partial",
    "note": "arena.ai can't be opened from here, so these are the scores from a saved copy dated Nov 22, top 15 only. They drop out of the scores once the copy is more than 45 days old.",
-   "age_days": 29,
+   "age_days": 30,
    "scored": true
   },
   {
@@ -45,26 +45,26 @@
    "used_for": "Coding",
    "status": "partial",
    "note": "arena.ai can't be opened from here, so these are the Dec 15 scores, top 15 only. They drop out of the scores once they are more than 45 days old.",
-   "age_days": 6,
+   "age_days": 7,
    "scored": true
   },
   {
    "id": "arc",
    "name": "ARC-AGI leaderboard (ARC-AGI-2 and ARC-AGI-3)",
    "url": "https://arcprize.org/leaderboard",
-   "board_date": "2026-12-14",
+   "board_date": "2026-12-21",
    "read_how": "fetch",
    "used_for": "Reasoning, Best model for\u2026",
    "status": "used",
    "note": "Only labs' verified entries, not Kaggle winners. Every current model listed there is now included.",
-   "age_days": 7,
+   "age_days": 1,
    "scored": true
   },
   {
    "id": "vals",
    "name": "Vals Index",
    "url": "https://www.vals.ai/benchmarks/vals_index",
-   "board_date": "2026-12-21",
+   "board_date": "2026-12-22",
    "read_how": "fetch",
    "used_for": "Overall, Value, Best model for\u2026",
    "status": "used",
@@ -76,7 +76,7 @@
    "id": "tbench",
    "name": "Terminal-Bench 4.1 (Vals AI)",
    "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
-   "board_date": "2026-12-21",
+   "board_date": "2026-12-22",
    "read_how": "fetch",
    "used_for": "Coding, Best model for\u2026",
    "status": "used",
@@ -93,14 +93,14 @@
    "used_for": "Shown on model profiles, not scored (older than 45 days)",
    "status": "stale",
    "note": "Last board update Sept 17, 2026, more than 45 days old, so it is shown on model profiles but no longer scored.",
-   "age_days": 95,
+   "age_days": 96,
    "scored": false
   },
   {
    "id": "openrouter",
    "name": "OpenRouter usage rankings (weekly tokens)",
    "url": "https://openrouter.ai/rankings",
-   "board_date": "2026-12-20",
+   "board_date": "2026-12-21",
    "read_how": "cached copy",
    "used_for": "Popularity (not scored)",
    "status": "used",
@@ -112,7 +112,7 @@
    "id": "epoch",
    "name": "Epoch Capabilities Index",
    "url": "https://epoch.ai/benchmarks",
-   "board_date": "2026-12-21",
+   "board_date": "2026-12-22",
    "read_how": "cached copy",
    "used_for": "Not scored",
    "status": "partial",
@@ -124,7 +124,7 @@
    "id": "anthropic_prices",
    "name": "Anthropic API pricing",
    "url": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "board_date": "2026-12-21",
+   "board_date": "2026-12-22",
    "read_how": "fetch",
    "used_for": "Token prices, cost calculator",
    "status": "used",
@@ -136,7 +136,7 @@
    "id": "deepseek_prices",
    "name": "DeepSeek API pricing",
    "url": "https://api-docs.deepseek.com/quick_start/pricing",
-   "board_date": "2026-12-21",
+   "board_date": "2026-12-22",
    "read_how": "fetch",
    "used_for": "Token prices, cost calculator",
    "status": "used",
@@ -153,7 +153,7 @@
    "used_for": "Token prices, cost calculator",
    "status": "used",
    "note": "OpenRouter's per-token prices for models whose makers' own price pages couldn't be read. Anthropic and DeepSeek prices come from their own pages. Still the Dec 14 read when checked on Dec 21.",
-   "age_days": 7,
+   "age_days": 8,
    "scored": false
   },
   {
@@ -165,7 +165,7 @@
    "used_for": "Not used",
    "status": "stale",
    "note": "Archived by Vals AI on Sep 1, 2026 because scores saturated; no current models. SWE-Bench Pro on Scale's site is also behind (newest Muse Spark 1.1). Left out.",
-   "age_days": 111,
+   "age_days": 112,
    "scored": false
   },
   {
@@ -177,7 +177,7 @@
    "used_for": "Not used",
    "status": "stale",
    "note": "Last updated Nov 20, 2025.",
-   "age_days": 396,
+   "age_days": 397,
    "scored": false
   },
   {
@@ -208,11 +208,11 @@
  "meta": [
   {
    "label": "Read on",
-   "value": "2026-12-21"
+   "value": "2026-12-22"
   },
   {
    "label": "OpenRouter models outside this table",
-   "value": "DeepSeek V4.1 Flash (base) 11.6T; Hy4 flash (Tencent) 6.34T; Jev 1.13 4.25T"
+   "value": "DeepSeek V4.1 Flash (base) 11.6T; Hy4 flash (Tencent) 6.27T; Muse Ember 1.1 (free) 5.8T"
   }
  ]
 }

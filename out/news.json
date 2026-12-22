@@ -1,6 +1,16 @@
 {
  "rows": [
   {
+   "key": "2026-12-22:moonshot-ai-kimi-k3-2-flash",
+   "date": "2026-12-22",
+   "kind": "launch",
+   "org": "Moonshot AI",
+   "title": "Kimi K3.2 Flash",
+   "detail": "Moonshot AI released Kimi K3.2 Flash, a fast multimodal model with a 1M-token context window designed for high-volume coding and subagent execution alongside K3.1 Pro.",
+   "source_name": "Kimi API Platform, Dec 22, 2026",
+   "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart"
+  },
+  {
    "key": "2026-12-21:openai-gpt-ada-voyager-preview",
    "date": "2026-12-21",
    "kind": "launch",
@@ -19,6 +29,16 @@
    "detail": "OpenAI highlighted two physics preprints in which researchers worked with GPT-Ada to build a simpler M-theory model of an accelerating universe and a spatial-lattice proof of principle for real-time Standard Model simulations.",
    "source_name": "OpenAI, Dec 21",
    "url": "https://openai.com/index/gpt-ada-physics/"
+  },
+  {
+   "key": "2026-12-21:openai-gpt-6-2-cyber",
+   "date": "2026-12-21",
+   "kind": "launch",
+   "org": "OpenAI",
+   "title": "GPT-6.2 Cyber",
+   "detail": "OpenAI announced GPT-6.2 Cyber, an autonomous cybersecurity model for vulnerability discovery and patching that achieved an 82.7% arbitrary code execution rate on ExploitBench Plus.",
+   "source_name": "OpenAI, Dec 21, 2026",
+   "url": "https://openai.com/index/introducing-gpt-6-2-cyber/"
   },
   {
    "key": "2026-12-21:anthropic-claude-opus-5-6-and-sonnet-5-6",
@@ -164,7 +184,7 @@
  "meta": [
   {
    "label": "Date",
-   "value": "2026-12-21"
+   "value": "2026-12-22"
   },
   {
    "label": "Window",

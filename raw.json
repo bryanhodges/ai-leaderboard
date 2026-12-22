@@ -1,12 +1,12 @@
 {
  "_about": "Raw scores read by hand from each public leaderboard. A refresh session re-reads each source's url, edits the numbers, dates and status here, then runs build.py. Model keys are this file's own ids; 'aliases' notes how each board names the model.",
- "read_on": "2026-12-21",
+ "read_on": "2026-12-22",
  "sources": [
   {
    "id": "aa",
    "name": "Artificial Analysis Intelligence Index",
    "url": "https://artificialanalysis.ai/leaderboards/models",
-   "board_date": "2026-12-21",
+   "board_date": "2026-12-22",
    "read_how": "browser",
    "used_for": "Overall, Value, Speed",
    "status": "used",
@@ -68,7 +68,7 @@
    "id": "arc",
    "name": "ARC-AGI leaderboard (ARC-AGI-2 and ARC-AGI-3)",
    "url": "https://arcprize.org/leaderboard",
-   "board_date": "2026-12-14",
+   "board_date": "2026-12-21",
    "read_how": "fetch",
    "used_for": "Reasoning, Best model for\u2026",
    "status": "used",
@@ -82,7 +82,7 @@
    "id": "vals",
    "name": "Vals Index",
    "url": "https://www.vals.ai/benchmarks/vals_index",
-   "board_date": "2026-12-21",
+   "board_date": "2026-12-22",
    "read_how": "fetch",
    "used_for": "Overall, Value, Best model for\u2026",
    "status": "used",
@@ -96,7 +96,7 @@
    "id": "tbench",
    "name": "Terminal-Bench 4.1 (Vals AI)",
    "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
-   "board_date": "2026-12-21",
+   "board_date": "2026-12-22",
    "read_how": "fetch",
    "used_for": "Coding, Best model for\u2026",
    "status": "used",
@@ -122,7 +122,7 @@
    "id": "openrouter",
    "name": "OpenRouter usage rankings (weekly tokens)",
    "url": "https://openrouter.ai/rankings",
-   "board_date": "2026-12-20",
+   "board_date": "2026-12-21",
    "read_how": "cached copy",
    "used_for": "Popularity (not scored)",
    "status": "used",
@@ -135,7 +135,7 @@
    "id": "epoch",
    "name": "Epoch Capabilities Index",
    "url": "https://epoch.ai/benchmarks",
-   "board_date": "2026-12-21",
+   "board_date": "2026-12-22",
    "read_how": "cached copy",
    "used_for": "Not scored",
    "status": "partial",
@@ -146,7 +146,7 @@
    "id": "anthropic_prices",
    "name": "Anthropic API pricing",
    "url": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "board_date": "2026-12-21",
+   "board_date": "2026-12-22",
    "read_how": "fetch",
    "used_for": "Token prices, cost calculator",
    "status": "used",
@@ -157,7 +157,7 @@
    "id": "deepseek_prices",
    "name": "DeepSeek API pricing",
    "url": "https://api-docs.deepseek.com/quick_start/pricing",
-   "board_date": "2026-12-21",
+   "board_date": "2026-12-22",
    "read_how": "fetch",
    "used_for": "Token prices, cost calculator",
    "status": "used",
@@ -517,7 +517,8 @@
    "nemotron-3.5-super-vl": 13,
    "muse-glimmer-1.5": 31,
    "opus-5.6": 65,
-   "sonnet-5.6": 59
+   "sonnet-5.6": 59,
+   "deepseek-v4.1-flash-1017": 31
   },
   "aa_cost_per_task": {
    "fable-5.2": 32.63,
@@ -544,7 +545,7 @@
    "grok-4.7": 14.89,
    "mistral-5-nano": 0.58,
    "tencent-hy4": 1.19,
-   "ling-3.2-flash": 1.05,
+   "ling-3.2-flash": 4.2,
    "ernie-5.5-flash": 1.29,
    "inkling-2-small": 1.37,
    "mimo-v2.6-pro": 0.32,
@@ -554,44 +555,50 @@
    "qwen4-35b-a3b": 0.71,
    "inkling-2-mini": 0.71,
    "nemotron-3.5-super-vl": 0.87,
-   "opus-5.6": 11.37,
-   "sonnet-5.6": 7.82
+   "opus-5.6": 11.56,
+   "sonnet-5.6": 7.89,
+   "deepseek-v4.1-flash-1017": 0.69,
+   "muse-glimmer-1.5": 2.77
   },
   "aa_minutes_per_task": {
-   "fable-5.2": 50.6,
-   "gpt-6.3-astra": 16.0,
+   "fable-5.2": 51.2,
+   "gpt-6.3-astra": 16.7,
    "gemini-4-neon": 20.0,
    "opus-5.5": 28.2,
    "gemini-4-carbon": 23.9,
-   "gemini-helium": 11.4,
-   "gpt-6.2-sol": 11.1,
-   "sonnet-5.5": 37.8,
-   "gemini-4-hydrogen": 13.2,
-   "gpt-6.1-terra": 18.4,
-   "kimi-k3.1-pro": 37.2,
-   "minimax-m4": 34.4,
-   "muse-wonder": 16.9,
-   "qwen4-max": 22.7,
-   "deepseek-v4.1-flash-1214": 16.4,
-   "glm-5.4": 14.3,
-   "muse-ember-1.1": 6.3,
-   "mistral-5-flash": 13.0,
+   "gemini-helium": 11.5,
+   "gpt-6.2-sol": 11.4,
+   "sonnet-5.5": 37.9,
+   "gemini-4-hydrogen": 12.6,
+   "gpt-6.1-terra": 18.1,
+   "kimi-k3.1-pro": 39.5,
+   "minimax-m4": 32.7,
+   "muse-wonder": 17.4,
+   "qwen4-max": 23.4,
+   "deepseek-v4.1-flash-1214": 17.2,
+   "glm-5.4": 14.5,
+   "muse-ember-1.1": 6.4,
+   "mistral-5-flash": 14.8,
    "step-5": 6.5,
-   "amazon-ergo": 8.9,
-   "haiku-5.5": 18.0,
-   "grok-4.7": 25.3,
-   "mistral-5-nano": 7.2,
-   "tencent-hy4": 14.6,
-   "ling-3.2-flash": 40.0,
-   "ernie-5.5-flash": 13.9,
-   "inkling-2-small": 22.7,
-   "mimo-v2.6-pro": 48.3,
-   "glm-5.3-flash": 34.6,
-   "mistral-large-4": 14.8,
-   "gpt-6-luna": 10.4,
-   "qwen4-35b-a3b": 46.0,
-   "inkling-2-mini": 38.3,
-   "nemotron-3.5-super-vl": 4.8
+   "amazon-ergo": 9.1,
+   "haiku-5.5": 18.2,
+   "grok-4.7": 28.5,
+   "mistral-5-nano": 7.5,
+   "tencent-hy4": 14.5,
+   "ling-3.2-flash": 39.6,
+   "ernie-5.5-flash": 11.8,
+   "inkling-2-small": 22.4,
+   "mimo-v2.6-pro": 49.3,
+   "glm-5.3-flash": 35.3,
+   "mistral-large-4": 15.0,
+   "gpt-6-luna": 10.6,
+   "qwen4-35b-a3b": 46.2,
+   "inkling-2-mini": 37.2,
+   "nemotron-3.5-super-vl": 4.9,
+   "opus-5.6": 25.7,
+   "sonnet-5.6": 21.8,
+   "deepseek-v4.1-flash-1017": 10.3,
+   "muse-glimmer-1.5": 244.1
   },
   "lb_overall": {
    "gemini-4-neon": 85.7,
@@ -822,7 +829,9 @@
    "deepseek-v4.1-flash-1017": 78.1,
    "nemotron-3.5-super-vl": 1.9,
    "gpt-6-luna": 59.3,
-   "deepseek-v4.1-flash-1214": 80.8
+   "deepseek-v4.1-flash-1214": 80.8,
+   "opus-5.6": 95.4,
+   "sonnet-5.6": 92.1
   },
   "arc_agi_3": {
    "gpt-6.3-astra": 83.0,
@@ -840,7 +849,9 @@
    "gemini-3.8-flash": 10.4,
    "deepseek-v4.1-flash-1017": 0.2,
    "gpt-6-luna": 0.2,
-   "deepseek-v4.1-flash-1214": 1.2
+   "deepseek-v4.1-flash-1214": 1.2,
+   "opus-5.6": 86.6,
+   "sonnet-5.6": 70.7
   },
   "hle": {
    "gpt-6-astra": 54.8,
@@ -851,13 +862,13 @@
    "haiku-5.5": 30.12
   },
   "openrouter_tokens_t": {
-   "deepseek-v4.1-flash-1214": 110,
-   "deepseek-v4.1-flash-1017": 50.7,
-   "muse-ember-1.1": 9.55,
-   "glm-5.3-flash": 9.17,
-   "opus-5.5": 8.91,
-   "gpt-6-luna": 8.42,
-   "kimi-k3.1-pro": 4.82
+   "deepseek-v4.1-flash-1214": 121.0,
+   "deepseek-v4.1-flash-1017": 44.0,
+   "muse-ember-1.1": 4.61,
+   "glm-5.3-flash": 8.42,
+   "opus-5.5": 8.57,
+   "gpt-6-luna": 8.19,
+   "kimi-k3.1-pro": 4.8
   },
   "price_in": {
    "fable-5.2": 8,
@@ -1110,7 +1121,9 @@
    "nemotron-3.5-super-vl": 29.68,
    "muse-glimmer-1.5": 56.78,
    "opus-5.6": 70.03,
-   "sonnet-5.6": 68.28
+   "sonnet-5.6": 68.28,
+   "mistral-5-flash": 60.25,
+   "mistral-5-nano": 58.87
   },
   "vals_cost_per_test": {
    "gpt-6.3-astra": 19.7,
@@ -1143,7 +1156,9 @@
    "nemotron-3.5-super-vl": 0.63,
    "muse-glimmer-1.5": 0.71,
    "opus-5.6": 10.98,
-   "sonnet-5.6": 6.1
+   "sonnet-5.6": 6.1,
+   "mistral-5-flash": 0.88,
+   "mistral-5-nano": 0.5
   },
   "tbench": {
    "gpt-6.3-astra": 71.72,
@@ -1179,7 +1194,9 @@
    "nemotron-3.5-super-vl": 0.0,
    "opus-5.6": 67.17,
    "sonnet-5.6": 62.63,
-   "muse-glimmer-1.5": 37.37
+   "muse-glimmer-1.5": 37.37,
+   "mistral-5-flash": 46.97,
+   "mistral-5-nano": 36.36
   }
  },
  "openrouter_other": [
@@ -1189,11 +1206,11 @@
   },
   {
    "model": "Hy4 flash (Tencent)",
-   "tokens_week_t": 6.34
+   "tokens_week_t": 6.27
   },
   {
-   "model": "Jev 1.13",
-   "tokens_week_t": 4.25
+   "model": "Muse Ember 1.1 (free)",
+   "tokens_week_t": 5.8
   }
  ],
  "arena_boards": {
@@ -1250,6 +1267,24 @@
   "sonnet-5.6": "Anthropic"
  },
  "news": [
+  {
+   "date": "2026-12-22",
+   "kind": "launch",
+   "org": "Moonshot AI",
+   "title": "Kimi K3.2 Flash",
+   "detail": "Moonshot AI released Kimi K3.2 Flash, a fast multimodal model with a 1M-token context window designed for high-volume coding and subagent execution alongside K3.1 Pro.",
+   "source_name": "Kimi API Platform, Dec 22, 2026",
+   "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart"
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "launch",
+   "org": "OpenAI",
+   "title": "GPT-6.2 Cyber",
+   "detail": "OpenAI announced GPT-6.2 Cyber, an autonomous cybersecurity model for vulnerability discovery and patching that achieved an 82.7% arbitrary code execution rate on ExploitBench Plus.",
+   "source_name": "OpenAI, Dec 21, 2026",
+   "url": "https://openai.com/index/introducing-gpt-6-2-cyber/"
+  },
   {
    "date": "2026-12-11",
    "kind": "launch",
