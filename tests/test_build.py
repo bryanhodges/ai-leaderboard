@@ -58,8 +58,9 @@ class TestBuildScoring(unittest.TestCase):
         self.assertGreater(ov["deepseek-v4.1-flash-1214"], ov["deepseek-v4.1-flash-1017"])
         # Muse Wonder beats Muse Spark 1.3 on every shared board.
         self.assertGreater(ov["muse-wonder"], ov["muse-spark-1.3"])
-        # GPT-6.3 Astra & Fable 5.2 lead Reasoning; Carbon beats Hydrogen.
-        self.assertEqual(res["ranks"]["reasoning"]["gpt-6.3-astra"], 1)
+        # Claude Opus 5.6 & GPT-6.3 Astra lead Reasoning; Carbon beats Hydrogen.
+        self.assertEqual(res["ranks"]["reasoning"]["opus-5.6"], 1)
+        self.assertEqual(res["ranks"]["reasoning"]["gpt-6.3-astra"], 2)
         self.assertGreater(reas["gemini-4-carbon"], reas["gemini-4-hydrogen"])
 
     def test_jobs_coverage_counts_real_boards_only(self):

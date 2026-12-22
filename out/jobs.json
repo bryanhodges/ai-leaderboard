@@ -1300,7 +1300,7 @@
    "model": "Claude Fable 5.2",
    "org": "Anthropic",
    "open_weights": "Closed",
-   "score": 97.9,
+   "score": 97.1,
    "coverage": 100,
    "price_in": 8,
    "price_out": 40
@@ -1315,7 +1315,7 @@
    "model": "GPT-6.3 Astra",
    "org": "OpenAI",
    "open_weights": "Closed",
-   "score": 97.8,
+   "score": 97.0,
    "coverage": 100,
    "price_in": 8,
    "price_out": 40
@@ -1330,7 +1330,7 @@
    "model": "Gemini 4 Neon",
    "org": "Google",
    "open_weights": "Closed",
-   "score": 94.1,
+   "score": 93.4,
    "coverage": 80,
    "price_in": 3,
    "price_out": 15
@@ -1345,7 +1345,7 @@
    "model": "Gemini 4 Carbon",
    "org": "Google",
    "open_weights": "Closed",
-   "score": 94.0,
+   "score": 93.3,
    "coverage": 100,
    "price_in": 4,
    "price_out": 20
@@ -1360,7 +1360,7 @@
    "model": "Claude Opus 5.5",
    "org": "Anthropic",
    "open_weights": "Closed",
-   "score": 92.3,
+   "score": 91.6,
    "coverage": 80,
    "price_in": 4,
    "price_out": 20
@@ -1375,7 +1375,7 @@
    "model": "Muse Wonder",
    "org": "Meta",
    "open_weights": "Closed",
-   "score": 90.8,
+   "score": 90.1,
    "coverage": 60,
    "price_in": 4,
    "price_out": 20
@@ -1390,7 +1390,7 @@
    "model": "Gemini Helium",
    "org": "Google",
    "open_weights": "Closed",
-   "score": 88.8,
+   "score": 88.2,
    "coverage": 60,
    "price_in": null,
    "price_out": null
@@ -1405,7 +1405,7 @@
    "model": "GPT-6.2 Sol",
    "org": "OpenAI",
    "open_weights": "Closed",
-   "score": 88.4,
+   "score": 87.8,
    "coverage": 100,
    "price_in": 2,
    "price_out": 10
@@ -1420,7 +1420,7 @@
    "model": "Gemini 4 Hydrogen",
    "org": "Google",
    "open_weights": "Closed",
-   "score": 88.2,
+   "score": 87.6,
    "coverage": 80,
    "price_in": 1.5,
    "price_out": 7.5
@@ -1435,7 +1435,7 @@
    "model": "Muse Ember 1.1",
    "org": "Meta",
    "open_weights": "Closed",
-   "score": 86.8,
+   "score": 86.3,
    "coverage": 60,
    "price_in": null,
    "price_out": null
@@ -1450,7 +1450,7 @@
    "model": "Claude Sonnet 5.5",
    "org": "Anthropic",
    "open_weights": "Closed",
-   "score": 81.4,
+   "score": 81.2,
    "coverage": 100,
    "price_in": 2,
    "price_out": 10
@@ -1465,7 +1465,7 @@
    "model": "Kimi K3.1 Pro",
    "org": "Moonshot AI",
    "open_weights": "Open",
-   "score": 77.2,
+   "score": 77.0,
    "coverage": 60,
    "price_in": 0.21,
    "price_out": 8.1
@@ -1480,7 +1480,7 @@
    "model": "MiniMax-M4",
    "org": "MiniMax",
    "open_weights": "Open",
-   "score": 75.7,
+   "score": 75.6,
    "coverage": 60,
    "price_in": 0.8,
    "price_out": 3.1
@@ -1540,7 +1540,7 @@
    "model": "GPT-6.1 Terra",
    "org": "OpenAI",
    "open_weights": "Closed",
-   "score": 69.1,
+   "score": 69.2,
    "coverage": 60,
    "price_in": 1,
    "price_out": 5
@@ -1555,7 +1555,7 @@
    "model": "GLM-5.4",
    "org": "Z.ai",
    "open_weights": "Closed",
-   "score": 67.7,
+   "score": 67.8,
    "coverage": 60,
    "price_in": 1.4,
    "price_out": 4.4
@@ -1615,7 +1615,7 @@
    "model": "Mistral Large 4",
    "org": "Mistral",
    "open_weights": "Open",
-   "score": 63.9,
+   "score": 64.0,
    "coverage": 60,
    "price_in": 0.7,
    "price_out": 2.1
@@ -2689,7 +2689,7 @@
  "meta": [
   {
    "label": "Date",
-   "value": "2026-12-21"
+   "value": "2026-12-22"
   },
   {
    "label": "Needs at least",
