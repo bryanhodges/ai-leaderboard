@@ -336,7 +336,7 @@
     </button>
     <button type="button" class="lb-lead" data-tab="popularity">
       <div class="lb-lead-head">
-        <span class="lb-lead-label">Most used</span>
+        <span class="lb-lead-label">Most used tracked model</span>
         <span class="lb-lead-arrow" aria-hidden="true">↗</span>
       </div>
       <div class="lb-lead-main">
@@ -569,14 +569,16 @@
   </section>
 
   <section class="lb-section lb-card" id="popularity" role="tabpanel" aria-labelledby="tab-popularity" hidden data-embeddable>
-    <h2>Popularity</h2>
-    <p class="lb-how">Tokens processed on OpenRouter in the latest week, in trillions. It shows what developers actually run, not how good a model is, so it isn't part of any score.</p>
+    <h2>Popularity among tracked models</h2>
+    <p class="lb-how">Ranks and moves compare only the models we track, using weekly OpenRouter token volume in trillions. Usage does not affect benchmark scores.</p>
+    <p class="lb-how" data-draw="popularity-others" hidden></p>
     <div class="lb-wrap">
       <table class="lb-table" data-source="models" data-row-key="id">
         <thead><tr>
           <th scope="col" data-field="popularity_rank">#</th>
           <th scope="col" class="lb-l" data-field="model">Model</th>
           <th scope="col" data-field="tokens_week_t">Tokens / week</th>
+          <th scope="col" data-field="popularity_move">Move</th>
           <th scope="col" class="lb-x" data-field="overall">Overall</th>
           <th scope="col" class="lb-x" data-field="value">Value</th>
         </tr></thead>
@@ -913,12 +915,13 @@ LB.changeLine = (c) => {
   }
   const t = (s) => document.createTextNode(s);
   const kind = c.kind;
-  if (kind === 'new') body.append(name, t(` is new on the boards and enters ${c.category} at #${c.to_value}.`));
-  else if (kind === 'leader') body.append(name, t(` took first place in ${c.category} from ${c.from_value}.`));
-  else if (kind === 'up') body.append(name, t(` moved up from #${c.from_value} to #${c.to_value} in ${c.category}.`));
-  else if (kind === 'down') body.append(name, t(` slipped from #${c.from_value} to #${c.to_value} in ${c.category}.`));
-  else if (kind === 'entered') body.append(name, t(` entered the ${c.category} ranking at #${c.to_value}.`));
-  else if (kind === 'left') body.append(name, t(` dropped out of the ${c.category} ranking, where it was #${c.from_value}.`));
+  const category = c.category === 'Popularity' ? 'Popularity (tracked models)' : c.category;
+  if (kind === 'new') body.append(name, t(` is new on the boards and enters ${category} at #${c.to_value}.`));
+  else if (kind === 'leader') body.append(name, t(` took first place in ${category} from ${c.from_value}.`));
+  else if (kind === 'up') body.append(name, t(` moved up from #${c.from_value} to #${c.to_value} in ${category}.`));
+  else if (kind === 'down') body.append(name, t(` slipped from #${c.from_value} to #${c.to_value} in ${category}.`));
+  else if (kind === 'entered') body.append(name, t(` entered the ${category} ranking at #${c.to_value}.`));
+  else if (kind === 'left') body.append(name, t(` dropped out of the ${category} ranking, where it was #${c.from_value}.`));
   else if (kind === 'dropped') body.append(name, t(' is no longer ranked anywhere.'));
   else if (kind === 'board') body.append(name, t(` published new results (${LB.shortDate(c.from_value)} to ${LB.shortDate(c.to_value)}).`));
   else body.append(name);
@@ -995,11 +998,18 @@ dash.draw('t-open', (el) => LB.table(el, 'models', 'open_rank', [
   ['lb_overall', LB.bar(1, 100)], mv('open'),
   ['overall', LB.s1, 'lb-x'], ['lb_coding', LB.s1, 'lb-x'], ['lb_cost_per_success', LB.money, 'lb-x']
 ]));
+dash.draw('popularity-others', (el) => {
+  const sources = dash.data('sources');
+  const other = (sources.meta || []).find((m) => m.label === 'OpenRouter models outside this table');
+  el.hidden = !other?.value || !LB.first('popularity_rank');
+  el.textContent = el.hidden ? '' : `OpenRouter also lists these models we don’t track here — ${other.value}.`;
+});
 dash.draw('t-popularity', (el) => {
   const max = d3.max(LB.rows('models'), (r) => LB.isNum(r.tokens_week_t) ? Number(r.tokens_week_t) : 0) || 1;
   LB.table(el, 'models', 'popularity_rank', [
     ['popularity_rank', LB.rank, 'lb-rank'], ['model', LB.name, 'lb-l lb-name'],
     ['tokens_week_t', (v) => { const w = LB.bar(1, max)(v); const b = w.querySelector('b'); if (LB.isNum(v)) b.textContent = Number(v).toFixed(1) + 'T'; return w; }],
+    mv('popularity'),
     ['overall', LB.s1, 'lb-x'], ['value', LB.s1, 'lb-x']
   ]);
 });
@@ -1248,17 +1258,18 @@ dash.draw('model-detail', (el) => {
   const head = mk('div', 'lb-d-head');
   const title = mark(mk('h2', 'lb-d-name', r.model), 'model');
   title.tabIndex = -1;
+  const since = r.first_seen ? `tracked since ${LB.date(r.first_seen)}` : 'unranked';
   head.append(title,
-    mk('div', 'lb-d-sub', `${r.org} · ${r.open_weights === 'Open' ? 'open weights' : 'closed weights'} · tracked since ${LB.date(r.first_seen)}`));
+    mk('div', 'lb-d-sub', `${r.org} · ${r.open_weights === 'Open' ? 'open weights' : 'closed weights'} · ${since}`));
   const cats = mk('div', 'lb-d-cats');
-  [['Overall', 'overall'], ['Coding', 'coding'], ['Reasoning', 'reasoning'], ['Value', 'value'], ['Speed', 'speed'], ['Open weights', 'open'], ['Popularity', 'popularity']]
+  [['Overall', 'overall'], ['Coding', 'coding'], ['Reasoning', 'reasoning'], ['Value', 'value'], ['Speed', 'speed'], ['Open weights', 'open'], ['Popularity among tracked models', 'popularity']]
     .forEach(([label, k]) => {
       const rk = r[k + '_rank'];
       if (!LB.isNum(rk)) return;
       const c = mk('div', 'lb-d-cat');
       const rank = mark(mk('span', 'lb-d-rank', '#' + rk), k + '_rank');
       const rankLine = mk('div'); rankLine.append(rank, document.createTextNode(' '));
-      if (k !== 'popularity') rankLine.append(LB.move(r[k + '_move'], r));
+      rankLine.append(LB.move(r[k + '_move'], r));
       const scoreText = k === 'speed' ? `${LB.num(r.speed_min, 1)} min per task`
         : k === 'open' ? `LiveBench ${LB.num(r.lb_overall, 1)}`
         : k === 'popularity' ? `${LB.num(r.tokens_week_t, 1)}T tokens a week`

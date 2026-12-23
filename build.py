@@ -64,9 +64,9 @@ SCORED_METRICS = (
 )
 KEEP_DAYS = 365       # history kept, in daily snapshots
 CHANGE_TOP = 15       # rank moves are reported inside each category's top 15
-CATS = ["overall", "coding", "reasoning", "value", "speed", "open"]
 CAT_NAMES = {"overall": "Overall", "coding": "Coding", "reasoning": "Reasoning",
-             "value": "Value", "speed": "Speed", "open": "Open weights"}
+             "value": "Value", "speed": "Speed", "open": "Open weights", "popularity": "Popularity"}
+CATS = list(CAT_NAMES)
 
 
 def parse_date(s):
@@ -423,9 +423,9 @@ def snapshot(raw, s):
         v = s["value"].get(k)
         row["value"] = r1(v[0]) if v else None
         row["speed_min"] = s["speed"].get(k)
-        for c in CATS + ["popularity"]:
+        for c in CATS:
             row[c + "_rank"] = s["ranks"][c].get(k)
-        if any(row[c + "_rank"] is not None for c in CATS + ["popularity"]):
+        if any(row[c + "_rank"] is not None for c in CATS):
             rows.append(row)
     return rows
 
@@ -461,7 +461,7 @@ def main():
         if h["id"] not in first_seen or h["date"] < first_seen[h["id"]]:
             first_seen[h["id"]] = h["date"]
 
-    rows = []
+    rows, price_only = [], []
     for k, m in models.items():
         row = {
             "model": m["name"],
@@ -500,7 +500,7 @@ def main():
         row["overall_prev"] = p.get("overall") if p else None
         row["overall_change"] = (r1(row["overall"] - p["overall"])
                                  if p and p.get("overall") is not None and row["overall"] is not None else None)
-        row["first_seen"] = first_seen.get(k, today)
+        row["first_seen"] = first_seen.get(k)
         row["is_new"] = prev_date is not None and row["first_seen"] == today
         row["read_on"] = today
         row["edition_date"] = edition_date
@@ -508,9 +508,11 @@ def main():
         row["compared_with"] = prev_date or ""
         row["value_floor"] = VALUE_FLOOR
         row["speed_floor"] = SPEED_FLOOR
-        if any(row[f] is not None for f in ("overall_rank", "coding_rank", "reasoning_rank",
-                                              "value_rank", "speed_rank", "popularity_rank", "open_rank")):
+        if any(row[c + "_rank"] is not None for c in CATS):
             rows.append(row)
+        elif row["price_in"] is not None and row["price_out"] is not None:
+            # Keep these in the calculator and profiles without counting them as ranked.
+            price_only.append(row)
     rows.sort(key=lambda r: (r["overall_rank"] or 999, r["coding_rank"] or 999, r["model"]))
     by_id = {r["id"]: r for r in rows}
 
@@ -625,7 +627,7 @@ def main():
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
             json.dump(obj, f, indent=1)
 
-    dump("models.json", {"rows": rows, "meta": meta})
+    dump("models.json", {"rows": rows + price_only, "meta": meta})
     src_rows = []
     for x in raw["sources"]:
         sr = {k: x.get(k, "") for k in ("id", "name", "url", "board_date", "read_how", "used_for", "status", "note")}
@@ -662,7 +664,8 @@ def main():
     news = []
     seen_news = set()
     for n in raw.get("news", []):
-        age = days_between(n.get("date"), today)
+        # News and release windows advance even when the benchmark snapshot stays put.
+        age = days_between(n.get("date"), edition_date)
         url = n.get("url", "")
         if age is None or age > NEWS_DAYS or age < 0 or not url.startswith("https://"):
             continue
@@ -677,7 +680,7 @@ def main():
                      "title": n.get("title", ""), "detail": n.get("detail", ""),
                      "source_name": n.get("source_name", ""), "url": url})
     news.sort(key=lambda n: (n["date"], n["key"]), reverse=True)
-    dump("news.json", {"rows": news, "meta": [{"label": "Date", "value": today},
+    dump("news.json", {"rows": news, "meta": [{"label": "Date", "value": edition_date},
                                               {"label": "Window", "value": f"last {NEWS_DAYS} days"}]})
     upcoming = []
     if os.path.exists(WATCH):
@@ -689,7 +692,7 @@ def main():
             if not url.startswith("https://") or (w.get("model_key") and w["model_key"] in by_id):
                 continue  # shipped (now ranked), or no usable source
             by = w.get("expected_by") or ""
-            left = days_between(today, by) if by else None
+            left = days_between(edition_date, by) if by else None
             upcoming.append({"key": w["key"], "model": w["model"], "org": w.get("org", ""),
                              "expected": w.get("expected", ""), "expected_by": by,
                              "days_left": left, "overdue": left is not None and left < 0,
@@ -697,7 +700,7 @@ def main():
                              "source_name": w.get("source_name", ""), "url": url, "added": w.get("added", "")})
         upcoming.sort(key=lambda u: (u["expected_by"] == "", u["expected_by"] or "9999",
                                      {"confirmed": 0, "reported": 1, "rumored": 2}.get(u["status"], 3), u["model"]))
-    dump("upcoming.json", {"rows": upcoming, "meta": [{"label": "Date", "value": today},
+    dump("upcoming.json", {"rows": upcoming, "meta": [{"label": "Date", "value": edition_date},
                                                       {"label": "Made by", "value": "build.py, from watchlist.json"}]})
     dump("history.json", {"rows": hist, "meta": [{"label": "Days", "value": len(dates)},
                                                  {"label": "From", "value": dates[0] if dates else ""},
@@ -716,7 +719,7 @@ def main():
         return [r["model"] for r in sorted((r for r in rows if r[key + "_rank"]),
                                            key=lambda r: (r[key + "_rank"], r["model"]))][:n]
     print("date", today, "compared with", prev_date, "| rows", len(rows), "| history days", len(dates))
-    for key in CATS + ["popularity"]:
+    for key in CATS:
         print(key, top(5, key))
     print("stale (not scored):", sorted(s["stale"]))
     for j in JOBS:
