@@ -6,6 +6,7 @@ Writes dist/index.html (full HTML5 shell with light/dark theme tokens, D3 v7, an
 a lightweight window.dash fetch runtime) and copies out/*.json to dist/out/*.json.
 Keeps index.html untouched so the Claude artifact workflow continues to work.
 """
+import hashlib
 import os
 import re
 import shutil
@@ -225,7 +226,7 @@ SHELL_HEAD = """<!DOCTYPE html>
       });
 
       NAMES.forEach((name) => {
-        fetch(`./out/${name}.json`, { cache: "default" })
+        fetch(`./out/${name}.json?v=__DATA_VER__`, { cache: "default" })
           .then((res) => {
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             return res.json();
@@ -289,19 +290,26 @@ def build_web(src_html=SRC_HTML, out_dir=OUT_DIR, dist_dir=DIST_DIR):
     os.makedirs(dist_out, exist_ok=True)
 
     missing = []
+    digest = hashlib.sha256()
     for name in DATASETS:
         src = os.path.join(out_dir, f"{name}.json")
         if not os.path.exists(src):
             missing.append(f"out/{name}.json")
             continue
-        shutil.copyfile(src, os.path.join(dist_out, f"{name}.json"))
+        with open(src, "rb") as sf:
+            data = sf.read()
+        digest.update(name.encode("utf-8"))
+        digest.update(data)
+        with open(os.path.join(dist_out, f"{name}.json"), "wb") as df:
+            df.write(data)
     if missing:
         raise SystemExit(f"missing built datasets: {', '.join(missing)}")
 
-    html = SHELL_HEAD + body + SHELL_FOOT
+    data_ver = digest.hexdigest()[:10]
+    html = SHELL_HEAD.replace("__DATA_VER__", data_ver) + body + SHELL_FOOT
     with open(os.path.join(dist_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(html)
-    print(f"built {dist_dir}/index.html and {len(DATASETS)} datasets in {dist_dir}/out/")
+    print(f"built {dist_dir}/index.html and {len(DATASETS)} datasets in {dist_dir}/out/ (v={data_ver})")
 
 
 def main():

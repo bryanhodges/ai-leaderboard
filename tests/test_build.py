@@ -277,6 +277,8 @@ class TestBuildWeb(unittest.TestCase):
             self.assertIn("window.dash =", dist_html)
             self.assertNotIn('name="dash-one-writer"', dist_html)
             self.assertNotIn('name="dash-form"', dist_html)
+            self.assertNotIn("__DATA_VER__", dist_html)
+            self.assertIn("./out/${name}.json?v=", dist_html)
             for name in ("models", "sources", "history", "changes", "labs", "jobs", "news", "upcoming"):
                 self.assertTrue((tdp / "dist" / "out" / f"{name}.json").is_file())
 
