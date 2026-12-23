@@ -99,6 +99,16 @@ class TestBuildScoring(unittest.TestCase):
         with self.assertRaises(SystemExit):
             build.validate_raw(bool_val)
 
+        bad_ed_date = copy.deepcopy(raw)
+        bad_ed_date["edition_date"] = "2026-99-99"
+        with self.assertRaises(SystemExit):
+            build.validate_raw(bad_ed_date)
+
+        bad_ed = copy.deepcopy(raw)
+        bad_ed["edition"] = "Midnight"
+        with self.assertRaises(SystemExit):
+            build.validate_raw(bad_ed)
+
 
 class TestBuildEndToEnd(unittest.TestCase):
     def _run_build(self, workdir):
@@ -129,6 +139,10 @@ class TestBuildEndToEnd(unittest.TestCase):
             self.assertEqual(h1, h2)
             board_changes = [x for x in c2["rows"] if x["kind"] == "board"]
             self.assertGreaterEqual(len(board_changes), 1)
+            m1 = json.loads((tdp / "out" / "models.json").read_text(encoding="utf-8"))
+            raw = load_raw()
+            self.assertEqual(m1["rows"][0]["edition_date"], raw.get("edition_date") or raw["read_on"])
+            self.assertEqual(m1["rows"][0]["edition"], (raw.get("edition") or "").strip().capitalize())
 
     def test_tied_leaders_do_not_fire_spurious_leader_change(self):
         with tempfile.TemporaryDirectory() as td:

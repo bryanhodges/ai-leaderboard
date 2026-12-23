@@ -86,6 +86,12 @@ def validate_raw(raw):
     """Fail early on malformed dates, unknown models, or out-of-range numbers."""
     if parse_date(raw.get("read_on")) is None:
         raise SystemExit(f"raw.json: invalid read_on date '{raw.get('read_on')}'")
+    ed_date = raw.get("edition_date")
+    if ed_date not in (None, "") and parse_date(ed_date) is None:
+        raise SystemExit(f"raw.json: invalid edition_date '{ed_date}'")
+    ed = raw.get("edition")
+    if ed not in (None, "") and (not isinstance(ed, str) or ed.strip().lower() not in ("morning", "afternoon")):
+        raise SystemExit(f"raw.json: edition must be 'Morning' or 'Afternoon', got {ed!r}")
     models = raw.get("models")
     if not isinstance(models, dict) or not models:
         raise SystemExit("raw.json: 'models' must be a non-empty object")
@@ -400,6 +406,9 @@ def main():
         raw = json.load(f)
     models, sc = raw["models"], raw["scores"]
     today = raw["read_on"]
+    edition_date = raw.get("edition_date") or today
+    raw_edition = (raw.get("edition") or "").strip()
+    edition = raw_edition.capitalize() if raw_edition else ""
     s = score(raw)
     combined, value, ranks, imputed = s["combined"], s["value"], s["ranks"], s["imputed"]
 
@@ -465,6 +474,8 @@ def main():
         row["first_seen"] = first_seen.get(k, today)
         row["is_new"] = prev_date is not None and row["first_seen"] == today
         row["read_on"] = today
+        row["edition_date"] = edition_date
+        row["edition"] = edition
         row["compared_with"] = prev_date or ""
         row["value_floor"] = VALUE_FLOOR
         row["speed_floor"] = SPEED_FLOOR
@@ -571,6 +582,7 @@ def main():
         script = f.read()
     meta = [
         {"label": "Built", "value": now},
+        {"label": "Edition", "value": f"{edition_date} {edition} Edition".strip() if edition else edition_date},
         {"label": "Scores read on", "value": today},
         {"label": "Compared with", "value": prev_date or ""},
         {"label": "Value floor (Overall)", "value": VALUE_FLOOR},

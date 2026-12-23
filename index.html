@@ -5,11 +5,11 @@
 
 /* Header & Branding */
 .lb-header { margin: 0 0 var(--cds-gap-lg); }
-.lb-badge { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-ok); background: color-mix(in srgb, var(--color-ok) 10%, transparent); border: 1px solid color-mix(in srgb, var(--color-ok) 25%, transparent); padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
+.lb-badge { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-ok); background: color-mix(in srgb, var(--color-ok) 10%, transparent); border: 1px solid color-mix(in srgb, var(--color-ok) 25%, transparent); padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
 .lb-badge-pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--color-ok); box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-ok) 60%, transparent); animation: lb-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite; }
 @keyframes lb-ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-ok) 60%, transparent); } 70% { box-shadow: 0 0 0 6px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
 .lb-badge-sep { opacity: 0.4; }
-.lb-badge-date { color: var(--color-fg-muted); text-transform: none; font-weight: 500; letter-spacing: normal; }
+.lb-badge-date { color: var(--color-fg); text-transform: none; font-size: 12px; font-weight: 600; letter-spacing: normal; }
 
 .lb h1 { font-family: var(--font-anthropic-sans); font-weight: 800; font-size: clamp(2.1rem, 3.8vw, 2.75rem); letter-spacing: -0.035em; margin: 0 0 8px; line-height: 1.12; color: var(--color-fg); }
 .lb-subtitle { font-size: clamp(1rem, 1.4vw, 1.1rem); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-md); line-height: 1.5; max-width: 760px; }
@@ -24,7 +24,7 @@
 .lb-takeaway-sep { color: var(--color-border-line); font-size: 12px; }
 
 .lb-meta-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-lg); line-height: 1.4; }
-.lb-meta-item { display: inline-flex; align-items: center; gap: 5px; }
+.lb-meta-item { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 5px; }
 .lb-meta-item b { color: var(--color-fg); font-weight: 600; }
 .lb-meta-dot { opacity: 0.4; }
 
@@ -218,9 +218,9 @@
   <header class="lb-header">
     <div class="lb-badge">
       <span class="lb-badge-pulse" aria-hidden="true"></span>
-      <span>Daily AI Benchmark Intelligence</span>
+      <span>AI Benchmark Intelligence</span>
       <span class="lb-badge-sep" aria-hidden="true">•</span>
-      <span class="lb-badge-date">Refreshed every morning</span>
+      <time class="lb-badge-date" data-draw="edition-badge">—</time>
     </div>
     <h1 id="title">AI Model Leaderboard</h1>
     <p class="lb-subtitle">Unified rankings across intelligence, coding, reasoning, value, speed, open weights, and popularity from over a dozen verified public benchmarks.</p>
@@ -248,7 +248,7 @@
     </div>
 
     <div class="lb-meta-bar">
-      <span class="lb-meta-item">Boards read: <b data-draw="read-on">—</b></span>
+      <span class="lb-meta-item" data-draw="read-on">—</span>
       <span class="lb-meta-dot" aria-hidden="true">•</span>
       <span class="lb-meta-item">One normalized ranking per category</span>
       <span class="lb-meta-dot" aria-hidden="true">•</span>
@@ -655,7 +655,7 @@
       <li>Any board whose own date is more than 45 days old automatically drops out of the scores; see the Sources tab and tab banners for current board ages.</li>
       <li>"Best model for…" shows each job's live weights when picked, counts only real (non-imputed) boards toward its minimum coverage rule, and uses the same missing-board calibration.</li>
       <li>Low token price is scored on a log scale from the priciest model (0) to the cheapest (100), counting input three times as much as output, which matches a typical mix.</li>
-      <li>Scores are hand-read from each board's public page every morning, then recomputed by a script attached to the rankings dataset.</li>
+      <li>Scores, news, and upcoming releases are checked twice daily (Morning and Afternoon US Central editions), then recomputed by a script attached to the rankings dataset.</li>
     </ul>
   </details>
 </div>
@@ -675,8 +675,21 @@ LB.parseDate = (v) => {
   const dt = new Date(v + 'T00:00:00Z');
   return Number.isNaN(dt.getTime()) ? null : dt;
 };
-LB.date = (v) => { const dt = LB.parseDate(v); return dt ? d3.utcFormat('%b %-d, %Y')(dt) : '—'; };
-LB.shortDate = (v) => { const dt = LB.parseDate(v); return dt ? d3.utcFormat('%b %-d')(dt) : '—'; };
+LB.formatPlainDate = (v, withYear) => {
+  if (!v || typeof v !== 'string') return '—';
+  const opts = withYear
+    ? { month: 'short', day: 'numeric', year: 'numeric' }
+    : { month: 'short', day: 'numeric' };
+  if (typeof Temporal !== 'undefined' && Temporal.PlainDate) {
+    try {
+      return Temporal.PlainDate.from(v).toLocaleString('en-US', opts);
+    } catch (_) { /* fall through */ }
+  }
+  const dt = LB.parseDate(v);
+  return dt ? d3.utcFormat(withYear ? '%b %-d, %Y' : '%b %-d')(dt) : '—';
+};
+LB.date = (v) => LB.formatPlainDate(v, true);
+LB.shortDate = (v) => LB.formatPlainDate(v, false);
 LB.ok = (id) => dash.data(id).status === 'ok';
 LB.rows = (id) => { const d = dash.data(id); return d.status === 'ok' && Array.isArray(d.data) ? d.data : []; };
 LB.byRank = (key) => LB.rows('models').filter((r) => LB.isNum(r[key])).sort((a, b) => (a[key] - b[key]) || String(a.model || '').localeCompare(String(b.model || '')));
@@ -813,11 +826,41 @@ LB.redrawAll = () => {
 dash.draw('lede-overall', (el) => LB.text(el, ['models'], () => (LB.first('overall_rank') || {}).model));
 dash.draw('lede-coding', (el) => LB.text(el, ['models'], () => (LB.first('coding_rank') || {}).model));
 dash.draw('lede-value', (el) => LB.text(el, ['models'], () => (LB.first('value_rank') || {}).model));
-dash.draw('read-on', (el) => LB.text(el, ['models'], () => {
+dash.draw('edition-badge', (el) => {
+  LB.skel(el, ['models']);
+  if (!LB.ok('models')) { el.textContent = '—'; return; }
   const r = LB.rows('models')[0];
-  if (!r) return null;
-  return LB.date(r.read_on) + (r.compared_with ? ', compared with ' + LB.date(r.compared_with) : '');
-}));
+  if (!r) { el.textContent = '—'; return; }
+  const edDate = r.edition_date || r.read_on;
+  const ed = r.edition ? `${r.edition} Edition` : '';
+  if (edDate && 'dateTime' in el) el.dateTime = edDate;
+  el.textContent = ed ? `${LB.date(edDate)} · ${ed}` : LB.date(edDate);
+});
+dash.draw('read-on', (el) => {
+  LB.skel(el, ['models']);
+  if (!LB.ok('models')) { el.textContent = '—'; return; }
+  const r = LB.rows('models')[0];
+  if (!r) { el.textContent = '—'; return; }
+  const edDate = r.edition_date || r.read_on;
+  const ed = r.edition ? ` (${r.edition} Edition)` : '';
+  const frag = document.createDocumentFragment();
+  const mkTime = (iso, label) => {
+    const b = document.createElement('b');
+    const t = document.createElement('time');
+    if (iso) t.dateTime = iso;
+    t.textContent = label;
+    b.appendChild(t);
+    return b;
+  };
+  frag.append(document.createTextNode('Updated: '), mkTime(edDate, LB.date(edDate) + ed));
+  if (r.read_on && edDate !== r.read_on) {
+    frag.append(document.createTextNode(' · Latest benchmark data: '), mkTime(r.read_on, LB.date(r.read_on)));
+    if (r.compared_with) frag.append(document.createTextNode(` (vs ${LB.shortDate(r.compared_with)})`));
+  } else if (r.compared_with) {
+    frag.append(document.createTextNode(' · Compared with '), mkTime(r.compared_with, LB.date(r.compared_with)));
+  }
+  el.replaceChildren(frag);
+});
 dash.draw('value-floor', (el) => LB.text(el, ['models'], () => (LB.rows('models')[0] || {}).value_floor));
 dash.draw('speed-floor', (el) => LB.text(el, ['models'], () => (LB.rows('models')[0] || {}).speed_floor));
 dash.draw('history-start', (el) => LB.text(el, ['history'], () => {

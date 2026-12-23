@@ -1,6 +1,8 @@
 {
  "_about": "Raw scores read by hand from each public leaderboard. A refresh session re-reads each source's url, edits the numbers, dates and status here, then runs build.py. Model keys are this file's own ids; 'aliases' notes how each board names the model.",
  "read_on": "2026-12-22",
+ "edition_date": "2026-12-23",
+ "edition": "Afternoon",
  "sources": [
   {
    "id": "aa",

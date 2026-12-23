@@ -21,7 +21,7 @@ read_asset (slug above) for build.py, make_docs.py, raw.json (latest), history.j
 
 ## 1. Re-read each board and update raw.json
 
-Set "read_on" to today's date (UTC). For each entry in "sources", set "board_date" to the date the board itself shows, and update the scores under "scores". Keep each source's "metrics" list as it is: build.py uses it to drop a board from the scores once its board_date is more than 45 days old.
+Set `"edition_date"` to today's date in US Central (`America/Chicago`, `YYYY-MM-DD`) and `"edition"` to `"Morning"` (before noon CT) or `"Afternoon"` (noon CT or later) so the page header clearly displays the date and Morning/Afternoon Edition. Set `"read_on"` to today's date (UTC) whenever benchmark boards update (or keep the latest board snapshot date if only news/watchlist changed). For each entry in "sources", set "board_date" to the date the board itself shows, and update the scores under "scores". Keep each source's "metrics" list as it is: build.py uses it to drop a board from the scores once its board_date is more than 45 days old.
 
 | Source id | Where | How | Fields in "scores" |
 |---|---|---|---|
