@@ -50,26 +50,74 @@ class TestBuildScoring(unittest.TestCase):
         res = build.score(r)
         self.assertIn("value", res)
 
+    def test_scores_use_only_measured_boards(self):
+        raw = load_raw()
+        res = build.score(raw)
+        stale = build.stale_metrics(raw)
+        sc = {m: v for m, v in raw["scores"].items() if m not in stale}
+        w = build.COMBOS["reasoning"]["weights"]
+        for k, v in res["combined"]["reasoning"].items():
+            have = [m for m in w if m in sc and k in sc[m]]
+            normed = {m: build.norm(m, sc[m], raw["arena_boards"]) for m in have}
+            expect = sum(w[m] * normed[m][k] for m in have) / sum(w[m] for m in have)
+            self.assertAlmostEqual(v["score"], expect, places=6, msg=k)
+        # A model missing a board is never given a score for it, and the gap widens its margin.
+        for k, v in res["combined"]["coding"].items():
+            if v["missing"]:
+                full = [x for x in res["combined"]["coding"].values() if not x["missing"]]
+                self.assertGreater(v["se"], min(x["se"] for x in full))
+
     def test_missing_board_does_not_inflate_weaker_models(self):
         res = build.score(load_raw())
-        ov = {k: v[0] for k, v in res["combined"]["overall"].items()}
-        reas = {k: v[0] for k, v in res["combined"]["reasoning"].items()}
-        # DeepSeek 1214 beats 1017 on every shared board; missing aa_index must not flip them.
-        self.assertGreater(ov["deepseek-v4.1-flash-1214"], ov["deepseek-v4.1-flash-1017"])
-        # Muse Wonder beats Muse Spark 1.3 on every shared board.
-        self.assertGreater(ov["muse-wonder"], ov["muse-spark-1.3"])
-        # Claude Opus 5.6 & GPT-6.3 Astra lead Reasoning; Carbon beats Hydrogen.
-        self.assertIn(res["ranks"]["reasoning"]["gpt-6.3-astra"], (1, 2))
-        self.assertGreater(reas["gemini-4-carbon"], reas["gemini-4-hydrogen"])
+        ov = {k: v["score"] for k, v in res["combined"]["overall"].items()}
+        # A quarter or more of the weight missing keeps a model out of the ranking
+        # rather than letting it skip a hard board.
+        self.assertIn("deepseek-v4.1-flash-1214", ov)
+        for v in res["combined"]["overall"].values():
+            self.assertGreaterEqual(v["cover"], 0.75 - 1e-9)
+        self.assertNotIn("muse-spark-1.3", ov)  # LiveBench and an old Arena copy only
+        # Without ARC-AGI-3 a model's Reasoning place is too uncertain to rank.
+        self.assertNotIn("opus-5.5", res["combined"]["reasoning"])
+        self.assertEqual(res["ranks"]["reasoning"]["gpt-6.3-astra"], 1)
+
+    def test_trust_weights_favor_hard_to_game_boards(self):
+        for name, c in build.COMBOS.items():
+            self.assertAlmostEqual(sum(c["weights"].values()), 1.0, places=9, msg=name)
+        ow = build.COMBOS["overall"]["weights"]
+        ob = build.COMBOS["overall"]["base"]
+        # LiveBench (fresh) gains weight and the AA index (public tests) loses it.
+        self.assertGreater(ow["lb_overall"] / ob["lb_overall"], ow["aa_index"] / ob["aa_index"])
+        self.assertGreater(ow["lb_overall"], ow["aa_index"])
+
+    def test_close_models_share_a_rank(self):
+        res = {"a": {"score": 90.0, "se": 1.0}, "b": {"score": 89.0, "se": 1.0},
+               "c": {"score": 80.0, "se": 1.0}, "d": {"score": 79.5, "se": 10.0}}
+        ranks, pos = build.stat_rank(res)
+        self.assertEqual(ranks["a"], 1)
+        self.assertEqual(ranks["b"], 1)
+        self.assertEqual(ranks["c"], 3)
+        self.assertGreaterEqual(ranks["d"], ranks["c"])  # never above a higher-scored model
+        self.assertEqual([k for k in sorted(pos, key=pos.get)], ["a", "b", "c", "d"])
+
+    def test_usage_is_not_mixed_into_scores(self):
+        raw = load_raw()
+        base = build.score(raw)
+        r = copy.deepcopy(raw)
+        r["scores"]["openrouter_tokens_t"] = {k: 1.0 for k in r["scores"]["openrouter_tokens_t"]}
+        r["scores"].pop("openrouter_coding_share", None)
+        res = build.score(r)
+        for n in ("overall", "coding", "reasoning"):
+            self.assertEqual({k: v["score"] for k, v in base["combined"][n].items()},
+                             {k: v["score"] for k, v in res["combined"][n].items()})
 
     def test_jobs_coverage_counts_real_boards_only(self):
         raw = load_raw()
         res = build.score(raw)
         webdev_real = set(raw["scores"]["arena_webdev"])
         for job in ("agents", "frontend"):
-            for k, (_val, cover) in res["jobs"][job].items():
+            for k, v in res["jobs"][job].items():
                 if k not in webdev_real:
-                    self.assertLess(round(cover * 100), 100, f"{job}:{k} should not report 100% coverage")
+                    self.assertLess(round(v["cover"] * 100), 100, f"{job}:{k} should not report 100% coverage")
 
     def test_validation_rejects_bad_inputs(self):
         raw = load_raw()

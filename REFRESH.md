@@ -32,7 +32,7 @@ Set "read_on" to today's date (UTC). For each entry in "sources", set "board_dat
 | arc | https://arcprize.org/leaderboard | WebFetch | arc_agi_2, arc_agi_3 (lab entries only, not Kaggle). |
 | hle | https://labs.scale.com/leaderboard/humanitys_last_exam | WebFetch | hle. Older than 45 days, so it shows on profiles but isn't scored until the board updates. |
 | arena_text, arena_webdev | arena.ai | do not open | arena.ai is on this browser's blocked list, so it is off-limits by every route (no WebFetch, no copies, caches or mirrors). Leave their scores and board_date as they are; they drop out of the scores by themselves after 45 days. |
-| openrouter | https://openrouter.ai/rankings | WebFetch | openrouter_tokens_t (weekly tokens, trillions); models not in "models" go in openrouter_other. |
+| openrouter | https://openrouter.ai/rankings | WebFetch | openrouter_tokens_t (weekly tokens, trillions, top 10 of the weekly leaderboard); models not in "models" go in openrouter_other. openrouter_coding_share (% of spend in the "Top models by task" Implementation category, top 10); listings you can't match to one model (e.g. two unnamed DeepSeek versions) go in openrouter_coding_other as {"model", "share_pct"}. Usage is shown beside the rankings, never scored. |
 | epoch | https://epoch.ai/benchmarks | WebFetch | not scored; update the note if new text is readable. |
 | anthropic_prices, deepseek_prices | https://platform.claude.com/docs/en/about-claude/pricing, https://api-docs.deepseek.com/quick_start/pricing | WebFetch | price_in, price_out (USD per 1M tokens) for their models; price_sources[id] = "Anthropic" or "DeepSeek". |
 | openrouter_prices | https://benchlm.ai/hosts/openrouter | WebFetch, about once a week (Mondays) | price_in, price_out for every other tracked model; price_sources[id] = "OpenRouter". Set board_date to the date that page says it read OpenRouter. |
@@ -68,6 +68,8 @@ Rules for raw.json:
 
     cd <work folder> && python3 -I build.py
 
+Scoring (since Dec 23): only measured scores count, nothing is estimated for a missing board; boards with fresh or private questions are weighted up and boards built from public tests or votes down (BOARDS and TRUST in build.py); models within each other's margin share a rank. A model needs boards carrying 75% of a category's weight and a margin within ±12 to be ranked. If a board changes what it is (e.g. publishes its questions), say so in the report rather than editing TRUST.
+
 It prints the date compared with, the top 5 of each category, which boards are too old to score, the top 3 for each job, any "LEADER CHANGE:" lines, the news count and the top changes. Look them over for anything odd (a model vanishing, a score over 100, dozens of changes from one board's rescale).
 
 When refreshing inside the git repository, also verify the web build and unit tests:
@@ -82,7 +84,7 @@ When refreshing inside the git repository, also verify the web build and unit te
 2. In a new empty subfolder, from the work folder (where raw.json is):
        python3 -I make_docs.py <subfolder> models=<url> sources=<url> history=<url> changes=<url> labs=<url> jobs=<url> news=<url> upcoming=<url>
 3. db_list the "datasets" collection for each document's version, then one db_write_files call with op "update", the path datasets/<name>, file_path <subfolder>/datasets_<name>.json and ifVersion, for all eight. Don't write files/index.html; the page itself only changes when someone redesigns it.
-4. Update the log: replace the raw.json, history.json, changes.json, news.json and watchlist.json (latest) ids with today's (memory_str_replace), and append a dated line under Runs. If build.py printed any "LEADER CHANGE:" line for Overall or Coding, put it at the start of that line exactly as printed, so the new-leader alert can find it.
+4. Update the log: replace the raw.json, history.json, changes.json, news.json and watchlist.json (latest) ids with today's (memory_str_replace), and append a dated line under Runs. If build.py printed any "LEADER CHANGE:" line for Overall or Coding, put it at the start of that line exactly as printed, so the new-leader alert can find it. "X replaced Y" means X took #1 alone; "X now shares #1 with Y" means X joined a shared #1 within the margin of error.
 5. Check: db_whoami for the user id, then db_get data/users/<id>/check and data/users/<id>/runs. If nobody has the page open these won't exist; that's fine. If check says failed, fix what it names.
 
 ### 3b. GitHub and Vercel (standalone web site)

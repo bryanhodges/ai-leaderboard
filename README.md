@@ -22,10 +22,15 @@ Any board whose own date is more than 45 days old drops out of the scores by its
 
 ## How the scores work
 
-- **Overall:** AA index 30%, LiveBench 30%, Vals Index 25%, Arena Text 15%.
-- **Coding:** LiveBench Coding 35%, Terminal-Bench 4.1 35%, Arena WebDev 30%.
-- **Reasoning:** LiveBench Reasoning 40%, ARC-AGI-2 20%, ARC-AGI-3 20%, HLE 20%.
-- Models present on every active board keep their exact weighted average. When a model is missing a full-range board, its expected score on that board is estimated linearly from overlapping models so skipping a harder board cannot inflate a score (top-15-only Arena Text still redistributes weight when missing). The "Best model for…" picker and the value, speed and popularity tabs are defined at the top of `build.py`.
+Each board has a base weight, multiplied by how hard it is to game: x1.5 for fresh or private questions (LiveBench, Vals Index, ARC-AGI), x1 for Terminal-Bench (public tasks, one fixed harness), x0.75 for public tests or human votes (Artificial Analysis index, LMArena). Weights are rescaled to 100%.
+
+- **Overall:** LiveBench 39%, Vals Index 32%, AA index 19%, Arena Text 10%.
+- **Coding:** LiveBench Coding 48%, Terminal-Bench 4.1 32%, Arena WebDev 20%.
+- **Reasoning:** LiveBench Reasoning 50%, ARC-AGI-2 25%, ARC-AGI-3 25% (HLE is past 45 days, so out).
+- Only measured scores count. Nothing is estimated for a missing board; it shows as a gap and widens the model's margin. A model is ranked when its boards carry at least 75% of the weight and its margin is within ±12 points.
+- Each score has a margin (about two standard errors) from each board's question or task count. Models closer than two standard errors of their difference share a rank (shown as =2).
+- OpenRouter usage (weekly tokens and share of coding spend) is shown beside the rankings, never scored.
+- The "Best model for…" picker and the value, speed and popularity tabs are defined at the top of `build.py`.
 
 ## Files
 

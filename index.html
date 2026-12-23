@@ -115,6 +115,15 @@
 .lb-up { color: var(--color-ok); font-weight: 600; }
 .lb-down { color: var(--color-bad); font-weight: 600; }
 .lb-new { color: var(--color-ok); font-weight: 600; }
+.lb-gap { color: var(--color-fg-muted); font-style: italic; }
+.lb-sure { font-size: 11px; white-space: nowrap; }
+.lb-sure-High { color: var(--color-ok); }
+.lb-sure-Medium { color: var(--color-fg); }
+.lb-sure-Low { color: var(--color-warn); }
+.lb-unranked { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-sm) 0 0; }
+.lb-weights { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; margin: var(--cds-gap-sm) 0; }
+.lb-weights th, .lb-weights td { padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); text-align: right; }
+.lb-weights th:first-child, .lb-weights td:first-child, .lb-weights td.lb-l { text-align: left; }
 .lb-src td { white-space: normal; text-align: left; vertical-align: top; }
 .lb-src td:nth-child(1) { min-width: 160px; }
 .lb-src td:nth-child(4) { min-width: 200px; }
@@ -396,7 +405,7 @@
 
   <section class="lb-section lb-card" id="overall" role="tabpanel" aria-labelledby="tab-overall" data-embeddable>
     <h2>Overall</h2>
-    <p class="lb-how">Blend of the Artificial Analysis Intelligence Index (30%), LiveBench overall (30%), the Vals Index (25%) and LMArena Text human-preference Elo (15%), each scaled so its leader scores 100. A model needs at least two of these to be ranked. Tap a model for its full profile.</p>
+    <p class="lb-how"><span data-draw="how-overall">—</span> Models whose scores are within each other's margin share a rank, shown as =1. A model needs measured scores on boards carrying at least 75% of the weight, and a margin within ±12, to be ranked; nothing is estimated for a board it's missing. Tap a model for its full profile.</p>
     <p class="lb-age" data-draw="age-overall" hidden></p>
     <div class="lb-wrap">
       <table class="lb-table" data-source="models" data-row-key="id">
@@ -404,20 +413,23 @@
           <th scope="col" data-field="overall_rank">#</th>
           <th scope="col" class="lb-l" data-field="model">Model</th>
           <th scope="col" data-field="overall">Score</th>
+          <th scope="col" data-field="overall_margin">How sure</th>
           <th scope="col" data-field="overall_move">Move</th>
           <th scope="col" class="lb-x" data-field="aa_index">AA index</th>
           <th scope="col" class="lb-x" data-field="lb_overall">LiveBench</th>
           <th scope="col" class="lb-x" data-field="vals_index">Vals</th>
           <th scope="col" class="lb-x" data-field="arena_text">Arena Elo</th>
+          <th scope="col" class="lb-x" data-field="tokens_week_t">Used (T tokens / wk)</th>
         </tr></thead>
         <tbody class="dash-skeleton" data-draw="t-overall"></tbody>
       </table>
     </div>
+    <p class="lb-unranked" data-draw="unranked-overall" hidden></p>
   </section>
 
   <section class="lb-section lb-card" id="coding" role="tabpanel" aria-labelledby="tab-coding" hidden data-embeddable>
     <h2>Coding</h2>
-    <p class="lb-how">Blend of LiveBench Coding (35%), Terminal-Bench 4.1 agentic terminal tasks (35%) and LMArena WebDev Elo (30%), each scaled so its leader scores 100. While WebDev is active, a model missing from its top 15 is counted at the 15th-place score. SWE-bench Verified, SWE-Bench Pro and Aider are left out because their boards have no current models.</p>
+    <p class="lb-how"><span data-draw="how-coding">—</span> Terminal-Bench has only 66 tasks, so coding margins are wide and many models share a rank. A model missing from WebDev's top 15 shows "not in top 15" but gets no made-up score. SWE-bench Verified, SWE-Bench Pro and Aider are left out because their boards have no current models.</p>
     <p class="lb-age" data-draw="age-coding" hidden></p>
     <div class="lb-wrap">
       <table class="lb-table" data-source="models" data-row-key="id">
@@ -425,19 +437,22 @@
           <th scope="col" data-field="coding_rank">#</th>
           <th scope="col" class="lb-l" data-field="model">Model</th>
           <th scope="col" data-field="coding">Score</th>
+          <th scope="col" data-field="coding_margin">How sure</th>
           <th scope="col" data-field="coding_move">Move</th>
           <th scope="col" class="lb-x" data-field="lb_coding">LiveBench Coding</th>
           <th scope="col" class="lb-x" data-field="tbench">Terminal-Bench %</th>
           <th scope="col" class="lb-x" data-field="arena_webdev">WebDev Elo</th>
+          <th scope="col" class="lb-x" data-field="coding_spend_share">Coding spend share</th>
         </tr></thead>
         <tbody class="dash-skeleton" data-draw="t-coding"></tbody>
       </table>
     </div>
+    <p class="lb-unranked" data-draw="unranked-coding" hidden></p>
   </section>
 
   <section class="lb-section lb-card" id="bestfor" role="tabpanel" aria-labelledby="tab-bestfor" hidden data-embeddable>
     <h2>Best model for…</h2>
-    <p class="lb-how">Pick a job to rank models for it. Each job blends the boards that test that kind of work, each scaled so its leader scores 100. A model needs at least <span data-draw="job-min">—</span> of a job's weight in real boards to be ranked, and missing boards are calibrated from overlapping models.</p>
+    <p class="lb-how">Pick a job to rank models for it. Each job blends the boards that test that kind of work, each scaled so its leader scores 100. A model needs measured boards carrying at least <span data-draw="job-min">—</span> of a job's weight to be ranked, and its fit uses only those boards. Boards with fresh or private questions count for more, as in the main rankings, and models within each other's margin share a rank.</p>
     <div class="lb-row">
       <label for="lb-job">Job</label>
       <select class="dash-select" id="lb-job" data-draw="job-select" aria-label="Job" data-source="jobs"></select>
@@ -449,6 +464,7 @@
           <th scope="col" data-field="rank">#</th>
           <th scope="col" class="lb-l" data-field="model">Model</th>
           <th scope="col" data-field="score">Fit</th>
+          <th scope="col" data-field="margin">How sure</th>
           <th scope="col" class="lb-x" data-field="coverage">Boards found</th>
           <th scope="col" class="lb-x" data-field="price_in">$ in / 1M</th>
           <th scope="col" class="lb-x" data-field="price_out">$ out / 1M</th>
@@ -489,7 +505,7 @@
 
   <section class="lb-section lb-card" id="reasoning" role="tabpanel" aria-labelledby="tab-reasoning" hidden data-embeddable>
     <h2>Reasoning</h2>
-    <p class="lb-how">Blend of LiveBench Reasoning (40%), ARC-AGI-2 (20%), ARC-AGI-3 (20%) and Humanity's Last Exam (20%), each scaled so its leader scores 100. Only models with at least two active boards are ranked. Any board whose newest results are more than 45 days old shows for reference but drops out of the score.</p>
+    <p class="lb-how"><span data-draw="how-reasoning">—</span> ARC-AGI-3 separates top models far more than anything else, so a model ARC Prize hasn't tested can't be placed closely enough to rank. Humanity's Last Exam is more than 45 days old, so it shows for reference only.</p>
     <p class="lb-age" data-draw="age-reasoning" hidden></p>
     <div class="lb-wrap">
       <table class="lb-table" data-source="models" data-row-key="id">
@@ -497,6 +513,7 @@
           <th scope="col" data-field="reasoning_rank">#</th>
           <th scope="col" class="lb-l" data-field="model">Model</th>
           <th scope="col" data-field="reasoning">Score</th>
+          <th scope="col" data-field="reasoning_margin">How sure</th>
           <th scope="col" data-field="reasoning_move">Move</th>
           <th scope="col" class="lb-x" data-field="lb_reasoning">LiveBench Reasoning</th>
           <th scope="col" class="lb-x" data-field="arc_agi_2">ARC-AGI-2 %</th>
@@ -506,6 +523,7 @@
         <tbody class="dash-skeleton" data-draw="t-reasoning"></tbody>
       </table>
     </div>
+    <p class="lb-unranked" data-draw="unranked-reasoning" hidden></p>
   </section>
 
   <section class="lb-section lb-card" id="value" role="tabpanel" aria-labelledby="tab-value" hidden data-embeddable>
@@ -570,13 +588,14 @@
 
   <section class="lb-section lb-card" id="popularity" role="tabpanel" aria-labelledby="tab-popularity" hidden data-embeddable>
     <h2>Popularity</h2>
-    <p class="lb-how">Tokens processed on OpenRouter in the latest week, in trillions. It shows what developers actually run, not how good a model is, so it isn't part of any score.</p>
+    <p class="lb-how">What developers actually run: tokens processed on OpenRouter in the latest week, in trillions, and each model's share of spending in OpenRouter's coding category. Price and free tiers drive usage as much as quality (cheap models lead on tokens, strong ones on coding spend), so usage is shown beside the rankings and never mixed into a score. OpenRouter shows only its top 10 of each.</p>
     <div class="lb-wrap">
       <table class="lb-table" data-source="models" data-row-key="id">
         <thead><tr>
           <th scope="col" data-field="popularity_rank">#</th>
           <th scope="col" class="lb-l" data-field="model">Model</th>
           <th scope="col" data-field="tokens_week_t">Tokens / week</th>
+          <th scope="col" data-field="coding_spend_share">Coding spend share</th>
           <th scope="col" class="lb-x" data-field="overall">Overall</th>
           <th scope="col" class="lb-x" data-field="value">Value</th>
         </tr></thead>
@@ -606,7 +625,7 @@
 
   <section class="lb-section lb-card" id="trends" role="tabpanel" aria-labelledby="tab-trends" hidden data-embeddable>
     <h2>Trends</h2>
-    <p class="lb-how">How the current top models' scores have moved, one point per daily refresh. The history starts on <span data-draw="history-start">—</span> and grows each morning.</p>
+    <p class="lb-how">How the current top models' scores have moved, one point per daily refresh. The history starts on <span data-draw="history-start">—</span> and grows each morning. <span data-draw="method-from"></span></p>
     <div class="lb-row">
       <label for="lb-trend-metric">Show</label>
       <select class="dash-select" id="lb-trend-metric" aria-label="Score to show">
@@ -621,7 +640,11 @@
 
   <section class="lb-section lb-card" id="sources" role="tabpanel" aria-labelledby="tab-sources" hidden data-embeddable>
     <h2>Sources</h2>
-    <p class="lb-how">Every board checked, when its scores were last updated, and what it feeds. Boards marked stale or unreadable are left out of the scores.</p>
+    <p class="lb-how">Every board checked, when its scores were last updated, what it feeds, and how hard it is to game. Boards marked stale or unreadable are left out of the scores.</p>
+    <h3>How much each board counts</h3>
+    <p class="lb-how">Each board starts from a base weight, which is multiplied by how hard it is to game: ×1.5 for fresh questions (LiveBench adds new ones and keeps the newest private for a while) or private questions (most of the Vals Index, ARC-AGI's semi-private set), ×1 for public tasks run in one fixed harness (Terminal-Bench), and ×0.75 for tests built from public questions a model may have trained on (the Artificial Analysis index) or human votes that labs can test against before release (LMArena). The weights are then rescaled to add up to 100%. A board that ages past 45 days drops out and the rest are rescaled again.</p>
+    <div class="lb-wrap"><table class="lb-weights" data-draw="t-weights" data-source="sources"></table></div>
+    <h3>Every board</h3>
     <div class="lb-wrap">
       <table class="lb-table lb-src" data-source="sources" data-row-key="id">
         <thead><tr>
@@ -629,6 +652,7 @@
           <th scope="col" data-field="board_date">Board date</th>
           <th scope="col" data-field="age_days">Age</th>
           <th scope="col" data-field="status">Status</th>
+          <th scope="col" data-field="trust">How hard to game</th>
           <th scope="col" data-field="note">Note</th>
           <th scope="col" data-field="used_for">Feeds</th>
         </tr></thead>
@@ -649,11 +673,13 @@
     <ul>
       <li>Each board is scaled so its leader scores 100. For percentage and index boards that is the model's score divided by the leader's.</li>
       <li>For LMArena's Elo boards, a model's expected win rate against the middle model on the board is divided by the leader's win rate, so a 30-point Elo gap counts for a few points, not a cliff.</li>
-      <li>Models present on every active board keep their exact weighted average. When a model is missing a full-range board, its expected score on that board is estimated linearly from overlapping models so skipping a harder board cannot inflate a score. In Coding, a model absent from WebDev's top 15 is counted at the 15th-place score while WebDev is active.</li>
+      <li>Boards with fresh or private questions count for more and boards built from public tests or votes count for less; the Sources tab shows each board's weight.</li>
+      <li>A model's score uses only the boards it was measured on. Nothing is estimated for a missing board; the missing board is marked "gap" and widens the model's margin. A model is ranked only when its boards carry at least 75% of the weight and its margin is within ±12 points. Models short of that are listed under each table with the reason.</li>
+      <li>How sure: each score's margin is about two standard errors (95%), worked out from how many questions or tasks each board uses (Terminal-Bench's 66 tasks give the widest) plus the uncertainty a missing board adds. Two models share a rank unless their gap is bigger than two standard errors of the difference. High means a margin within ±3 points, Medium within ±7, Low wider. The noise figures are my estimates from each board's size, not numbers the boards publish.</li>
       <li>Model versions are matched by name across boards. Where a board lists several effort settings, the best one is used, which is usually the highest effort.</li>
       <li>Move compares each rank with the previous daily refresh. "What changed" lists new models, new leaders, rank moves inside each top 15, and boards that published new results.</li>
       <li>Any board whose own date is more than 45 days old automatically drops out of the scores; see the Sources tab and tab banners for current board ages.</li>
-      <li>"Best model for…" shows each job's live weights when picked, counts only real (non-imputed) boards toward its minimum coverage rule, and uses the same missing-board calibration.</li>
+      <li>Usage from OpenRouter (tokens a week and share of coding spend) is shown beside the rankings but never counted in a score, because price and free tiers drive it as much as quality.</li>
       <li>Low token price is scored on a log scale from the priciest model (0) to the cheapest (100), counting input three times as much as output, which matches a typical mix.</li>
       <li>Scores are hand-read from each board's public page every morning, then recomputed by a script attached to the rankings dataset.</li>
     </ul>
@@ -679,7 +705,10 @@ LB.date = (v) => { const dt = LB.parseDate(v); return dt ? d3.utcFormat('%b %-d,
 LB.shortDate = (v) => { const dt = LB.parseDate(v); return dt ? d3.utcFormat('%b %-d')(dt) : '—'; };
 LB.ok = (id) => dash.data(id).status === 'ok';
 LB.rows = (id) => { const d = dash.data(id); return d.status === 'ok' && Array.isArray(d.data) ? d.data : []; };
-LB.byRank = (key) => LB.rows('models').filter((r) => LB.isNum(r[key])).sort((a, b) => (a[key] - b[key]) || String(a.model || '').localeCompare(String(b.model || '')));
+LB.posKey = (key) => key.replace(/_rank$/, '_pos');
+LB.byRank = (key) => LB.rows('models').filter((r) => LB.isNum(r[key])).sort((a, b) => (a[key] - b[key]) || ((a[LB.posKey(key)] ?? 0) - (b[LB.posKey(key)] ?? 0)) || String(a.model || '').localeCompare(String(b.model || '')));
+LB.leaders = (key) => LB.byRank(key).filter((r) => Number(r[key]) === 1);
+LB.names = (list) => list.length <= 1 ? (list[0] || '') : list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1];
 LB.first = (key) => LB.byRank(key)[0] || null;
 LB.second = (key) => LB.byRank(key)[1] || null;
 LB.pass = (r) => {
@@ -773,7 +802,10 @@ LB.table = (el, sourceId, rankKey, cols, opts) => {
     return;
   }
   let rows = d.data.slice();
-  if (rankKey) rows = rows.filter((r) => LB.isNum(r[rankKey])).sort((a, b) => a[rankKey] - b[rankKey]);
+  if (rankKey) {
+    const pk = LB.posKey(rankKey);
+    rows = rows.filter((r) => LB.isNum(r[rankKey])).sort((a, b) => (a[rankKey] - b[rankKey]) || ((a[pk] ?? 0) - (b[pk] ?? 0)));
+  }
   if (!(opts && opts.noFilter)) rows = rows.filter(LB.pass);
   const out = rows.map((r) => {
     const tr = document.createElement('tr');
@@ -801,17 +833,63 @@ LB.table = (el, sourceId, rankKey, cols, opts) => {
   el.replaceChildren(...(out.length ? out : [msgRow('No models match the filters.')]));
 };
 LB.rank = (v) => (LB.isNum(v) ? String(v) : '—');
+// Shared ranks show as =2; the title says who shares it.
+LB.rankT = (cat) => (v, r) => {
+  if (!LB.isNum(v)) return '—';
+  const tied = r[cat + '_tied'] === true || r.tied === true;
+  if (!tied) return String(v);
+  const s = document.createElement('span');
+  s.textContent = '=' + v;
+  s.title = 'Shares this rank: the scores are within the margin of error';
+  return s;
+};
+LB.sure = (cat) => (v, r) => {
+  const s = document.createElement('span');
+  if (!LB.isNum(v)) { s.textContent = '—'; return s; }
+  const conf = r[cat + '_confidence'] || '';
+  s.className = 'lb-sure lb-sure-' + conf;
+  const n = r[cat + '_sources'], of = r[cat + '_boards_of'];
+  s.textContent = '±' + Number(v).toFixed(1) + (LB.isNum(n) && LB.isNum(of) ? ` · ${n} of ${of}` : '');
+  s.title = `${conf} confidence: score could be about ${Number(v).toFixed(1)} points either way; measured on ${n} of ${of} boards` + (r[cat + '_gap_names'] ? `; not on ${r[cat + '_gap_names']}` : '');
+  return s;
+};
+// A board a ranked model is missing shows "gap" instead of a number.
+LB.gapCell = (cat, field, fmt, below) => (v, r) => {
+  if (LB.isNum(v)) return fmt(v);
+  if (below && r[below]) return 'not in top 15';
+  const gaps = r[cat + '_gaps'];
+  if (Array.isArray(gaps) && gaps.includes(field) && LB.isNum(r[cat + '_rank'])) {
+    const s = document.createElement('span'); s.className = 'lb-gap'; s.textContent = 'gap';
+    s.title = 'Not measured on this board; nothing is estimated for it';
+    return s;
+  }
+  return '—';
+};
+LB.unranked = (el, cat) => {
+  if (!LB.ok('models')) { el.hidden = true; return; }
+  const rows = LB.rows('models').filter((r) => r[cat + '_unranked_reason'] && LB.pass(r))
+    .sort((a, b) => (b[cat + '_sources'] - a[cat + '_sources']) || String(a.model).localeCompare(String(b.model)));
+  if (!rows.length) { el.hidden = true; el.textContent = ''; return; }
+  el.hidden = false;
+  const one = rows.filter((r) => /^Only one/.test(r[cat + '_unranked_reason']));
+  const rest = rows.filter((r) => !/^Only one/.test(r[cat + '_unranked_reason']));
+  const parts = rest.map((r) => `${r.model} (${r[cat + '_unranked_reason'].replace(/^Not on/, 'not on')})`);
+  if (one.length) parts.push(one.length === 1 ? `${one[0].model} (only one board measured)` : `${one.length} models measured on only one board, including ${LB.names(one.slice(0, 3).map((r) => r.model))}`);
+  el.textContent = 'Not ranked yet, because nothing is estimated for a missing board: ' + parts.join('; ') + '.';
+};
 LB.s1 = (v) => LB.num(v, 1);
 LB.s0 = (v) => LB.num(v, 0);
 LB.redrawAll = () => {
-  ['t-overall', 't-coding', 't-reasoning', 't-value', 't-speed', 't-open', 't-popularity', 't-job', 't-cost', 'value-chart', 'trend-chart'].forEach((n) => dash.draw(n));
+  ['t-overall', 't-coding', 't-reasoning', 't-value', 't-speed', 't-open', 't-popularity', 't-job', 't-cost', 'value-chart', 'trend-chart',
+    'unranked-overall', 'unranked-coding', 'unranked-reasoning'].forEach((n) => dash.draw(n));
 };
 </script>
 
 <script>
 /* Headline words and leader cards */
-dash.draw('lede-overall', (el) => LB.text(el, ['models'], () => (LB.first('overall_rank') || {}).model));
-dash.draw('lede-coding', (el) => LB.text(el, ['models'], () => (LB.first('coding_rank') || {}).model));
+LB.leadText = (key) => { const l = LB.leaders(key); return l.length > 1 ? LB.names(l.map((r) => r.model)) + ' (tied)' : (l[0] || {}).model; };
+dash.draw('lede-overall', (el) => LB.text(el, ['models'], () => LB.leadText('overall_rank')));
+dash.draw('lede-coding', (el) => LB.text(el, ['models'], () => LB.leadText('coding_rank')));
 dash.draw('lede-value', (el) => LB.text(el, ['models'], () => (LB.first('value_rank') || {}).model));
 dash.draw('read-on', (el) => LB.text(el, ['models'], () => {
   const r = LB.rows('models')[0];
@@ -825,7 +903,12 @@ dash.draw('history-start', (el) => LB.text(el, ['history'], () => {
   return ds.length ? LB.date(ds[0]) : null;
 }));
 
-const tieOr2nd = (b, rk, text) => !b ? '' : (b[rk] === 1 ? `Tied for 1st with ${b.model}` : text);
+const tieOr2nd = (b, rk, text) => {
+  if (!b) return '';
+  if (b[rk] !== 1) return text;
+  const others = LB.leaders(rk).slice(1);
+  return others.length > 1 ? `Shares #1 with ${others.length} others, within the margin` : `Shares #1 with ${b.model}, within the margin`;
+};
 const LEADS = {
   overall: { rank: 'overall_rank', num: (r) => LB.num(r.overall, 1), sub: (a, b) => tieOr2nd(b, 'overall_rank', `2nd: ${b.model}, ${LB.num(a.overall - b.overall, 1)} behind`) },
   coding: { rank: 'coding_rank', num: (r) => LB.num(r.coding, 1), sub: (a, b) => tieOr2nd(b, 'coding_rank', `2nd: ${b.model}, ${LB.num(a.coding - b.coding, 1)} behind`) },
@@ -871,6 +954,7 @@ LB.changeLine = (c) => {
   const t = (s) => document.createTextNode(s);
   const kind = c.kind;
   if (kind === 'new') body.append(name, t(` is new on the boards and enters ${c.category} at #${c.to_value}.`));
+  else if (kind === 'leader' && c.verb && c.verb !== 'replaced') body.append(name, t(` now shares first place in ${c.category} with ${c.from_value}, within the margin of error.`));
   else if (kind === 'leader') body.append(name, t(` took first place in ${c.category} from ${c.from_value}.`));
   else if (kind === 'up') body.append(name, t(` moved up from #${c.from_value} to #${c.to_value} in ${c.category}.`));
   else if (kind === 'down') body.append(name, t(` slipped from #${c.from_value} to #${c.to_value} in ${c.category}.`));
@@ -918,20 +1002,27 @@ dash.draw('maker-select', (sel) => {
 /* Ranking tables */
 const mv = (key) => [key + '_move', (v, r) => LB.move(v, r)];
 dash.draw('t-overall', (el) => LB.table(el, 'models', 'overall_rank', [
-  ['overall_rank', LB.rank, 'lb-rank'], ['model', LB.name, 'lb-l lb-name'],
-  ['overall', LB.bar(1, 100)], mv('overall'),
-  ['aa_index', LB.s0, 'lb-x'], ['lb_overall', LB.s1, 'lb-x'], ['vals_index', LB.s1, 'lb-x'], ['arena_text', LB.s0, 'lb-x']
+  ['overall_rank', LB.rankT('overall'), 'lb-rank'], ['model', LB.name, 'lb-l lb-name'],
+  ['overall', LB.bar(1, 100)], ['overall_margin', LB.sure('overall')], mv('overall'),
+  ['aa_index', LB.gapCell('overall', 'aa_index', LB.s0), 'lb-x'], ['lb_overall', LB.gapCell('overall', 'lb_overall', LB.s1), 'lb-x'],
+  ['vals_index', LB.gapCell('overall', 'vals_index', LB.s1), 'lb-x'], ['arena_text', LB.gapCell('overall', 'arena_text', LB.s0), 'lb-x'],
+  ['tokens_week_t', LB.s1, 'lb-x']
 ]));
+dash.draw('unranked-overall', (el) => LB.unranked(el, 'overall'));
+dash.draw('unranked-coding', (el) => LB.unranked(el, 'coding'));
+dash.draw('unranked-reasoning', (el) => LB.unranked(el, 'reasoning'));
 dash.draw('t-coding', (el) => LB.table(el, 'models', 'coding_rank', [
-  ['coding_rank', LB.rank, 'lb-rank'], ['model', LB.name, 'lb-l lb-name'],
-  ['coding', LB.bar(1, 100)], mv('coding'),
-  ['lb_coding', LB.s1, 'lb-x'], ['tbench', LB.s1, 'lb-x'],
-  ['arena_webdev', (v, r) => LB.isNum(v) ? String(v) : (r.arena_webdev_below_cutoff ? 'not in top 15' : '—'), 'lb-x']
+  ['coding_rank', LB.rankT('coding'), 'lb-rank'], ['model', LB.name, 'lb-l lb-name'],
+  ['coding', LB.bar(1, 100)], ['coding_margin', LB.sure('coding')], mv('coding'),
+  ['lb_coding', LB.gapCell('coding', 'lb_coding', LB.s1), 'lb-x'], ['tbench', LB.gapCell('coding', 'tbench', LB.s1), 'lb-x'],
+  ['arena_webdev', LB.gapCell('coding', 'arena_webdev', String, 'arena_webdev_below_cutoff'), 'lb-x'],
+  ['coding_spend_share', (v) => LB.isNum(v) ? LB.num(v, 1) + '%' : '—', 'lb-x']
 ]));
 dash.draw('t-reasoning', (el) => LB.table(el, 'models', 'reasoning_rank', [
-  ['reasoning_rank', LB.rank, 'lb-rank'], ['model', LB.name, 'lb-l lb-name'],
-  ['reasoning', LB.bar(1, 100)], mv('reasoning'),
-  ['lb_reasoning', LB.s1, 'lb-x'], ['arc_agi_2', LB.s1, 'lb-x'], ['arc_agi_3', LB.s1, 'lb-x'], ['hle', LB.s1, 'lb-x']
+  ['reasoning_rank', LB.rankT('reasoning'), 'lb-rank'], ['model', LB.name, 'lb-l lb-name'],
+  ['reasoning', LB.bar(1, 100)], ['reasoning_margin', LB.sure('reasoning')], mv('reasoning'),
+  ['lb_reasoning', LB.gapCell('reasoning', 'lb_reasoning', LB.s1), 'lb-x'], ['arc_agi_2', LB.gapCell('reasoning', 'arc_agi_2', LB.s1), 'lb-x'],
+  ['arc_agi_3', LB.gapCell('reasoning', 'arc_agi_3', LB.s1), 'lb-x'], ['hle', LB.s1, 'lb-x']
 ]));
 dash.draw('t-value', (el) => LB.table(el, 'models', 'value_rank', [
   ['value_rank', LB.rank, 'lb-rank'], ['model', LB.name, 'lb-l lb-name'],
@@ -948,17 +1039,22 @@ dash.draw('t-speed', (el) => {
   ]);
 });
 dash.draw('t-open', (el) => LB.table(el, 'models', 'open_rank', [
-  ['open_rank', LB.rank, 'lb-rank'], ['model', LB.name, 'lb-l lb-name'],
+  ['open_rank', LB.rankT('open'), 'lb-rank'], ['model', LB.name, 'lb-l lb-name'],
   ['lb_overall', LB.bar(1, 100)], mv('open'),
   ['overall', LB.s1, 'lb-x'], ['lb_coding', LB.s1, 'lb-x'], ['lb_cost_per_success', LB.money, 'lb-x']
 ]));
 dash.draw('t-popularity', (el) => {
   const max = d3.max(LB.rows('models'), (r) => LB.isNum(r.tokens_week_t) ? Number(r.tokens_week_t) : 0) || 1;
-  LB.table(el, 'models', 'popularity_rank', [
+  const d = dash.data('models');
+  // Models in OpenRouter's top 10 by tokens, then those only in its top 10 by coding spend.
+  const rows = d.status === 'ok' ? d.data.filter((r) => LB.isNum(r.tokens_week_t) || LB.isNum(r.coding_spend_share))
+    .map((r) => Object.assign({}, r, { __u: LB.isNum(r.popularity_rank) ? Number(r.popularity_rank) : 100 - Number(r.coding_spend_share) })) : [];
+  LB.table(el, '__usage', '__u', [
     ['popularity_rank', LB.rank, 'lb-rank'], ['model', LB.name, 'lb-l lb-name'],
     ['tokens_week_t', (v) => { const w = LB.bar(1, max)(v); const b = w.querySelector('b'); if (LB.isNum(v)) b.textContent = Number(v).toFixed(1) + 'T'; return w; }],
+    ['coding_spend_share', (v) => LB.isNum(v) ? LB.num(v, 1) + '%' : '—'],
     ['overall', LB.s1, 'lb-x'], ['value', LB.s1, 'lb-x']
-  ]);
+  ], { rows: { status: d.status, data: rows } });
 });
 dash.draw('t-makers', (el) => LB.table(el, 'labs', 'rank', [
   ['rank', LB.rank, 'lb-rank'],
@@ -994,9 +1090,47 @@ dash.draw('t-sources', (el) => LB.table(el, 'sources', null, [
   ['board_date', (v) => v ? LB.date(v) : 'unknown'],
   ['age_days', (v) => LB.isNum(v) ? (Number(v) === 0 ? 'today' : v + (Number(v) === 1 ? ' day' : ' days')) : '—'],
   ['status', (v) => v || '—', (r) => 'lb-status-' + r.status],
+  ['trust', (v, r) => v ? v + (LB.isNum(r.trust_factor) ? ` (×${r.trust_factor})` : '') : '—'],
   ['note'],
   ['used_for']
 ], { noFilter: true, noClick: true }));
+</script>
+
+<script>
+/* Board weights, from the sources dataset */
+LB.SHORT = { aa: 'Artificial Analysis index', lb: 'LiveBench', arena_text: 'LMArena Text', arena_webdev: 'LMArena WebDev',
+  arc: 'ARC-AGI-2 and ARC-AGI-3', vals: 'Vals Index', tbench: 'Terminal-Bench 4.1', hle: "Humanity's Last Exam" };
+LB.weighted = (cat) => LB.rows('sources').filter((x) => LB.isNum(x['w_' + cat])).sort((a, b) => b['w_' + cat] - a['w_' + cat]);
+['overall', 'coding', 'reasoning'].forEach((cat) => {
+  dash.draw('how-' + cat, (el) => LB.text(el, ['sources'], () => {
+    const w = LB.weighted(cat);
+    if (!w.length) return null;
+    const label = cat === 'overall' ? 'Overall' : cat === 'coding' ? 'Coding' : 'Reasoning';
+    return `${label} blends ` + LB.names(w.map((x) => `${LB.SHORT[x.id] || x.name} ${x['w_' + cat]}% (${String(x.trust).toLowerCase()})`))
+      + ', each scaled so its leader scores 100. Boards that are hard to game count for more.';
+  }));
+});
+dash.draw('t-weights', (el) => {
+  el.classList.toggle('dash-skeleton', dash.data('sources').status === 'loading');
+  const rows = LB.rows('sources').filter((x) => x.trust);
+  const mk = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
+  const head = mk('tr');
+  ['Board', 'How hard to game', 'Factor', 'Overall', 'Coding', 'Reasoning'].forEach((h) => head.appendChild(mk('th', h)));
+  const thead = mk('thead'); thead.appendChild(head);
+  const tbody = mk('tbody');
+  rows.forEach((x) => {
+    const tr = mk('tr');
+    const pct = (v) => LB.isNum(v) ? v + '%' : '—';
+    tr.append(mk('td', LB.SHORT[x.id] || x.name), mk('td', x.trust, 'lb-l'), mk('td', LB.isNum(x.trust_factor) ? '×' + x.trust_factor : '—'),
+      mk('td', pct(x.w_overall)), mk('td', pct(x.w_coding)), mk('td', pct(x.w_reasoning)));
+    tbody.appendChild(tr);
+  });
+  el.replaceChildren(thead, tbody);
+});
+dash.draw('method-from', (el) => LB.text(el, ['history'], () => {
+  const m = (dash.data('history').meta || []).find((x) => x && x.label === 'Method from');
+  return m && m.value ? `Scores from ${LB.date(m.value)} on use the current method (measured scores only, trust weights); earlier days used older scoring, so a line can jump between those days.` : '';
+}));
 </script>
 
 <script>
@@ -1211,9 +1345,16 @@ dash.draw('model-detail', (el) => {
   [['Overall', 'overall'], ['Coding', 'coding'], ['Reasoning', 'reasoning'], ['Value', 'value'], ['Speed', 'speed'], ['Open weights', 'open'], ['Popularity', 'popularity']]
     .forEach(([label, k]) => {
       const rk = r[k + '_rank'];
-      if (!LB.isNum(rk)) return;
+      if (!LB.isNum(rk)) {
+        if (r[k + '_unranked_reason']) {
+          const c = mk('div', 'lb-d-cat');
+          c.append(mk('div', null, label), mk('div', 'lb-muted', 'Not ranked yet'), mk('div', 'lb-d-score', r[k + '_unranked_reason']));
+          cats.appendChild(c);
+        }
+        return;
+      }
       const c = mk('div', 'lb-d-cat');
-      const rank = mark(mk('span', 'lb-d-rank', '#' + rk), k + '_rank');
+      const rank = mark(mk('span', 'lb-d-rank', (r[k + '_tied'] ? '=' : '#') + rk), k + '_rank');
       const rankLine = mk('div'); rankLine.append(rank, document.createTextNode(' '));
       if (k !== 'popularity') rankLine.append(LB.move(r[k + '_move'], r));
       const scoreText = k === 'speed' ? `${LB.num(r.speed_min, 1)} min per task`
@@ -1221,6 +1362,10 @@ dash.draw('model-detail', (el) => {
         : k === 'popularity' ? `${LB.num(r.tokens_week_t, 1)}T tokens a week`
         : `Score ${LB.num(r[k], 1)}`;
       c.append(mk('div', null, label), rankLine, mk('div', 'lb-d-score', scoreText));
+      if (LB.isNum(r[k + '_margin'])) {
+        c.appendChild(mk('div', 'lb-d-score lb-sure lb-sure-' + (r[k + '_confidence'] || ''),
+          `±${LB.num(r[k + '_margin'], 1)}, ${r[k + '_confidence']} confidence, ${r[k + '_sources']} of ${r[k + '_boards_of']} boards` + (r[k + '_gap_names'] ? `, not on ${r[k + '_gap_names']}` : '')));
+      }
       cats.appendChild(c);
     });
   const kv = (title, rowsSpec) => {
@@ -1246,7 +1391,7 @@ dash.draw('model-detail', (el) => {
       ['ARC-AGI-3 %', 'arc_agi_3', LB.s1], ["Humanity's Last Exam %", 'hle', LB.s1], ['LMArena Text Elo', 'arena_text', LB.s0], ['LMArena WebDev Elo', 'arena_webdev', LB.s0]]),
     kv('Cost and speed', [['Cost per AA test run', 'aa_cost_per_task', LB.money], ['LiveBench $ per solved task', 'lb_cost_per_success', LB.money], ['Vals $ per test', 'vals_cost_per_test', LB.money],
       ['Minutes per AA task', 'aa_minutes_per_task', LB.s1], ['$ per 1M input tokens', 'price_in', LB.money], ['$ per 1M output tokens', 'price_out', LB.money],
-      ['OpenRouter tokens a week (T)', 'tokens_week_t', LB.s1]])
+      ['OpenRouter tokens a week (T)', 'tokens_week_t', LB.s1], ['Share of OpenRouter coding spend %', 'coding_spend_share', LB.s1]])
   );
   el.replaceChildren(head, cats, grid);
 });
@@ -1276,13 +1421,14 @@ dash.draw('model-spark', (el) => {
 
 <script>
 /* Leader card for test automation, news, best-for picker, cost calculator, board ages */
-LB.jobRows = (job) => LB.rows('jobs').filter((r) => r.job === job).sort((a, b) => (a.rank - b.rank) || String(a.model || '').localeCompare(String(b.model || '')));
+LB.jobRows = (job) => LB.rows('jobs').filter((r) => r.job === job).sort((a, b) => (a.rank - b.rank) || ((a.pos ?? 0) - (b.pos ?? 0)) || String(a.model || '').localeCompare(String(b.model || '')));
 dash.draw('lead-qa-name', (el) => LB.text(el, ['jobs'], () => (LB.jobRows('qa')[0] || {}).model));
 dash.draw('lead-qa-num', (el) => LB.text(el, ['jobs'], () => { const a = LB.jobRows('qa')[0]; return a ? LB.num(a.score, 1) + ' QA fit' : null; }));
 dash.draw('lead-qa-sub', (el) => LB.text(el, ['jobs'], () => {
   const r = LB.jobRows('qa');
   if (!r[1]) return '';
-  return r[1].rank === 1 ? `Tied for 1st with ${r[1].model}` : `2nd: ${r[1].model}, ${LB.num(r[0].score - r[1].score, 1)} behind`;
+  const tied = r.filter((x) => x.rank === 1).length - 1;
+  return tied > 1 ? `Shares #1 with ${tied} others, within the margin` : tied === 1 ? `Shares #1 with ${r[1].model}, within the margin` : `2nd: ${r[1].model}, ${LB.num(r[0].score - r[1].score, 1)} behind`;
 }));
 dash.draw('job-min', (el) => LB.text(el, ['jobs'], () => {
   const m = (dash.data('jobs').meta || []).find((x) => x && x.label === 'Needs at least');
@@ -1305,8 +1451,8 @@ dash.draw('t-job', (el) => {
   const models = new Map(LB.rows('models').map((m) => [m.id, m]));
   const fake = d.status === 'ok' ? { status: 'ok', data: d.data.filter((r) => r.job === LB.state.job) } : { status: d.status, data: [] };
   LB.table(el, '__job', 'rank', [
-    ['rank', LB.rank, 'lb-rank'], ['model', (v, r, ctx) => LB.name(v, models.get(r.id) || r, ctx), 'lb-l lb-name'],
-    ['score', LB.bar(1, 100)], ['coverage', (v) => LB.isNum(v) ? v + '%' : '—', 'lb-x'],
+    ['rank', LB.rankT('job'), 'lb-rank'], ['model', (v, r, ctx) => LB.name(v, models.get(r.id) || r, ctx), 'lb-l lb-name'],
+    ['score', LB.bar(1, 100)], ['margin', (v) => LB.isNum(v) ? '±' + LB.num(v, 1) : '—'], ['coverage', (v) => LB.isNum(v) ? v + '%' : '—', 'lb-x'],
     ['price_in', LB.money, 'lb-x'], ['price_out', LB.money, 'lb-x']
   ], { key: 'key', modelKey: 'id', rows: fake });
 });

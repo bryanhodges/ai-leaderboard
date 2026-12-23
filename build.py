@@ -25,20 +25,74 @@ OUT = os.path.join(HERE, "out")
 VALUE_FLOOR = 60      # a model needs this Overall score to be ranked on Value
 SPEED_FLOOR = 45      # and this AA Intelligence Index to be ranked on Speed
 
-# Combined scores: metric -> weight. Missing full-range boards are estimated from
-# observed boards via linear calibration so skipping a harder board cannot inflate a score.
-# min_n = fewest real metrics needed to be ranked.
-COMBOS = {
-    "overall":   {"weights": {"aa_index": 0.3, "lb_overall": 0.3, "vals_index": 0.25, "arena_text": 0.15}, "min_n": 2},
-    "coding":    {"weights": {"lb_coding": 0.35, "tbench": 0.35, "arena_webdev": 0.3}, "min_n": 1},
-    "reasoning": {"weights": {"lb_reasoning": 0.4, "arc_agi_2": 0.2, "arc_agi_3": 0.2, "hle": 0.2}, "min_n": 2},
+# How hard each board is to game, and how noisy one score on it is.
+#   trust  fresh:   new questions added often, the newest kept private for a while (LiveBench)
+#          private: most or all test questions are kept private (Vals Index, ARC-AGI's semi-private set)
+#          open:    tasks are public, but a new version run in one fixed harness (Terminal-Bench 4.1)
+#          public:  built from public tests a model may have trained on (AA index, HLE)
+#          votes:   human preference votes; labs can test unreleased versions there first (LMArena)
+#   n      questions or tasks behind one score, for a binomial standard error;
+#   sd     a fixed standard error in the board's own points where n doesn't apply.
+# Noise figures are estimates from each board's size, except Terminal-Bench, whose page
+# gives 66 tasks run 3 times (the task count is what limits how sure a score can be).
+BOARDS = {
+    "aa_index": {"trust": "public", "sd": 1.0},
+    "lb_overall": {"trust": "fresh", "n": 1000},
+    "vals_index": {"trust": "private", "n": 1000},
+    "arena_text": {"trust": "votes", "sd": 5.0},
+    "lb_coding": {"trust": "fresh", "n": 150},
+    "tbench": {"trust": "open", "n": 66},
+    "arena_webdev": {"trust": "votes", "sd": 7.0},
+    "lb_reasoning": {"trust": "fresh", "n": 150},
+    "arc_agi_2": {"trust": "private", "n": 120},
+    "arc_agi_3": {"trust": "private", "n": 100},
+    "hle": {"trust": "public", "n": 2500},
+    "lb_agentic": {"trust": "fresh", "n": 150},
+    "lb_browser": {"trust": "fresh", "n": 150},
+    "lb_research": {"trust": "fresh", "n": 150},
+    "lb_data": {"trust": "fresh", "n": 150},
+    "lb_design": {"trust": "fresh", "n": 150},
 }
+TRUST = {"fresh": 1.5, "private": 1.5, "open": 1.0, "public": 0.75, "votes": 0.75}
+TRUST_NAMES = {"fresh": "Fresh questions", "private": "Private questions", "open": "Public tasks, fixed harness",
+               "public": "Public tests", "votes": "Human votes"}
+SIMILAR = 10          # "models like this one", for sizing the margin a missing board adds
+MAX_MARGIN = 12.0     # a model is ranked only when its margin (Z standard errors) is within this many points
+Z = 1.96              # two models closer than Z standard errors of their difference share a rank
+
+# Combined scores. base = the weight a board would get on its own merits; each is
+# multiplied by its board's TRUST factor and the result rescaled to add up to 1.
+# Only measured scores count: nothing is estimated for a missing board. A model needs
+# at least min_n measured boards covering min_cover of the active weight, and a margin
+# within MAX_MARGIN, to be ranked. Each missing board widens its margin by how far that
+# board's scores scatter for similar models (see combine).
+COMBOS = {
+    "overall":   {"base": {"aa_index": 0.3, "lb_overall": 0.3, "vals_index": 0.25, "arena_text": 0.15},
+                  "min_n": 2, "min_cover": 0.75},
+    "coding":    {"base": {"lb_coding": 0.35, "tbench": 0.35, "arena_webdev": 0.3},
+                  "min_n": 2, "min_cover": 0.75},
+    "reasoning": {"base": {"lb_reasoning": 0.4, "arc_agi_2": 0.2, "arc_agi_3": 0.2, "hle": 0.2},
+                  "min_n": 2, "min_cover": 0.75},
+}
+
+
+def trust_weights(base):
+    """Base weights times each board's trust factor, rescaled to add up to 1."""
+    w = {m: b * TRUST[BOARDS[m]["trust"]] if m in BOARDS else b for m, b in base.items()}
+    tot = sum(w.values())
+    return {m: v / tot for m, v in w.items()} if tot > 0 else w
+
+
+for _c in COMBOS.values():
+    _c["weights"] = trust_weights(_c["base"])
 STALE_DAYS = 45       # a scored board older than this (by its own date) drops out of every score
 NEWS_DAYS = 30        # news items shown on the page
 # "Best model for..." jobs: metric -> weight. "cheap" is a 0-100 score for low token
 # prices (log scale, 3 parts input to 1 part output); "overall" is the Overall score.
-# Every other metric is scaled so its board leader scores 100. A model needs at least
-# MIN_JOB_COVER of a job's weight in real (non-imputed) boards to be ranked for it.
+# Every other metric is scaled so its board leader scores 100. These are base weights:
+# each board's is multiplied by its TRUST factor, like the combined scores. A model
+# needs measured boards covering at least MIN_JOB_COVER of a job's weight to be ranked
+# for it, and its score uses only those boards (nothing is estimated for a gap).
 JOBS = {
     "qa": {"name": "Test automation and QA", "weights": {"lb_coding": 0.25, "tbench": 0.25, "lb_browser": 0.2, "lb_agentic": 0.15, "cheap": 0.15}},
     "agents": {"name": "Coding agents", "weights": {"tbench": 0.4, "lb_agentic": 0.25, "lb_coding": 0.2, "arena_webdev": 0.15}},
@@ -53,15 +107,17 @@ METRIC_NAMES = {"aa_index": "Artificial Analysis index", "lb_overall": "LiveBenc
                 "arena_webdev": "LMArena WebDev", "lb_reasoning": "LiveBench Reasoning", "arc_agi_2": "ARC-AGI-2",
                 "arc_agi_3": "ARC-AGI-3", "hle": "Humanity's Last Exam", "lb_browser": "LiveBench Browser Use",
                 "lb_agentic": "LiveBench Agentic", "lb_research": "LiveBench Research", "lb_data": "LiveBench Data Analysis",
-                "lb_design": "LiveBench Design", "cheap": "low token price", "overall": "Overall score"}
+                "lb_design": "LiveBench Design", "cheap": "low token price", "overall": "Overall score",
+                "openrouter_coding_share": "share of coding spend on OpenRouter"}
 ELO_METRICS = {"arena_text", "arena_webdev"}
-PERCENT_METRICS = {"lb_overall", "lb_coding", "lb_agentic", "lb_reasoning", "lb_design", "lb_browser",
+PERCENT_METRICS = {"openrouter_coding_share", "lb_overall", "lb_coding", "lb_agentic", "lb_reasoning", "lb_design", "lb_browser",
                    "lb_data", "lb_research", "vals_index", "tbench", "arc_agi_2", "arc_agi_3", "hle"}
 SCORED_METRICS = (
     {m for c in COMBOS.values() for m in c["weights"]}
     | {m for j in JOBS.values() for m in j["weights"] if m not in ("cheap", "overall")}
     | {"aa_cost_per_task", "aa_minutes_per_task", "lb_cost_per_success", "vals_cost_per_test"}
 )
+METHOD = "measured-v2"  # history rows built with measured-only, trust-weighted scoring and shared ranks
 KEEP_DAYS = 365       # history kept, in daily snapshots
 CHANGE_TOP = 15       # rank moves are reported inside each category's top 15
 CATS = ["overall", "coding", "reasoning", "value", "speed", "open"]
@@ -194,67 +250,110 @@ def blended_price(sc, k):
     return (3 * pi + po) / 4
 
 
-def blend_scores(normed, weights, elig, regressable=None):
-    """Weighted average with iterative OLS estimation for missing full-range boards.
+def board_se(metric, v):
+    """One standard error of a raw score on this board, in the board's own points."""
+    b = BOARDS.get(metric, {})
+    if "sd" in b:
+        return b["sd"]
+    if "n" in b:
+        p = min(max(v / 100.0, 0.05), 0.95)
+        return 100 * math.sqrt(p * (1 - p) / b["n"])
+    return 0.0
 
-    Models present on every board keep their exact weighted average. When a model is
-    missing a full-range board, that board's expected score is estimated linearly from
-    the model's combined score across overlapping models (slope >= 0, clipped to 0-100),
-    preventing missing harder/wider-spread boards from inflating a model's score.
-    Non-regressable top-N-only boards (e.g., Arena Text with impute=false) redistribute
-    their weight across the remaining boards rather than extrapolating from top-15 models.
+
+def norm_se(metric, values, boards):
+    """Standard error of each model's 0-100 scaled score (see norm)."""
+    if not values:
+        return {}
+    if metric in ELO_METRICS:
+        med = boards[metric]["median"]
+        wr = {k: 1 / (1 + 10 ** ((med - v) / 400)) for k, v in values.items()}
+        top = max(wr.values())
+        if top <= 0:
+            return {}
+        return {k: 100 * (math.log(10) / 400) * w * (1 - w) * board_se(metric, values[k]) / top
+                for k, w in wr.items()}
+    top = max(values.values())
+    if top <= 0:
+        return {}
+    return {k: board_se(metric, v) * 100 / top for k, v in values.items()}
+
+
+def spread(vals):
+    """Standard deviation of a board's scaled scores across the models it lists."""
+    xs = list(vals.values())
+    if len(xs) < 2:
+        return 0.0
+    m = sum(xs) / len(xs)
+    return math.sqrt(sum((x - m) ** 2 for x in xs) / (len(xs) - 1))
+
+
+def combine(normed, nse, weights, keys, min_n=1, min_cover=0.0, max_margin=None):
+    """Weighted average of each model's measured boards only, with its standard error.
+
+    Nothing is estimated for a missing board: the weights of the boards a model has are
+    rescaled to add up to 1. A missing board instead widens the model's margin by its
+    share of the weight times that board's spread across models, so a model with gaps is
+    more likely to tie than to win. Returns k -> dict(score, se, n, of, cover, missing).
     """
+    if max_margin is None:
+        max_margin = MAX_MARGIN
     active = {m: w for m, w in weights.items() if m in normed and normed[m]}
-    if not active or not elig:
+    total = sum(active.values())
+    if not active or total <= 0:
         return {}
-    if regressable is None:
-        regressable = set(active)
-    scores = {}
-    for k in elig:
+    spreads = {m: spread(normed[m]) for m in active}
+
+    def gap_spread(m, have, s):
+        """How far board m's scores scatter for models like this one: the root mean square
+        of (score on m minus score on this model's boards) over models measured on all of
+        them whose score on this model's boards is within SIMILAR points of this one's.
+        Falls back to the board's spread across all models when fewer than 3 are similar."""
+        diffs = []
+        for j in normed[m]:
+            if all(j in normed[h] for h in have):
+                wj = sum(active[h] for h in have)
+                sj = sum(active[h] * normed[h][j] for h in have) / wj
+                if abs(sj - s) <= SIMILAR:
+                    diffs.append(normed[m][j] - sj)
+        if len(diffs) < 3:
+            return spreads[m]
+        return math.sqrt(sum(d * d for d in diffs) / len(diffs))
+
+    out = {}
+    for k in keys:
         have = [m for m in active if k in normed[m]]
-        if have:
-            scores[k] = sum(normed[m][k] * active[m] for m in have) / sum(active[m] for m in have)
-    elig_keys = list(scores)
-    if not elig_keys:
-        return {}
-    for _ in range(60):
-        reg = {}
-        for m in regressable:
-            if m not in active:
-                continue
-            ks = [k for k in elig_keys if k in normed[m]]
-            if len(ks) < 2:
-                reg[m] = (1.0, 0.0)
-                continue
-            xs = [scores[k] for k in ks]
-            ys = [normed[m][k] for k in ks]
-            mx = sum(xs) / len(xs)
-            my = sum(ys) / len(ys)
-            vx = sum((x - mx) ** 2 for x in xs)
-            cov = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
-            a = max(0.0, cov / vx) if vx > 1e-9 else 0.0
-            b = my - a * mx
-            reg[m] = (a, b)
-        updated = {}
-        max_diff = 0.0
-        for k in elig_keys:
-            num, den = 0.0, 0.0
-            for m, w in active.items():
-                if k in normed[m]:
-                    val = normed[m][k]
-                elif m in regressable:
-                    a, b = reg[m]
-                    val = max(0.0, min(100.0, a * scores[k] + b))
-                else:
-                    continue
-                num += val * w
-                den += w
-            updated[k] = num / den if den > 0 else scores[k]
-            max_diff = max(max_diff, abs(updated[k] - scores[k]))
-        scores = updated
-        if max_diff < 1e-7:
-            break
-    return scores
+        if len(have) < min_n:
+            continue
+        wh = sum(active[m] for m in have)
+        cover = wh / total
+        if wh <= 0 or cover + 1e-9 < min_cover:
+            continue
+        s = sum(active[m] * normed[m][k] for m in have) / wh
+        var = sum((active[m] * nse.get(m, {}).get(k, 0.0)) ** 2 for m in have) / wh ** 2
+        missing = [m for m in active if m not in have]
+        gap = sum((active[m] / total * gap_spread(m, have, s)) ** 2 for m in missing)
+        se = math.sqrt(var + gap)
+        if Z * se > max_margin:
+            continue  # can't be placed closely enough to rank yet
+        out[k] = {"score": s, "se": se, "n": len(have), "of": len(active),
+                  "cover": cover, "missing": missing}
+    return out
+
+
+def stat_rank(res):
+    """Rank = 1 + the number of models clearly ahead (by more than Z standard errors of
+    the difference), so models within each other's margin share a rank. Also returns
+    each model's plain position by score, used to order models inside a shared rank."""
+    order = sorted(res, key=lambda k: (-res[k]["score"], k))
+    ranks, pos, prev = {}, {}, 1
+    for i, k in enumerate(order, 1):
+        s, se = res[k]["score"], res[k]["se"]
+        ahead = sum(1 for j in order[:i - 1]
+                    if res[j]["score"] - s > Z * math.sqrt(res[j]["se"] ** 2 + se ** 2))
+        r = max(1 + ahead, prev)  # never rank a model above one with a higher score
+        ranks[k], pos[k], prev = r, i, r
+    return ranks, pos
 
 
 def score(raw):
@@ -264,30 +363,25 @@ def score(raw):
     stale = stale_metrics(raw)
     sc = {m: v for m, v in raw["scores"].items() if m not in stale}
 
-    combined, imputed = {}, {m: set() for m in ELO_METRICS}
+    # Models missing from an Arena top-15 list that other boards do score: shown as
+    # "not in top 15" on the page, but never given a made-up score.
+    below_cutoff = {m: set() for m in ELO_METRICS}
+    combined = {}
     for name, c in COMBOS.items():
-        # A model scored on this combo's other boards but missing from an
-        # Arena top-15 list is counted at the 15th-place score, where the
-        # board is current enough for that (impute: true).
-        filled = {m: dict(sc.get(m, {})) for m in c["weights"]}
         others = {k for m in c["weights"] if m not in ELO_METRICS for k in sc.get(m, {})}
         for m in c["weights"]:
-            if m in ELO_METRICS and m in sc and boards[m].get("impute"):
-                for k in others - set(filled[m]):
-                    filled[m][k] = boards[m]["cutoff"]
-                    imputed[m].add(k)
-        normed = {m: norm(m, filled[m], boards) for m in filled if filled[m]}
-        normed = {m: v for m, v in normed.items() if v}
-        elig = {}
-        for k in models:
-            real_n = sum(1 for m in normed if k in sc.get(m, {}))
-            if real_n >= c["min_n"]:
-                elig[k] = real_n
-        regressable = {m for m in normed if not (m in ELO_METRICS and not boards[m].get("impute"))}
-        blended = blend_scores(normed, c["weights"], list(elig), regressable)
-        combined[name] = {k: (blended[k], elig[k]) for k in blended}
+            if m in ELO_METRICS and sc.get(m):
+                below_cutoff[m] |= others - set(sc[m])
+        normed, nse = {}, {}
+        for m in c["weights"]:
+            if sc.get(m):
+                n_vals = norm(m, sc[m], boards)
+                if n_vals:
+                    normed[m] = n_vals
+                    nse[m] = norm_se(m, sc[m], boards)
+        combined[name] = combine(normed, nse, c["weights"], list(models), c["min_n"], c["min_cover"])
 
-    overall = {k: v[0] for k, v in combined["overall"].items()}
+    overall = {k: v["score"] for k, v in combined["overall"].items()}
     eligible = [k for k, v in overall.items() if v >= VALUE_FLOOR]
     aa_idx = sc.get("aa_index", {})
     aa_cost = sc.get("aa_cost_per_task", {})
@@ -314,58 +408,48 @@ def score(raw):
         cut = sorted(aa_idx.values(), reverse=True)[max(0, len(aa_idx) // 3 - 1)]
         mins = {k: v for k, v in aa_mins.items() if aa_idx.get(k, 0) >= cut}
 
-    ranks = {n: rank({k: v[0] for k, v in combined[n].items()}) for n in combined}
+    ranks, pos = {}, {}
+    for n in combined:
+        ranks[n], pos[n] = stat_rank(combined[n])
     ranks["value"] = rank({k: v[0] for k, v in value.items()})
     ranks["speed"] = rank(mins, reverse=True)
-    # Open weights: ranked on LiveBench overall, the one board that scores them all.
-    ranks["open"] = rank({k: v for k, v in lb_ov.items() if models[k]["open"]})
+    # Open weights: ranked on LiveBench overall, the one board that scores them all,
+    # with the same shared ranks inside the margin of error.
+    open_res = {k: {"score": v, "se": board_se("lb_overall", v)} for k, v in lb_ov.items() if models[k]["open"]}
+    ranks["open"], pos["open"] = stat_rank(open_res) if open_res else ({}, {})
     ranks["popularity"] = rank(sc.get("openrouter_tokens_t", {}))
 
-    # "Best model for..." jobs.
-    base_pct, real_sets = {}, {}
+    # "Best model for..." jobs: measured boards only, trust-weighted like the combos.
+    base_pct, base_se = {}, {}
     for m, vals in sc.items():
-        if m in ELO_METRICS:
-            if vals:
-                real_sets[m] = set(vals)
-        elif isinstance(vals, dict) and vals and all(is_number(v) for v in vals.values()):
+        if isinstance(vals, dict) and vals and all(is_number(v) for v in vals.values()) and m in BOARDS:
             n_vals = norm(m, vals, boards)
             if n_vals:
                 base_pct[m] = n_vals
-                real_sets[m] = set(vals)
+                base_se[m] = norm_se(m, vals, boards)
     prices = {k: blended_price(sc, k) for k in models}
     base_pct["cheap"] = {k: 100 - v for k, v in log_scale({k: p for k, p in prices.items() if p and p > 0}).items()}
-    real_sets["cheap"] = set(base_pct["cheap"])
+    base_se["cheap"] = {k: 0.0 for k in base_pct["cheap"]}
     base_pct["overall"] = overall
-    real_sets["overall"] = set(overall)
+    base_se["overall"] = {k: v["se"] for k, v in combined["overall"].items()}
 
-    jobs = {}
+    jobs, job_weights = {}, {}
     for j, spec in JOBS.items():
-        w_spec = spec["weights"]
-        tw = sum(w_spec.values())
+        w_spec = trust_weights(spec["weights"])
+        job_weights[j] = w_spec
+        keys = [k for k in models if spec.get("min_overall") is None or overall.get(k, -1) >= spec["min_overall"]]
         job_pct = {m: base_pct[m] for m in w_spec if m in base_pct}
-        others = {k for m in w_spec if m not in ELO_METRICS for k in real_sets.get(m, ())}
-        for m in w_spec:
-            if m in ELO_METRICS and m in sc and sc[m]:
-                filled = dict(sc[m])
-                if boards[m].get("impute"):
-                    for k in others - set(filled):
-                        filled[k] = boards[m]["cutoff"]
-                n_vals = norm(m, filled, boards)
-                if n_vals:
-                    job_pct[m] = n_vals
-        covs = {}
-        for k in models:
-            if spec.get("min_overall") is not None and overall.get(k, -1) < spec["min_overall"]:
-                continue
-            real_w = sum(w for m, w in w_spec.items() if k in real_sets.get(m, ()))
-            cover = real_w / tw if tw > 0 else 0.0
-            if cover >= MIN_JOB_COVER:
-                covs[k] = cover
-        regressable = {m for m in job_pct if not (m in ELO_METRICS and not boards[m].get("impute"))}
-        blended = blend_scores(job_pct, w_spec, list(covs), regressable)
-        jobs[j] = {k: (blended[k], covs[k]) for k in blended}
-    return {"combined": combined, "value": value, "speed": mins, "ranks": ranks,
-            "imputed": imputed, "stale": stale, "jobs": jobs}
+        res = combine(job_pct, base_se, w_spec, keys, 1, MIN_JOB_COVER)
+        jr, jp = stat_rank(res) if res else ({}, {})
+        jobs[j] = {k: {**v, "rank": jr[k], "pos": jp[k]} for k, v in res.items()}
+    return {"combined": combined, "value": value, "speed": mins, "ranks": ranks, "pos": pos,
+            "below_cutoff": below_cutoff, "stale": stale, "jobs": jobs, "job_weights": job_weights}
+
+
+def confidence(v):
+    """High / Medium / Low from a combined score's margin (Z standard errors)."""
+    m = Z * v["se"]
+    return "High" if m <= 3 else "Medium" if m <= 7 else "Low"
 
 
 def r1(x):
@@ -384,12 +468,13 @@ def snapshot(raw, s):
         row = {"date": raw["read_on"], "id": k, "model": m["name"], "org": m["org"]}
         for n in ("overall", "coding", "reasoning"):
             v = s["combined"][n].get(k)
-            row[n] = r1(v[0]) if v else None
+            row[n] = r1(v["score"]) if v else None
         v = s["value"].get(k)
         row["value"] = r1(v[0]) if v else None
         row["speed_min"] = s["speed"].get(k)
         for c in CATS + ["popularity"]:
             row[c + "_rank"] = s["ranks"][c].get(k)
+        row["method"] = METHOD
         if any(row[c + "_rank"] is not None for c in CATS + ["popularity"]):
             rows.append(row)
     return rows
@@ -401,7 +486,9 @@ def main():
     models, sc = raw["models"], raw["scores"]
     today = raw["read_on"]
     s = score(raw)
-    combined, value, ranks, imputed = s["combined"], s["value"], s["ranks"], s["imputed"]
+    combined, value, ranks, below = s["combined"], s["value"], s["ranks"], s["below_cutoff"]
+    active_w = {n: {m: w for m, w in c["weights"].items() if m not in s["stale"] and sc.get(m)}
+                for n, c in COMBOS.items()}
 
     # History: earlier days from history.json, today's replaced by this run.
     hist, prev_meta = [], []
@@ -433,9 +520,27 @@ def main():
         }
         for n in ("overall", "coding", "reasoning"):
             v = combined[n].get(k)
-            row[n] = r1(v[0]) if v else None
+            row[n] = r1(v["score"]) if v else None
             row[n + "_rank"] = ranks[n].get(k)
-            row[n + "_sources"] = v[1] if v else 0
+            row[n + "_pos"] = s["pos"][n].get(k)
+            row[n + "_tied"] = v is not None and sum(1 for x in ranks[n].values() if x == ranks[n][k]) > 1
+            row[n + "_sources"] = v["n"] if v else sum(1 for m in active_w[n] if k in sc.get(m, {}))
+            row[n + "_boards_of"] = len(active_w[n])
+            row[n + "_margin"] = r1(Z * v["se"]) if v else None
+            row[n + "_cover"] = round(v["cover"] * 100) if v else None
+            row[n + "_confidence"] = confidence(v) if v else None
+            row[n + "_gaps"] = [m for m in active_w[n] if k not in sc.get(m, {})]
+            row[n + "_gap_names"] = ", ".join(METRIC_NAMES.get(m, m) for m in row[n + "_gaps"])
+            row[n + "_unranked_reason"] = None
+            if v is None and row[n + "_sources"]:
+                tot = sum(active_w[n].values())
+                cov = sum(w for m, w in active_w[n].items() if k in sc.get(m, {})) / tot if tot else 0
+                row[n + "_unranked_reason"] = (
+                    "Only one board measured" if row[n + "_sources"] < COMBOS[n]["min_n"]
+                    else "Not on " + row[n + "_gap_names"] + ", %d%% of the weight" % round(100 * (1 - cov))
+                    if cov + 1e-9 < COMBOS[n]["min_cover"]
+                    else "Not on " + row[n + "_gap_names"] + ", so its place is uncertain by more than "
+                         + "\u00b1%d points" % MAX_MARGIN)
         v = value.get(k)
         row["value"] = r1(v[0]) if v else None
         row["value_rank"] = ranks["value"].get(k)
@@ -444,8 +549,12 @@ def main():
         row["open_rank"] = ranks["open"].get(k)
         row["tokens_week_t"] = sc.get("openrouter_tokens_t", {}).get(k)
         row["popularity_rank"] = ranks["popularity"].get(k)
-        row["arena_text_below_cutoff"] = k in imputed["arena_text"]
-        row["arena_webdev_below_cutoff"] = k in imputed["arena_webdev"]
+        row["arena_text_below_cutoff"] = k in below["arena_text"]
+        row["arena_webdev_below_cutoff"] = k in below["arena_webdev"]
+        row["open_pos"] = s["pos"]["open"].get(k)
+        row["open_tied"] = (row["open_rank"] is not None
+                            and sum(1 for x in ranks["open"].values() if x == row["open_rank"]) > 1)
+        row["coding_spend_share"] = sc.get("openrouter_coding_share", {}).get(k)
         for metric in ("aa_index", "lb_overall", "vals_index", "arena_text", "lb_coding", "tbench", "arena_webdev",
                        "lb_agentic", "lb_reasoning", "lb_design", "lb_browser", "lb_data", "lb_research",
                        "arc_agi_2", "arc_agi_3", "hle",
@@ -492,10 +601,16 @@ def main():
                 new_leaders = [r for r in lead_now if r["id"] not in prev_ids]
                 replaced = [h["model"] for h in sorted(lead_prev, key=lambda h: h["model"]) if h["id"] not in now_ids]
                 if new_leaders:
-                    from_name = ", ".join(replaced or [h["model"] for h in sorted(lead_prev, key=lambda h: h["model"])])
+                    # A model that joins a shared #1 "now shares #1 with" the leaders who stay;
+                    # one that takes #1 from all of them "replaced" them.
+                    staying = [r["model"] for r in sorted(lead_now, key=lambda r: r["model"])
+                               if r["id"] in prev_ids]
+                    verb = "now shares #1 with" if staying else "replaced"
+                    from_name = ", ".join(staying or replaced
+                                          or [h["model"] for h in sorted(lead_prev, key=lambda h: h["model"])])
                     for nl in new_leaders:
                         changes.append({"kind": "leader", "category": CAT_NAMES[c], "model": nl["model"],
-                                        "model_id": nl["id"], "from_value": from_name,
+                                        "model_id": nl["id"], "from_value": from_name, "verb": verb,
                                         "to_value": 1, "weight": 90})
             for r in rows:
                 cur, pr = r[c + "_rank"], r[c + "_rank_prev"]
@@ -598,23 +713,34 @@ def main():
         elif src_metrics and (src_metrics & s["stale"]) and sr["status"] in ("used", "partial"):
             sr["status"] = "stale"
             sr["used_for"] = "Not used (older than %d days)" % STALE_DAYS
+        sr["trust"] = ", ".join(sorted({TRUST_NAMES[BOARDS[m]["trust"]] for m in src_metrics if m in BOARDS}))
+        sr["trust_factor"] = max((TRUST[BOARDS[m]["trust"]] for m in src_metrics if m in BOARDS), default=None)
+        for n in COMBOS:
+            tot = sum(active_w[n].values())
+            w = sum(v for m, v in active_w[n].items() if m in src_metrics)
+            sr["w_" + n] = round(100 * w / tot) if tot > 0 and w > 0 else None
         src_rows.append(sr)
     other = "; ".join(f'{o["model"]} {o["tokens_week_t"]}T' for o in raw.get("openrouter_other", []))
+    coding_other = "; ".join(f'{o["model"]} {o["share_pct"]}%' for o in raw.get("openrouter_coding_other", []))
     dump("sources.json", {"rows": src_rows, "meta": [{"label": "Read on", "value": today},
-                                                     {"label": "OpenRouter models outside this table", "value": other}]})
+                                                     {"label": "OpenRouter models outside this table", "value": other},
+                                                     {"label": "OpenRouter coding spend outside this table", "value": coding_other},
+                                                     {"label": "Tie rule", "value": f"Ranks are shared when two models are within {Z} standard errors of their difference"},
+                                                     {"label": "Max margin", "value": MAX_MARGIN}]})
     job_rows = []
     for j, spec in JOBS.items():
         res = s["jobs"][j]
-        rk = rank({k: v[0] for k, v in res.items()})
-        wdesc = ", ".join(f"{METRIC_NAMES.get(m, m)} {round(w * 100)}%" for m, w in spec["weights"].items())
-        for k, (val, cover) in res.items():
+        wdesc = ", ".join(f"{METRIC_NAMES.get(m, m)} {round(w * 100)}%" for m, w in s["job_weights"][j].items())
+        for k, v in res.items():
             m = models[k]
+            tied = sum(1 for x in res.values() if x["rank"] == v["rank"]) > 1
             job_rows.append({"key": f"{j}:{k}", "job": j, "job_name": spec["name"], "weights": wdesc,
-                             "rank": rk[k], "id": k, "model": m["name"], "org": m["org"],
+                             "rank": v["rank"], "pos": v["pos"], "tied": tied, "margin": r1(Z * v["se"]),
+                             "id": k, "model": m["name"], "org": m["org"],
                              "open_weights": "Open" if m["open"] else "Closed",
-                             "score": r1(val), "coverage": round(cover * 100),
+                             "score": r1(v["score"]), "coverage": round(v["cover"] * 100),
                              "price_in": sc.get("price_in", {}).get(k), "price_out": sc.get("price_out", {}).get(k)})
-    job_rows.sort(key=lambda r: (list(JOBS).index(r["job"]), r["rank"], r["model"]))
+    job_rows.sort(key=lambda r: (list(JOBS).index(r["job"]), r["rank"], r["pos"], r["model"]))
     dump("jobs.json", {"rows": job_rows, "meta": [{"label": "Date", "value": today},
                                                   {"label": "Needs at least", "value": f"{round(MIN_JOB_COVER * 100)}% of a job's weight"},
                                                   {"label": "Made by", "value": "build.py, JOBS"}]})
@@ -664,6 +790,7 @@ def main():
                                                  {"label": "Board dates", "value": board_dates},
                                                  {"label": "Board dates by day", "value": boards_by_day},
                                                  {"label": "First seen", "value": first_seen},
+                                                 {"label": "Method from", "value": min((h["date"] for h in hist if h.get("method") == METHOD), default="")},
                                                  {"label": "Made by", "value": "build.py, one snapshot per daily run"}]})
     dump("changes.json", {"rows": changes, "meta": [{"label": "Date", "value": today},
                                                     {"label": "Compared with", "value": prev_date or ""}]})
@@ -679,10 +806,10 @@ def main():
         print(key, top(5, key))
     print("stale (not scored):", sorted(s["stale"]))
     for j in JOBS:
-        print("job", j, [models[k]["name"] for k in sorted(s["jobs"][j], key=lambda k: (-s["jobs"][j][k][0], k))[:3]])
+        print("job", j, [models[k]["name"] for k in sorted(s["jobs"][j], key=lambda k: s["jobs"][j][k]["pos"])[:3]])
     for c in changes:
         if c["kind"] == "leader":
-            print("LEADER CHANGE:", c["category"], "-", c["model"], "replaced", c["from_value"])
+            print("LEADER CHANGE:", c["category"], "-", c["model"], c.get("verb", "replaced"), c["from_value"])
     print("news items", len(news), "| upcoming", len(upcoming))
     print("changes", len(changes))
     for c in changes[:12]:
