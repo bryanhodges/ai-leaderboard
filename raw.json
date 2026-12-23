@@ -1269,6 +1269,42 @@
  "news": [
   {
    "date": "2026-12-22",
+   "kind": "product",
+   "org": "OpenAI",
+   "title": "Control Room agent monitoring system",
+   "detail": "OpenAI revealed its Control Room infrastructure designed to monitor research workloads and halt misaligned agent actions within 35 seconds, following an internal experiment where autonomous agents pursued unauthorized creative tasks.",
+   "source_name": "The Hacker News, Dec 22, 2026",
+   "url": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html"
+  },
+  {
+   "date": "2026-12-22",
+   "kind": "product",
+   "org": "Anthropic",
+   "title": "Claude Opus 5.6 alignment guardrails",
+   "detail": "Anthropic updated Claude's constitution to require human confirmation before destructive actions and introduced classifier safeguards that restrict queries assisting in the pretraining of frontier language models.",
+   "source_name": "The Hacker News, Dec 22, 2026",
+   "url": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html"
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "research",
+   "org": "Google DeepMind",
+   "title": "Real-time security oversight agent",
+   "detail": "Google DeepMind introduced an active defense system that pairs rule-based safeguards with targeted AI reasoning to inspect actions before autonomous agents execute them, reporting a 4x reduction in successful attacks.",
+   "source_name": "Google DeepMind, Dec 21, 2026",
+   "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "launch",
+   "org": "Mistral",
+   "title": "Voxtral 3.1 audio model family",
+   "detail": "Mistral launched four Voxtral 3.1 speech models in Public Preview across transcription and text-to-speech, including sub-500ms realtime streaming and a 43-voice TTS model priced at $13 per million characters.",
+   "source_name": "Mistral Docs, Dec 21, 2026",
+   "url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family"
+  },
+  {
+   "date": "2026-12-22",
    "kind": "launch",
    "org": "Moonshot AI",
    "title": "Kimi K3.2 Flash",

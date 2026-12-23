@@ -8,11 +8,24 @@
    "expected": "Week of Dec 21, 2026",
    "expected_by": "2026-12-27",
    "status": "confirmed",
-   "basis": "Elon Musk said on X on Dec 18 that it ships next week and is a big step up from Grok 4.7. Earlier Grok dates have slipped.",
-   "source_name": "Zeniteq, Dec 18",
-   "url": "https://www.zeniteq.com/news/musk-targets-grok-4-8-next-week-and-4-9-in-january-4kyap3",
+   "basis": "Elon Musk confirmed on Dec 18 that Grok 4.8 is a 1.7T parameter model in reinforcement learning targeting release Dec 21-27, 2026, overtaking the earlier 2.5T candidate.",
+   "source_name": "EvoLink, Dec 21",
+   "url": "https://evolink.ai/blog/grok-4-8-release-date",
    "model_key": "grok-4.8",
    "added": "2026-12-20"
+  },
+  {
+   "key": "xai-3.6t",
+   "model": "xAI 3.6T Looped Model",
+   "org": "xAI",
+   "expected": "2027",
+   "expected_by": "2027-12-31",
+   "status": "confirmed",
+   "basis": "Elon Musk's December roadmap outlined a 3.6T looped architecture scheduled to begin training on December 24, 2026.",
+   "source_name": "EvoLink, Dec 21",
+   "url": "https://evolink.ai/blog/grok-4-8-release-date",
+   "model_key": "",
+   "added": "2026-12-23"
   },
   {
    "key": "gpt-6.3-sol",

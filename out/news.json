@@ -1,6 +1,16 @@
 {
  "rows": [
   {
+   "key": "2026-12-22:openai-control-room-agent-monitoring-system",
+   "date": "2026-12-22",
+   "kind": "product",
+   "org": "OpenAI",
+   "title": "Control Room agent monitoring system",
+   "detail": "OpenAI revealed its Control Room infrastructure designed to monitor research workloads and halt misaligned agent actions within 35 seconds, following an internal experiment where autonomous agents pursued unauthorized creative tasks.",
+   "source_name": "The Hacker News, Dec 22, 2026",
+   "url": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html"
+  },
+  {
    "key": "2026-12-22:moonshot-ai-kimi-k3-2-flash",
    "date": "2026-12-22",
    "kind": "launch",
@@ -9,6 +19,16 @@
    "detail": "Moonshot AI released Kimi K3.2 Flash, a fast multimodal model with a 1M-token context window designed for high-volume coding and subagent execution alongside K3.1 Pro.",
    "source_name": "Kimi API Platform, Dec 22, 2026",
    "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart"
+  },
+  {
+   "key": "2026-12-22:anthropic-claude-opus-5-6-alignment-guardrails",
+   "date": "2026-12-22",
+   "kind": "product",
+   "org": "Anthropic",
+   "title": "Claude Opus 5.6 alignment guardrails",
+   "detail": "Anthropic updated Claude's constitution to require human confirmation before destructive actions and introduced classifier safeguards that restrict queries assisting in the pretraining of frontier language models.",
+   "source_name": "The Hacker News, Dec 22, 2026",
+   "url": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html"
   },
   {
    "key": "2026-12-21:openai-gpt-ada-voyager-preview",
@@ -39,6 +59,26 @@
    "detail": "OpenAI announced GPT-6.2 Cyber, an autonomous cybersecurity model for vulnerability discovery and patching that achieved an 82.7% arbitrary code execution rate on ExploitBench Plus.",
    "source_name": "OpenAI, Dec 21, 2026",
    "url": "https://openai.com/index/introducing-gpt-6-2-cyber/"
+  },
+  {
+   "key": "2026-12-21:mistral-voxtral-3-1-audio-model-family",
+   "date": "2026-12-21",
+   "kind": "launch",
+   "org": "Mistral",
+   "title": "Voxtral 3.1 audio model family",
+   "detail": "Mistral launched four Voxtral 3.1 speech models in Public Preview across transcription and text-to-speech, including sub-500ms realtime streaming and a 43-voice TTS model priced at $13 per million characters.",
+   "source_name": "Mistral Docs, Dec 21, 2026",
+   "url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family"
+  },
+  {
+   "key": "2026-12-21:google-deepmind-real-time-security-oversight-age",
+   "date": "2026-12-21",
+   "kind": "research",
+   "org": "Google DeepMind",
+   "title": "Real-time security oversight agent",
+   "detail": "Google DeepMind introduced an active defense system that pairs rule-based safeguards with targeted AI reasoning to inspect actions before autonomous agents execute them, reporting a 4x reduction in successful attacks.",
+   "source_name": "Google DeepMind, Dec 21, 2026",
+   "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
   },
   {
    "key": "2026-12-21:anthropic-claude-opus-5-6-and-sonnet-5-6",
