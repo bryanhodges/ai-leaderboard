@@ -4,7 +4,7 @@
    "org": "Anthropic",
    "models": 7,
    "top10_overall": 5,
-   "top10_coding": 4,
+   "top10_coding": 5,
    "open_models": 0,
    "best_model": "Claude Opus 5.6",
    "best_model_id": "opus-5.6",
@@ -18,7 +18,7 @@
    "org": "OpenAI",
    "models": 7,
    "top10_overall": 2,
-   "top10_coding": 4,
+   "top10_coding": 3,
    "open_models": 0,
    "best_model": "GPT-6.3 Astra",
    "best_model_id": "gpt-6.3-astra",
@@ -39,7 +39,7 @@
    "best_overall": 95.9,
    "best_overall_rank": 4,
    "best_coding_model": "Gemini 4 Carbon",
-   "best_coding_rank": 4,
+   "best_coding_rank": 5,
    "rank": 3
   },
   {
@@ -67,7 +67,7 @@
    "best_overall": 77.5,
    "best_overall_rank": 15,
    "best_coding_model": "MiniMax-M4",
-   "best_coding_rank": 24,
+   "best_coding_rank": 23,
    "rank": 5
   },
   {
@@ -95,7 +95,7 @@
    "best_overall": 74.7,
    "best_overall_rank": 17,
    "best_coding_model": "DeepSeek V4.1 Flash 1214",
-   "best_coding_rank": 21,
+   "best_coding_rank": 20,
    "rank": 7
   },
   {
@@ -123,7 +123,7 @@
    "best_overall": 73.6,
    "best_overall_rank": 19,
    "best_coding_model": "Mistral 5 Flash",
-   "best_coding_rank": 20,
+   "best_coding_rank": 18,
    "rank": 9
   },
   {
@@ -193,7 +193,7 @@
    "best_overall": 62.7,
    "best_overall_rank": 29,
    "best_coding_model": "Inkling 2 Small",
-   "best_coding_rank": 40,
+   "best_coding_rank": 39,
    "rank": 14
   },
   {
@@ -235,7 +235,7 @@
    "best_overall": null,
    "best_overall_rank": null,
    "best_coding_model": "MAI-Code-2.1",
-   "best_coding_rank": 22,
+   "best_coding_rank": 24,
    "rank": 17
   },
   {

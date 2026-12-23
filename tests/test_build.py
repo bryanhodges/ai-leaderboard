@@ -109,6 +109,25 @@ class TestBuildScoring(unittest.TestCase):
         with self.assertRaises(SystemExit):
             build.validate_raw(bad_ed)
 
+        bad_rel = copy.deepcopy(raw)
+        bad_rel["models"]["opus-5.6"]["released"] = "2026-99-01"
+        with self.assertRaises(SystemExit):
+            build.validate_raw(bad_rel)
+
+    def test_post_snapshot_models_skip_arena_cutoff_penalty(self):
+        raw = load_raw()
+        res = build.score(raw)
+        coding = {k: v[0] for k, v in res["combined"]["coding"].items()}
+        # Opus 5.6 & Sonnet 5.6 launched Dec 21 (after Dec 15 WebDev snapshot):
+        # they must not be flagged below WebDev's top-15 cutoff, and beat 5.5.
+        self.assertNotIn("opus-5.6", res["imputed"]["arena_webdev"])
+        self.assertNotIn("sonnet-5.6", res["imputed"]["arena_webdev"])
+        self.assertGreater(coding["opus-5.6"], coding["opus-5.5"])
+        self.assertGreater(coding["sonnet-5.6"], coding["sonnet-5.5"])
+        # Pre-snapshot models absent from WebDev top 15 still receive the cutoff floor.
+        self.assertIn("gpt-6.1-terra", res["imputed"]["arena_webdev"])
+        self.assertGreater(coding["gpt-6.2-sol"], coding["gpt-6.1-terra"])
+
 
 class TestBuildEndToEnd(unittest.TestCase):
     def _run_build(self, workdir):

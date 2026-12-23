@@ -98,6 +98,9 @@ def validate_raw(raw):
     for k, m in models.items():
         if not isinstance(m, dict) or not m.get("name") or not m.get("org") or not isinstance(m.get("open"), bool):
             raise SystemExit(f"raw.json: model '{k}' must have name, org, and boolean open")
+        rel = m.get("released")
+        if rel not in (None, "") and parse_date(rel) is None:
+            raise SystemExit(f"raw.json: model '{k}' has invalid released date '{rel}'")
     for x in raw.get("sources", []):
         bd = x.get("board_date")
         if bd not in (None, "") and parse_date(bd) is None:
@@ -193,6 +196,26 @@ def stale_metrics(raw):
     return out
 
 
+def metric_board_dates(raw):
+    """Map each metric name to its source's board_date."""
+    out = {}
+    for x in raw.get("sources", []):
+        bd = x.get("board_date")
+        if bd:
+            for m in x.get("metrics", []):
+                out[m] = bd
+    return out
+
+
+def released_after(model, board_date):
+    """True when a model's recorded release date is strictly after board_date."""
+    rel = model.get("released")
+    if not rel or not board_date:
+        return False
+    diff = days_between(board_date, rel)
+    return diff is not None and diff > 0
+
+
 def blended_price(sc, k):
     pi, po = sc.get("price_in", {}).get(k), sc.get("price_out", {}).get(k)
     if not (is_number(pi) and is_number(po)):
@@ -268,20 +291,24 @@ def score(raw):
     validate_raw(raw)
     models, boards = raw["models"], raw["arena_boards"]
     stale = stale_metrics(raw)
+    board_dates = metric_board_dates(raw)
     sc = {m: v for m, v in raw["scores"].items() if m not in stale}
 
     combined, imputed = {}, {m: set() for m in ELO_METRICS}
     for name, c in COMBOS.items():
         # A model scored on this combo's other boards but missing from an
-        # Arena top-15 list is counted at the 15th-place score, where the
-        # board is current enough for that (impute: true).
+        # Arena top-15 list is counted at the 15th-place score when the board
+        # is current enough for that (impute: true) and the model existed by
+        # that snapshot date; models released afterward are calibrated via OLS.
         filled = {m: dict(sc.get(m, {})) for m in c["weights"]}
         others = {k for m in c["weights"] if m not in ELO_METRICS for k in sc.get(m, {})}
         for m in c["weights"]:
             if m in ELO_METRICS and m in sc and boards[m].get("impute"):
+                bd = board_dates.get(m)
                 for k in others - set(filled[m]):
-                    filled[m][k] = boards[m]["cutoff"]
-                    imputed[m].add(k)
+                    if not released_after(models[k], bd):
+                        filled[m][k] = boards[m]["cutoff"]
+                        imputed[m].add(k)
         normed = {m: norm(m, filled[m], boards) for m in filled if filled[m]}
         normed = {m: v for m, v in normed.items() if v}
         elig = {}
@@ -354,8 +381,10 @@ def score(raw):
             if m in ELO_METRICS and m in sc and sc[m]:
                 filled = dict(sc[m])
                 if boards[m].get("impute"):
+                    bd = board_dates.get(m)
                     for k in others - set(filled):
-                        filled[k] = boards[m]["cutoff"]
+                        if not released_after(models[k], bd):
+                            filled[k] = boards[m]["cutoff"]
                 n_vals = norm(m, filled, boards)
                 if n_vals:
                     job_pct[m] = n_vals

@@ -417,7 +417,7 @@
 
   <section class="lb-section lb-card" id="coding" role="tabpanel" aria-labelledby="tab-coding" hidden data-embeddable>
     <h2>Coding</h2>
-    <p class="lb-how">Blend of LiveBench Coding (35%), Terminal-Bench 4.1 agentic terminal tasks (35%) and LMArena WebDev Elo (30%), each scaled so its leader scores 100. While WebDev is active, a model missing from its top 15 is counted at the 15th-place score. SWE-bench Verified, SWE-Bench Pro and Aider are left out because their boards have no current models.</p>
+    <p class="lb-how">Blend of LiveBench Coding (35%), Terminal-Bench 4.1 agentic terminal tasks (35%) and LMArena WebDev Elo (30%), each scaled so its leader scores 100. While WebDev is active, a model released by that snapshot date and missing from its top 15 is counted at the 15th-place score; newer models are estimated from overlapping coding boards. SWE-bench Verified, SWE-Bench Pro and Aider are left out because their boards have no current models.</p>
     <p class="lb-age" data-draw="age-coding" hidden></p>
     <div class="lb-wrap">
       <table class="lb-table" data-source="models" data-row-key="id">
@@ -649,7 +649,7 @@
     <ul>
       <li>Each board is scaled so its leader scores 100. For percentage and index boards that is the model's score divided by the leader's.</li>
       <li>For LMArena's Elo boards, a model's expected win rate against the middle model on the board is divided by the leader's win rate, so a 30-point Elo gap counts for a few points, not a cliff.</li>
-      <li>Models present on every active board keep their exact weighted average. When a model is missing a full-range board, its expected score on that board is estimated linearly from overlapping models so skipping a harder board cannot inflate a score. In Coding, a model absent from WebDev's top 15 is counted at the 15th-place score while WebDev is active.</li>
+      <li>Models present on every active board keep their exact weighted average. When a model is missing a full-range board, its expected score on that board is estimated linearly from overlapping models so skipping a harder board cannot inflate a score. In Coding, a model released by WebDev's snapshot date and absent from its top 15 is counted at the 15th-place score while WebDev is active; models launched after that snapshot are estimated linearly from overlapping boards.</li>
       <li>Model versions are matched by name across boards. Where a board lists several effort settings, the best one is used, which is usually the highest effort.</li>
       <li>Move compares each rank with the previous daily refresh. "What changed" lists new models, new leaders, rank moves inside each top 15, and boards that published new results.</li>
       <li>Any board whose own date is more than 45 days old automatically drops out of the scores; see the Sources tab and tab banners for current board ages.</li>
