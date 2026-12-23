@@ -40,13 +40,13 @@ Set `"edition_date"` to today's date in US Central (`America/Chicago`, `YYYY-MM-
 
 ### News (every run)
 
-Run 2 or 3 WebSearch queries for the last two days, for example "new AI model release" with the month and year, "AI API price cut" with the month and year, and "AI research paper" with the month and year. Open the news pages that list items (a roundup or an article) with WebFetch, and add an item to raw.json's "news" list for each model launch, price change or notable research result reported there:
+Run 2 or 3 WebSearch queries for the last two days covering major frontier labs (OpenAI, Anthropic, Google DeepMind, xAI, Meta, Mistral, DeepSeek, Moonshot AI, Alibaba/Qwen, Z.ai), for example `"new AI model release"`, `"AI API price cut"`, `"AI frontier lab new feature OR capability"`, and `"AI research paper"` with the month and year. Open the news pages that list items (a roundup or an article) with WebFetch, and add an item to raw.json's "news" list for each model launch, notable new frontier feature/capability/safeguard (`"product"`), price change (`"price"`), or notable research result (`"research"`) reported there:
 
     {"date": "YYYY-MM-DD", "kind": "launch" | "price" | "research" | "product", "org": "Company",
      "title": "Short name of the thing", "detail": "One or two sentences in your own words. Claims stay the company's ('Google says...').",
      "source_name": "Site, date", "url": "https://... the page you actually read"}
 
-Rules for news: use only pages you read yourself; the url is that page's address as you fetched it, https only, never a link copied from inside a page; no duplicates (same org and title); skip rumors, policy and funding stories unless they change a model or its price; drop items older than 60 days from the list.
+Rules for news: use only pages you read yourself; the url is that page's address as you fetched it, https only, never a link copied from inside a page; no duplicates (same org and title); route unconfirmed upcoming-model rumors to `watchlist.json` (status `"rumored"` / `"reported"`) rather than `news`; skip generic policy and funding stories unless they change a model, capability, or price; drop items older than 60 days from the list.
 
 ### Expected releases (every run)
 
