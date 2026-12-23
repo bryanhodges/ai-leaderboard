@@ -1,6 +1,16 @@
 {
  "rows": [
   {
+   "key": "2026-12-23:google-research-multi-agent-nmr-molecular-struct",
+   "date": "2026-12-23",
+   "kind": "research",
+   "org": "Google Research",
+   "title": "Multi-agent NMR molecular structure elucidation",
+   "detail": "Google Research introduced a multi-agent AI system built on Gemini 4 Argon that decodes raw experimental NMR spectra into 2D and 3D molecular structures without external database queries, achieving 95% top-1 exact-match accuracy.",
+   "source_name": "MLQ.ai, Dec 23, 2026",
+   "url": "https://mlq.ai/news/google-research-multi-agent-nmr-system-hits-95-molecular-structure-accuracy-nearly-doubling-single-agent-ai/"
+  },
+  {
    "key": "2026-12-22:openai-control-room-agent-monitoring-system",
    "date": "2026-12-22",
    "kind": "product",
@@ -224,7 +234,7 @@
  "meta": [
   {
    "label": "Date",
-   "value": "2026-12-22"
+   "value": "2026-12-23"
   },
   {
    "label": "Window",
