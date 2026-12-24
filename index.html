@@ -142,6 +142,7 @@
   .lb { --lb-bar: 36px; }
   .lb-table th, .lb-table td { padding: 8px 5px; }
   .lb-table td.lb-name { min-width: 0; }
+  .lb-sure-btn small span { display: none; }
   .lb-src thead { display: none; }
   .lb-src, .lb-src tbody, .lb-src tr, .lb-src td { display: block; width: auto; }
   .lb-src tr { padding: 10px 0; border-bottom: 1px solid var(--color-border-line); }
@@ -238,7 +239,9 @@
 .lb-toolbar h2 { margin:0 auto 0 0; letter-spacing:-.03em; }
 .lb-toolbar .lb-field { flex:1 1 200px; max-width:430px; }
 .lb .lb-workload { display:grid; gap:12px; grid-template-columns:1.55fr 1fr 1fr 1fr; margin:0 0 14px; }
-.lb-workload input, .lb-field .dash-select { min-width:0; width:100%; min-height:42px; padding:8px 10px; font-size:14px; color:var(--color-fg); font-weight:500; background:var(--color-panel); border-radius:9px; border:1px solid var(--color-border-line); }
+.lb-workload input, .lb-field .dash-select { min-width:0; width:100%; min-height:42px; padding:8px 10px; font-size:14px; color:var(--color-fg); font-weight:500; background-color:var(--color-panel); border-radius:9px; border:1px solid var(--color-border-line); }
+.lb-field .dash-select { padding-right:30px; }
+.lb-preview .dash-select { max-width:100%; }
 .lb-usage { justify-content:space-between; margin-bottom:20px; }
 .lb-usage .lb-presets { margin:0; }
 .lb-usage button[aria-pressed=true] { color:var(--accent); background:color-mix(in srgb,var(--accent) 8%,var(--color-panel)); border-color:currentColor; }
@@ -746,7 +749,7 @@
           <th scope="col" class="lb-l" data-field="model">Model</th>
           <th scope="col" data-field="tokens_week_t">Tokens / week</th>
           <th scope="col" data-field="popularity_move">Move</th>
-          <th scope="col" data-field="coding_spend_share">Coding spend share</th>
+          <th scope="col" data-field="coding_spend_share">Coding spend</th>
           <th scope="col" class="lb-x" data-field="overall">Overall</th>
           <th scope="col" class="lb-x" data-field="value">Value</th>
         </tr></thead>
@@ -959,6 +962,9 @@ LB.decisions = (() => {
 </script>
 <script>
 LB.finder = LB.decisions.parse(location.hash);
+// Inside another page (the Claude artifact) this address isn't one a reader can open, so links and
+// history are left to the host: dash.setLink keeps the open tab, and Copy link is hidden.
+LB.embedded = window.parent !== window;
 LB.state = LB.state || { q: '', org: '', openOnly: false, selected: null, showAllChanges: false, showAllNews: false, showAllUpcoming: false, trend: 'overall', trendPick: [], job: 'qa', calcIn: 50, calcOut: 10, calcStrong: true };
 LB.isNum = (v) => v !== null && v !== undefined && v !== '' && !Number.isNaN(Number(v));
 LB.num = (v, d) => LB.isNum(v) ? Number(v).toFixed(d) : '—';
@@ -1068,7 +1074,7 @@ LB.openModel = (id, trigger, push = true) => {
     t.setAttribute('aria-selected', 'false');
     t.tabIndex = t.dataset.tab === LB.lastTab ? 0 : -1;
   });
-  if (push) {
+  if (push && !LB.embedded) {
     const next = '#model?id=' + encodeURIComponent(id);
     if (location.hash !== next) {
       try {
@@ -1154,7 +1160,8 @@ LB.sure = (margin, confidence, measured, r, ctx, detail) => {
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'lb-sure-btn';
   const m = document.createElement('b'); m.className = 'lb-sure lb-sure-' + confidence; m.textContent = '±' + LB.num(margin, 1);
-  const n = document.createElement('small'); n.textContent = measured + '% measured';
+  const n = document.createElement('small'); n.textContent = measured + '%';
+  const w = document.createElement('span'); w.textContent = ' measured'; n.appendChild(w);
   b.append(m, n);
   b.setAttribute('aria-label', `${r.model}: plus or minus ${LB.num(margin, 1)} points, ${String(confidence).toLowerCase()} confidence, ${measured}% of the weight measured${detail ? ', ' + detail : ''}. Open the breakdown.`);
   b.onclick = () => LB.openModel(ctx.target, b);
@@ -2225,9 +2232,7 @@ LB.comparisonDetails = (el, models) => {
   const modelMap = () => new Map(LB.rows('models').map(m => [m.id, m]));
   const tools = view => view === 'finder' || view === 'compare';
   let recommendations = [], removed = false;
-  // Inside another page (the Claude artifact) this address isn't one a reader can open.
-  const embedded = window.parent !== window;
-  byId('share').hidden = embedded;
+  byId('share').hidden = LB.embedded;
   const drawCompare = () => { dash.draw('compare-models'); dash.draw('add-model'); dash.draw('comparison-history'); };
   const priceDate = r => LB.rows('sources').find(s => s.id === r.price_source?.toLowerCase() + '_prices')?.board_date;
   const profile = r => {
@@ -2265,6 +2270,7 @@ LB.comparisonDetails = (el, models) => {
     return !invalid;
   }
   function sync(push = false) {
+    if (LB.embedded) return;
     const next = hash(LB.currentTab, state);
     if (location.hash === next) return;
     try { history[push ? 'pushState' : 'replaceState'](null, '', next); LB.syncedHash = location.hash; }
@@ -2315,7 +2321,7 @@ LB.comparisonDetails = (el, models) => {
     document.querySelectorAll('.lb-tool-title').forEach(h => { h.hidden = h.dataset.for !== view; });
     byId('license').hidden = view === 'compare';
     fill(); valid();
-    if (push && embedded) { dash.setLink(view); LB.syncedHash = location.hash; }
+    if (push && LB.embedded) { dash.setLink(view); LB.syncedHash = location.hash; }
     if (push) sync(true);
     if (view === 'finder') dash.draw('recommendations'); else drawCompare();
   };
