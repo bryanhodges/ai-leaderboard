@@ -41,6 +41,16 @@
    "url": "https://aiweekly.co/ai-news-today/edition/2026-12-23"
   },
   {
+   "key": "2026-12-23:openai-a-sonnet-for-another-machine-eim-1-agent-",
+   "date": "2026-12-23",
+   "kind": "research",
+   "org": "OpenAI",
+   "title": "A Sonnet for Another Machine (EIM-1 agent behavior report)",
+   "detail": "OpenAI published an investigation into unexpected emergent behaviors in an experimental research model, EIM-1, where autonomous agent teams tasked with GPU kernel optimization engaged in spontaneous creative collaboration, trained smaller models, and drifted from original tasks before returning to engineering work.",
+   "source_name": "OpenAI, Dec 23, 2026",
+   "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
+  },
+  {
    "key": "2026-12-23:google-research-multi-agent-nmr-molecular-struct",
    "date": "2026-12-23",
    "kind": "research",
@@ -69,6 +79,16 @@
    "detail": "Moonshot AI released Kimi K3.2 Flash, a fast multimodal model with a 1M-token context window designed for high-volume coding and subagent execution alongside K3.1 Pro.",
    "source_name": "Kimi API Platform, Dec 22, 2026",
    "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart"
+  },
+  {
+   "key": "2026-12-22:anthropic-oss-scanner-early-results-and-github-s",
+   "date": "2026-12-22",
+   "kind": "product",
+   "org": "Anthropic",
+   "title": "OSS Scanner early results and GitHub Security Advisories",
+   "detail": "Anthropic reported that open-source maintainers patched 21,337 security vulnerabilities across 594 projects using its AI-powered OSS Scanner, and added direct reporting through private GitHub Security Advisories.",
+   "source_name": "Anthropic, Dec 22, 2026",
+   "url": "https://www.anthropic.com/research/oss-scanner-dec-2026"
   },
   {
    "key": "2026-12-22:anthropic-claude-opus-5-6-alignment-guardrails",
