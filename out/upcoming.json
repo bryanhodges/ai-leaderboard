@@ -51,9 +51,9 @@
    "days_left": 38,
    "overdue": false,
    "status": "rumored",
-   "basis": "A new model identifier (gemini-4-neon-2-qcd) was spotted in Google Cloud Vertex AI infrastructure, pointing to an upgraded Neon checkpoint potentially timed around a year-end holiday quota reset.",
-   "source_name": "NPowerUser, Dec 23",
-   "url": "https://nokiapoweruser.com/gemini-4-neon-2-google-ai-model-leak/",
+   "basis": "A new model identifier (gemini-4-neon-2-qcd) was spotted in Google Cloud Vertex AI infrastructure, and a second German Gemini app interface screenshot showed a Neon 2 Early Access picker. Analysis from OrcaRouter on Dec 24 notes no official model card, changelog entry, or API availability has been released by Google.",
+   "source_name": "OrcaRouter, Dec 24",
+   "url": "https://www.orcarouter.ai/blog/gemini-4-neon-2-leak",
    "added": "2026-12-24"
   },
   {
