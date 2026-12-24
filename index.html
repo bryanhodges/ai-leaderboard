@@ -212,19 +212,184 @@
   .lb-tabs, .lb-filters, .lb-back, .lb-more { display: none; }
   .lb-section + .lb-section { break-before: page; }
 }
+/* Workload controls and side-by-side decisions */
+.lb [hidden] { display:none !important; }
+.lb *, .lb *::before, .lb *::after { box-sizing: border-box; }
+.lb .lb-header { margin-bottom: 24px; }
+.lb h1 { font-size:clamp(1.85rem,4vw,2.45rem); }
+.lb-main-nav { display:flex; gap:clamp(12px,4vw,32px); margin:16px 0 0; border-bottom:1px solid var(--color-border-line); }
+.lb-main-nav a { display:block; text-decoration:none; font-size:clamp(12px,2.6vw,15px); padding:10px 0 12px; margin-bottom:-1px; color:var(--color-fg-muted); font-weight:600; border-bottom:3px solid transparent; }
+.lb-main-nav a[aria-current], .lb-main-nav a:hover { color:var(--accent); border-color:currentColor; }
+.lb-toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
+.lb-toolbar h2 { margin:0 auto 0 0; letter-spacing:-.03em; }
+.lb-toolbar .lb-field { flex:1 1 200px; max-width:430px; }
+.lb .lb-workload { display:grid; gap:12px; grid-template-columns:1.55fr 1fr 1fr 1fr; margin:0 0 14px; }
+.lb-workload input, .lb-field .dash-select { min-width:0; width:100%; min-height:42px; padding:8px 10px; font-size:14px; color:var(--color-fg); font-weight:500; background:var(--color-panel); border-radius:9px; border:1px solid var(--color-border-line); }
+.lb-usage { justify-content:space-between; margin-bottom:20px; }
+.lb-usage .lb-presets { margin:0; }
+.lb-usage button[aria-pressed=true] { color:var(--accent); background:color-mix(in srgb,var(--accent) 8%,var(--color-panel)); border-color:currentColor; }
+#lb-license, #lb-copied, .lb-fine, .lb-missing { font-size:var(--cds-font-size-caption); }
+#lb-license { display:flex; align-items:center; gap:6px; cursor:pointer; }
+#lb-copied:empty { display:none; }
+#lb-invalid { color:var(--color-bad); }
+.lb-action { font:inherit; font-size:var(--cds-font-size-caption); font-weight:600; cursor:pointer; padding:9px 14px; background:var(--color-panel); color:var(--color-fg); border:1px solid var(--color-border-line); border-radius:9px; }
+.lb-action.primary { color:var(--color-bg); background:var(--color-fg); border-color:transparent; }
+.lb-action:hover { border-color:var(--accent); }
+.lb-action:disabled { cursor:default; opacity:.55; }
+.lb-model-link { color:var(--color-fg); background:none; padding:0; border:0; text-align:left; font:inherit; font-weight:650; cursor:pointer; letter-spacing:-.025em; overflow-wrap:anywhere; }
+.lb-source-link, .lb-model-link:hover, .lb-model-link:focus-visible { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+.lb-verdict { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+.lb-eyebrow { display:block; text-transform:uppercase; letter-spacing:.06em; font-size:11px; font-weight:650; color:var(--color-fg-muted); }
+.lb-verdict .lb-model-link { font-size:clamp(21px,4vw,30px); margin-top:3px; }
+.lb-savings { text-align:right; }
+.lb-savings strong { color:var(--color-ok); font-size:1.2rem; font-weight:650; letter-spacing:-.03em; }
+.lb-savings small, .lb-pick small, .lb-versus small, .lb-evidence small { display:block; font-size:12px; line-height:1.45; }
+.lb-picks { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr)); gap:12px; }
+.lb-pick { border-radius:12px; padding:16px; border:1px solid var(--color-border-line); font-variant-numeric:tabular-nums; }
+.lb-pick.chosen { border-color:var(--accent); background:color-mix(in srgb,var(--accent) 5%,var(--color-panel)); }
+.lb-pick.chosen .lb-eyebrow { color:var(--accent); }
+.lb-pick .lb-model-link { margin:5px 0 14px; font-size:17px; }
+.lb-figures { display:flex; gap:12px; justify-content:space-between; }
+.lb-figures strong { font-size:21px; font-weight:600; letter-spacing:-.025em; }
+.lb-figures div:last-child { text-align:right; }
+.lb-meter { height:5px; border-radius:5px; overflow:hidden; margin:14px 0 7px; background:var(--color-border-line); }
+.lb-meter i { display:block; background:var(--accent); height:100%; }
+.lb-fine { color:var(--color-fg-muted); margin-top:12px; }
+.lb-missing { margin-top:7px; }
+.lb-missing div { margin:6px 0; }
+.lb-next { margin:18px 0 0; }
+.lb-scroll { overflow-x:auto; }
+.lb-preview, .lb-evidence { margin:14px 0; font-size:var(--cds-font-size-caption); }
+.lb-preview { padding:12px 14px; background:var(--color-bg); border-radius:10px; }
+.lb summary { cursor:pointer; font-weight:600; line-height:1.5; }
+.lb-preview[open] summary, .lb-evidence[open] summary { margin-bottom:10px; }
+.lb-preview .lb-workload { grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); }
+.lb-preview input[type=range] { padding:0; margin:0; cursor:pointer; min-height:30px; }
+.lb-preview .lb-scroll { max-height:390px; }
+.lb-preview .lb-table th { position:sticky; top:0; background:var(--color-bg); }
+.lb-preview .lb-table :nth-child(2) { text-align:left; }
+.lb-measured, .lb-versus .lb-measured { color:var(--color-ok); font-weight:650; }
+.lb-inferred { color:var(--color-warn); }
+.lb-evidence .lb-table :is(th,td):first-child { text-align:left; white-space:normal; min-width:110px; }
+.lb-evidence .lb-wrap { min-height:0; margin-bottom:10px; }
+.lb-evidence .lb-how { margin-bottom:6px; }
+.lb-score-details { margin:20px 0; }
+.lb-score-details h3 { margin-bottom:8px; }
+.lb-d-head .lb-action { margin-top:12px; }
+.lb-versus { table-layout:fixed; }
+.lb .lb-versus :is(th,td) { text-align:left; vertical-align:top; white-space:normal; padding:11px 10px; line-height:1.45; overflow-wrap:anywhere; }
+.lb-versus .lb-model-link { font-size:15px; }
+.lb-versus .lb-linkish { display:block; font-size:12px; margin-top:5px; }
+.lb-versus tr > th:first-child { width:152px; position:sticky; left:0; background:var(--color-panel); }
+.lb-versus thead th { background:var(--color-bg); }
+.lb-versus tbody tr:nth-child(4) { border-top:2px solid var(--color-border-line); }
+@media (max-width:840px) {
+  .lb .lb-workload { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .lb-picks { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .lb-pick { padding:12px; }
+  .lb-figures strong { font-size:17px; }
+}
+@media (max-width:650px) {
+  .lb-main-nav { justify-content:space-between; gap:4px; }
+  .lb-main-nav a { font-size:clamp(11px,3.3vw,14px); }
+  .lb-toolbar h2 { font-size:17px; }
+  .lb-savings { text-align:left; }
+  .lb-picks { grid-template-columns:1fr; gap:8px; }
+  .lb-pick { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:3px; }
+  .lb-pick .lb-model-link { margin:0; font-size:15px; }
+  .lb-pick .lb-eyebrow { grid-column:1; font-size:10px; }
+  .lb-pick .lb-figures { grid-column:2; grid-row:1/3; }
+  .lb-pick .lb-meter { grid-column:1/-1; margin:7px 0 4px; }
+  .lb-pick small { font-size:11px; }
+  .lb-pick > small:last-child { grid-column:1/-1; }
+  .lb .lb-workload { gap:10px; }
+  .lb-workload .lb-field { font-size:12px; justify-content:space-between; }
+  #lb-tools .lb-workload .lb-field:first-child, #lb-tools .lb-workload .lb-field:last-child { grid-column:1/-1; }
+  .lb .lb-badge { border-radius:12px; }
+  .lb-badge-sep { display:none; }
+  .lb .lb-badge-date { display:block; flex-basis:100%; }
+  .lb-usage .lb-presets { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%; }
+  .lb-usage .lb-presets button { line-height:1.4; border-radius:10px; text-wrap:balance; }
+  .lb-usage button { font-size:11px; padding:5px 8px; }
+  .lb-versus tr > th:first-child { width:102px; }
+  .lb .lb-versus :is(th,td) { padding:8px 5px; }
+  .lb-d-grid { grid-template-columns:minmax(0,1fr); }
+  .lb-workload input, .lb-field .dash-select { font-size:16px; }
+}
+@media (pointer:coarse) { .lb-action, #lb-license, .lb-main-nav a { min-height:42px; } }
+.lb-cmp-heading { justify-content: space-between; margin-top: var(--cds-gap-lg); }
+.lb-cmp-heading h3 { font-size: var(--cds-font-size-body); margin: 0; }
+.lb-cmp-values { gap: 10px 16px; margin-bottom: 14px; font-variant-numeric: tabular-nums; }
+.lb-cmp-values span { padding-left: 7px; border-left: 3px solid; }
+.lb-cmp-chart { color: var(--color-fg-muted); }
+.lb-cmp-chart svg { display: block; }
+.lb-cmp-chart text { fill: currentColor; font: 11px var(--font-anthropic-sans); }
+.lb-cmp-raw summary { margin-bottom: 8px; }
+.lb-cmp-raw th { min-width: 115px; max-width: 165px; white-space: normal; }
+.lb-cmp-raw th:first-child { position: sticky; left: 0; background-color: var(--color-panel); text-align: left; }
+.lb-cmp-raw small { display: block; font-size: 11px; font-weight: 400; }
+.lb-cmp-raw .lb-cmp-win { color: var(--color-ok); font-weight: 700; }
 </style>
 
 <div class="lb">
   <header class="lb-header">
     <div class="lb-badge">
       <span class="lb-badge-pulse" aria-hidden="true"></span>
-      <span>AI Benchmark Intelligence</span>
+      <span>Benchmark snapshot</span>
       <span class="lb-badge-sep" aria-hidden="true">•</span>
       <time class="lb-badge-date" data-draw="edition-badge">—</time>
     </div>
     <h1 id="title">AI Model Leaderboard</h1>
-    <p class="lb-subtitle">Unified rankings across intelligence, coding, reasoning, value, speed, open weights, and popularity from over a dozen verified public benchmarks.</p>
+    <nav class="lb-main-nav" aria-label="Leaderboard">
+      <a href="#finder" data-view="finder">Model finder</a>
+      <a href="#compare" data-view="compare">Compare</a>
+      <a href="#overall" data-view="rankings">Rankings</a>
+      <a href="#updates" data-view="updates">Updates</a>
+    </nav>
+  </header>
 
+  <div id="lb-tools">
+    <div class="lb-toolbar">
+      <h2 id="lb-tool-title">Find a model for your workload</h2>
+      <button type="button" class="lb-action" id="lb-share">Copy link</button>
+      <span role="status" id="lb-copied"></span>
+    </div>
+    <div class="lb-workload">
+      <label class="lb-field">Job<select id="lb-use" class="dash-select"></select></label>
+      <label class="lb-field">Monthly input (M tokens)<input type="number" min="0" step="any" required value="50" id="lb-in"></label>
+      <label class="lb-field">Monthly output (M tokens)<input type="number" min="0" step="any" required value="10" id="lb-out"></label>
+      <label class="lb-field">Monthly budget ($)<input type="number" min="0" step="any" required value="300" id="lb-budget"></label>
+    </div>
+    <div class="lb-toolbar lb-usage">
+      <div class="lb-presets" aria-label="Monthly usage presets">
+        <button type="button" data-in="5" data-out="1">Light · 5M / 1M</button>
+        <button type="button" data-in="50" data-out="10">Team · 50M / 10M</button>
+        <button type="button" data-in="500" data-out="100">Heavy · 500M / 100M</button>
+      </div>
+      <label id="lb-license"><input type="checkbox" id="lb-free"> Open weights only</label>
+    </div>
+    <p id="lb-invalid" role="alert" hidden></p>
+    <section class="lb-card" id="lb-finder" aria-label="Recommendations">
+      <div data-draw="recommendations" id="lb-results" aria-live="polite"></div>
+      <div class="lb-toolbar lb-next">
+        <button type="button" class="lb-action primary" id="lb-compare-picks">Compare shortlist →</button>
+        <button type="button" class="lb-action" id="lb-full-job">See job rankings</button>
+      </div>
+    </section>
+    <section class="lb-card" id="lb-comparison" aria-label="Compare models" hidden>
+      <div class="lb-toolbar">
+        <label class="lb-field" for="lb-add-model">Add up to four models
+          <select id="lb-add-model" class="dash-select"><option value="">Choose a model</option></select>
+        </label>
+        <button type="button" class="lb-action" id="lb-clear">Clear all</button>
+      </div>
+      <div data-draw="compare-models" id="lb-matrix"></div>
+      <div id="lb-comparison-history"></div>
+    </section>
+    <p class="lb-how">Costs use list prices for billable tokens. Include thinking tokens in your output estimate. Caching, long-context premiums, batch discounts and tool fees can change the bill.</p>
+  </div>
+
+  <div id="lb-rankings" hidden>
     <div class="lb-takeaway-bar" id="takeaway">
       <div class="lb-takeaway-label">
         <span>⚡ Leaders</span>
@@ -254,7 +419,6 @@
       <span class="lb-meta-dot" aria-hidden="true">•</span>
       <a href="#filters" class="lb-meta-jump">Explore Rankings ↓</a>
     </div>
-  </header>
 
   <div class="lb-leads" id="leaders" data-embeddable>
     <button type="button" class="lb-lead" data-tab="overall">
@@ -347,32 +511,6 @@
     </button>
   </div>
 
-  <div class="lb-feed-grid">
-    <div class="lb-feed-col">
-      <div class="lb-card" id="changes" data-embeddable>
-        <h2>What changed <span data-draw="changes-since">—</span></h2>
-        <ul class="lb-changes dash-skeleton" data-draw="changes-list" data-source="changes"></ul>
-        <div data-draw="changes-more"></div>
-      </div>
-
-      <div class="lb-card" id="upcoming" data-embeddable>
-        <h2>Coming soon</h2>
-        <p class="lb-how">Models expected to ship, soonest first. Confirmed means the maker or its leader said it; reported means credible press; rumored means leaks, testers or betting markets. A model leaves this list once it ships and shows up in the rankings.</p>
-        <ul class="lb-news dash-skeleton" data-draw="upcoming-list" data-source="upcoming"></ul>
-        <div data-draw="upcoming-more"></div>
-      </div>
-    </div>
-
-    <div class="lb-feed-col">
-      <div class="lb-card" id="news" data-embeddable>
-        <h2>Releases and news</h2>
-        <p class="lb-how">Model launches, price changes and notable research from the last 30 days, each linked to where it was reported. Claims are the companies' own.</p>
-        <ul class="lb-news dash-skeleton" data-draw="news-list" data-source="news"></ul>
-        <div data-draw="news-more"></div>
-      </div>
-    </div>
-  </div>
-
   <div class="lb-filters" id="filters">
     <input class="lb-search" type="search" placeholder="Find a model" aria-label="Find a model">
     <select class="dash-select" data-draw="maker-select" aria-label="Maker" data-source="models"></select>
@@ -398,6 +536,7 @@
     <h2>Overall</h2>
     <p class="lb-how">Blend of the Artificial Analysis Intelligence Index (30%), LiveBench overall (30%), the Vals Index (25%) and LMArena Text human-preference Elo (15%), each scaled so its leader scores 100. A model needs at least two of these to be ranked. Tap a model for its full profile.</p>
     <p class="lb-age" data-draw="age-overall" hidden></p>
+    <div class="lb-weight-host" data-draw="weights-overall"></div>
     <div class="lb-wrap">
       <table class="lb-table" data-source="models" data-row-key="id">
         <thead><tr>
@@ -405,6 +544,7 @@
           <th scope="col" class="lb-l" data-field="model">Model</th>
           <th scope="col" data-field="overall">Score</th>
           <th scope="col" data-field="overall_move">Move</th>
+          <th scope="col">Measured</th>
           <th scope="col" class="lb-x" data-field="aa_index">AA index</th>
           <th scope="col" class="lb-x" data-field="lb_overall">LiveBench</th>
           <th scope="col" class="lb-x" data-field="vals_index">Vals</th>
@@ -419,6 +559,7 @@
     <h2>Coding</h2>
     <p class="lb-how">Blend of LiveBench Coding (35%), Terminal-Bench 4.1 agentic terminal tasks (35%) and LMArena WebDev Elo (30%), each scaled so its leader scores 100. While WebDev is active, a model released by that snapshot date and missing from its top 15 is counted at the 15th-place score; newer models are estimated from overlapping coding boards. SWE-bench Verified, SWE-Bench Pro and Aider are left out because their boards have no current models.</p>
     <p class="lb-age" data-draw="age-coding" hidden></p>
+    <div class="lb-weight-host" data-draw="weights-coding"></div>
     <div class="lb-wrap">
       <table class="lb-table" data-source="models" data-row-key="id">
         <thead><tr>
@@ -426,6 +567,7 @@
           <th scope="col" class="lb-l" data-field="model">Model</th>
           <th scope="col" data-field="coding">Score</th>
           <th scope="col" data-field="coding_move">Move</th>
+          <th scope="col">Measured</th>
           <th scope="col" class="lb-x" data-field="lb_coding">LiveBench Coding</th>
           <th scope="col" class="lb-x" data-field="tbench">Terminal-Bench %</th>
           <th scope="col" class="lb-x" data-field="arena_webdev">WebDev Elo</th>
@@ -449,7 +591,7 @@
           <th scope="col" data-field="rank">#</th>
           <th scope="col" class="lb-l" data-field="model">Model</th>
           <th scope="col" data-field="score">Fit</th>
-          <th scope="col" class="lb-x" data-field="coverage">Boards found</th>
+          <th scope="col" class="lb-x" data-field="coverage">Input coverage</th>
           <th scope="col" class="lb-x" data-field="price_in">$ in / 1M</th>
           <th scope="col" class="lb-x" data-field="price_out">$ out / 1M</th>
         </tr></thead>
@@ -491,6 +633,7 @@
     <h2>Reasoning</h2>
     <p class="lb-how">Blend of LiveBench Reasoning (40%), ARC-AGI-2 (20%), ARC-AGI-3 (20%) and Humanity's Last Exam (20%), each scaled so its leader scores 100. Only models with at least two active boards are ranked. Any board whose newest results are more than 45 days old shows for reference but drops out of the score.</p>
     <p class="lb-age" data-draw="age-reasoning" hidden></p>
+    <div class="lb-weight-host" data-draw="weights-reasoning"></div>
     <div class="lb-wrap">
       <table class="lb-table" data-source="models" data-row-key="id">
         <thead><tr>
@@ -498,6 +641,7 @@
           <th scope="col" class="lb-l" data-field="model">Model</th>
           <th scope="col" data-field="reasoning">Score</th>
           <th scope="col" data-field="reasoning_move">Move</th>
+          <th scope="col">Measured</th>
           <th scope="col" class="lb-x" data-field="lb_reasoning">LiveBench Reasoning</th>
           <th scope="col" class="lb-x" data-field="arc_agi_2">ARC-AGI-2 %</th>
           <th scope="col" class="lb-x" data-field="arc_agi_3">ARC-AGI-3 %</th>
@@ -639,8 +783,36 @@
     </div>
   </section>
 
+  </div>
+
+  <div class="lb-feed-grid" id="lb-updates" hidden>
+    <div class="lb-feed-col">
+      <div class="lb-card" id="changes" data-embeddable>
+        <h2>What changed <span data-draw="changes-since">—</span></h2>
+        <ul class="lb-changes dash-skeleton" data-draw="changes-list" data-source="changes"></ul>
+        <div data-draw="changes-more"></div>
+      </div>
+
+      <div class="lb-card" id="upcoming" data-embeddable>
+        <h2>Coming soon</h2>
+        <p class="lb-how">Models expected to ship, soonest first. Confirmed means the maker or its leader said it; reported means credible press; rumored means leaks, testers or betting markets. A model leaves this list once it ships and shows up in the rankings.</p>
+        <ul class="lb-news dash-skeleton" data-draw="upcoming-list" data-source="upcoming"></ul>
+        <div data-draw="upcoming-more"></div>
+      </div>
+    </div>
+
+    <div class="lb-feed-col">
+      <div class="lb-card" id="news" data-embeddable>
+        <h2>Releases and news</h2>
+        <p class="lb-how">Model launches, price changes and notable research from the last 30 days, each linked to where it was reported. Claims are the companies' own.</p>
+        <ul class="lb-news dash-skeleton" data-draw="news-list" data-source="news"></ul>
+        <div data-draw="news-more"></div>
+      </div>
+    </div>
+  </div>
+
   <section class="lb-card" id="model" hidden aria-label="Model profile">
-    <button class="lb-back" type="button">Back to rankings</button>
+    <button class="lb-back" type="button">← Back</button>
     <div data-draw="model-detail" data-source="models"></div>
     <h3 class="lb-muted" style="font-size: var(--cds-font-size-caption); font-weight: 400; margin: var(--cds-gap-md) 0 var(--cds-gap-xs)">Overall score by day</h3>
     <div class="lb-spark" data-draw="model-spark" data-source="history"></div>
@@ -653,6 +825,8 @@
       <li>For LMArena's Elo boards, a model's expected win rate against the middle model on the board is divided by the leader's win rate, so a 30-point Elo gap counts for a few points, not a cliff.</li>
       <li>Models present on every active board keep their exact weighted average. When a model is missing a full-range board, its expected score on that board is estimated linearly from overlapping models so skipping a harder board cannot inflate a score. In Coding, a model released by WebDev's snapshot date and absent from its top 15 is counted at the 15th-place score while WebDev is active; models launched after that snapshot are estimated linearly from overlapping boards.</li>
       <li>Model versions are matched by name across boards. Where a board lists several effort settings, the best one is used, which is usually the highest effort.</li>
+      <li>Measured coverage is the share of default weight with a direct result. A composite counts as available in job coverage. Coverage does not express statistical confidence. See the individual inputs on each model profile.</li>
+      <li>Personal weight previews reuse the published estimates, omit excluded inputs, and require at least one positive-weight measurement. Changing the tie threshold groups nearby scores for the preview only.</li>
       <li>Move compares each rank with the previous daily refresh. "What changed" lists new models, new leaders, rank moves inside each top 15, and boards that published new results.</li>
       <li>Any board whose own date is more than 45 days old automatically drops out of the scores; see the Sources tab and tab banners for current board ages.</li>
       <li>"Best model for…" shows each job's live weights when picked, counts only real (non-imputed) boards toward its minimum coverage rule, and uses the same missing-board calibration.</li>
@@ -664,6 +838,77 @@
 
 <script>
 window.LB = window.LB || {};
+</script>
+<script id="lb-decisions">
+/* Pure decision rules. Keep this script independent of the DOM for node --test. */
+LB.decisions = (() => {
+  const amount = (v) => Number.isFinite(v) && v >= 0;
+  const cents = (n) => Math.round((n + Number.EPSILON * n) * 100);
+  function monthly(r, input, output) {
+    if (![input, output, r.price_in, r.price_out].every(amount)) return null;
+    const cost = cents(input * r.price_in + output * r.price_out);
+    return Number.isSafeInteger(cost) ? cost / 100 : null;
+  }
+  function shortlist(jobs, { job, input, output, budget, open }) {
+    const candidates = jobs.filter(r => r.job === job && (!open || r.open_weights === 'Open'));
+    const eligible = candidates.map(r => ({ ...r, cost: monthly(r, input, output) }))
+      .filter(r => r.cost !== null && amount(r.score))
+      .sort((a, b) => b.score - a.score || a.cost - b.cost || b.coverage - a.coverage || a.id.localeCompare(b.id));
+    const best = eligible[0];
+    const pick = eligible.find(r => r.cost <= budget);
+    const cheaper = pick && eligible.find(r => r.cost < pick.cost);
+    const cheapest = eligible.reduce((low, r) => !low || r.cost < low.cost ? r : low, null);
+    const choices = [...new Set([pick || cheapest, best, cheaper].filter(Boolean))];
+    return { pick, best, cheaper, cheapest, choices, count: eligible.length,
+      unpriced: candidates.filter(r => !amount(r.price_in) || !amount(r.price_out)) };
+  }
+  // The preview reuses fitted values from the published build. It never refits a regression.
+  function preview(models, category, weights, measuredOnly, gap) {
+    const rows = [];
+    for (const r of models) {
+      const parts = r.breakdowns?.[category]?.parts;
+      if (!parts) continue;
+      let total = 0, sum = 0, measured = 0;
+      for (const p of parts) {
+        const w = weights[p.metric] ?? p.default_weight;
+        if (!w || !amount(p.value) || (measuredOnly && p.status !== 'measured')) continue;
+        sum += p.value * w;
+        total += w;
+        if (p.status === 'measured') measured += w;
+      }
+      if (measured) rows.push({ ...r, preview: Math.round(10 * sum / total) / 10, measured: Math.round(100 * measured / total) });
+    }
+    rows.sort((a, b) => b.preview - a.preview || a.model.localeCompare(b.model));
+    let rank = 0, anchor = Infinity;
+    rows.forEach((r, i) => {
+      // Measure a tie band from its highest score so a series of small gaps cannot chain.
+      if (anchor - r.preview > gap + 1e-8) { rank = i + 1; anchor = r.preview; }
+      r.preview_rank = rank;
+    });
+    return rows;
+  }
+  function parse(hash) {
+    const [view, query] = hash.replace(/^#/, '').split('?');
+    const q = new URLSearchParams(query);
+    const number = (name, fallback) => {
+      const v = q.get(name);
+      return v?.trim() && amount(Number(v)) && Number(v) <= 1e9 ? Number(v) : fallback;
+    };
+    const ids = [...new Set(q.getAll('model').filter(Boolean))].slice(0, 4);
+    return { view: view || 'finder', ids, job: q.get('job') || 'qa', input: number('in', 50),
+      output: number('out', 10), budget: number('budget', 300), open: q.get('open') === '1' };
+  }
+  function hash(view, state) {
+    const q = new URLSearchParams({ job: state.job, in: state.input, out: state.output, budget: state.budget });
+    if (state.open) q.set('open', '1');
+    if (view === 'compare') state.ids.forEach(id => q.append('model', id));
+    return '#' + view + '?' + q;
+  }
+  return { monthly, shortlist, preview, parse, hash };
+})();
+</script>
+<script>
+LB.finder = LB.decisions.parse(location.hash);
 LB.state = LB.state || { q: '', org: '', openOnly: false, selected: null, showAllChanges: false, showAllNews: false, showAllUpcoming: false, trend: 'overall', trendPick: [], job: 'qa', calcIn: 50, calcOut: 10, calcStrong: true };
 LB.isNum = (v) => v !== null && v !== undefined && v !== '' && !Number.isNaN(Number(v));
 LB.num = (v, d) => LB.isNum(v) ? Number(v).toFixed(d) : '—';
@@ -688,6 +933,7 @@ LB.formatPlainDate = (v, withYear) => {
     } catch (_) { /* fall through */ }
   }
   const dt = LB.parseDate(v);
+  if (dt && !window.d3) return dt.toLocaleDateString('en-US', { ...opts, timeZone: 'UTC' });
   return dt ? d3.utcFormat(withYear ? '%b %-d, %Y' : '%b %-d')(dt) : '—';
 };
 LB.date = (v) => LB.formatPlainDate(v, true);
@@ -755,6 +1001,7 @@ LB.bar = (d, max) => (v) => {
 };
 LB.openModel = (id, trigger) => {
   LB.state.selected = id;
+  document.querySelectorAll('#lb-tools, #lb-updates, #lb-rankings').forEach(el => { el.hidden = true; });
   LB.lastTab = LB.currentTab || 'overall';
   LB.lastTrigger = trigger || document.activeElement;
   document.querySelectorAll('#filters').forEach((f) => { f.hidden = true; });
@@ -819,6 +1066,7 @@ LB.rank = (v) => (LB.isNum(v) ? String(v) : '—');
 LB.s1 = (v) => LB.num(v, 1);
 LB.s0 = (v) => LB.num(v, 0);
 LB.redrawAll = () => {
+  document.querySelectorAll('.lb-weight-host').forEach(host => host.refresh?.());
   ['t-overall', 't-coding', 't-reasoning', 't-value', 't-speed', 't-open', 't-popularity', 't-job', 't-cost', 'value-chart', 'trend-chart'].forEach((n) => dash.draw(n));
 };
 </script>
@@ -906,7 +1154,7 @@ LB.changeLine = (c) => {
   chip.className = 'lb-chip lb-chip-' + c.kind; chip.textContent = labels[c.kind] || c.kind;
   const body = document.createElement('span');
   let name;
-  if (c.model_id) {
+  if (c.model_id && c.kind !== 'dropped') {
     name = document.createElement('button');
     name.className = 'lb-linkish'; name.type = 'button'; name.textContent = c.model;
     name.onclick = () => LB.openModel(c.model_id, name);
@@ -961,22 +1209,173 @@ dash.draw('maker-select', (sel) => {
 </script>
 
 <script>
+/* Evidence shown on job picks, in comparisons and on model profiles. */
+LB.node = (tag, cls, text) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+};
+LB.button = (title, action, cls = 'lb-action') => {
+  const b = LB.node('button', cls, title);
+  b.type = 'button';
+  b.onclick = action;
+  return b;
+};
+LB.external = (label, url) => {
+  if (!url?.startsWith('https://')) return document.createTextNode(label);
+  const link = LB.node('a', 'lb-source-link', label);
+  link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+  return link;
+};
+LB.evidence = (name, score, detail) => {
+  const mk = LB.node;
+  const box = mk('details', 'lb-evidence');
+  const title = mk('summary', '', name + ' · ' + LB.s1(score) + ' points');
+  box.append(title);
+  if (!detail) {
+    box.append(mk('p', 'lb-how', 'No breakdown in this snapshot.'));
+    return box;
+  }
+  const labels = { measured: 'Measured', estimated: 'Estimated', cutoff: 'Top-15 cutoff', derived: 'Composite',
+    stale: 'Stale', missing: 'Missing', unavailable: 'Unavailable' };
+  const parts = detail.parts;
+  const count = parts.filter(p => p.status === 'measured').length;
+  title.append(mk('span', 'lb-muted', ' · ' + detail.coverage + '% input coverage'));
+  const wrap = mk('div', 'lb-wrap'), table = mk('table', 'lb-table');
+  const headers = table.createTHead().insertRow();
+  for (const label of ['Input', 'Evidence', 'Scaled', 'Weight', 'Points']) {
+    const th = mk('th', '', label); th.scope = 'col'; headers.append(th);
+  }
+  const rows = table.createTBody();
+  for (const p of parts) {
+    const source = LB.rows('sources').find(s => s.id === p.source);
+    const tr = rows.insertRow(), cell = tr.insertCell();
+    cell.append(LB.external(p.name, source?.url));
+    if (p.date) cell.append(mk('small', 'lb-muted', LB.date(p.date)));
+    const state = tr.insertCell();
+    state.textContent = labels[p.status] || 'Unknown';
+    state.className = p.status === 'measured' ? 'lb-measured' : p.weight ? 'lb-inferred' : 'lb-muted';
+    tr.insertCell().textContent = LB.s1(p.value);
+    const weight = tr.insertCell();
+    weight.textContent = (+p.weight.toFixed(1)) + '%';
+    if (Math.abs(p.weight - p.default_weight) > 0.01) weight.append(mk('small','lb-muted', p.default_weight + '% default'));
+    tr.insertCell().textContent = LB.num(p.contribution, 2);
+  }
+  wrap.append(table);
+  box.append(wrap, mk('p', 'lb-how', count + ' of ' + parts.length + ' inputs measured directly. Coverage uses default weights. Excluded inputs get zero weight and the remaining weights scale to 100%. Totals use unrounded values.'));
+  if (parts.some(p => p.status === 'estimated')) box.append(mk('p','lb-how','Estimates use a linear fit across overlapping models.'));
+  if (parts.some(p => p.status === 'cutoff')) box.append(mk('p','lb-how','A model missing from the top 15 at the time of the snapshot receives the 15th-place score.'));
+  if (parts.some(p => p.status === 'derived')) box.append(mk('p','lb-how','The Overall score counts toward job coverage. Its own breakdown may include estimates.'));
+  return box;
+};
+LB.scoreDetails = (r) => {
+  const e = LB.node('div', 'lb-score-details');
+  const jobKey = LB.lastTab === 'bestfor' ? LB.state.job : LB.finder.job;
+  const job = LB.rows('jobs').find(j => j.job === jobKey && j.id === r.id);
+  const items = Object.entries(r.breakdowns || {}).map(([k, d]) => [k, k[0].toUpperCase()+k.slice(1), r[k], d]);
+  if (job) items.push(['job', job.job_name, job.score, job.breakdown]);
+  if (!items.length) return e;
+  e.append(LB.node('h3', '', 'How the scores add up'));
+  const selected = LB.lastTab === 'bestfor' || LB.lastTab === 'finder' || LB.lastTab === 'compare' ? 'job' : LB.lastTab;
+  const initial = items.some(([k]) => k === selected) ? selected : items[0][0];
+  for (const [key, name, value, d] of items) {
+    const panel = LB.evidence(name, value, d);
+    panel.open = key === initial;
+    e.append(panel);
+  }
+  return e;
+};
+LB.coverage = (key) => ['breakdowns', (all, r, ctx) => {
+  const d = all?.[key];
+  if (!d) return '—';
+  const b = LB.button(d.coverage + '%', () => LB.openModel(ctx.target, b), 'lb-linkish');
+  b.setAttribute('aria-label', r.model + ' ' + key + ' score breakdown, ' + d.coverage + '% measured');
+  return b;
+}];
+
+/* A local sensitivity analysis. The published tables and historical ranks stay intact. */
+LB.weightEditor = (host, key) => {
+  const mk = LB.node;
+  const models = LB.rows('models');
+  const parts = models.find(m => m.breakdowns?.[key])?.breakdowns[key].parts;
+  if (!parts) return;
+  const editor = mk('details', 'lb-preview');
+  editor.append(mk('summary', '', 'Try different weights and ties'));
+  const copy = 'These scores are a preview. Weights scale to 100% over usable inputs. Estimates stay fixed. A model needs a measured input with positive weight.';
+  editor.append(mk('p','lb-how',copy));
+  const fields = mk('div','lb-workload'), controls = mk('div', 'lb-row');
+  const toggle = mk('input'); toggle.type = 'checkbox';
+  const measured = mk('label'); measured.append(toggle, ' Measured only');
+  const band = mk('select','dash-select');
+  for (const n of [0, 0.5, 1, 2, 5]) band.add(new Option(n ? 'Within ' + n + (n === 1 ? ' point' : ' points') : 'Exact ties', n));
+  const group = mk('label', '', 'Group ranks '); group.append(band);
+  const output = mk('div'), info = mk('p','lb-how');
+  info.setAttribute('role', 'status');
+  const inputs = parts.map(p => {
+    const label = mk('label','lb-field',p.name);
+    const input = mk('input'); input.type = 'range'; input.min = 0; input.max = 100; input.value = p.default_weight;
+    input.disabled = ['unavailable','stale'].includes(p.status);
+    const value = mk('span');
+    label.append(value, input); fields.append(label);
+    return { p, input, value };
+  });
+  function draw() {
+    if (!editor.open) return;
+    const weights = {};
+    for (const {p, input, value} of inputs) {
+      weights[p.metric] = input.disabled ? 0 : +input.value;
+      value.textContent = input.disabled ? 'Excluded · ' + p.status : 'Weight ' + input.value;
+    }
+    const ranked = LB.decisions.preview(models, key, weights, toggle.checked, +band.value);
+    const shown = ranked.filter(LB.pass);
+    info.textContent = !shown.length ? 'No matching model has a measured result at these weights.' :
+      'Preview · ' + shown.length + ' models. Ties use the highest score in each group. Coverage here uses the effective weights.';
+    output.replaceChildren();
+    if (!shown.length) return;
+    const table = mk('table','lb-table'), head = table.createTHead().insertRow(), body = table.createTBody();
+    for (const name of ['Rank', 'Model', 'Preview', 'Published', 'Measured']) head.append(mk('th','',name));
+    for (const r of shown) {
+      const tr = body.insertRow();
+      tr.insertCell().textContent = r.preview_rank;
+      const link = LB.button(r.model, () => LB.openModel(r.id, link), 'lb-linkish');
+      tr.insertCell().append(link);
+      tr.insertCell().textContent = LB.s1(r.preview);
+      tr.insertCell().textContent = LB.s1(r[key]);
+      tr.insertCell().textContent = r.measured + '%';
+    }
+    output.append(table);
+  }
+  controls.append(measured, group, LB.button('Reset', () => {
+    inputs.forEach(({p,input}) => { input.value = p.default_weight; });
+    toggle.checked = false; band.value = '0'; draw();
+  }));
+  output.className = 'lb-scroll';
+  editor.append(fields, controls, info, output);
+  editor.oninput = draw; editor.ontoggle = draw;
+  host.replaceChildren(editor);
+  host.refresh = draw;
+};
+
 /* Ranking tables */
+for (const key of ['overall', 'coding', 'reasoning']) {
+  dash.draw('weights-' + key, host => { if (!host.childElementCount) LB.weightEditor(host, key); });
+}
 const mv = (key) => [key + '_move', (v, r) => LB.move(v, r)];
 dash.draw('t-overall', (el) => LB.table(el, 'models', 'overall_rank', [
   ['overall_rank', LB.rank, 'lb-rank'], ['model', LB.name, 'lb-l lb-name'],
-  ['overall', LB.bar(1, 100)], mv('overall'),
+  ['overall', LB.bar(1, 100)], mv('overall'), LB.coverage('overall'),
   ['aa_index', LB.s0, 'lb-x'], ['lb_overall', LB.s1, 'lb-x'], ['vals_index', LB.s1, 'lb-x'], ['arena_text', LB.s0, 'lb-x']
 ]));
 dash.draw('t-coding', (el) => LB.table(el, 'models', 'coding_rank', [
   ['coding_rank', LB.rank, 'lb-rank'], ['model', LB.name, 'lb-l lb-name'],
-  ['coding', LB.bar(1, 100)], mv('coding'),
+  ['coding', LB.bar(1, 100)], mv('coding'), LB.coverage('coding'),
   ['lb_coding', LB.s1, 'lb-x'], ['tbench', LB.s1, 'lb-x'],
   ['arena_webdev', (v, r) => LB.isNum(v) ? String(v) : (r.arena_webdev_below_cutoff ? 'not in top 15' : '—'), 'lb-x']
 ]));
 dash.draw('t-reasoning', (el) => LB.table(el, 'models', 'reasoning_rank', [
   ['reasoning_rank', LB.rank, 'lb-rank'], ['model', LB.name, 'lb-l lb-name'],
-  ['reasoning', LB.bar(1, 100)], mv('reasoning'),
+  ['reasoning', LB.bar(1, 100)], mv('reasoning'), LB.coverage('reasoning'),
   ['lb_reasoning', LB.s1, 'lb-x'], ['arc_agi_2', LB.s1, 'lb-x'], ['arc_agi_3', LB.s1, 'lb-x'], ['hle', LB.s1, 'lb-x']
 ]));
 dash.draw('t-value', (el) => LB.table(el, 'models', 'value_rank', [
@@ -1302,7 +1701,8 @@ dash.draw('model-detail', (el) => {
       ['Minutes per AA task', 'aa_minutes_per_task', LB.s1], ['$ per 1M input tokens', 'price_in', LB.money], ['$ per 1M output tokens', 'price_out', LB.money],
       ['OpenRouter tokens a week (T)', 'tokens_week_t', LB.s1]])
   );
-  el.replaceChildren(head, cats, grid);
+  head.append(LB.addToComparison(r));
+  el.replaceChildren(head, cats, LB.scoreDetails(r), grid);
 });
 dash.draw('model-spark', (el) => {
   const d = dash.data('history');
@@ -1503,6 +1903,419 @@ dash.draw('news-more', (el) => {
 </script>
 
 <script>
+/* Comparison history and raw evidence, in the same order as the selected models. */
+LB.comparisonDetails = (el, models) => {
+  const make = (tag, cls, text) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  };
+  const wasOpen = el.querySelector('details')?.open;
+  el.replaceChildren();
+  if (!models.length) return;
+  const heading = make('div', 'lb-row lb-cmp-heading');
+  const select = make('select', 'dash-select');
+  select.setAttribute('aria-label', 'Comparison score');
+  for (const name of ['Overall', 'Coding', 'Reasoning']) select.add(new Option(name, name.toLowerCase()));
+  select.value = LB.state.compareTrend || 'overall';
+  const body = make('div');
+  heading.append(make('h3', '', 'Score history'), select);
+  el.append(heading, body);
+  const trend = () => {
+    body.replaceChildren();
+    const metric = select.value;
+    const history = LB.rows('history');
+    const dates = [...new Set(history.map((h) => h.date))].sort();
+    const series = models.map((m, i) => {
+      const byDate = new Map(history.filter((h) => h.id === m.id).map((h) => [h.date, h[metric]]));
+      return { name: m.model, color: dash.colors[i], values: dates.map((date) => byDate.get(date)) };
+    });
+    const numbers = series.flatMap((s) => s.values.filter(Number.isFinite));
+    if (!numbers.length) {
+      const status = dash.data('history').status;
+      body.append(make('p', 'lb-how', status === 'loading' ? 'Loading history…' : status === 'error'
+        ? 'History could not be loaded.' : 'No recorded scores for this selection.'));
+      return;
+    }
+    const chart = make('div', 'lb-cmp-chart');
+    const day = make('select', 'dash-select');
+    day.setAttribute('aria-label', 'Compare scores on this date');
+    const legend = make('div', 'lb-row lb-cmp-values');
+    const values = series.map((s) => {
+      const item = make('span', '', s.name + ' ');
+      const value = make('b');
+      item.style.borderColor = s.color;
+      item.append(value); legend.append(item);
+      return value;
+    });
+    const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+    dates.forEach((date) => day.add(new Option(fmt.format(LB.parseDate(date)), date)));
+    legend.prepend(day);
+    body.append(legend, chart);
+    let mark = () => {};
+    const inspect = (i) => {
+      day.selectedIndex = i;
+      values.forEach((node, j) => { node.textContent = LB.num(series[j].values[i], 1); });
+      mark(i);
+    };
+    day.onchange = () => inspect(day.selectedIndex);
+    if (window.d3 && dates.length > 1) {
+      const w = chart.clientWidth || 320, h = 200;
+      const days = dates.map(LB.parseDate);
+      const x = d3.scaleUtc().domain(d3.extent(days)).range([34, w - 25]);
+      const y = d3.scaleLinear().domain([Math.max(0, d3.min(numbers) - 2), Math.min(100, d3.max(numbers) + 2)]).range([h - 28, 10]);
+      const svg = d3.select(chart).append('svg').attr('width', '100%').attr('height', h).attr('viewBox', `0 0 ${w} ${h}`)
+        .attr('role', 'img').attr('aria-label', `Daily ${metric} scores. Select a date to read all values.`);
+      const ticks = d3.range(Math.min(days.length, Math.max(2, Math.floor(w / 90))));
+      const tickDates = ticks.map((i) => new Date(+days[0] + Math.round((days.at(-1) - days[0]) / 864e5 * i / (ticks.length - 1)) * 864e5));
+      svg.append('g').attr('class', 'lb-grid').attr('transform', 'translate(34,0)').call(d3.axisLeft(y).ticks(4).tickSize(59 - w).tickFormat(''));
+      svg.append('g').attr('class', 'lb-axis').attr('transform', 'translate(34,0)').call(d3.axisLeft(y).ticks(4));
+      svg.append('g').attr('class', 'lb-axis').attr('transform', `translate(0,${h - 28})`)
+        .call(d3.axisBottom(x).tickValues(tickDates).tickFormat(d3.utcFormat('%b %-d')));
+      const line = d3.line().defined(Number.isFinite).x((v, i) => x(days[i])).y(y);
+      series.forEach((s) => {
+        svg.append('path').attr('d', line(s.values)).attr('stroke', s.color).attr('fill', 'none').attr('stroke-width', 2);
+        s.values.forEach((v, i) => {
+          if (Number.isFinite(v)) svg.append('circle').attr('cx', x(days[i])).attr('cy', y(v)).attr('fill', s.color).attr('r', days.length > 45 ? 1.5 : 3);
+        });
+      });
+      const rule = svg.append('line').attr('y1', 5).attr('y2', h - 28).attr('stroke', 'currentColor').attr('opacity', .5).attr('stroke-dasharray', '3 3');
+      mark = (i) => rule.attr('x1', x(days[i])).attr('x2', x(days[i]));
+      svg.on('pointermove click', (e) => inspect(d3.bisectCenter(days, x.invert(d3.pointer(e)[0]))));
+    }
+    inspect(dates.length - 1);
+    if (dates.length === 1) body.append(make('p', 'lb-how', 'One snapshot available.'));
+  };
+  select.onchange = () => { LB.state.compareTrend = select.value; trend(); };
+  trend();
+
+  const raw = make('details', 'lb-notes lb-cmp-raw');
+  raw.open = !!wasOpen;
+  raw.append(make('summary', '', 'Raw benchmark results'), make('p', 'lb-how',
+    'Bold marks the highest measured result when two or more models have data. A dash means no measurement. Stale boards are excluded from scores.'));
+  const wrap = make('div', 'lb-wrap'), table = make('table', 'lb-table');
+  const headers = table.createTHead().insertRow(), rows = table.createTBody();
+  ['Benchmark', ...models.map((m) => m.model)].forEach((title) => {
+    const th = make('th', '', title); th.scope = 'col'; headers.append(th);
+  });
+  const sources = new Map(LB.rows('sources').map((s) => [s.id, s]));
+  const metrics = [
+    ['aa', 'aa_index', 'AA index'], ['vals', 'vals_index', 'Vals Index'], ['arena_text', 'arena_text', 'Arena Text Elo'],
+    ['tbench', 'tbench', 'Terminal-Bench 4.1'], ['arena_webdev', 'arena_webdev', 'Arena WebDev Elo'],
+    ['arc', 'arc_agi_2', 'ARC-AGI-2'], ['arc', 'arc_agi_3', 'ARC-AGI-3'], ['hle', 'hle', "Humanity’s Last Exam"],
+    ...['Overall', 'Coding', 'Reasoning', 'Agentic', 'Design', 'Browser', 'Data', 'Research']
+      .map((name) => ['lb', 'lb_' + name.toLowerCase(), 'LiveBench ' + name])
+  ];
+  for (const [id, field, label] of metrics) {
+    const src = sources.get(id), stale = src?.status === 'stale';
+    const row = rows.insertRow(), head = make('th', '', label); head.scope = 'row';
+    head.append(make('small', stale ? 'lb-status-stale' : 'lb-muted',
+      [src?.board_date || 'Date unavailable', stale ? 'Stale' : src?.status === 'partial' ? 'Partial' : ''].filter(Boolean).join(' · ')));
+    row.append(head);
+    const scores = models.map((m) => m[field]).filter(Number.isFinite);
+    for (const m of models) {
+      const cell = row.insertCell(), v = m[field];
+      cell.textContent = Number.isFinite(v) ? String(v) : '—';
+      if (src?.scored && scores.length > 1 && v === Math.max(...scores)) cell.className = 'lb-cmp-win';
+    }
+  }
+  wrap.append(table); raw.append(wrap); el.append(raw);
+};
+
+/* The finder and comparison share a workload. Missing prices never count as zero. */
+(() => {
+  const mk = LB.node, btn = LB.button, byId = id => document.getElementById('lb-' + id);
+  const { monthly, shortlist, parse, hash } = LB.decisions;
+  const state = LB.finder;
+  const fields = { input: byId('in'), output: byId('out'), budget: byId('budget') };
+  const job = byId('use'), open = byId('free'), add = byId('add-model');
+  const usd = n => Number.isFinite(n) ? n.toLocaleString('en-US', { style: 'currency', currency: 'USD',
+    minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }) : 'Unknown';
+  const price = r => monthly(r, state.input, state.output);
+  const modelMap = () => new Map(LB.rows('models').map(m => [m.id, m]));
+  const tools = view => view === 'finder' || view === 'compare';
+  let recommendations = [], removed = false;
+  const priceDate = r => LB.rows('sources').find(s => s.id === r.price_source?.toLowerCase() + '_prices')?.board_date;
+  const profile = r => {
+    const b = btn(r.model, () => LB.openModel(r.id,b), 'lb-model-link');
+    return b;
+  };
+  const info = (container, r, text) => {
+    const spec = r.specs;
+    if (!spec) { container.textContent = 'Unknown'; return; }
+    const url = 'https://openrouter.ai/' + spec.provider_id.split('/').map(encodeURIComponent).join('/');
+    container.append(LB.external(text, url), mk('small','lb-muted', 'Checked ' + LB.shortDate(spec.checked)));
+  };
+  function fill() {
+    for (const [name, field] of Object.entries(fields)) {
+      if (field.valueAsNumber !== state[name]) field.value = state[name];
+    }
+    open.checked = state.open;
+    const options = new Map(LB.rows('jobs').map(r => [r.job, r.job_name]));
+    if (!options.size) return;
+    if (!options.has(state.job)) state.job = options.keys().next().value;
+    if (job.options.length !== options.size) {
+      job.replaceChildren(...Array.from(options, ([key,label]) => new Option(label,key)));
+    }
+    job.value = state.job;
+    document.querySelectorAll('#lb-tools .lb-presets button').forEach(b => {
+      b.setAttribute('aria-pressed', String(+b.dataset.in === state.input && +b.dataset.out === state.output));
+    });
+  }
+  function valid() {
+    const invalid = Object.values(fields).some(f => !f.validity.valid || !Number.isFinite(f.valueAsNumber));
+    byId('invalid').hidden = !invalid;
+    byId('invalid').textContent = invalid ? 'Enter a value between 0 and 1 billion for each field.' : '';
+    byId('share').disabled = invalid;
+    byId('finder').hidden = invalid || LB.currentTab !== 'finder';
+    byId('comparison').hidden = invalid || LB.currentTab !== 'compare';
+    return !invalid;
+  }
+  function sync(push = false) {
+    const next = hash(LB.currentTab, state);
+    if (location.hash === next) return;
+    try { history[push ? 'pushState' : 'replaceState'](null, '', next); }
+    catch { /* Embedded dashboards may not permit history updates. */ }
+  }
+  function changed() {
+    if (!valid()) return;
+    for (const [name, field] of Object.entries(fields)) state[name] = field.valueAsNumber;
+    state.job = job.value || state.job; state.open = open.checked;
+    fill(); sync();
+    dash.draw(LB.currentTab === 'compare' ? 'compare-models' : 'recommendations');
+  }
+  for (const field of Object.values(fields)) {
+    field.max = '1000000000'; field.oninput = changed;
+  }
+  job.onchange = open.onchange = changed;
+  document.querySelectorAll('#lb-tools .lb-presets button').forEach(b => {
+    b.onclick = () => { fields.input.value = b.dataset.in; fields.output.value = b.dataset.out; changed(); };
+  });
+  let timer;
+  byId('share').onclick = async () => {
+    const link = new URL(location.href);
+    link.hash = hash(LB.currentTab, state);
+    const message = byId('copied');
+    try {
+      await navigator.clipboard.writeText(link.href);
+      message.textContent = 'Link copied';
+      clearTimeout(timer); timer = setTimeout(() => { message.textContent = ''; }, 2400);
+    } catch {
+      const field = mk('input','lb-search');
+      field.readOnly = true; field.value = link.href;
+      field.setAttribute('aria-label','Copy this link');
+      message.replaceChildren(field); field.select();
+    }
+  };
+  LB.toolView = (view, push, restore = false) => {
+    byId('tools').hidden = !tools(view);
+    if (!tools(view)) return;
+    if (restore) {
+      const parsed = parse(location.hash);
+      if (view === 'finder') parsed.ids = state.ids;
+      Object.assign(state, parsed);
+      removed = false;
+    }
+    byId('copied').replaceChildren();
+    byId('tool-title').textContent = view === 'finder' ? 'Find a model for your workload' : 'Compare models';
+    byId('license').hidden = view === 'compare';
+    fill(); valid();
+    if (push) sync(true);
+    dash.draw(view === 'finder' ? 'recommendations' : 'compare-models');
+  };
+  byId('full-job').onclick = () => {
+    LB.state.job = state.job;
+    LB.state.org = ''; LB.state.q = '';
+    document.querySelector('.lb-search').value = '';
+    dash.draw('maker-select');
+    LB.state.openOnly = open.checked;
+    document.querySelector('.lb-open-only').checked = open.checked;
+    LB.redrawAll(); dash.draw('job-select'); dash.draw('job-weights');
+    LB.showTab('bestfor',true);
+  };
+  byId('compare-picks').onclick = () => {
+    removed = false;
+    state.ids = recommendations;
+    LB.showTab('compare', true);
+  };
+  function updateSelection(ids) {
+    state.ids = ids; removed = false;
+    sync(); dash.draw('compare-models');
+  }
+  byId('clear').onclick = () => updateSelection([]);
+  add.onchange = () => {
+    if (add.value && state.ids.length < 4 && !state.ids.includes(add.value)) updateSelection([...state.ids, add.value]);
+  };
+  LB.addToComparison = r => {
+    const selected = state.ids.includes(r.id);
+    if (!selected && state.ids.length >= 4) return btn('Manage comparison (4/4)', () => LB.showTab('compare', true));
+    return btn(selected ? 'View comparison' : 'Add to comparison', () => {
+      if (!selected) state.ids = [...state.ids, r.id];
+      LB.showTab('compare', true);
+    });
+  };
+  dash.draw('recommendations', el => {
+    if (LB.currentTab !== 'finder') return;
+    const compare = byId('compare-picks');
+    compare.disabled = true;
+    if (!LB.ok('jobs') || !LB.ok('models')) {
+      el.textContent = ['models','jobs'].some(key => dash.data(key).status === 'error')
+        ? 'The recommendations could not load. Try reloading the page.' : 'Loading recommendations…';
+      return;
+    }
+    if (!valid()) return;
+    fill();
+    const map = modelMap();
+    const results = shortlist(LB.rows('jobs').filter(j => map.has(j.id)), state);
+    const { pick, best, cheapest, choices, count, unpriced } = results;
+    recommendations = choices.map(r => r.id);
+    compare.disabled = !choices.length;
+    const head = mk('div','lb-verdict');
+    const outcome = mk('div');
+    const delta = mk('div','lb-savings');
+    if (pick) {
+      outcome.append(mk('span','lb-eyebrow','Best in budget'),profile(pick));
+      if (pick !== best) {
+        delta.append(mk('strong','', 'Save ' + usd(best.cost - pick.cost) + '/mo'),
+          mk('small','', LB.s1(best.score - pick.score) + ' points behind ' + best.model));
+      } else {
+        delta.append(mk('strong','', 'Top score in budget'), mk('small','', usd(state.budget - pick.cost) + ' left per month'));
+      }
+    } else {
+      outcome.append(mk('strong','', cheapest ? 'No priced model fits this budget' : 'No priced models for this selection'));
+      if (cheapest) delta.append(mk('strong','',usd(cheapest.cost) + '/mo minimum'),mk('small','',cheapest.model));
+    }
+    head.append(outcome, delta);
+    const list = mk('div','lb-picks');
+    for (const r of choices) {
+      const m = map.get(r.id), card = mk('div', 'lb-pick' + (r === pick ? ' chosen' : ''));
+      const label = r === pick ? 'Recommended' : !pick && r === cheapest ? 'Lowest cost' :
+        r === best ? 'Top score with pricing' : 'Best cheaper option';
+      const dates = r.breakdown?.parts.filter(p => p.metric !== 'cheap' && p.weight && p.date).map(p => p.date).sort();
+      card.append(mk('span','lb-eyebrow',label),profile(r));
+      const figures = mk('div','lb-figures');
+      for (const [value, type] of [[usd(r.cost),'per month'],[LB.s1(r.score),'job score']]) {
+        const f = mk('div'); f.append(mk('strong','',value),mk('small','lb-muted',type)); figures.append(f);
+      }
+      const meter = mk('div','lb-meter'), fillBar = mk('i');
+      fillBar.style.width = r.coverage + '%'; meter.append(fillBar);
+      card.append(figures,meter,mk('small','', r.coverage + '% input coverage'),
+        mk('small','lb-muted', dates?.length ? 'Oldest score ' + LB.shortDate(dates[0]) : 'No score dates'),
+        mk('small','lb-muted',priceDate(m) ? 'Prices from ' + LB.shortDate(priceDate(m)) : 'Price date unavailable'));
+      list.append(card);
+    }
+    el.replaceChildren(head,list);
+    if (choices.length) el.append(LB.evidence(pick ? 'Why ' + pick.model + '?' : 'Lowest-cost score', choices[0].score, choices[0].breakdown));
+    el.append(mk('div','lb-fine',count + ' of ' + (count+unpriced.length) + ' eligible models priced. Only priced models enter the shortlist.'));
+    if (unpriced.length) {
+      const extra = mk('details','lb-missing');
+      extra.append(mk('summary','', 'Missing prices (' + unpriced.length + ')'));
+      for (const r of unpriced) {
+        const row = mk('div'); row.append(profile(r), ' · ' + LB.s1(r.score) + ' job score'); extra.append(row);
+      }
+      el.append(extra);
+    }
+  });
+dash.draw('compare-models', el => {
+    if (LB.currentTab !== 'compare' || !valid()) return;
+    const historyPanel = byId('comparison-history');
+    if (!LB.ok('models')) {
+      el.textContent = dash.data('models').status === 'error' ? 'Models could not load.' : 'Loading models…';
+      return;
+    }
+    fill();
+    const map = modelMap();
+    const models = state.ids.map(id => map.get(id)).filter(Boolean);
+    if (models.length !== state.ids.length) {
+      state.ids = models.map(m => m.id);
+      removed = true;
+    }
+    add.replaceChildren(new Option(models.length === 4 ? 'Remove a model to add another' : 'Choose a model',''));
+    const available = [...map.values()].filter(m => !state.ids.includes(m.id)).sort((a,b) => a.model.localeCompare(b.model));
+    for (const m of available) add.add(new Option(m.model + ' · ' + m.org, m.id));
+    add.disabled = models.length >= 4; byId('clear').disabled = !models.length;
+    el.replaceChildren();
+    if (removed) el.append(mk('p','lb-how','Some models in this link are no longer in the current snapshot.'));
+    if (!models.length) {
+      historyPanel.replaceChildren();
+      el.append(mk('p','lb-how','Choose models above or start with the priced shortlist for this job.'));
+      const ids = shortlist(LB.rows('jobs'),state).choices.map(r=>r.id).filter(id=>map.has(id));
+      if (ids.length) el.append(btn('Use finder shortlist', () => updateSelection(ids)));
+      return;
+    }
+    const group = LB.jobRows(state.job);
+    const jobs = models.map(m => group.find(j => j.id === m.id));
+    const wrap = mk('div','lb-scroll'), table = mk('table','lb-table lb-versus');
+    table.style.minWidth = (110 + 150 * models.length) + 'px';
+    const header = table.createTHead().insertRow(), body = table.createTBody();
+    header.append(mk('th','','Metric'));
+    for (const m of models) {
+      const th = mk('th'); th.scope = 'col';
+      const remove = btn('Remove', () => { updateSelection(state.ids.filter(id => id !== m.id)); add.focus(); }, 'lb-linkish lb-muted');
+      remove.setAttribute('aria-label','Remove ' + m.model);
+      th.append(profile(m),remove); header.append(th);
+    }
+    function row(label, values, format = v => v ?? '—', order = 0) {
+      const tr = body.insertRow(), th = mk('th','',label); th.scope = 'row'; tr.append(th);
+      const known = values.filter(Number.isFinite);
+      const win = order > 0 ? Math.max(...known) : Math.min(...known);
+      values.forEach((value,i) => {
+        const td = tr.insertCell(), content = format(value,i);
+        if (content instanceof Node) td.append(content); else td.textContent = content;
+        if (order && value === win && known.some(v => v !== win)) td.className = 'lb-measured';
+      });
+    }
+    const costs = models.map(price);
+    row('Monthly cost',costs,usd,-1);
+    row('Budget',costs,v => v == null ? 'Unknown' : v > state.budget ? usd(v-state.budget)+' over' : usd(state.budget-v)+' left');
+    if (Number.isFinite(costs[0]) && models.length > 1) {
+      row('Savings vs. first',costs,(v,i) => i && v != null ? (v > costs[0] ? '−' : '') + usd(Math.abs(costs[0]-v)) : '—');
+    }
+    row('Job score',jobs.map(j=>j?.score),LB.s1,1);
+    row('Job coverage',jobs.map(j=>j?.coverage),v => v == null ? '—' : v+'%');
+    for (const key of ['overall','coding','reasoning','value']) {
+      row(key[0].toUpperCase()+key.slice(1), models.map(m=>m[key]), (v,i) => {
+        const span = mk('span','',LB.s1(v)), d = models[i].breakdowns?.[key];
+        if (d) span.append(mk('small','lb-muted',d.coverage+'% measured'));
+        return span;
+      },1);
+    }
+    row('AA min / task', models.map(m=>m.aa_minutes_per_task), LB.s1, -1);
+    row('Input / 1M',models.map(m=>m.price_in),LB.money,-1);
+    row('Output / 1M',models.map(m=>m.price_out),LB.money,-1);
+    row('Price source',models.map(m=>[m.price_source,priceDate(m)].filter(Boolean).join(' · ') || 'Unknown'));
+    row('Weights',models.map(m=>m.open_weights));
+    row('Context tokens',models.map(m=>m.specs?.context_tokens),v=>v?.toLocaleString('en-US') || 'Unknown',1);
+    row('Input types',models.map(m=>m.specs?.inputs?.join(', ') || 'Unknown'));
+    row('Listed features',models.map(m=>m.specs?.features?.join(', ') || 'Unknown'));
+    row('Specifications',models.map(m=>m),m=>{ const s = mk('span'); info(s,m,'OpenRouter'); return s; });
+    const tasks = [...new Map(LB.rows('jobs').map(r => [r.job, r.job_name]))].map(([key, label]) => {
+      const task = LB.jobRows(key);
+      const scores = models.map(m => task.find(r => r.id === m.id)?.score);
+      if (key !== state.job) row(label, scores, LB.s1, 1);
+      return { label, scores };
+    });
+    if (models.length > 1) {
+      // Compare the same measured set of jobs for every model. A missing job is never a loss.
+      const common = tasks.filter(task => task.scores.every(Number.isFinite));
+      const gaps = models.map((_, i) => common.map(({label, scores}) => ({
+        label, delta: scores[i] - Math.max(...scores.filter((_,j) => j !== i))
+      })).sort((a,b) => b.delta - a.delta));
+      if (common.length) {
+        const describe = v => v.label + ' (' + (v.delta > 0 ? '+' : '−') + LB.s1(Math.abs(v.delta)) + ')';
+        row('Largest job lead', gaps, g => g[0].delta > 0 ? describe(g[0]) : '—');
+        row('Largest job gap', gaps, g => g.at(-1).delta < 0 ? describe(g.at(-1)) : '—');
+      }
+    }
+    wrap.append(table);
+    el.append(mk('p','lb-how','Bold green marks the best available result on each row. A dash means no result. Job leads and gaps compare each model to its strongest peer on jobs scored for everyone.'),wrap,
+      mk('p','lb-how','Input types and features reflect the listed OpenRouter route. Unlisted features may be available elsewhere.'));
+    for (const r of jobs) if (r) el.append(LB.evidence(r.model + ' · ' + r.job_name, r.score, r.breakdown));
+    LB.comparisonDetails(historyPanel, models);
+  });
+})();
+
 /* Tabs, filters, leader cards, back button, resize, print */
 (() => {
   const NO_FILTER_TABS = new Set(['makers', 'sources']);
@@ -1510,6 +2323,7 @@ dash.draw('news-more', (el) => {
   const sections = () => Array.from(document.querySelectorAll('.lb-section'));
   const models = () => Array.from(document.querySelectorAll('#model'));
   const redrawVisibleCharts = () => {
+    if (LB.currentTab === 'compare' && !document.getElementById('lb-tools').hidden) dash.draw('compare-models');
     const valEl = document.getElementById('value');
     if (valEl && !valEl.hidden) dash.draw('value-chart');
     const trEl = document.getElementById('trends');
@@ -1517,25 +2331,49 @@ dash.draw('news-more', (el) => {
     const modEl = document.getElementById('model');
     if (modEl && !modEl.hidden) dash.draw('model-spark');
   };
-  const show = (id, link) => {
-    if (!sections().some((s) => s.id === id)) return;
+  const nav = document.querySelectorAll('.lb-main-nav a');
+  const show = (id, link, restore = false) => {
+    if (id === 'rankings') id = LB.lastRanking || 'overall';
+    const ranking = sections().some(s => s.id === id);
+    if (!ranking && !['compare','finder','updates'].includes(id)) id = 'finder';
     LB.currentTab = id;
-    models().forEach((s) => { s.hidden = true; });
-    sections().forEach((s) => { s.hidden = s.id !== id; });
-    document.querySelectorAll('#filters').forEach((f) => { f.hidden = NO_FILTER_TABS.has(id); });
-    tabs().forEach((t) => {
+    if (ranking) LB.lastRanking = id;
+    models().forEach(s => { s.hidden = true; });
+    document.getElementById('lb-updates').hidden = id !== 'updates';
+    document.getElementById('lb-rankings').hidden = !ranking;
+    nav.forEach(a => {
+      if (a.dataset.view === (ranking ? 'rankings' : id)) a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
+    });
+    LB.toolView(id, link, restore);
+    sections().forEach(s => { s.hidden = s.id !== id; });
+    document.querySelectorAll('#filters').forEach(f => { f.hidden = NO_FILTER_TABS.has(id); });
+    tabs().forEach(t => {
       const sel = t.dataset.tab === id;
       t.setAttribute('aria-selected', sel ? 'true' : 'false');
       t.tabIndex = sel ? 0 : -1;
-      if (sel) t.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (sel) {
+        const bar = t.parentElement;
+        if (t.offsetLeft - bar.scrollLeft < bar.offsetLeft ||
+            t.offsetLeft + t.offsetWidth - bar.scrollLeft > bar.offsetLeft + bar.clientWidth) {
+          bar.scrollLeft = t.offsetLeft - bar.offsetLeft;
+        }
+      }
     });
     if (id === 'value') dash.draw('value-chart');
     else if (id === 'trends') dash.draw('trend-chart');
-    if (link) dash.setLink(id);
+    if (link && (ranking || id === 'updates')) dash.setLink(id);
+    if (link && !document.getElementById('tab-' + id)?.matches(':focus')) {
+      document.querySelector('.lb-main-nav').scrollIntoView({ block: 'nearest' });
+    }
   };
+  nav.forEach(a => a.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault(); show(a.dataset.view,true);
+  }));
   LB.showTab = show;
   const closeModel = () => {
-    const targetTab = LB.lastTab || 'overall';
+    const targetTab = LB.lastTab || 'finder';
     show(targetTab, false);
     const trigger = LB.lastTrigger;
     LB.lastTrigger = null;
@@ -1543,7 +2381,7 @@ dash.draw('news-more', (el) => {
       trigger.focus();
     } else {
       const activeTab = document.querySelector(`.lb-tab[data-tab="${targetTab}"]`);
-      if (activeTab) activeTab.focus();
+      (activeTab || document.querySelector('.lb-main-nav [aria-current]'))?.focus();
     }
   };
   tabs().forEach((t) => t.addEventListener('click', () => show(t.dataset.tab, true)));
@@ -1587,7 +2425,7 @@ dash.draw('news-more', (el) => {
   };
   document.querySelectorAll('.lb-calc-in, .lb-calc-out').forEach((i) => i.addEventListener('input', calcSync));
   document.querySelectorAll('.lb-calc-strong').forEach((c) => c.addEventListener('change', calcSync));
-  document.querySelectorAll('.lb-presets button').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('#cost .lb-presets button').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('.lb-calc-in').forEach((i) => { i.value = b.dataset.in; });
     document.querySelectorAll('.lb-calc-out').forEach((i) => { i.value = b.dataset.out; });
     calcSync();
@@ -1597,11 +2435,13 @@ dash.draw('news-more', (el) => {
   }));
   document.querySelectorAll('#lb-trend-metric').forEach((s) => s.addEventListener('change', () => { LB.state.trend = s.value; dash.draw('trend-chart'); }));
   const syncFromHash = () => {
-    const h = (location.hash || '').replace('#', '');
-    if (h) show(h, false);
+    const { view } = LB.decisions.parse(location.hash);
+    if (view === 'filters' || view === 'method') return;
+    show(view, false, true);
   };
-  const start = (location.hash || '').replace('#', '');
-  if (start) show(start, false); else LB.currentTab = 'overall';
+  if (location.hash === '#filters') show('overall',false);
+  else if (location.hash === '#method') show('finder',false);
+  else syncFromHash();
   window.addEventListener('hashchange', syncFromHash);
   if (typeof ResizeObserver === 'function') {
     const root = document.querySelector('.lb');
@@ -1618,8 +2458,10 @@ dash.draw('news-more', (el) => {
     }
   }
   let before = null;
+  const printSections = () => [...sections(), ...models(), document.getElementById('lb-rankings')];
   window.addEventListener('beforeprint', () => {
-    if (before === null) before = sections().map((s) => s.hidden).concat(models().map((s) => s.hidden));
+    if (before === null) before = printSections().map(s => s.hidden);
+    document.getElementById('lb-rankings').hidden = false;
     sections().forEach((s) => { s.hidden = false; });
     models().forEach((s) => { s.hidden = true; });
     dash.draw('value-chart');
@@ -1627,7 +2469,7 @@ dash.draw('news-more', (el) => {
   });
   window.addEventListener('afterprint', () => {
     if (before === null) return;
-    const all = sections().concat(models());
+    const all = printSections();
     all.forEach((s, i) => { s.hidden = before[i] ?? s.hidden; });
     before = null;
     redrawVisibleCharts();

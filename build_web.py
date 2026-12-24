@@ -218,13 +218,6 @@ SHELL_HEAD = """<!DOCTYPE html>
         },
       };
 
-      window.addEventListener("popstate", () => {
-        const h = (location.hash || "").replace(/^#/, "");
-        if (window.LB && typeof LB.showTab === "function") {
-          LB.showTab(h || "overall", false);
-        }
-      });
-
       NAMES.forEach((name) => {
         fetch(`./out/${name}.json?v=__DATA_VER__`, { cache: "default" })
           .then((res) => {

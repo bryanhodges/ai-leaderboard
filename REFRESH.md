@@ -21,6 +21,10 @@ read_asset (slug above) for build.py, make_docs.py, raw.json (latest), history.j
 
 ## 1. Re-read each board and update raw.json
 
+When adding a model or updating its specifications, match its exact provider and version in the [OpenRouter model catalog](https://openrouter.ai/api/v1/models). Use the standard route. Store its `id` as `provider_id`, `context_length` as `context_tokens`, `architecture.input_modalities` as `inputs`, and the check date as `checked` under `model_specs[model_key]`. Map listed capabilities from `supported_parameters` to the existing readable feature labels. Omit the record for ambiguous matches. These fields only support comparison and have no effect on scores, prices or rank history.
+
+Run `python3 -I validate_data.py` before building and `python3 -I validate_data.py --check-generated` after rebuilding. Include the regenerated output files with any raw data or scoring changes.
+
 Set `"edition_date"` to today's date in US Central (`America/Chicago`, `YYYY-MM-DD`) and `"edition"` to `"Morning"` (before noon CT) or `"Afternoon"` (noon CT or later) so the page header clearly displays the date and Morning/Afternoon Edition. Set `"read_on"` to today's date (UTC) whenever benchmark boards update (or keep the latest board snapshot date if only news/watchlist changed). For each entry in "sources", set "board_date" to the date the board itself shows, and update the scores under "scores". Keep each source's "metrics" list as it is: build.py uses it to drop a board from the scores once its board_date is more than 45 days old.
 
 | Source id | Where | How | Fields in "scores" |
