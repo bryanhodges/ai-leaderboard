@@ -7,15 +7,15 @@
    "open_weights": "Closed",
    "overall": 99.3,
    "overall_rank": 1,
-   "overall_sources": 2,
-   "coding": 85.6,
-   "coding_rank": 3,
-   "coding_sources": 1,
-   "reasoning": 99.9,
+   "overall_sources": 3,
+   "coding": 89.6,
+   "coding_rank": 2,
+   "coding_sources": 2,
+   "reasoning": 99.8,
    "reasoning_rank": 1,
-   "reasoning_sources": 2,
-   "value": 18.3,
-   "value_rank": 25,
+   "reasoning_sources": 3,
+   "value": 16.1,
+   "value_rank": 27,
    "speed_min": 26.0,
    "speed_rank": 9,
    "open_rank": null,
@@ -24,35 +24,35 @@
    "arena_text_below_cutoff": false,
    "arena_webdev_below_cutoff": false,
    "aa_index": 65,
-   "lb_overall": null,
+   "lb_overall": 87.4,
    "vals_index": 70.03,
    "arena_text": null,
-   "lb_coding": null,
+   "lb_coding": 88.5,
    "tbench": 67.17,
    "arena_webdev": null,
-   "lb_agentic": null,
-   "lb_reasoning": null,
-   "lb_design": null,
-   "lb_browser": null,
-   "lb_data": null,
-   "lb_research": null,
+   "lb_agentic": 80.0,
+   "lb_reasoning": 92.1,
+   "lb_design": 83.8,
+   "lb_browser": 97.4,
+   "lb_data": 84.9,
+   "lb_research": 93.4,
    "arc_agi_2": 95.4,
    "arc_agi_3": 86.6,
    "hle": null,
    "aa_cost_per_task": 11.56,
    "aa_minutes_per_task": 26.0,
-   "lb_cost_per_success": null,
+   "lb_cost_per_success": 5.754,
    "vals_cost_per_test": 10.98,
    "price_in": 4,
    "price_out": 20,
    "price_source": "Anthropic",
    "overall_rank_prev": 1,
    "overall_move": 0,
-   "coding_rank_prev": 3,
+   "coding_rank_prev": 2,
    "coding_move": 0,
    "reasoning_rank_prev": 1,
    "reasoning_move": 0,
-   "value_rank_prev": 25,
+   "value_rank_prev": 27,
    "value_move": 0,
    "speed_rank_prev": 9,
    "speed_move": 0,
@@ -72,7 +72,7 @@
    "speed_floor": 45,
    "breakdowns": {
     "overall": {
-     "coverage": 55,
+     "coverage": 85,
      "parts": [
       {
        "metric": "aa_index",
@@ -90,7 +90,7 @@
        "name": "LiveBench overall",
        "source": "lb",
        "date": "2026-12-16",
-       "status": "estimated",
+       "status": "measured",
        "value": 100.0,
        "default_weight": 30.0,
        "weight": 35.29411765,
@@ -121,18 +121,18 @@
      ]
     },
     "coding": {
-     "coverage": 35,
+     "coverage": 70,
      "parts": [
       {
        "metric": "lb_coding",
        "name": "LiveBench Coding",
        "source": "lb",
        "date": "2026-12-16",
-       "status": "estimated",
-       "value": 89.6368969998,
+       "status": "measured",
+       "value": 99.8871331828,
        "default_weight": 35.0,
        "weight": 35.0,
-       "contribution": 31.3729139499
+       "contribution": 34.960496614
       },
       {
        "metric": "tbench",
@@ -151,26 +151,26 @@
        "source": "arena_webdev",
        "date": "2026-12-15",
        "status": "estimated",
-       "value": 71.3910946215,
+       "value": 72.9756900914,
        "default_weight": 30.0,
        "weight": 30.0,
-       "contribution": 21.4173283864
+       "contribution": 21.8927070274
       }
      ]
     },
     "reasoning": {
-     "coverage": 40,
+     "coverage": 80,
      "parts": [
       {
        "metric": "lb_reasoning",
        "name": "LiveBench Reasoning",
        "source": "lb",
        "date": "2026-12-16",
-       "status": "estimated",
-       "value": 100.0,
+       "status": "measured",
+       "value": 99.8915401302,
        "default_weight": 40.0,
        "weight": 50.0,
-       "contribution": 50.0
+       "contribution": 49.9457700651
       },
       {
        "metric": "arc_agi_2",
@@ -230,7 +230,7 @@
    "id": "gpt-6.3-astra",
    "org": "OpenAI",
    "open_weights": "Closed",
-   "overall": 97.5,
+   "overall": 96.9,
    "overall_rank": 2,
    "overall_sources": 3,
    "coding": 100.0,
@@ -240,7 +240,7 @@
    "reasoning_rank": 2,
    "reasoning_sources": 3,
    "value": 17.7,
-   "value_rank": 27,
+   "value_rank": 26,
    "speed_min": 16.7,
    "speed_rank": 4,
    "open_rank": null,
@@ -277,7 +277,7 @@
    "coding_move": 0,
    "reasoning_rank_prev": 2,
    "reasoning_move": 0,
-   "value_rank_prev": 27,
+   "value_rank_prev": 26,
    "value_move": 0,
    "speed_rank_prev": 4,
    "speed_move": 0,
@@ -285,7 +285,7 @@
    "open_move": null,
    "popularity_rank_prev": null,
    "popularity_move": null,
-   "overall_prev": 97.5,
+   "overall_prev": 96.9,
    "overall_change": 0.0,
    "first_seen": "2026-12-18",
    "is_new": false,
@@ -316,10 +316,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "measured",
-       "value": 99.1831971995,
+       "value": 97.2540045767,
        "default_weight": 30.0,
        "weight": 35.29411765,
-       "contribution": 35.0058343057
+       "contribution": 34.3249427918
       },
       {
        "metric": "vals_index",
@@ -456,11 +456,11 @@
    "id": "fable-5.2",
    "org": "Anthropic",
    "open_weights": "Closed",
-   "overall": 96.9,
+   "overall": 96.3,
    "overall_rank": 3,
    "overall_sources": 4,
    "coding": 86.9,
-   "coding_rank": 2,
+   "coding_rank": 3,
    "coding_sources": 3,
    "reasoning": 96.1,
    "reasoning_rank": 3,
@@ -499,7 +499,7 @@
    "price_source": "Anthropic",
    "overall_rank_prev": 3,
    "overall_move": 0,
-   "coding_rank_prev": 2,
+   "coding_rank_prev": 3,
    "coding_move": 0,
    "reasoning_rank_prev": 3,
    "reasoning_move": 0,
@@ -511,7 +511,7 @@
    "open_move": null,
    "popularity_rank_prev": null,
    "popularity_move": null,
-   "overall_prev": 96.9,
+   "overall_prev": 96.3,
    "overall_change": 0.0,
    "first_seen": "2026-12-18",
    "is_new": false,
@@ -542,10 +542,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "measured",
-       "value": 99.2998833139,
+       "value": 97.3684210526,
        "default_weight": 30.0,
        "weight": 30.0,
-       "contribution": 29.7899649942
+       "contribution": 29.2105263158
       },
       {
        "metric": "vals_index",
@@ -681,17 +681,17 @@
    "id": "gemini-4-neon",
    "org": "Google",
    "open_weights": "Closed",
-   "overall": 95.9,
+   "overall": 95.4,
    "overall_rank": 4,
    "overall_sources": 4,
    "coding": 82.3,
-   "coding_rank": 7,
+   "coding_rank": 8,
    "coding_sources": 3,
-   "reasoning": 90.4,
+   "reasoning": 90.8,
    "reasoning_rank": 9,
    "reasoning_sources": 2,
    "value": 25.0,
-   "value_rank": 22,
+   "value_rank": 21,
    "speed_min": 20.0,
    "speed_rank": 6,
    "open_rank": null,
@@ -724,11 +724,11 @@
    "price_source": "OpenRouter",
    "overall_rank_prev": 4,
    "overall_move": 0,
-   "coding_rank_prev": 7,
+   "coding_rank_prev": 8,
    "coding_move": 0,
    "reasoning_rank_prev": 9,
    "reasoning_move": 0,
-   "value_rank_prev": 22,
+   "value_rank_prev": 21,
    "value_move": 0,
    "speed_rank_prev": 6,
    "speed_move": 0,
@@ -736,7 +736,7 @@
    "open_move": null,
    "popularity_rank_prev": null,
    "popularity_move": null,
-   "overall_prev": 95.9,
+   "overall_prev": 95.4,
    "overall_change": 0.0,
    "first_seen": "2026-12-18",
    "is_new": false,
@@ -767,10 +767,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "measured",
-       "value": 100.0,
+       "value": 98.0549199085,
        "default_weight": 30.0,
        "weight": 30.0,
-       "contribution": 30.0
+       "contribution": 29.4164759725
       },
       {
        "metric": "vals_index",
@@ -865,10 +865,10 @@
        "source": "arc",
        "date": "2026-12-21",
        "status": "estimated",
-       "value": 69.3827315538,
+       "value": 71.0347243585,
        "default_weight": 20.0,
        "weight": 25.0,
-       "contribution": 17.3456828884
+       "contribution": 17.7586810896
       },
       {
        "metric": "hle",
@@ -908,17 +908,17 @@
    "id": "sonnet-5.6",
    "org": "Anthropic",
    "open_weights": "Closed",
-   "overall": 93.9,
+   "overall": 93.5,
    "overall_rank": 5,
-   "overall_sources": 2,
-   "coding": 81.8,
-   "coding_rank": 8,
-   "coding_sources": 1,
-   "reasoning": 94.2,
+   "overall_sources": 3,
+   "coding": 86.9,
+   "coding_rank": 3,
+   "coding_sources": 2,
+   "reasoning": 92.8,
    "reasoning_rank": 6,
-   "reasoning_sources": 2,
-   "value": 26.5,
-   "value_rank": 21,
+   "reasoning_sources": 3,
+   "value": 24.9,
+   "value_rank": 22,
    "speed_min": 21.7,
    "speed_rank": 7,
    "open_rank": null,
@@ -927,35 +927,35 @@
    "arena_text_below_cutoff": false,
    "arena_webdev_below_cutoff": false,
    "aa_index": 59,
-   "lb_overall": null,
+   "lb_overall": 82.8,
    "vals_index": 68.28,
    "arena_text": null,
-   "lb_coding": null,
+   "lb_coding": 88.1,
    "tbench": 62.63,
    "arena_webdev": null,
-   "lb_agentic": null,
-   "lb_reasoning": null,
-   "lb_design": null,
-   "lb_browser": null,
-   "lb_data": null,
-   "lb_research": null,
+   "lb_agentic": 75.5,
+   "lb_reasoning": 89.2,
+   "lb_design": 84.9,
+   "lb_browser": 83.3,
+   "lb_data": 75.7,
+   "lb_research": 86.3,
    "arc_agi_2": 92.1,
    "arc_agi_3": 70.7,
    "hle": null,
    "aa_cost_per_task": 7.89,
    "aa_minutes_per_task": 21.7,
-   "lb_cost_per_success": null,
+   "lb_cost_per_success": 3.169,
    "vals_cost_per_test": 6.1,
    "price_in": 2,
    "price_out": 10,
    "price_source": "Anthropic",
    "overall_rank_prev": 5,
    "overall_move": 0,
-   "coding_rank_prev": 8,
+   "coding_rank_prev": 3,
    "coding_move": 0,
    "reasoning_rank_prev": 6,
    "reasoning_move": 0,
-   "value_rank_prev": 21,
+   "value_rank_prev": 22,
    "value_move": 0,
    "speed_rank_prev": 7,
    "speed_move": 0,
@@ -963,7 +963,7 @@
    "open_move": null,
    "popularity_rank_prev": null,
    "popularity_move": null,
-   "overall_prev": 93.9,
+   "overall_prev": 93.5,
    "overall_change": 0.0,
    "first_seen": "2026-12-21",
    "is_new": false,
@@ -975,7 +975,7 @@
    "speed_floor": 45,
    "breakdowns": {
     "overall": {
-     "coverage": 55,
+     "coverage": 85,
      "parts": [
       {
        "metric": "aa_index",
@@ -993,11 +993,11 @@
        "name": "LiveBench overall",
        "source": "lb",
        "date": "2026-12-16",
-       "status": "estimated",
-       "value": 95.8946509339,
+       "status": "measured",
+       "value": 94.7368421053,
        "default_weight": 30.0,
        "weight": 35.29411765,
-       "contribution": 33.8451709179
+       "contribution": 33.4365325077
       },
       {
        "metric": "vals_index",
@@ -1024,18 +1024,18 @@
      ]
     },
     "coding": {
-     "coverage": 35,
+     "coverage": 70,
      "parts": [
       {
        "metric": "lb_coding",
        "name": "LiveBench Coding",
        "source": "lb",
        "date": "2026-12-16",
-       "status": "estimated",
-       "value": 86.3504619196,
+       "status": "measured",
+       "value": 99.4356659142,
        "default_weight": 35.0,
        "weight": 35.0,
-       "contribution": 30.2226616719
+       "contribution": 34.80248307
       },
       {
        "metric": "tbench",
@@ -1054,26 +1054,26 @@
        "source": "arena_webdev",
        "date": "2026-12-15",
        "status": "estimated",
-       "value": 69.8891282246,
+       "value": 71.9143993446,
        "default_weight": 30.0,
        "weight": 30.0,
-       "contribution": 20.9667384674
+       "contribution": 21.5743198034
       }
      ]
     },
     "reasoning": {
-     "coverage": 40,
+     "coverage": 80,
      "parts": [
       {
        "metric": "lb_reasoning",
        "name": "LiveBench Reasoning",
        "source": "lb",
        "date": "2026-12-16",
-       "status": "estimated",
-       "value": 99.4143529057,
+       "status": "measured",
+       "value": 96.7462039046,
        "default_weight": 40.0,
        "weight": 50.0,
-       "contribution": 49.7071764528
+       "contribution": 48.3731019523
       },
       {
        "metric": "arc_agi_2",
@@ -1133,11 +1133,11 @@
    "id": "gemini-4-carbon",
    "org": "Google",
    "open_weights": "Closed",
-   "overall": 93.3,
+   "overall": 92.7,
    "overall_rank": 6,
    "overall_sources": 4,
    "coding": 84.2,
-   "coding_rank": 5,
+   "coding_rank": 7,
    "coding_sources": 3,
    "reasoning": 92.5,
    "reasoning_rank": 7,
@@ -1176,7 +1176,7 @@
    "price_source": "OpenRouter",
    "overall_rank_prev": 6,
    "overall_move": 0,
-   "coding_rank_prev": 5,
+   "coding_rank_prev": 7,
    "coding_move": 0,
    "reasoning_rank_prev": 7,
    "reasoning_move": 0,
@@ -1188,7 +1188,7 @@
    "open_move": null,
    "popularity_rank_prev": null,
    "popularity_move": null,
-   "overall_prev": 93.3,
+   "overall_prev": 92.7,
    "overall_change": 0.0,
    "first_seen": "2026-12-18",
    "is_new": false,
@@ -1219,10 +1219,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "measured",
-       "value": 95.9159859977,
+       "value": 94.0503432494,
        "default_weight": 30.0,
        "weight": 30.0,
-       "contribution": 28.7747957993
+       "contribution": 28.2151029748
       },
       {
        "metric": "vals_index",
@@ -1360,14 +1360,14 @@
    "id": "opus-5.5",
    "org": "Anthropic",
    "open_weights": "Closed",
-   "overall": 92.3,
+   "overall": 91.7,
    "overall_rank": 7,
    "overall_sources": 4,
    "coding": 85.1,
-   "coding_rank": 4,
+   "coding_rank": 5,
    "coding_sources": 3,
-   "reasoning": 94.4,
-   "reasoning_rank": 5,
+   "reasoning": 94.9,
+   "reasoning_rank": 4,
    "reasoning_sources": 2,
    "value": 7.6,
    "value_rank": 29,
@@ -1403,9 +1403,9 @@
    "price_source": "Anthropic",
    "overall_rank_prev": 7,
    "overall_move": 0,
-   "coding_rank_prev": 4,
+   "coding_rank_prev": 5,
    "coding_move": 0,
-   "reasoning_rank_prev": 5,
+   "reasoning_rank_prev": 4,
    "reasoning_move": 0,
    "value_rank_prev": 29,
    "value_move": 0,
@@ -1415,7 +1415,7 @@
    "open_move": null,
    "popularity_rank_prev": 3,
    "popularity_move": -1,
-   "overall_prev": 92.3,
+   "overall_prev": 91.7,
    "overall_change": 0.0,
    "first_seen": "2026-12-18",
    "is_new": false,
@@ -1446,10 +1446,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "measured",
-       "value": 96.032672112,
+       "value": 94.1647597254,
        "default_weight": 30.0,
        "weight": 30.0,
-       "contribution": 28.8098016336
+       "contribution": 28.2494279176
       },
       {
        "metric": "vals_index",
@@ -1544,10 +1544,10 @@
        "source": "arc",
        "date": "2026-12-21",
        "status": "estimated",
-       "value": 80.3916744769,
+       "value": 82.2873475038,
        "default_weight": 20.0,
        "weight": 25.0,
-       "contribution": 20.0979186192
+       "contribution": 20.5718368759
       },
       {
        "metric": "hle",
@@ -1585,7 +1585,7 @@
    "id": "gemini-helium",
    "org": "Google",
    "open_weights": "Closed",
-   "overall": 89.2,
+   "overall": 88.6,
    "overall_rank": 8,
    "overall_sources": 3,
    "coding": 71.9,
@@ -1640,7 +1640,7 @@
    "open_move": null,
    "popularity_rank_prev": null,
    "popularity_move": null,
-   "overall_prev": 89.2,
+   "overall_prev": 88.6,
    "overall_change": 0.0,
    "first_seen": "2026-12-19",
    "is_new": false,
@@ -1671,10 +1671,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "measured",
-       "value": 94.3990665111,
+       "value": 92.5629290618,
        "default_weight": 30.0,
        "weight": 35.29411765,
-       "contribution": 33.3173175921
+       "contribution": 32.6692690806
       },
       {
        "metric": "vals_index",
@@ -1731,10 +1731,10 @@
        "source": "arena_webdev",
        "date": "2026-12-15",
        "status": "estimated",
-       "value": 66.0017435223,
+       "value": 65.9715336836,
        "default_weight": 30.0,
        "weight": 30.0,
-       "contribution": 19.8005230567
+       "contribution": 19.7914601051
       }
      ]
     }
@@ -1763,7 +1763,7 @@
    "id": "gpt-6.2-sol",
    "org": "OpenAI",
    "open_weights": "Closed",
-   "overall": 88.9,
+   "overall": 88.3,
    "overall_rank": 9,
    "overall_sources": 3,
    "coding": 78.9,
@@ -1773,7 +1773,7 @@
    "reasoning_rank": 12,
    "reasoning_sources": 3,
    "value": 50.8,
-   "value_rank": 8,
+   "value_rank": 9,
    "speed_min": 11.4,
    "speed_rank": 1,
    "open_rank": null,
@@ -1811,14 +1811,14 @@
    "reasoning_rank_prev": 12,
    "reasoning_move": 0,
    "value_rank_prev": 8,
-   "value_move": 0,
+   "value_move": -1,
    "speed_rank_prev": 1,
    "speed_move": 0,
    "open_rank_prev": null,
    "open_move": null,
    "popularity_rank_prev": null,
    "popularity_move": null,
-   "overall_prev": 88.9,
+   "overall_prev": 88.3,
    "overall_change": 0.0,
    "first_seen": "2026-12-18",
    "is_new": false,
@@ -1849,10 +1849,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "measured",
-       "value": 93.3488914819,
+       "value": 91.533180778,
        "default_weight": 30.0,
        "weight": 35.29411765,
-       "contribution": 32.9466675819
+       "contribution": 32.3058285099
       },
       {
        "metric": "vals_index",
@@ -1988,7 +1988,7 @@
    "id": "sonnet-5.5",
    "org": "Anthropic",
    "open_weights": "Closed",
-   "overall": 87.9,
+   "overall": 87.2,
    "overall_rank": 10,
    "overall_sources": 3,
    "coding": 78.9,
@@ -2043,7 +2043,7 @@
    "open_move": null,
    "popularity_rank_prev": null,
    "popularity_move": null,
-   "overall_prev": 87.9,
+   "overall_prev": 87.2,
    "overall_change": 0.0,
    "first_seen": "2026-12-18",
    "is_new": false,
@@ -2074,10 +2074,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "measured",
-       "value": 87.9813302217,
+       "value": 86.2700228833,
        "default_weight": 30.0,
        "weight": 35.29411765,
-       "contribution": 31.0522341959
+       "contribution": 30.4482433706
       },
       {
        "metric": "vals_index",
@@ -2213,13 +2213,13 @@
    "id": "gemini-4-hydrogen",
    "org": "Google",
    "open_weights": "Closed",
-   "overall": 85.8,
+   "overall": 85.2,
    "overall_rank": 11,
    "overall_sources": 3,
    "coding": 71.2,
    "coding_rank": 16,
    "coding_sources": 2,
-   "reasoning": 87.6,
+   "reasoning": 88.0,
    "reasoning_rank": 11,
    "reasoning_sources": 2,
    "value": 28.6,
@@ -2268,7 +2268,7 @@
    "open_move": null,
    "popularity_rank_prev": null,
    "popularity_move": null,
-   "overall_prev": 85.8,
+   "overall_prev": 85.2,
    "overall_change": 0.0,
    "first_seen": "2026-12-18",
    "is_new": false,
@@ -2299,10 +2299,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "measured",
-       "value": 87.9813302217,
+       "value": 86.2700228833,
        "default_weight": 30.0,
        "weight": 35.29411765,
-       "contribution": 31.0522341959
+       "contribution": 30.4482433706
       },
       {
        "metric": "vals_index",
@@ -2397,10 +2397,10 @@
        "source": "arc",
        "date": "2026-12-21",
        "status": "estimated",
-       "value": 61.7977973352,
+       "value": 63.2818995016,
        "default_weight": 20.0,
        "weight": 25.0,
-       "contribution": 15.4494493338
+       "contribution": 15.8204748754
       },
       {
        "metric": "hle",
@@ -2440,7 +2440,7 @@
    "id": "gpt-6.1-terra",
    "org": "OpenAI",
    "open_weights": "Closed",
-   "overall": 81.7,
+   "overall": 81.1,
    "overall_rank": 12,
    "overall_sources": 3,
    "coding": 73.5,
@@ -2483,8 +2483,8 @@
    "price_source": "OpenRouter",
    "overall_rank_prev": 12,
    "overall_move": 0,
-   "coding_rank_prev": 13,
-   "coding_move": 0,
+   "coding_rank_prev": 14,
+   "coding_move": 1,
    "reasoning_rank_prev": null,
    "reasoning_move": null,
    "value_rank_prev": 10,
@@ -2495,7 +2495,7 @@
    "open_move": null,
    "popularity_rank_prev": null,
    "popularity_move": null,
-   "overall_prev": 81.7,
+   "overall_prev": 81.1,
    "overall_change": 0.0,
    "first_seen": "2026-12-18",
    "is_new": false,
@@ -2526,10 +2526,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "measured",
-       "value": 89.731621937,
+       "value": 87.9862700229,
        "default_weight": 30.0,
        "weight": 35.29411765,
-       "contribution": 31.6699842131
+       "contribution": 31.0539776551
       },
       {
        "metric": "vals_index",
@@ -2616,7 +2616,7 @@
    "id": "muse-wonder",
    "org": "Meta",
    "open_weights": "Closed",
-   "overall": 78.6,
+   "overall": 78.2,
    "overall_rank": 13,
    "overall_sources": 4,
    "coding": 65.1,
@@ -2671,7 +2671,7 @@
    "open_move": null,
    "popularity_rank_prev": null,
    "popularity_move": null,
-   "overall_prev": 78.6,
+   "overall_prev": 78.2,
    "overall_change": 0.0,
    "first_seen": "2026-12-18",
    "is_new": false,
@@ -2702,10 +2702,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "measured",
-       "value": 79.1131855309,
+       "value": 77.5743707094,
        "default_weight": 30.0,
        "weight": 30.0,
-       "contribution": 23.7339556593
+       "contribution": 23.2723112128
       },
       {
        "metric": "vals_index",
@@ -2794,7 +2794,7 @@
    "id": "muse-spark-1.3",
    "org": "Meta",
    "open_weights": "Closed",
-   "overall": 77.6,
+   "overall": 77.3,
    "overall_rank": 14,
    "overall_sources": 2,
    "coding": 62.7,
@@ -2837,8 +2837,8 @@
    "price_source": "OpenRouter",
    "overall_rank_prev": 14,
    "overall_move": 0,
-   "coding_rank_prev": 25,
-   "coding_move": 0,
+   "coding_rank_prev": 26,
+   "coding_move": 1,
    "reasoning_rank_prev": null,
    "reasoning_move": null,
    "value_rank_prev": 19,
@@ -2849,7 +2849,7 @@
    "open_move": null,
    "popularity_rank_prev": null,
    "popularity_move": null,
-   "overall_prev": 77.6,
+   "overall_prev": 77.3,
    "overall_change": 0.0,
    "first_seen": "2026-12-18",
    "is_new": false,
@@ -2869,10 +2869,10 @@
        "source": "aa",
        "date": "2026-12-23",
        "status": "estimated",
-       "value": 65.6566219803,
+       "value": 65.9935285356,
        "default_weight": 30.0,
        "weight": 30.0,
-       "contribution": 19.6969865941
+       "contribution": 19.7980585607
       },
       {
        "metric": "lb_overall",
@@ -2880,10 +2880,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "measured",
-       "value": 76.1960326721,
+       "value": 74.7139588101,
        "default_weight": 30.0,
        "weight": 30.0,
-       "contribution": 22.8588098016
+       "contribution": 22.414187643
       },
       {
        "metric": "vals_index",
@@ -2891,10 +2891,10 @@
        "source": "vals",
        "date": "2026-12-22",
        "status": "estimated",
-       "value": 84.9825499965,
+       "value": 85.1740896091,
        "default_weight": 25.0,
        "weight": 25.0,
-       "contribution": 21.2456374991
+       "contribution": 21.2935224023
       },
       {
        "metric": "arena_text",
@@ -2929,10 +2929,10 @@
        "source": "tbench",
        "date": "2026-12-22",
        "status": "estimated",
-       "value": 55.7862253551,
+       "value": 55.5354309847,
        "default_weight": 35.0,
        "weight": 35.0,
-       "contribution": 19.5251788743
+       "contribution": 19.4374008446
       },
       {
        "metric": "arena_webdev",
@@ -2971,7 +2971,7 @@
    "id": "minimax-m4",
    "org": "MiniMax",
    "open_weights": "Open",
-   "overall": 77.5,
+   "overall": 77.0,
    "overall_rank": 15,
    "overall_sources": 3,
    "coding": 64.2,
@@ -3026,7 +3026,7 @@
    "open_move": 0,
    "popularity_rank_prev": null,
    "popularity_move": null,
-   "overall_prev": 77.5,
+   "overall_prev": 77.0,
    "overall_change": 0.0,
    "first_seen": "2026-12-18",
    "is_new": false,
@@ -3057,10 +3057,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "measured",
-       "value": 81.5635939323,
+       "value": 79.9771167048,
        "default_weight": 30.0,
        "weight": 35.29411765,
-       "contribution": 28.7871507996
+       "contribution": 28.2272176605
       },
       {
        "metric": "vals_index",
@@ -3147,7 +3147,7 @@
    "id": "kimi-k3.1-pro",
    "org": "Moonshot AI",
    "open_weights": "Open",
-   "overall": 75.7,
+   "overall": 75.2,
    "overall_rank": 16,
    "overall_sources": 3,
    "coding": 69.4,
@@ -3202,7 +3202,7 @@
    "open_move": 0,
    "popularity_rank_prev": 6,
    "popularity_move": -1,
-   "overall_prev": 75.7,
+   "overall_prev": 75.2,
    "overall_change": 0.0,
    "first_seen": "2026-12-18",
    "is_new": false,
@@ -3233,10 +3233,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "measured",
-       "value": 77.3628938156,
+       "value": 75.8581235698,
        "default_weight": 30.0,
        "weight": 35.29411765,
-       "contribution": 27.3045507585
+       "contribution": 26.7734553776
       },
       {
        "metric": "vals_index",
@@ -3324,7 +3324,7 @@
    "id": "deepseek-v4.1-flash-1214",
    "org": "DeepSeek",
    "open_weights": "Open",
-   "overall": 74.7,
+   "overall": 74.2,
    "overall_rank": 17,
    "overall_sources": 3,
    "coding": 66.5,
@@ -3379,7 +3379,7 @@
    "open_move": 0,
    "popularity_rank_prev": 1,
    "popularity_move": 0,
-   "overall_prev": 74.7,
+   "overall_prev": 74.2,
    "overall_change": 0.0,
    "first_seen": "2026-12-18",
    "is_new": false,
@@ -3410,10 +3410,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "measured",
-       "value": 81.9136522754,
+       "value": 80.3203661327,
        "default_weight": 30.0,
        "weight": 35.29411765,
-       "contribution": 28.9107008031
+       "contribution": 28.3483645174
       },
       {
        "metric": "vals_index",
@@ -3550,7 +3550,7 @@
    "id": "qwen4-max",
    "org": "Alibaba",
    "open_weights": "Closed",
-   "overall": 73.8,
+   "overall": 73.3,
    "overall_rank": 18,
    "overall_sources": 2,
    "coding": 61.7,
@@ -3605,7 +3605,7 @@
    "open_move": null,
    "popularity_rank_prev": null,
    "popularity_move": null,
-   "overall_prev": 73.8,
+   "overall_prev": 73.3,
    "overall_change": 0.0,
    "first_seen": "2026-12-18",
    "is_new": false,
@@ -3636,10 +3636,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "measured",
-       "value": 80.8634772462,
+       "value": 79.290617849,
        "default_weight": 30.0,
        "weight": 35.29411765,
-       "contribution": 28.5400507928
+       "contribution": 27.9849239467
       },
       {
        "metric": "vals_index",
@@ -3647,10 +3647,10 @@
        "source": "vals",
        "date": "2026-12-22",
        "status": "estimated",
-       "value": 82.0346127209,
+       "value": 82.0250059142,
        "default_weight": 25.0,
        "weight": 29.41176471,
-       "contribution": 24.1278272709
+       "contribution": 24.1250017395
       },
       {
        "metric": "arena_text",
@@ -3726,7 +3726,7 @@
    "id": "mistral-5-flash",
    "org": "Mistral",
    "open_weights": "Open",
-   "overall": 73.6,
+   "overall": 73.1,
    "overall_rank": 19,
    "overall_sources": 3,
    "coding": 68.5,
@@ -3781,7 +3781,7 @@
    "open_move": 0,
    "popularity_rank_prev": null,
    "popularity_move": null,
-   "overall_prev": 73.6,
+   "overall_prev": 73.1,
    "overall_change": 0.0,
    "first_seen": "2026-12-18",
    "is_new": false,
@@ -3812,10 +3812,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "measured",
-       "value": 81.6802800467,
+       "value": 80.0915331808,
        "default_weight": 30.0,
        "weight": 35.29411765,
-       "contribution": 28.8283341341
+       "contribution": 28.2675999462
       },
       {
        "metric": "vals_index",
@@ -3872,10 +3872,10 @@
        "source": "arena_webdev",
        "date": "2026-12-15",
        "status": "estimated",
-       "value": 64.6796390135,
+       "value": 64.6468042768,
        "default_weight": 30.0,
        "weight": 30.0,
-       "contribution": 19.4038917041
+       "contribution": 19.394041283
       }
      ]
     }
@@ -3901,7 +3901,7 @@
    "id": "muse-ember-1.1",
    "org": "Meta",
    "open_weights": "Closed",
-   "overall": 72.7,
+   "overall": 72.2,
    "overall_rank": 20,
    "overall_sources": 3,
    "coding": 62.3,
@@ -3956,7 +3956,7 @@
    "open_move": null,
    "popularity_rank_prev": 7,
    "popularity_move": 1,
-   "overall_prev": 72.7,
+   "overall_prev": 72.2,
    "overall_change": 0.0,
    "first_seen": "2026-12-18",
    "is_new": false,
@@ -3987,10 +3987,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "measured",
-       "value": 77.3628938156,
+       "value": 75.8581235698,
        "default_weight": 30.0,
        "weight": 35.29411765,
-       "contribution": 27.3045507585
+       "contribution": 26.7734553776
       },
       {
        "metric": "vals_index",
@@ -4079,7 +4079,7 @@
    "id": "glm-5.4",
    "org": "Z.ai",
    "open_weights": "Closed",
-   "overall": 70.3,
+   "overall": 69.8,
    "overall_rank": 21,
    "overall_sources": 3,
    "coding": 61.3,
@@ -4134,7 +4134,7 @@
    "open_move": null,
    "popularity_rank_prev": null,
    "popularity_move": null,
-   "overall_prev": 70.3,
+   "overall_prev": 69.8,
    "overall_change": 0.0,
    "first_seen": "2026-12-18",
    "is_new": false,
@@ -4165,10 +4165,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "measured",
-       "value": 77.1295215869,
+       "value": 75.6292906178,
        "default_weight": 30.0,
        "weight": 35.29411765,
-       "contribution": 27.2221840895
+       "contribution": 26.6926908063
       },
       {
        "metric": "vals_index",
@@ -4257,7 +4257,7 @@
    "id": "haiku-5.5",
    "org": "Anthropic",
    "open_weights": "Closed",
-   "overall": 69.7,
+   "overall": 69.2,
    "overall_rank": 22,
    "overall_sources": 3,
    "coding": 62.6,
@@ -4300,8 +4300,8 @@
    "price_source": "Anthropic",
    "overall_rank_prev": 22,
    "overall_move": 0,
-   "coding_rank_prev": 26,
-   "coding_move": 0,
+   "coding_rank_prev": 25,
+   "coding_move": -1,
    "reasoning_rank_prev": 21,
    "reasoning_move": 0,
    "value_rank_prev": 17,
@@ -4312,7 +4312,7 @@
    "open_move": null,
    "popularity_rank_prev": null,
    "popularity_move": null,
-   "overall_prev": 69.7,
+   "overall_prev": 69.2,
    "overall_change": 0.0,
    "first_seen": "2026-12-18",
    "is_new": false,
@@ -4343,10 +4343,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "measured",
-       "value": 78.7631271879,
+       "value": 77.2311212815,
        "default_weight": 30.0,
        "weight": 35.29411765,
-       "contribution": 27.7987507722
+       "contribution": 27.2580428052
       },
       {
        "metric": "vals_index",
@@ -4482,7 +4482,7 @@
    "id": "deepseek-v4.1-flash-1017",
    "org": "DeepSeek",
    "open_weights": "Open",
-   "overall": 69.1,
+   "overall": 68.6,
    "overall_rank": 23,
    "overall_sources": 3,
    "coding": 58.0,
@@ -4537,7 +4537,7 @@
    "open_move": 0,
    "popularity_rank_prev": 2,
    "popularity_move": 0,
-   "overall_prev": 69.1,
+   "overall_prev": 68.6,
    "overall_change": 0.0,
    "first_seen": "2026-12-18",
    "is_new": false,
@@ -4568,10 +4568,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "measured",
-       "value": 78.8798133022,
+       "value": 77.3455377574,
        "default_weight": 30.0,
        "weight": 35.29411765,
-       "contribution": 27.8399341067
+       "contribution": 27.2984250909
       },
       {
        "metric": "vals_index",
@@ -4708,7 +4708,7 @@
    "id": "mistral-5-nano",
    "org": "Mistral",
    "open_weights": "Open",
-   "overall": 68.6,
+   "overall": 68.1,
    "overall_rank": 24,
    "overall_sources": 3,
    "coding": 60.5,
@@ -4751,8 +4751,8 @@
    "price_source": "",
    "overall_rank_prev": 24,
    "overall_move": 0,
-   "coding_rank_prev": 31,
-   "coding_move": 0,
+   "coding_rank_prev": 33,
+   "coding_move": 2,
    "reasoning_rank_prev": null,
    "reasoning_move": null,
    "value_rank_prev": 2,
@@ -4763,7 +4763,7 @@
    "open_move": 0,
    "popularity_rank_prev": null,
    "popularity_move": null,
-   "overall_prev": 68.6,
+   "overall_prev": 68.1,
    "overall_change": 0.0,
    "first_seen": "2026-12-18",
    "is_new": false,
@@ -4794,10 +4794,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "measured",
-       "value": 75.2625437573,
+       "value": 73.7986270023,
        "default_weight": 30.0,
        "weight": 35.29411765,
-       "contribution": 26.5632507379
+       "contribution": 26.0465742361
       },
       {
        "metric": "vals_index",
@@ -4854,10 +4854,10 @@
        "source": "arena_webdev",
        "date": "2026-12-15",
        "status": "estimated",
-       "value": 61.5229528919,
+       "value": 61.4838508903,
        "default_weight": 30.0,
        "weight": 30.0,
-       "contribution": 18.4568858676
+       "contribution": 18.4451552671
       }
      ]
     }
@@ -4883,10 +4883,10 @@
    "id": "step-5",
    "org": "StepFun",
    "open_weights": "Closed",
-   "overall": 67.9,
+   "overall": 67.4,
    "overall_rank": 25,
    "overall_sources": 2,
-   "coding": 55.4,
+   "coding": 55.3,
    "coding_rank": 36,
    "coding_sources": 1,
    "reasoning": null,
@@ -4938,7 +4938,7 @@
    "open_move": null,
    "popularity_rank_prev": null,
    "popularity_move": null,
-   "overall_prev": 67.9,
+   "overall_prev": 67.4,
    "overall_change": 0.0,
    "first_seen": "2026-12-18",
    "is_new": false,
@@ -4969,10 +4969,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "estimated",
-       "value": 75.2307307787,
+       "value": 73.6845299723,
        "default_weight": 30.0,
        "weight": 35.29411765,
-       "contribution": 26.5520226278
+       "contribution": 26.0063046961
       },
       {
        "metric": "vals_index",
@@ -5007,10 +5007,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "estimated",
-       "value": 63.6784031722,
+       "value": 63.3039017671,
        "default_weight": 35.0,
        "weight": 35.0,
-       "contribution": 22.2874411103
+       "contribution": 22.1563656185
       },
       {
        "metric": "tbench",
@@ -5029,10 +5029,10 @@
        "source": "arena_webdev",
        "date": "2026-12-15",
        "status": "estimated",
-       "value": 59.527545064,
+       "value": 59.4258738861,
        "default_weight": 30.0,
        "weight": 30.0,
-       "contribution": 17.8582635192
+       "contribution": 17.8277621658
       }
      ]
     }
@@ -5059,10 +5059,10 @@
    "id": "grok-4.7",
    "org": "xAI",
    "open_weights": "Closed",
-   "overall": 67.6,
+   "overall": 67.1,
    "overall_rank": 26,
    "overall_sources": 2,
-   "coding": 49.8,
+   "coding": 50.3,
    "coding_rank": 41,
    "coding_sources": 1,
    "reasoning": 61.4,
@@ -5114,7 +5114,7 @@
    "open_move": null,
    "popularity_rank_prev": null,
    "popularity_move": null,
-   "overall_prev": 67.6,
+   "overall_prev": 67.1,
    "overall_change": 0.0,
    "first_seen": "2026-12-18",
    "is_new": false,
@@ -5145,10 +5145,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "measured",
-       "value": 74.9124854142,
+       "value": 73.4553775744,
        "default_weight": 30.0,
        "weight": 35.29411765,
-       "contribution": 26.4397007344
+       "contribution": 25.9254273792
       },
       {
        "metric": "vals_index",
@@ -5156,10 +5156,10 @@
        "source": "vals",
        "date": "2026-12-22",
        "status": "estimated",
-       "value": 77.1793526888,
+       "value": 77.2165369129,
        "default_weight": 25.0,
        "weight": 29.41176471,
-       "contribution": 22.6998096144
+       "contribution": 22.7107461508
       },
       {
        "metric": "arena_text",
@@ -5194,10 +5194,10 @@
        "source": "tbench",
        "date": "2026-12-22",
        "status": "estimated",
-       "value": 34.3857331478,
+       "value": 35.6260717057,
        "default_weight": 35.0,
        "weight": 35.0,
-       "contribution": 12.0350066017
+       "contribution": 12.469125097
       },
       {
        "metric": "arena_webdev",
@@ -5284,7 +5284,7 @@
    "id": "amazon-ergo",
    "org": "Amazon",
    "open_weights": "Open",
-   "overall": 67.5,
+   "overall": 67.0,
    "overall_rank": 27,
    "overall_sources": 3,
    "coding": 67.8,
@@ -5297,7 +5297,7 @@
    "value_rank": 14,
    "speed_min": null,
    "speed_rank": null,
-   "open_rank": 10,
+   "open_rank": 11,
    "tokens_week_t": null,
    "popularity_rank": null,
    "arena_text_below_cutoff": false,
@@ -5336,10 +5336,10 @@
    "speed_rank_prev": null,
    "speed_move": null,
    "open_rank_prev": 10,
-   "open_move": 0,
+   "open_move": -1,
    "popularity_rank_prev": null,
    "popularity_move": null,
-   "overall_prev": 67.5,
+   "overall_prev": 67.0,
    "overall_change": 0.0,
    "first_seen": "2026-12-18",
    "is_new": false,
@@ -5370,10 +5370,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "measured",
-       "value": 70.5950991832,
+       "value": 69.2219679634,
        "default_weight": 30.0,
        "weight": 35.29411765,
-       "contribution": 24.9159173588
+       "contribution": 24.4312828106
       },
       {
        "metric": "vals_index",
@@ -5507,43 +5507,43 @@
    "id": "muse-glimmer-1.5",
    "org": "Meta",
    "open_weights": "Open",
-   "overall": 66.2,
+   "overall": 64.8,
    "overall_rank": 28,
-   "overall_sources": 2,
-   "coding": 60.5,
-   "coding_rank": 31,
-   "coding_sources": 1,
+   "overall_sources": 3,
+   "coding": 58.4,
+   "coding_rank": 33,
+   "coding_sources": 2,
    "reasoning": null,
    "reasoning_rank": null,
    "reasoning_sources": 0,
-   "value": 49.6,
-   "value_rank": 9,
+   "value": 53.9,
+   "value_rank": 8,
    "speed_min": null,
    "speed_rank": null,
-   "open_rank": null,
+   "open_rank": 9,
    "tokens_week_t": null,
    "popularity_rank": null,
    "arena_text_below_cutoff": false,
    "arena_webdev_below_cutoff": false,
    "aa_index": 31,
-   "lb_overall": null,
+   "lb_overall": 61.2,
    "vals_index": 56.78,
    "arena_text": null,
-   "lb_coding": null,
+   "lb_coding": 55.6,
    "tbench": 37.37,
    "arena_webdev": null,
-   "lb_agentic": null,
-   "lb_reasoning": null,
-   "lb_design": null,
-   "lb_browser": null,
-   "lb_data": null,
-   "lb_research": null,
+   "lb_agentic": 37.0,
+   "lb_reasoning": 86.9,
+   "lb_design": 66.3,
+   "lb_browser": 48.4,
+   "lb_data": 77.2,
+   "lb_research": 81.3,
    "arc_agi_2": null,
    "arc_agi_3": null,
    "hle": null,
    "aa_cost_per_task": 2.77,
    "aa_minutes_per_task": 244.1,
-   "lb_cost_per_success": null,
+   "lb_cost_per_success": 0.266,
    "vals_cost_per_test": 0.71,
    "price_in": 0.13,
    "price_out": 0.9,
@@ -5551,19 +5551,19 @@
    "overall_rank_prev": 28,
    "overall_move": 0,
    "coding_rank_prev": 31,
-   "coding_move": 0,
+   "coding_move": -2,
    "reasoning_rank_prev": null,
    "reasoning_move": null,
    "value_rank_prev": 9,
-   "value_move": 0,
+   "value_move": 1,
    "speed_rank_prev": null,
    "speed_move": null,
    "open_rank_prev": null,
    "open_move": null,
    "popularity_rank_prev": null,
    "popularity_move": null,
-   "overall_prev": 66.2,
-   "overall_change": 0.0,
+   "overall_prev": 65.7,
+   "overall_change": -0.9,
    "first_seen": "2026-12-21",
    "is_new": false,
    "read_on": "2026-12-23",
@@ -5574,7 +5574,7 @@
    "speed_floor": 45,
    "breakdowns": {
     "overall": {
-     "coverage": 55,
+     "coverage": 85,
      "parts": [
       {
        "metric": "aa_index",
@@ -5592,11 +5592,11 @@
        "name": "LiveBench overall",
        "source": "lb",
        "date": "2026-12-16",
-       "status": "estimated",
-       "value": 73.8116100012,
+       "status": "measured",
+       "value": 70.0228832952,
        "default_weight": 30.0,
        "weight": 35.29411765,
-       "contribution": 26.051156471
+       "contribution": 24.7139588101
       },
       {
        "metric": "vals_index",
@@ -5623,18 +5623,18 @@
      ]
     },
     "coding": {
-     "coverage": 35,
+     "coverage": 70,
      "parts": [
       {
        "metric": "lb_coding",
        "name": "LiveBench Coding",
        "source": "lb",
        "date": "2026-12-16",
-       "status": "estimated",
-       "value": 68.0651425084,
+       "status": "measured",
+       "value": 62.7539503386,
        "default_weight": 35.0,
        "weight": 35.0,
-       "contribution": 23.8227998779
+       "contribution": 21.9638826185
       },
       {
        "metric": "tbench",
@@ -5653,10 +5653,10 @@
        "source": "arena_webdev",
        "date": "2026-12-15",
        "status": "estimated",
-       "value": 61.5323724571,
+       "value": 60.6621147622,
        "default_weight": 30.0,
        "weight": 30.0,
-       "contribution": 18.4597117371
+       "contribution": 18.1986344287
       }
      ]
     }
@@ -5683,11 +5683,11 @@
    "id": "inkling-2-small",
    "org": "Thinking Machines",
    "open_weights": "Open",
-   "overall": 62.7,
+   "overall": 62.3,
    "overall_rank": 29,
    "overall_sources": 3,
    "coding": 51.4,
-   "coding_rank": 39,
+   "coding_rank": 40,
    "coding_sources": 2,
    "reasoning": 68.6,
    "reasoning_rank": 18,
@@ -5727,7 +5727,7 @@
    "overall_rank_prev": 29,
    "overall_move": 0,
    "coding_rank_prev": 39,
-   "coding_move": 0,
+   "coding_move": -1,
    "reasoning_rank_prev": 18,
    "reasoning_move": 0,
    "value_rank_prev": 12,
@@ -5738,7 +5738,7 @@
    "open_move": 0,
    "popularity_rank_prev": null,
    "popularity_move": null,
-   "overall_prev": 62.7,
+   "overall_prev": 62.3,
    "overall_change": 0.0,
    "first_seen": "2026-12-18",
    "is_new": false,
@@ -5769,10 +5769,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "measured",
-       "value": 71.528588098,
+       "value": 70.1372997712,
        "default_weight": 30.0,
        "weight": 35.29411765,
-       "contribution": 25.2453840346
+       "contribution": 24.7543410957
       },
       {
        "metric": "vals_index",
@@ -5907,7 +5907,7 @@
    "id": "minimax-m3.1-flash",
    "org": "MiniMax",
    "open_weights": "Open",
-   "overall": 62.1,
+   "overall": 61.6,
    "overall_rank": 30,
    "overall_sources": 2,
    "coding": 51.7,
@@ -5962,7 +5962,7 @@
    "open_move": 0,
    "popularity_rank_prev": null,
    "popularity_move": null,
-   "overall_prev": 62.1,
+   "overall_prev": 61.6,
    "overall_change": 0.0,
    "first_seen": "2026-12-18",
    "is_new": false,
@@ -5982,10 +5982,10 @@
        "source": "aa",
        "date": "2026-12-23",
        "status": "estimated",
-       "value": 44.280145487,
+       "value": 44.3668877436,
        "default_weight": 30.0,
        "weight": 35.29411765,
-       "contribution": 15.6282866425
+       "contribution": 15.6589015566
       },
       {
        "metric": "lb_overall",
@@ -5993,10 +5993,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "measured",
-       "value": 71.4119019837,
+       "value": 70.0228832952,
        "default_weight": 30.0,
        "weight": 35.29411765,
-       "contribution": 25.2042007001
+       "contribution": 24.7139588101
       },
       {
        "metric": "vals_index",
@@ -6084,10 +6084,10 @@
    "id": "mimo-v2.6-pro",
    "org": "Xiaomi",
    "open_weights": "Open",
-   "overall": 61.6,
+   "overall": 61.1,
    "overall_rank": 31,
    "overall_sources": 2,
-   "coding": 42.0,
+   "coding": 42.8,
    "coding_rank": 42,
    "coding_sources": 1,
    "reasoning": null,
@@ -6139,7 +6139,7 @@
    "open_move": 0,
    "popularity_rank_prev": null,
    "popularity_move": null,
-   "overall_prev": 61.6,
+   "overall_prev": 61.1,
    "overall_change": 0.0,
    "first_seen": "2026-12-18",
    "is_new": false,
@@ -6170,10 +6170,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "measured",
-       "value": 72.5787631272,
+       "value": 71.1670480549,
        "default_weight": 30.0,
        "weight": 35.29411765,
-       "contribution": 25.6160340449
+       "contribution": 25.1177816664
       },
       {
        "metric": "vals_index",
@@ -6181,10 +6181,10 @@
        "source": "vals",
        "date": "2026-12-22",
        "status": "estimated",
-       "value": 72.516386508,
+       "value": 72.5751285782,
        "default_weight": 25.0,
        "weight": 29.41176471,
-       "contribution": 21.3283489729
+       "contribution": 21.3456260524
       },
       {
        "metric": "arena_text",
@@ -6219,10 +6219,10 @@
        "source": "tbench",
        "date": "2026-12-22",
        "status": "estimated",
-       "value": 21.4204714455,
+       "value": 23.564197106,
        "default_weight": 35.0,
        "weight": 35.0,
-       "contribution": 7.4971650059
+       "contribution": 8.2474689871
       },
       {
        "metric": "arena_webdev",
@@ -6260,7 +6260,7 @@
    "id": "glm-5.3-flash",
    "org": "Z.ai",
    "open_weights": "Open",
-   "overall": 58.9,
+   "overall": 58.4,
    "overall_rank": 32,
    "overall_sources": 3,
    "coding": 61.2,
@@ -6273,7 +6273,7 @@
    "value_rank": null,
    "speed_min": null,
    "speed_rank": null,
-   "open_rank": 11,
+   "open_rank": 12,
    "tokens_week_t": 7.73,
    "popularity_rank": 5,
    "arena_text_below_cutoff": false,
@@ -6312,10 +6312,10 @@
    "speed_rank_prev": null,
    "speed_move": null,
    "open_rank_prev": 11,
-   "open_move": 0,
+   "open_move": -1,
    "popularity_rank_prev": 4,
    "popularity_move": -1,
-   "overall_prev": 58.9,
+   "overall_prev": 58.4,
    "overall_change": 0.0,
    "first_seen": "2026-12-18",
    "is_new": false,
@@ -6346,10 +6346,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "measured",
-       "value": 69.3115519253,
+       "value": 67.9633867277,
        "default_weight": 30.0,
        "weight": 35.29411765,
-       "contribution": 24.4629006795
+       "contribution": 23.9870776686
       },
       {
        "metric": "vals_index",
@@ -6486,7 +6486,7 @@
    "id": "mistral-large-4",
    "org": "Mistral",
    "open_weights": "Open",
-   "overall": 58.9,
+   "overall": 58.4,
    "overall_rank": 32,
    "overall_sources": 3,
    "coding": 52.9,
@@ -6499,7 +6499,7 @@
    "value_rank": null,
    "speed_min": null,
    "speed_rank": null,
-   "open_rank": 13,
+   "open_rank": 14,
    "tokens_week_t": null,
    "popularity_rank": null,
    "arena_text_below_cutoff": false,
@@ -6538,10 +6538,10 @@
    "speed_rank_prev": null,
    "speed_move": null,
    "open_rank_prev": 13,
-   "open_move": 0,
+   "open_move": -1,
    "popularity_rank_prev": null,
    "popularity_move": null,
-   "overall_prev": 58.9,
+   "overall_prev": 58.4,
    "overall_change": 0.0,
    "first_seen": "2026-12-18",
    "is_new": false,
@@ -6572,10 +6572,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "measured",
-       "value": 66.5110851809,
+       "value": 65.2173913043,
        "default_weight": 30.0,
        "weight": 35.29411765,
-       "contribution": 23.4745006521
+       "contribution": 23.0179028133
       },
       {
        "metric": "vals_index",
@@ -6661,10 +6661,10 @@
    "id": "gpt-6-luna",
    "org": "OpenAI",
    "open_weights": "Closed",
-   "overall": 57.4,
+   "overall": 57.0,
    "overall_rank": 34,
    "overall_sources": 2,
-   "coding": 57.2,
+   "coding": 57.3,
    "coding_rank": 35,
    "coding_sources": 1,
    "reasoning": 59.9,
@@ -6716,7 +6716,7 @@
    "open_move": null,
    "popularity_rank_prev": 5,
    "popularity_move": 2,
-   "overall_prev": 57.4,
+   "overall_prev": 57.0,
    "overall_change": 0.0,
    "first_seen": "2026-12-18",
    "is_new": false,
@@ -6747,10 +6747,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "measured",
-       "value": 68.0280046674,
+       "value": 66.704805492,
        "default_weight": 30.0,
        "weight": 35.29411765,
-       "contribution": 24.0098840003
+       "contribution": 23.5428725266
       },
       {
        "metric": "vals_index",
@@ -6758,10 +6758,10 @@
        "source": "vals",
        "date": "2026-12-22",
        "status": "estimated",
-       "value": 69.2544183864,
+       "value": 69.3484174995,
        "default_weight": 25.0,
        "weight": 29.41176471,
-       "contribution": 20.3689465842
+       "contribution": 20.3965933822
       },
       {
        "metric": "arena_text",
@@ -6796,10 +6796,10 @@
        "source": "tbench",
        "date": "2026-12-22",
        "status": "estimated",
-       "value": 46.5699549885,
+       "value": 46.9613273536,
        "default_weight": 35.0,
        "weight": 35.0,
-       "contribution": 16.299484246
+       "contribution": 16.4364645738
       },
       {
        "metric": "arena_webdev",
@@ -6886,11 +6886,11 @@
    "id": "qwen4-35b-a3b",
    "org": "Alibaba",
    "open_weights": "Open",
-   "overall": 56.9,
+   "overall": 56.5,
    "overall_rank": 35,
    "overall_sources": 2,
-   "coding": 51.1,
-   "coding_rank": 40,
+   "coding": 51.6,
+   "coding_rank": 39,
    "coding_sources": 1,
    "reasoning": null,
    "reasoning_rank": null,
@@ -6899,7 +6899,7 @@
    "value_rank": null,
    "speed_min": null,
    "speed_rank": null,
-   "open_rank": 12,
+   "open_rank": 13,
    "tokens_week_t": null,
    "popularity_rank": null,
    "arena_text_below_cutoff": false,
@@ -6929,7 +6929,7 @@
    "price_source": "OpenRouter",
    "overall_rank_prev": 35,
    "overall_move": 0,
-   "coding_rank_prev": 40,
+   "coding_rank_prev": 39,
    "coding_move": 0,
    "reasoning_rank_prev": null,
    "reasoning_move": null,
@@ -6938,10 +6938,10 @@
    "speed_rank_prev": null,
    "speed_move": null,
    "open_rank_prev": 12,
-   "open_move": 0,
+   "open_move": -1,
    "popularity_rank_prev": null,
    "popularity_move": null,
-   "overall_prev": 56.9,
+   "overall_prev": 56.5,
    "overall_change": 0.0,
    "first_seen": "2026-12-18",
    "is_new": false,
@@ -6972,10 +6972,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "measured",
-       "value": 66.9778296383,
+       "value": 65.6750572082,
        "default_weight": 30.0,
        "weight": 35.29411765,
-       "contribution": 23.63923399
+       "contribution": 23.1794319558
       },
       {
        "metric": "vals_index",
@@ -6983,10 +6983,10 @@
        "source": "vals",
        "date": "2026-12-22",
        "status": "estimated",
-       "value": 68.8806911339,
+       "value": 68.9823857017,
        "default_weight": 25.0,
        "weight": 29.41176471,
-       "contribution": 20.2590268041
+       "contribution": 20.2889369711
       },
       {
        "metric": "arena_text",
@@ -7021,10 +7021,10 @@
        "source": "tbench",
        "date": "2026-12-22",
        "status": "estimated",
-       "value": 36.4404152549,
+       "value": 37.7046641394,
        "default_weight": 35.0,
        "weight": 35.0,
-       "contribution": 12.7541453392
+       "contribution": 13.1966324488
       },
       {
        "metric": "arena_webdev",
@@ -7032,10 +7032,10 @@
        "source": "arena_webdev",
        "date": "2026-12-15",
        "status": "estimated",
-       "value": 57.8155145828,
+       "value": 57.9669004556,
        "default_weight": 30.0,
        "weight": 30.0,
-       "contribution": 17.3446543748
+       "contribution": 17.3900701367
       }
      ]
     }
@@ -7063,7 +7063,7 @@
    "id": "inkling-2-mini",
    "org": "Thinking Machines",
    "open_weights": "Open",
-   "overall": 50.2,
+   "overall": 49.8,
    "overall_rank": 36,
    "overall_sources": 3,
    "coding": 39.5,
@@ -7076,7 +7076,7 @@
    "value_rank": null,
    "speed_min": null,
    "speed_rank": null,
-   "open_rank": 14,
+   "open_rank": 15,
    "tokens_week_t": null,
    "popularity_rank": null,
    "arena_text_below_cutoff": false,
@@ -7115,10 +7115,10 @@
    "speed_rank_prev": null,
    "speed_move": null,
    "open_rank_prev": 14,
-   "open_move": 0,
+   "open_move": -1,
    "popularity_rank_prev": null,
    "popularity_move": null,
-   "overall_prev": 50.2,
+   "overall_prev": 49.8,
    "overall_change": 0.0,
    "first_seen": "2026-12-18",
    "is_new": false,
@@ -7149,10 +7149,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "measured",
-       "value": 61.7269544924,
+       "value": 60.5263157895,
        "default_weight": 30.0,
        "weight": 35.29411765,
-       "contribution": 21.7859839385
+       "contribution": 21.3622291022
       },
       {
        "metric": "vals_index",
@@ -7288,7 +7288,7 @@
    "id": "nemotron-3.5-super-vl",
    "org": "NVIDIA",
    "open_weights": "Open",
-   "overall": 37.2,
+   "overall": 36.9,
    "overall_rank": 37,
    "overall_sources": 3,
    "coding": 31.2,
@@ -7301,7 +7301,7 @@
    "value_rank": null,
    "speed_min": null,
    "speed_rank": null,
-   "open_rank": 15,
+   "open_rank": 16,
    "tokens_week_t": null,
    "popularity_rank": null,
    "arena_text_below_cutoff": false,
@@ -7340,10 +7340,10 @@
    "speed_rank_prev": null,
    "speed_move": null,
    "open_rank_prev": 15,
-   "open_move": 0,
+   "open_move": -1,
    "popularity_rank_prev": null,
    "popularity_move": null,
-   "overall_prev": 37.2,
+   "overall_prev": 36.9,
    "overall_change": 0.0,
    "first_seen": "2026-12-18",
    "is_new": false,
@@ -7374,10 +7374,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "measured",
-       "value": 50.991831972,
+       "value": 50.0,
        "default_weight": 30.0,
        "weight": 35.29411765,
-       "contribution": 17.9971171666
+       "contribution": 17.6470588235
       },
       {
        "metric": "vals_index",
@@ -7515,10 +7515,10 @@
    "overall": null,
    "overall_rank": null,
    "overall_sources": 0,
-   "coding": 84.0,
+   "coding": 84.6,
    "coding_rank": 6,
    "coding_sources": 2,
-   "reasoning": 95.1,
+   "reasoning": 94.9,
    "reasoning_rank": 4,
    "reasoning_sources": 2,
    "value": null,
@@ -7587,10 +7587,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "estimated",
-       "value": 88.2519115923,
+       "value": 90.0101115171,
        "default_weight": 35.0,
        "weight": 35.0,
-       "contribution": 30.8881690573
+       "contribution": 31.503539031
       },
       {
        "metric": "tbench",
@@ -7625,10 +7625,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "estimated",
-       "value": 99.6960175232,
+       "value": 99.2123307265,
        "default_weight": 40.0,
        "weight": 50.0,
-       "contribution": 49.8480087616
+       "contribution": 49.6061653632
       },
       {
        "metric": "arc_agi_2",
@@ -7691,10 +7691,10 @@
    "overall": null,
    "overall_rank": null,
    "overall_sources": 0,
-   "coding": 77.4,
+   "coding": 77.5,
    "coding_rank": 11,
    "coding_sources": 1,
-   "reasoning": 92.3,
+   "reasoning": 92.1,
    "reasoning_rank": 8,
    "reasoning_sources": 2,
    "value": null,
@@ -7763,10 +7763,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "estimated",
-       "value": 82.6198600256,
+       "value": 83.5435269323,
        "default_weight": 35.0,
        "weight": 35.0,
-       "contribution": 28.916951009
+       "contribution": 29.2402344263
       },
       {
        "metric": "tbench",
@@ -7774,10 +7774,10 @@
        "source": "tbench",
        "date": "2026-12-22",
        "status": "estimated",
-       "value": 80.1401377484,
+       "value": 79.3816779933,
        "default_weight": 35.0,
        "weight": 35.0,
-       "contribution": 28.0490482119
+       "contribution": 27.7835872977
       },
       {
        "metric": "arena_webdev",
@@ -7801,10 +7801,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "estimated",
-       "value": 98.8998881386,
+       "value": 98.4556277788,
        "default_weight": 40.0,
        "weight": 50.0,
-       "contribution": 49.4499440693
+       "contribution": 49.2278138894
       },
       {
        "metric": "arc_agi_2",
@@ -7867,10 +7867,10 @@
    "overall": null,
    "overall_rank": null,
    "overall_sources": 0,
-   "coding": 74.8,
+   "coding": 75.1,
    "coding_rank": 12,
    "coding_sources": 2,
-   "reasoning": 88.7,
+   "reasoning": 88.5,
    "reasoning_rank": 10,
    "reasoning_sources": 2,
    "value": null,
@@ -7939,10 +7939,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "estimated",
-       "value": 80.3330676769,
+       "value": 81.4171490557,
        "default_weight": 35.0,
        "weight": 35.0,
-       "contribution": 28.1165736869
+       "contribution": 28.4960021695
       },
       {
        "metric": "tbench",
@@ -7977,10 +7977,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "estimated",
-       "value": 97.8741936038,
+       "value": 97.4807283555,
        "default_weight": 40.0,
        "weight": 50.0,
-       "contribution": 48.9370968019
+       "contribution": 48.7403641778
       },
       {
        "metric": "arc_agi_2",
@@ -8043,8 +8043,8 @@
    "overall": null,
    "overall_rank": null,
    "overall_sources": 0,
-   "coding": 73.2,
-   "coding_rank": 14,
+   "coding": 73.5,
+   "coding_rank": 13,
    "coding_sources": 2,
    "reasoning": null,
    "reasoning_rank": null,
@@ -8083,7 +8083,7 @@
    "price_source": "",
    "overall_rank_prev": null,
    "overall_move": null,
-   "coding_rank_prev": 14,
+   "coding_rank_prev": 13,
    "coding_move": 0,
    "reasoning_rank_prev": null,
    "reasoning_move": null,
@@ -8115,10 +8115,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "estimated",
-       "value": 78.9632623136,
+       "value": 79.9307343476,
        "default_weight": 35.0,
        "weight": 35.0,
-       "contribution": 27.6371418097
+       "contribution": 27.9757570217
       },
       {
        "metric": "tbench",
@@ -8154,7 +8154,7 @@
    "overall": null,
    "overall_rank": null,
    "overall_sources": 0,
-   "coding": 66.2,
+   "coding": 66.3,
    "coding_rank": 21,
    "coding_sources": 1,
    "reasoning": null,
@@ -8226,10 +8226,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "estimated",
-       "value": 72.9734400489,
+       "value": 73.3555652279,
        "default_weight": 35.0,
        "weight": 35.0,
-       "contribution": 25.5407040171
+       "contribution": 25.6744478298
       },
       {
        "metric": "tbench",
@@ -8237,10 +8237,10 @@
        "source": "tbench",
        "date": "2026-12-22",
        "status": "estimated",
-       "value": 61.5596284067,
+       "value": 61.3985169177,
        "default_weight": 35.0,
        "weight": 35.0,
-       "contribution": 21.5458699423
+       "contribution": 21.4894809212
       },
       {
        "metric": "arena_webdev",
@@ -8281,7 +8281,7 @@
    "overall": null,
    "overall_rank": null,
    "overall_sources": 0,
-   "coding": 63.3,
+   "coding": 63.4,
    "coding_rank": 24,
    "coding_sources": 1,
    "reasoning": null,
@@ -8353,10 +8353,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "estimated",
-       "value": 70.4626158991,
+       "value": 70.703785568,
        "default_weight": 35.0,
        "weight": 35.0,
-       "contribution": 24.6619155647
+       "contribution": 24.7463249488
       },
       {
        "metric": "tbench",
@@ -8364,10 +8364,10 @@
        "source": "tbench",
        "date": "2026-12-22",
        "status": "estimated",
-       "value": 56.7233895032,
+       "value": 56.7177591623,
        "default_weight": 35.0,
        "weight": 35.0,
-       "contribution": 19.8531863261
+       "contribution": 19.8512157068
       },
       {
        "metric": "arena_webdev",
@@ -8464,10 +8464,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "estimated",
-       "value": 68.0211621301,
+       "value": 68.0571506364,
        "default_weight": 35.0,
        "weight": 35.0,
-       "contribution": 23.8074067455
+       "contribution": 23.8200027227
       },
       {
        "metric": "tbench",
@@ -8521,7 +8521,7 @@
    "coding": null,
    "coding_rank": null,
    "coding_sources": 0,
-   "reasoning": 73.0,
+   "reasoning": 72.9,
    "reasoning_rank": 15,
    "reasoning_sources": 2,
    "value": null,
@@ -8590,10 +8590,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "estimated",
-       "value": 93.3957761087,
+       "value": 93.2240939627,
        "default_weight": 40.0,
        "weight": 50.0,
-       "contribution": 46.6978880543
+       "contribution": 46.6120469813
       },
       {
        "metric": "arc_agi_2",
@@ -8661,7 +8661,7 @@
    "coding": null,
    "coding_rank": null,
    "coding_sources": 0,
-   "reasoning": 86.9,
+   "reasoning": 86.7,
    "reasoning_rank": 13,
    "reasoning_sources": 2,
    "value": null,
@@ -8730,10 +8730,10 @@
        "source": "lb",
        "date": "2026-12-16",
        "status": "estimated",
-       "value": 97.3460499808,
+       "value": 96.9787398043,
        "default_weight": 40.0,
        "weight": 50.0,
-       "contribution": 48.6730249904
+       "contribution": 48.4893699021
       },
       {
        "metric": "arc_agi_2",
@@ -8966,7 +8966,7 @@
  "meta": [
   {
    "label": "Built",
-   "value": "2026-12-24T01:50:06Z"
+   "value": "2026-12-24T04:56:32Z"
   },
   {
    "label": "Edition",
