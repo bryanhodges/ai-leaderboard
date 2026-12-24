@@ -1,16 +1,91 @@
 {
  "rows": [
   {
-   "key": "qa:gpt-6.3-astra",
+   "key": "qa:opus-5.6",
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
    "rank": 1,
+   "id": "opus-5.6",
+   "model": "Claude Opus 5.6",
+   "org": "Anthropic",
+   "open_weights": "Closed",
+   "score": 84.7,
+   "coverage": 100,
+   "breakdown": {
+    "coverage": 100,
+    "parts": [
+     {
+      "metric": "lb_coding",
+      "name": "LiveBench Coding",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 99.8871331828,
+      "default_weight": 25.0,
+      "weight": 25.0,
+      "contribution": 24.9717832957
+     },
+     {
+      "metric": "tbench",
+      "name": "Terminal-Bench 4.1",
+      "source": "tbench",
+      "date": "2026-12-22",
+      "status": "measured",
+      "value": 93.6558839933,
+      "default_weight": 25.0,
+      "weight": 25.0,
+      "contribution": 23.4139709983
+     },
+     {
+      "metric": "lb_browser",
+      "name": "LiveBench Browser Use",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 100.0,
+      "default_weight": 20.0,
+      "weight": 20.0,
+      "contribution": 20.0
+     },
+     {
+      "metric": "lb_agentic",
+      "name": "LiveBench Agentic",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 96.5018094089,
+      "default_weight": 15.0,
+      "weight": 15.0,
+      "contribution": 14.4752714113
+     },
+     {
+      "metric": "cheap",
+      "name": "low token price",
+      "source": "anthropic_prices",
+      "date": "2026-12-23",
+      "status": "measured",
+      "value": 12.13906931,
+      "default_weight": 15.0,
+      "weight": 15.0,
+      "contribution": 1.8208603965
+     }
+    ]
+   },
+   "price_in": 4,
+   "price_out": 20
+  },
+  {
+   "key": "qa:gpt-6.3-astra",
+   "job": "qa",
+   "job_name": "Test automation and QA",
+   "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
+   "rank": 2,
    "id": "gpt-6.3-astra",
    "model": "GPT-6.3 Astra",
    "org": "OpenAI",
    "open_weights": "Closed",
-   "score": 83.5,
+   "score": 83.3,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -43,10 +118,10 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 100.0,
+      "value": 99.1786447639,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 20.0
+      "contribution": 19.8357289528
      },
      {
       "metric": "lb_agentic",
@@ -80,12 +155,12 @@
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 2,
+   "rank": 3,
    "id": "gemini-4-neon",
    "model": "Gemini 4 Neon",
    "org": "Google",
    "open_weights": "Closed",
-   "score": 81.8,
+   "score": 81.6,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -118,10 +193,10 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 98.9648033126,
+      "value": 98.1519507187,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 19.7929606625
+      "contribution": 19.6303901437
      },
      {
       "metric": "lb_agentic",
@@ -151,16 +226,91 @@
    "price_out": 15
   },
   {
+   "key": "qa:sonnet-5.6",
+   "job": "qa",
+   "job_name": "Test automation and QA",
+   "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
+   "rank": 4,
+   "id": "sonnet-5.6",
+   "model": "Claude Sonnet 5.6",
+   "org": "Anthropic",
+   "open_weights": "Closed",
+   "score": 81.1,
+   "coverage": 100,
+   "breakdown": {
+    "coverage": 100,
+    "parts": [
+     {
+      "metric": "lb_coding",
+      "name": "LiveBench Coding",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 99.4356659142,
+      "default_weight": 25.0,
+      "weight": 25.0,
+      "contribution": 24.8589164786
+     },
+     {
+      "metric": "tbench",
+      "name": "Terminal-Bench 4.1",
+      "source": "tbench",
+      "date": "2026-12-22",
+      "status": "measured",
+      "value": 87.3257110987,
+      "default_weight": 25.0,
+      "weight": 25.0,
+      "contribution": 21.8314277747
+     },
+     {
+      "metric": "lb_browser",
+      "name": "LiveBench Browser Use",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 85.523613963,
+      "default_weight": 20.0,
+      "weight": 20.0,
+      "contribution": 17.1047227926
+     },
+     {
+      "metric": "lb_agentic",
+      "name": "LiveBench Agentic",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 91.0735826297,
+      "default_weight": 15.0,
+      "weight": 15.0,
+      "contribution": 13.6610373945
+     },
+     {
+      "metric": "cheap",
+      "name": "low token price",
+      "source": "anthropic_prices",
+      "date": "2026-12-23",
+      "status": "measured",
+      "value": 24.27813862,
+      "default_weight": 15.0,
+      "weight": 15.0,
+      "contribution": 3.641720793
+     }
+    ]
+   },
+   "price_in": 2,
+   "price_out": 10
+  },
+  {
    "key": "qa:fable-5.2",
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 3,
+   "rank": 5,
    "id": "fable-5.2",
    "model": "Claude Fable 5.2",
    "org": "Anthropic",
    "open_weights": "Closed",
-   "score": 78.4,
+   "score": 78.3,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -193,10 +343,10 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 89.9585921325,
+      "value": 89.2197125257,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 17.9917184265
+      "contribution": 17.8439425051
      },
      {
       "metric": "lb_agentic",
@@ -230,12 +380,12 @@
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 4,
+   "rank": 6,
    "id": "opus-5.5",
    "model": "Claude Opus 5.5",
    "org": "Anthropic",
    "open_weights": "Closed",
-   "score": 77.3,
+   "score": 77.2,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -268,10 +418,10 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 91.5113871636,
+      "value": 90.7597535934,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 18.3022774327
+      "contribution": 18.1519507187
      },
      {
       "metric": "lb_agentic",
@@ -305,12 +455,12 @@
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 5,
+   "rank": 7,
    "id": "gemini-4-carbon",
    "model": "Gemini 4 Carbon",
    "org": "Google",
    "open_weights": "Closed",
-   "score": 77.2,
+   "score": 77.1,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -343,10 +493,10 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 82.8157349896,
+      "value": 82.135523614,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 16.5631469979
+      "contribution": 16.4271047228
      },
      {
       "metric": "lb_agentic",
@@ -380,12 +530,12 @@
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 6,
+   "rank": 8,
    "id": "gemini-helium",
    "model": "Gemini Helium",
    "org": "Google",
    "open_weights": "Closed",
-   "score": 76.8,
+   "score": 76.5,
    "coverage": 85,
    "breakdown": {
     "coverage": 85,
@@ -418,10 +568,10 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 99.4824016563,
+      "value": 98.6652977413,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 19.8964803313
+      "contribution": 19.7330595483
      },
      {
       "metric": "lb_agentic",
@@ -440,10 +590,10 @@
       "source": null,
       "date": null,
       "status": "estimated",
-      "value": 44.6207813367,
+      "value": 43.7123356165,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 6.6931172005
+      "contribution": 6.5568503425
      }
     ]
    },
@@ -455,12 +605,12 @@
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 7,
+   "rank": 9,
    "id": "gpt-6.2-sol",
    "model": "GPT-6.2 Sol",
    "org": "OpenAI",
    "open_weights": "Closed",
-   "score": 75.6,
+   "score": 75.5,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -493,10 +643,10 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 91.3043478261,
+      "value": 90.5544147844,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 18.2608695652
+      "contribution": 18.1108829569
      },
      {
       "metric": "lb_agentic",
@@ -530,12 +680,12 @@
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 8,
+   "rank": 10,
    "id": "sonnet-5.5",
    "model": "Claude Sonnet 5.5",
    "org": "Anthropic",
    "open_weights": "Closed",
-   "score": 75.0,
+   "score": 74.9,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -568,10 +718,10 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 92.4430641822,
+      "value": 91.6837782341,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 18.4886128364
+      "contribution": 18.3367556468
      },
      {
       "metric": "lb_agentic",
@@ -605,12 +755,12 @@
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 9,
+   "rank": 11,
    "id": "gpt-6.1-terra",
    "model": "GPT-6.1 Terra",
    "org": "OpenAI",
    "open_weights": "Closed",
-   "score": 74.4,
+   "score": 74.3,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -643,10 +793,10 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 96.3768115942,
+      "value": 95.5852156057,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 19.2753623188
+      "contribution": 19.1170431211
      },
      {
       "metric": "lb_agentic",
@@ -680,12 +830,12 @@
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 10,
+   "rank": 12,
    "id": "gemini-4-hydrogen",
    "model": "Gemini 4 Hydrogen",
    "org": "Google",
    "open_weights": "Closed",
-   "score": 69.6,
+   "score": 69.4,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -718,10 +868,10 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 79.8136645963,
+      "value": 79.158110883,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 15.9627329193
+      "contribution": 15.8316221766
      },
      {
       "metric": "lb_agentic",
@@ -755,12 +905,12 @@
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 11,
+   "rank": 13,
    "id": "deepseek-v4.1-flash-1214",
    "model": "DeepSeek V4.1 Flash 1214",
    "org": "DeepSeek",
    "open_weights": "Open",
-   "score": 66.6,
+   "score": 66.5,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -793,10 +943,10 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 73.2919254658,
+      "value": 72.6899383984,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 14.6583850932
+      "contribution": 14.5379876797
      },
      {
       "metric": "lb_agentic",
@@ -830,12 +980,12 @@
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 12,
+   "rank": 14,
    "id": "haiku-5.5",
    "model": "Claude Haiku 5.5",
    "org": "Anthropic",
    "open_weights": "Closed",
-   "score": 66.5,
+   "score": 66.4,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -868,10 +1018,10 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 71.9461697723,
+      "value": 71.3552361396,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 14.3892339545
+      "contribution": 14.2710472279
      },
      {
       "metric": "lb_agentic",
@@ -905,12 +1055,12 @@
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 13,
+   "rank": 15,
    "id": "kimi-k3.1-pro",
    "model": "Kimi K3.1 Pro",
    "org": "Moonshot AI",
    "open_weights": "Open",
-   "score": 64.7,
+   "score": 64.6,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -943,10 +1093,10 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 78.5714285714,
+      "value": 77.9260780287,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 15.7142857143
+      "contribution": 15.5852156057
      },
      {
       "metric": "lb_agentic",
@@ -980,12 +1130,12 @@
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 14,
+   "rank": 16,
    "id": "mistral-5-flash",
    "model": "Mistral 5 Flash",
    "org": "Mistral",
    "open_weights": "Open",
-   "score": 64.6,
+   "score": 64.3,
    "coverage": 85,
    "breakdown": {
     "coverage": 85,
@@ -1018,10 +1168,10 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 72.049689441,
+      "value": 71.4579055441,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 14.4099378882
+      "contribution": 14.2915811088
      },
      {
       "metric": "lb_agentic",
@@ -1040,10 +1190,10 @@
       "source": null,
       "date": null,
       "status": "estimated",
-      "value": 44.6207813367,
+      "value": 43.7123356165,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 6.6931172005
+      "contribution": 6.5568503425
      }
     ]
    },
@@ -1055,12 +1205,12 @@
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 15,
+   "rank": 17,
    "id": "minimax-m4",
    "model": "MiniMax-M4",
    "org": "MiniMax",
    "open_weights": "Open",
-   "score": 62.5,
+   "score": 62.4,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -1093,10 +1243,10 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 70.9109730849,
+      "value": 70.3285420945,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 14.182194617
+      "contribution": 14.0657084189
      },
      {
       "metric": "lb_agentic",
@@ -1130,12 +1280,12 @@
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 16,
+   "rank": 18,
    "id": "gpt-6-luna",
    "model": "GPT-6 Luna",
    "org": "OpenAI",
    "open_weights": "Closed",
-   "score": 62.1,
+   "score": 61.9,
    "coverage": 75,
    "breakdown": {
     "coverage": 75,
@@ -1157,10 +1307,10 @@
       "source": "tbench",
       "date": "2026-12-22",
       "status": "estimated",
-      "value": 60.7477272268,
+      "value": 60.5179036925,
       "default_weight": 25.0,
       "weight": 25.0,
-      "contribution": 15.1869318067
+      "contribution": 15.1294759231
      },
      {
       "metric": "lb_browser",
@@ -1168,10 +1318,10 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 72.7743271222,
+      "value": 72.1765913758,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 14.5548654244
+      "contribution": 14.4353182752
      },
      {
       "metric": "lb_agentic",
@@ -1205,12 +1355,12 @@
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 17,
+   "rank": 19,
    "id": "qwen4-max",
    "model": "Qwen4 Max",
    "org": "Alibaba",
    "open_weights": "Closed",
-   "score": 61.0,
+   "score": 60.8,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -1243,10 +1393,10 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 83.5403726708,
+      "value": 82.8542094456,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 16.7080745342
+      "contribution": 16.5708418891
      },
      {
       "metric": "lb_agentic",
@@ -1280,12 +1430,12 @@
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 18,
+   "rank": 20,
    "id": "deepseek-v4.1-flash-1017",
    "model": "DeepSeek V4.1 Flash 1017",
    "org": "DeepSeek",
    "open_weights": "Open",
-   "score": 60.4,
+   "score": 60.3,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -1318,10 +1468,10 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 69.5652173913,
+      "value": 68.9938398357,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 13.9130434783
+      "contribution": 13.7987679671
      },
      {
       "metric": "lb_agentic",
@@ -1355,12 +1505,12 @@
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 19,
+   "rank": 21,
    "id": "glm-5.3-flash",
    "model": "GLM-5.3 Flash",
    "org": "Z.ai",
    "open_weights": "Open",
-   "score": 60.0,
+   "score": 59.9,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -1393,10 +1543,10 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 61.9047619048,
+      "value": 61.3963039014,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 12.380952381
+      "contribution": 12.2792607803
      },
      {
       "metric": "lb_agentic",
@@ -1430,12 +1580,12 @@
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 20,
+   "rank": 22,
    "id": "muse-ember-1.1",
    "model": "Muse Ember 1.1",
    "org": "Meta",
    "open_weights": "Closed",
-   "score": 58.8,
+   "score": 58.6,
    "coverage": 85,
    "breakdown": {
     "coverage": 85,
@@ -1468,10 +1618,10 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 65.9420289855,
+      "value": 65.4004106776,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 13.1884057971
+      "contribution": 13.0800821355
      },
      {
       "metric": "lb_agentic",
@@ -1490,10 +1640,10 @@
       "source": null,
       "date": null,
       "status": "estimated",
-      "value": 44.6207813367,
+      "value": 43.7123356165,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 6.6931172005
+      "contribution": 6.5568503425
      }
     ]
    },
@@ -1505,12 +1655,12 @@
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 21,
+   "rank": 23,
    "id": "qwen4-35b-a3b",
    "model": "Qwen4-35B-A3B",
    "org": "Alibaba",
    "open_weights": "Open",
-   "score": 58.5,
+   "score": 58.4,
    "coverage": 75,
    "breakdown": {
     "coverage": 75,
@@ -1532,10 +1682,10 @@
       "source": "tbench",
       "date": "2026-12-22",
       "status": "estimated",
-      "value": 54.9398201111,
+      "value": 54.9391556915,
       "default_weight": 25.0,
       "weight": 25.0,
-      "contribution": 13.7349550278
+      "contribution": 13.7347889229
      },
      {
       "metric": "lb_browser",
@@ -1543,10 +1693,10 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 51.6563146998,
+      "value": 51.2320328542,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 10.33126294
+      "contribution": 10.2464065708
      },
      {
       "metric": "lb_agentic",
@@ -1580,12 +1730,12 @@
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 22,
+   "rank": 24,
    "id": "glm-5.4",
    "model": "GLM-5.4",
    "org": "Z.ai",
    "open_weights": "Closed",
-   "score": 57.1,
+   "score": 56.9,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -1618,10 +1768,10 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 66.7701863354,
+      "value": 66.2217659138,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 13.3540372671
+      "contribution": 13.2443531828
      },
      {
       "metric": "lb_agentic",
@@ -1651,91 +1801,16 @@
    "price_out": 4.4
   },
   {
-   "key": "qa:minimax-m3.1-flash",
-   "job": "qa",
-   "job_name": "Test automation and QA",
-   "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 23,
-   "id": "minimax-m3.1-flash",
-   "model": "MiniMax M3.1 Flash",
-   "org": "MiniMax",
-   "open_weights": "Open",
-   "score": 56.3,
-   "coverage": 100,
-   "breakdown": {
-    "coverage": 100,
-    "parts": [
-     {
-      "metric": "lb_coding",
-      "name": "LiveBench Coding",
-      "source": "lb",
-      "date": "2026-12-16",
-      "status": "measured",
-      "value": 60.6094808126,
-      "default_weight": 25.0,
-      "weight": 25.0,
-      "contribution": 15.1523702032
-     },
-     {
-      "metric": "tbench",
-      "name": "Terminal-Bench 4.1",
-      "source": "tbench",
-      "date": "2026-12-22",
-      "status": "measured",
-      "value": 35.9174567764,
-      "default_weight": 25.0,
-      "weight": 25.0,
-      "contribution": 8.9793641941
-     },
-     {
-      "metric": "lb_browser",
-      "name": "LiveBench Browser Use",
-      "source": "lb",
-      "date": "2026-12-16",
-      "status": "measured",
-      "value": 83.4368530021,
-      "default_weight": 20.0,
-      "weight": 20.0,
-      "contribution": 16.6873706004
-     },
-     {
-      "metric": "lb_agentic",
-      "name": "LiveBench Agentic",
-      "source": "lb",
-      "date": "2026-12-16",
-      "status": "measured",
-      "value": 31.0012062726,
-      "default_weight": 15.0,
-      "weight": 15.0,
-      "contribution": 4.6501809409
-     },
-     {
-      "metric": "cheap",
-      "name": "low token price",
-      "source": "openrouter_prices",
-      "date": "2026-12-14",
-      "status": "measured",
-      "value": 71.9799549301,
-      "default_weight": 15.0,
-      "weight": 15.0,
-      "contribution": 10.7969932395
-     }
-    ]
-   },
-   "price_in": 0.15,
-   "price_out": 0.6
-  },
-  {
    "key": "qa:muse-wonder",
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 23,
+   "rank": 25,
    "id": "muse-wonder",
    "model": "Muse Wonder",
    "org": "Meta",
    "open_weights": "Closed",
-   "score": 56.3,
+   "score": 56.2,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -1768,10 +1843,10 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 62.1118012422,
+      "value": 61.6016427105,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 12.4223602484
+      "contribution": 12.3203285421
      },
      {
       "metric": "lb_agentic",
@@ -1801,16 +1876,91 @@
    "price_out": 20
   },
   {
+   "key": "qa:minimax-m3.1-flash",
+   "job": "qa",
+   "job_name": "Test automation and QA",
+   "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
+   "rank": 26,
+   "id": "minimax-m3.1-flash",
+   "model": "MiniMax M3.1 Flash",
+   "org": "MiniMax",
+   "open_weights": "Open",
+   "score": 56.1,
+   "coverage": 100,
+   "breakdown": {
+    "coverage": 100,
+    "parts": [
+     {
+      "metric": "lb_coding",
+      "name": "LiveBench Coding",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 60.6094808126,
+      "default_weight": 25.0,
+      "weight": 25.0,
+      "contribution": 15.1523702032
+     },
+     {
+      "metric": "tbench",
+      "name": "Terminal-Bench 4.1",
+      "source": "tbench",
+      "date": "2026-12-22",
+      "status": "measured",
+      "value": 35.9174567764,
+      "default_weight": 25.0,
+      "weight": 25.0,
+      "contribution": 8.9793641941
+     },
+     {
+      "metric": "lb_browser",
+      "name": "LiveBench Browser Use",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 82.7515400411,
+      "default_weight": 20.0,
+      "weight": 20.0,
+      "contribution": 16.5503080082
+     },
+     {
+      "metric": "lb_agentic",
+      "name": "LiveBench Agentic",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 31.0012062726,
+      "default_weight": 15.0,
+      "weight": 15.0,
+      "contribution": 4.6501809409
+     },
+     {
+      "metric": "cheap",
+      "name": "low token price",
+      "source": "openrouter_prices",
+      "date": "2026-12-14",
+      "status": "measured",
+      "value": 71.9799549301,
+      "default_weight": 15.0,
+      "weight": 15.0,
+      "contribution": 10.7969932395
+     }
+    ]
+   },
+   "price_in": 0.15,
+   "price_out": 0.6
+  },
+  {
    "key": "qa:mimo-v2.6-pro",
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 25,
+   "rank": 27,
    "id": "mimo-v2.6-pro",
    "model": "MiMo V2.6 Pro",
    "org": "Xiaomi",
    "open_weights": "Open",
-   "score": 56.1,
+   "score": 56.0,
    "coverage": 75,
    "breakdown": {
     "coverage": 75,
@@ -1832,10 +1982,10 @@
       "source": "tbench",
       "date": "2026-12-22",
       "status": "estimated",
-      "value": 51.042130111,
+      "value": 51.0106026455,
       "default_weight": 25.0,
       "weight": 25.0,
-      "contribution": 12.7605325278
+      "contribution": 12.7526506614
      },
      {
       "metric": "lb_browser",
@@ -1843,10 +1993,10 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 80.0207039337,
+      "value": 79.363449692,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 16.0041407867
+      "contribution": 15.8726899384
      },
      {
       "metric": "lb_agentic",
@@ -1880,12 +2030,12 @@
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 26,
+   "rank": 28,
    "id": "mistral-5-nano",
    "model": "Mistral 5 Nano",
    "org": "Mistral",
    "open_weights": "Open",
-   "score": 55.9,
+   "score": 55.6,
    "coverage": 85,
    "breakdown": {
     "coverage": 85,
@@ -1918,10 +2068,10 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 60.0414078675,
+      "value": 59.5482546201,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 12.0082815735
+      "contribution": 11.909650924
      },
      {
       "metric": "lb_agentic",
@@ -1940,10 +2090,10 @@
       "source": null,
       "date": null,
       "status": "estimated",
-      "value": 44.6207813367,
+      "value": 43.7123356165,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 6.6931172005
+      "contribution": 6.5568503425
      }
     ]
    },
@@ -1951,11 +2101,86 @@
    "price_out": null
   },
   {
+   "key": "qa:muse-glimmer-1.5",
+   "job": "qa",
+   "job_name": "Test automation and QA",
+   "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
+   "rank": 28,
+   "id": "muse-glimmer-1.5",
+   "model": "Muse Glimmer 1.5",
+   "org": "Meta",
+   "open_weights": "Open",
+   "score": 55.6,
+   "coverage": 100,
+   "breakdown": {
+    "coverage": 100,
+    "parts": [
+     {
+      "metric": "lb_coding",
+      "name": "LiveBench Coding",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 62.7539503386,
+      "default_weight": 25.0,
+      "weight": 25.0,
+      "contribution": 15.6884875847
+     },
+     {
+      "metric": "tbench",
+      "name": "Terminal-Bench 4.1",
+      "source": "tbench",
+      "date": "2026-12-22",
+      "status": "measured",
+      "value": 52.1054099275,
+      "default_weight": 25.0,
+      "weight": 25.0,
+      "contribution": 13.0263524819
+     },
+     {
+      "metric": "lb_browser",
+      "name": "LiveBench Browser Use",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 49.6919917864,
+      "default_weight": 20.0,
+      "weight": 20.0,
+      "contribution": 9.9383983573
+     },
+     {
+      "metric": "lb_agentic",
+      "name": "LiveBench Agentic",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 44.6320868516,
+      "default_weight": 15.0,
+      "weight": 15.0,
+      "contribution": 6.6948130277
+     },
+     {
+      "metric": "cheap",
+      "name": "low token price",
+      "source": "openrouter_prices",
+      "date": "2026-12-14",
+      "status": "measured",
+      "value": 68.3748730317,
+      "default_weight": 15.0,
+      "weight": 15.0,
+      "contribution": 10.2562309547
+     }
+    ]
+   },
+   "price_in": 0.13,
+   "price_out": 0.9
+  },
+  {
    "key": "qa:amazon-ergo",
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 27,
+   "rank": 30,
    "id": "amazon-ergo",
    "model": "Amazon Ergo",
    "org": "Amazon",
@@ -2030,12 +2255,12 @@
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 28,
+   "rank": 31,
    "id": "muse-spark-1.3",
    "model": "Muse Spark 1.3",
    "org": "Meta",
    "open_weights": "Closed",
-   "score": 48.1,
+   "score": 48.2,
    "coverage": 75,
    "breakdown": {
     "coverage": 75,
@@ -2057,10 +2282,10 @@
       "source": "tbench",
       "date": "2026-12-22",
       "status": "estimated",
-      "value": 38.1647270247,
+      "value": 38.6465475661,
       "default_weight": 25.0,
       "weight": 25.0,
-      "contribution": 9.5411817562
+      "contribution": 9.6616368915
      },
      {
       "metric": "lb_browser",
@@ -2068,10 +2293,10 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 31.9875776398,
+      "value": 31.7248459959,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 6.397515528
+      "contribution": 6.3449691992
      },
      {
       "metric": "lb_agentic",
@@ -2105,12 +2330,12 @@
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 29,
+   "rank": 32,
    "id": "inkling-2-small",
    "model": "Inkling 2 Small",
    "org": "Thinking Machines",
    "open_weights": "Open",
-   "score": 46.1,
+   "score": 46.0,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -2143,10 +2368,10 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 38.4057971014,
+      "value": 38.090349076,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 7.6811594203
+      "contribution": 7.6180698152
      },
      {
       "metric": "lb_agentic",
@@ -2180,7 +2405,7 @@
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 30,
+   "rank": 33,
    "id": "grok-4.7",
    "model": "Grok 4.7",
    "org": "xAI",
@@ -2207,10 +2432,10 @@
       "source": "tbench",
       "date": "2026-12-22",
       "status": "estimated",
-      "value": 33.8564165205,
+      "value": 34.3575384074,
       "default_weight": 25.0,
       "weight": 25.0,
-      "contribution": 8.4641041301
+      "contribution": 8.5893846018
      },
      {
       "metric": "lb_browser",
@@ -2218,10 +2443,10 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 51.0351966874,
+      "value": 50.6160164271,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 10.2070393375
+      "contribution": 10.1232032854
      },
      {
       "metric": "lb_agentic",
@@ -2255,7 +2480,7 @@
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 31,
+   "rank": 34,
    "id": "mistral-large-4",
    "model": "Mistral Large 4",
    "org": "Mistral",
@@ -2293,10 +2518,10 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 18.0124223602,
+      "value": 17.864476386,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 3.602484472
+      "contribution": 3.5728952772
      },
      {
       "metric": "lb_agentic",
@@ -2330,7 +2555,7 @@
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 32,
+   "rank": 35,
    "id": "inkling-2-mini",
    "model": "Inkling 2 Mini",
    "org": "Thinking Machines",
@@ -2368,10 +2593,10 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 36.9565217391,
+      "value": 36.6529774127,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 7.3913043478
+      "contribution": 7.3305954825
      },
      {
       "metric": "lb_agentic",
@@ -2405,7 +2630,7 @@
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 33,
+   "rank": 36,
    "id": "nemotron-3.5-super-vl",
    "model": "Nemotron 3.5 Super VL",
    "org": "NVIDIA",
@@ -2443,10 +2668,10 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 22.3602484472,
+      "value": 22.1765913758,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 4.4720496894
+      "contribution": 4.4353182752
      },
      {
       "metric": "lb_agentic",
@@ -2540,11 +2765,75 @@
    "price_out": 40
   },
   {
-   "key": "agents:fable-5.2",
+   "key": "agents:opus-5.6",
    "job": "agents",
    "job_name": "Coding agents",
    "weights": "Terminal-Bench 4.1 40%, LiveBench Agentic 25%, LiveBench Coding 20%, LMArena WebDev 15%",
    "rank": 2,
+   "id": "opus-5.6",
+   "model": "Claude Opus 5.6",
+   "org": "Anthropic",
+   "open_weights": "Closed",
+   "score": 92.6,
+   "coverage": 85,
+   "breakdown": {
+    "coverage": 85,
+    "parts": [
+     {
+      "metric": "tbench",
+      "name": "Terminal-Bench 4.1",
+      "source": "tbench",
+      "date": "2026-12-22",
+      "status": "measured",
+      "value": 93.6558839933,
+      "default_weight": 40.0,
+      "weight": 40.0,
+      "contribution": 37.4623535973
+     },
+     {
+      "metric": "lb_agentic",
+      "name": "LiveBench Agentic",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 96.5018094089,
+      "default_weight": 25.0,
+      "weight": 25.0,
+      "contribution": 24.1254523522
+     },
+     {
+      "metric": "lb_coding",
+      "name": "LiveBench Coding",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 99.8871331828,
+      "default_weight": 20.0,
+      "weight": 20.0,
+      "contribution": 19.9774266366
+     },
+     {
+      "metric": "arena_webdev",
+      "name": "LMArena WebDev",
+      "source": "arena_webdev",
+      "date": "2026-12-15",
+      "status": "estimated",
+      "value": 73.264474856,
+      "default_weight": 15.0,
+      "weight": 15.0,
+      "contribution": 10.9896712284
+     }
+    ]
+   },
+   "price_in": 4,
+   "price_out": 20
+  },
+  {
+   "key": "agents:fable-5.2",
+   "job": "agents",
+   "job_name": "Coding agents",
+   "weights": "Terminal-Bench 4.1 40%, LiveBench Agentic 25%, LiveBench Coding 20%, LMArena WebDev 15%",
+   "rank": 3,
    "id": "fable-5.2",
    "model": "Claude Fable 5.2",
    "org": "Anthropic",
@@ -2604,11 +2893,75 @@
    "price_out": 40
   },
   {
+   "key": "agents:sonnet-5.6",
+   "job": "agents",
+   "job_name": "Coding agents",
+   "weights": "Terminal-Bench 4.1 40%, LiveBench Agentic 25%, LiveBench Coding 20%, LMArena WebDev 15%",
+   "rank": 4,
+   "id": "sonnet-5.6",
+   "model": "Claude Sonnet 5.6",
+   "org": "Anthropic",
+   "open_weights": "Closed",
+   "score": 88.4,
+   "coverage": 85,
+   "breakdown": {
+    "coverage": 85,
+    "parts": [
+     {
+      "metric": "tbench",
+      "name": "Terminal-Bench 4.1",
+      "source": "tbench",
+      "date": "2026-12-22",
+      "status": "measured",
+      "value": 87.3257110987,
+      "default_weight": 40.0,
+      "weight": 40.0,
+      "contribution": 34.9302844395
+     },
+     {
+      "metric": "lb_agentic",
+      "name": "LiveBench Agentic",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 91.0735826297,
+      "default_weight": 25.0,
+      "weight": 25.0,
+      "contribution": 22.7683956574
+     },
+     {
+      "metric": "lb_coding",
+      "name": "LiveBench Coding",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 99.4356659142,
+      "default_weight": 20.0,
+      "weight": 20.0,
+      "contribution": 19.8871331828
+     },
+     {
+      "metric": "arena_webdev",
+      "name": "LMArena WebDev",
+      "source": "arena_webdev",
+      "date": "2026-12-15",
+      "status": "estimated",
+      "value": 71.9576330026,
+      "default_weight": 15.0,
+      "weight": 15.0,
+      "contribution": 10.7936449504
+     }
+    ]
+   },
+   "price_in": 2,
+   "price_out": 10
+  },
+  {
    "key": "agents:gemini-4-neon",
    "job": "agents",
    "job_name": "Coding agents",
    "weights": "Terminal-Bench 4.1 40%, LiveBench Agentic 25%, LiveBench Coding 20%, LMArena WebDev 15%",
-   "rank": 3,
+   "rank": 5,
    "id": "gemini-4-neon",
    "model": "Gemini 4 Neon",
    "org": "Google",
@@ -2672,7 +3025,7 @@
    "job": "agents",
    "job_name": "Coding agents",
    "weights": "Terminal-Bench 4.1 40%, LiveBench Agentic 25%, LiveBench Coding 20%, LMArena WebDev 15%",
-   "rank": 4,
+   "rank": 6,
    "id": "opus-5.5",
    "model": "Claude Opus 5.5",
    "org": "Anthropic",
@@ -2736,7 +3089,7 @@
    "job": "agents",
    "job_name": "Coding agents",
    "weights": "Terminal-Bench 4.1 40%, LiveBench Agentic 25%, LiveBench Coding 20%, LMArena WebDev 15%",
-   "rank": 4,
+   "rank": 6,
    "id": "gemini-4-carbon",
    "model": "Gemini 4 Carbon",
    "org": "Google",
@@ -2800,7 +3153,7 @@
    "job": "agents",
    "job_name": "Coding agents",
    "weights": "Terminal-Bench 4.1 40%, LiveBench Agentic 25%, LiveBench Coding 20%, LMArena WebDev 15%",
-   "rank": 6,
+   "rank": 8,
    "id": "sonnet-5.5",
    "model": "Claude Sonnet 5.5",
    "org": "Anthropic",
@@ -2864,7 +3217,7 @@
    "job": "agents",
    "job_name": "Coding agents",
    "weights": "Terminal-Bench 4.1 40%, LiveBench Agentic 25%, LiveBench Coding 20%, LMArena WebDev 15%",
-   "rank": 7,
+   "rank": 9,
    "id": "gpt-6.2-sol",
    "model": "GPT-6.2 Sol",
    "org": "OpenAI",
@@ -2928,7 +3281,7 @@
    "job": "agents",
    "job_name": "Coding agents",
    "weights": "Terminal-Bench 4.1 40%, LiveBench Agentic 25%, LiveBench Coding 20%, LMArena WebDev 15%",
-   "rank": 8,
+   "rank": 10,
    "id": "gemini-helium",
    "model": "Gemini Helium",
    "org": "Google",
@@ -2992,7 +3345,7 @@
    "job": "agents",
    "job_name": "Coding agents",
    "weights": "Terminal-Bench 4.1 40%, LiveBench Agentic 25%, LiveBench Coding 20%, LMArena WebDev 15%",
-   "rank": 9,
+   "rank": 11,
    "id": "gemini-4-hydrogen",
    "model": "Gemini 4 Hydrogen",
    "org": "Google",
@@ -3056,7 +3409,7 @@
    "job": "agents",
    "job_name": "Coding agents",
    "weights": "Terminal-Bench 4.1 40%, LiveBench Agentic 25%, LiveBench Coding 20%, LMArena WebDev 15%",
-   "rank": 10,
+   "rank": 12,
    "id": "gpt-6.1-terra",
    "model": "GPT-6.1 Terra",
    "org": "OpenAI",
@@ -3120,7 +3473,7 @@
    "job": "agents",
    "job_name": "Coding agents",
    "weights": "Terminal-Bench 4.1 40%, LiveBench Agentic 25%, LiveBench Coding 20%, LMArena WebDev 15%",
-   "rank": 11,
+   "rank": 13,
    "id": "kimi-k3.1-pro",
    "model": "Kimi K3.1 Pro",
    "org": "Moonshot AI",
@@ -3184,7 +3537,7 @@
    "job": "agents",
    "job_name": "Coding agents",
    "weights": "Terminal-Bench 4.1 40%, LiveBench Agentic 25%, LiveBench Coding 20%, LMArena WebDev 15%",
-   "rank": 12,
+   "rank": 14,
    "id": "mistral-5-flash",
    "model": "Mistral 5 Flash",
    "org": "Mistral",
@@ -3248,7 +3601,7 @@
    "job": "agents",
    "job_name": "Coding agents",
    "weights": "Terminal-Bench 4.1 40%, LiveBench Agentic 25%, LiveBench Coding 20%, LMArena WebDev 15%",
-   "rank": 13,
+   "rank": 15,
    "id": "amazon-ergo",
    "model": "Amazon Ergo",
    "org": "Amazon",
@@ -3312,7 +3665,7 @@
    "job": "agents",
    "job_name": "Coding agents",
    "weights": "Terminal-Bench 4.1 40%, LiveBench Agentic 25%, LiveBench Coding 20%, LMArena WebDev 15%",
-   "rank": 14,
+   "rank": 16,
    "id": "muse-wonder",
    "model": "Muse Wonder",
    "org": "Meta",
@@ -3376,7 +3729,7 @@
    "job": "agents",
    "job_name": "Coding agents",
    "weights": "Terminal-Bench 4.1 40%, LiveBench Agentic 25%, LiveBench Coding 20%, LMArena WebDev 15%",
-   "rank": 15,
+   "rank": 17,
    "id": "minimax-m4",
    "model": "MiniMax-M4",
    "org": "MiniMax",
@@ -3440,7 +3793,7 @@
    "job": "agents",
    "job_name": "Coding agents",
    "weights": "Terminal-Bench 4.1 40%, LiveBench Agentic 25%, LiveBench Coding 20%, LMArena WebDev 15%",
-   "rank": 16,
+   "rank": 18,
    "id": "deepseek-v4.1-flash-1214",
    "model": "DeepSeek V4.1 Flash 1214",
    "org": "DeepSeek",
@@ -3504,7 +3857,7 @@
    "job": "agents",
    "job_name": "Coding agents",
    "weights": "Terminal-Bench 4.1 40%, LiveBench Agentic 25%, LiveBench Coding 20%, LMArena WebDev 15%",
-   "rank": 17,
+   "rank": 19,
    "id": "qwen4-max",
    "model": "Qwen4 Max",
    "org": "Alibaba",
@@ -3568,7 +3921,7 @@
    "job": "agents",
    "job_name": "Coding agents",
    "weights": "Terminal-Bench 4.1 40%, LiveBench Agentic 25%, LiveBench Coding 20%, LMArena WebDev 15%",
-   "rank": 18,
+   "rank": 20,
    "id": "haiku-5.5",
    "model": "Claude Haiku 5.5",
    "org": "Anthropic",
@@ -3632,7 +3985,7 @@
    "job": "agents",
    "job_name": "Coding agents",
    "weights": "Terminal-Bench 4.1 40%, LiveBench Agentic 25%, LiveBench Coding 20%, LMArena WebDev 15%",
-   "rank": 18,
+   "rank": 20,
    "id": "muse-ember-1.1",
    "model": "Muse Ember 1.1",
    "org": "Meta",
@@ -3696,7 +4049,7 @@
    "job": "agents",
    "job_name": "Coding agents",
    "weights": "Terminal-Bench 4.1 40%, LiveBench Agentic 25%, LiveBench Coding 20%, LMArena WebDev 15%",
-   "rank": 20,
+   "rank": 22,
    "id": "glm-5.4",
    "model": "GLM-5.4",
    "org": "Z.ai",
@@ -3760,7 +4113,7 @@
    "job": "agents",
    "job_name": "Coding agents",
    "weights": "Terminal-Bench 4.1 40%, LiveBench Agentic 25%, LiveBench Coding 20%, LMArena WebDev 15%",
-   "rank": 21,
+   "rank": 23,
    "id": "mistral-5-nano",
    "model": "Mistral 5 Nano",
    "org": "Mistral",
@@ -3820,11 +4173,75 @@
    "price_out": null
   },
   {
+   "key": "agents:muse-glimmer-1.5",
+   "job": "agents",
+   "job_name": "Coding agents",
+   "weights": "Terminal-Bench 4.1 40%, LiveBench Agentic 25%, LiveBench Coding 20%, LMArena WebDev 15%",
+   "rank": 24,
+   "id": "muse-glimmer-1.5",
+   "model": "Muse Glimmer 1.5",
+   "org": "Meta",
+   "open_weights": "Open",
+   "score": 53.7,
+   "coverage": 85,
+   "breakdown": {
+    "coverage": 85,
+    "parts": [
+     {
+      "metric": "tbench",
+      "name": "Terminal-Bench 4.1",
+      "source": "tbench",
+      "date": "2026-12-22",
+      "status": "measured",
+      "value": 52.1054099275,
+      "default_weight": 40.0,
+      "weight": 40.0,
+      "contribution": 20.842163971
+     },
+     {
+      "metric": "lb_agentic",
+      "name": "LiveBench Agentic",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 44.6320868516,
+      "default_weight": 25.0,
+      "weight": 25.0,
+      "contribution": 11.1580217129
+     },
+     {
+      "metric": "lb_coding",
+      "name": "LiveBench Coding",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 62.7539503386,
+      "default_weight": 20.0,
+      "weight": 20.0,
+      "contribution": 12.5507900677
+     },
+     {
+      "metric": "arena_webdev",
+      "name": "LMArena WebDev",
+      "source": "arena_webdev",
+      "date": "2026-12-15",
+      "status": "estimated",
+      "value": 61.1089877663,
+      "default_weight": 15.0,
+      "weight": 15.0,
+      "contribution": 9.1663481649
+     }
+    ]
+   },
+   "price_in": 0.13,
+   "price_out": 0.9
+  },
+  {
    "key": "agents:deepseek-v4.1-flash-1017",
    "job": "agents",
    "job_name": "Coding agents",
    "weights": "Terminal-Bench 4.1 40%, LiveBench Agentic 25%, LiveBench Coding 20%, LMArena WebDev 15%",
-   "rank": 22,
+   "rank": 25,
    "id": "deepseek-v4.1-flash-1017",
    "model": "DeepSeek V4.1 Flash 1017",
    "org": "DeepSeek",
@@ -3888,7 +4305,7 @@
    "job": "agents",
    "job_name": "Coding agents",
    "weights": "Terminal-Bench 4.1 40%, LiveBench Agentic 25%, LiveBench Coding 20%, LMArena WebDev 15%",
-   "rank": 23,
+   "rank": 26,
    "id": "glm-5.3-flash",
    "model": "GLM-5.3 Flash",
    "org": "Z.ai",
@@ -3952,7 +4369,7 @@
    "job": "agents",
    "job_name": "Coding agents",
    "weights": "Terminal-Bench 4.1 40%, LiveBench Agentic 25%, LiveBench Coding 20%, LMArena WebDev 15%",
-   "rank": 24,
+   "rank": 27,
    "id": "mistral-large-4",
    "model": "Mistral Large 4",
    "org": "Mistral",
@@ -4016,7 +4433,7 @@
    "job": "agents",
    "job_name": "Coding agents",
    "weights": "Terminal-Bench 4.1 40%, LiveBench Agentic 25%, LiveBench Coding 20%, LMArena WebDev 15%",
-   "rank": 25,
+   "rank": 28,
    "id": "minimax-m3.1-flash",
    "model": "MiniMax M3.1 Flash",
    "org": "MiniMax",
@@ -4080,7 +4497,7 @@
    "job": "agents",
    "job_name": "Coding agents",
    "weights": "Terminal-Bench 4.1 40%, LiveBench Agentic 25%, LiveBench Coding 20%, LMArena WebDev 15%",
-   "rank": 26,
+   "rank": 29,
    "id": "inkling-2-small",
    "model": "Inkling 2 Small",
    "org": "Thinking Machines",
@@ -4144,7 +4561,7 @@
    "job": "agents",
    "job_name": "Coding agents",
    "weights": "Terminal-Bench 4.1 40%, LiveBench Agentic 25%, LiveBench Coding 20%, LMArena WebDev 15%",
-   "rank": 27,
+   "rank": 30,
    "id": "inkling-2-mini",
    "model": "Inkling 2 Mini",
    "org": "Thinking Machines",
@@ -4208,7 +4625,7 @@
    "job": "agents",
    "job_name": "Coding agents",
    "weights": "Terminal-Bench 4.1 40%, LiveBench Agentic 25%, LiveBench Coding 20%, LMArena WebDev 15%",
-   "rank": 28,
+   "rank": 31,
    "id": "nemotron-3.5-super-vl",
    "model": "Nemotron 3.5 Super VL",
    "org": "NVIDIA",
@@ -4277,7 +4694,7 @@
    "model": "Claude Haiku 5.5",
    "org": "Anthropic",
    "open_weights": "Closed",
-   "score": 73.6,
+   "score": 73.3,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -4288,10 +4705,10 @@
       "source": null,
       "date": "2026-12-23",
       "status": "derived",
-      "value": 69.7027858309,
+      "value": 69.162077864,
       "default_weight": 45.0,
       "weight": 45.0,
-      "contribution": 31.3662536239
+      "contribution": 31.1229350388
      },
      {
       "metric": "cheap",
@@ -4319,7 +4736,7 @@
    "model": "DeepSeek V4.1 Flash 1017",
    "org": "DeepSeek",
    "open_weights": "Open",
-   "score": 70.7,
+   "score": 70.5,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -4330,10 +4747,10 @@
       "source": null,
       "date": "2026-12-23",
       "status": "derived",
-      "value": 69.1481524466,
+      "value": 68.6066434308,
       "default_weight": 45.0,
       "weight": 45.0,
-      "contribution": 31.116668601
+      "contribution": 30.8729895439
      },
      {
       "metric": "cheap",
@@ -4361,7 +4778,7 @@
    "model": "MiniMax M3.1 Flash",
    "org": "MiniMax",
    "open_weights": "Open",
-   "score": 67.5,
+   "score": 67.3,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -4372,10 +4789,10 @@
       "source": null,
       "date": "2026-12-23",
       "status": "derived",
-      "value": 62.1021047519,
+      "value": 61.6424777759,
       "default_weight": 45.0,
       "weight": 45.0,
-      "contribution": 27.9459471383
+      "contribution": 27.7391149992
      },
      {
       "metric": "cheap",
@@ -4403,7 +4820,7 @@
    "model": "Muse Glimmer 1.5",
    "org": "Meta",
    "open_weights": "Open",
-   "score": 67.4,
+   "score": 66.8,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -4414,10 +4831,10 @@
       "source": null,
       "date": "2026-12-23",
       "status": "derived",
-      "value": 66.1622413716,
+      "value": 64.8250437107,
       "default_weight": 45.0,
       "weight": 45.0,
-      "contribution": 29.7730086172
+      "contribution": 29.1712696698
      },
      {
       "metric": "cheap",
@@ -4445,7 +4862,7 @@
    "model": "DeepSeek V4.1 Flash 1214",
    "org": "DeepSeek",
    "open_weights": "Open",
-   "score": 66.5,
+   "score": 66.3,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -4456,10 +4873,10 @@
       "source": null,
       "date": "2026-12-23",
       "status": "derived",
-      "value": 74.7413840017,
+      "value": 74.1790477161,
       "default_weight": 45.0,
       "weight": 45.0,
-      "contribution": 33.6336228008
+      "contribution": 33.3805714722
      },
      {
       "metric": "cheap",
@@ -4487,7 +4904,7 @@
    "model": "Inkling 2 Small",
    "org": "Thinking Machines",
    "open_weights": "Open",
-   "score": 62.1,
+   "score": 61.9,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -4498,10 +4915,10 @@
       "source": null,
       "date": "2026-12-23",
       "status": "derived",
-      "value": 62.7476641386,
+      "value": 62.2566211997,
       "default_weight": 45.0,
       "weight": 45.0,
-      "contribution": 28.2364488624
+      "contribution": 28.0154795399
      },
      {
       "metric": "cheap",
@@ -4529,7 +4946,7 @@
    "model": "MiMo V2.6 Pro",
    "org": "Xiaomi",
    "open_weights": "Open",
-   "score": 60.4,
+   "score": 60.1,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -4540,10 +4957,10 @@
       "source": null,
       "date": "2026-12-23",
       "status": "derived",
-      "value": 61.605016502,
+      "value": 61.124041203,
       "default_weight": 45.0,
       "weight": 45.0,
-      "contribution": 27.7222574259
+      "contribution": 27.5058185414
      },
      {
       "metric": "cheap",
@@ -4571,7 +4988,7 @@
    "model": "MiniMax-M4",
    "org": "MiniMax",
    "open_weights": "Open",
-   "score": 58.5,
+   "score": 58.3,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -4582,10 +4999,10 @@
       "source": null,
       "date": "2026-12-23",
       "status": "derived",
-      "value": 77.5131560953,
+      "value": 76.9532229562,
       "default_weight": 45.0,
       "weight": 45.0,
-      "contribution": 34.8809202429
+      "contribution": 34.6289503303
      },
      {
       "metric": "cheap",
@@ -4613,7 +5030,7 @@
    "model": "GPT-6.1 Terra",
    "org": "OpenAI",
    "open_weights": "Closed",
-   "score": 56.8,
+   "score": 56.5,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -4624,10 +5041,10 @@
       "source": null,
       "date": "2026-12-23",
       "status": "derived",
-      "value": 81.7233821672,
+      "value": 81.1073756093,
       "default_weight": 45.0,
       "weight": 45.0,
-      "contribution": 36.7755219752
+      "contribution": 36.4983190242
      },
      {
       "metric": "cheap",
@@ -4655,7 +5072,7 @@
    "model": "Claude Sonnet 5.6",
    "org": "Anthropic",
    "open_weights": "Closed",
-   "score": 55.6,
+   "score": 55.4,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -4666,10 +5083,10 @@
       "source": null,
       "date": "2026-12-23",
       "status": "derived",
-      "value": 93.8746135885,
+      "value": 93.4659751784,
       "default_weight": 45.0,
       "weight": 45.0,
-      "contribution": 42.2435761148
+      "contribution": 42.0596888303
      },
      {
       "metric": "cheap",
@@ -4697,7 +5114,7 @@
    "model": "Muse Spark 1.3",
    "org": "Meta",
    "open_weights": "Closed",
-   "score": 55.0,
+   "score": 54.8,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -4708,10 +5125,10 @@
       "source": null,
       "date": "2026-12-23",
       "status": "derived",
-      "value": 77.6350531271,
+      "value": 77.3393878382,
       "default_weight": 45.0,
       "weight": 45.0,
-      "contribution": 34.9357739072
+      "contribution": 34.8027245272
      },
      {
       "metric": "cheap",
@@ -4739,7 +5156,7 @@
    "model": "Gemini 4 Hydrogen",
    "org": "Google",
    "open_weights": "Closed",
-   "score": 54.7,
+   "score": 54.5,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -4750,10 +5167,10 @@
       "source": null,
       "date": "2026-12-23",
       "status": "derived",
-      "value": 85.7930213774,
+      "value": 85.189030552,
       "default_weight": 45.0,
       "weight": 45.0,
-      "contribution": 38.6068596198
+      "contribution": 38.3350637484
      },
      {
       "metric": "cheap",
@@ -4781,7 +5198,7 @@
    "model": "Step 5",
    "org": "StepFun",
    "open_weights": "Closed",
-   "score": 53.9,
+   "score": 53.6,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -4792,10 +5209,10 @@
       "source": null,
       "date": "2026-12-23",
       "status": "derived",
-      "value": 67.9431194366,
+      "value": 67.397401505,
       "default_weight": 45.0,
       "weight": 45.0,
-      "contribution": 30.5744037465
+      "contribution": 30.3288306772
      },
      {
       "metric": "cheap",
@@ -4823,7 +5240,7 @@
    "model": "GPT-6.2 Sol",
    "org": "OpenAI",
    "open_weights": "Closed",
-   "score": 53.4,
+   "score": 53.1,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -4834,10 +5251,10 @@
       "source": null,
       "date": "2026-12-23",
       "status": "derived",
-      "value": 88.9164528926,
+      "value": 88.2756138206,
       "default_weight": 45.0,
       "weight": 45.0,
-      "contribution": 40.0124038017
+      "contribution": 39.7240262193
      },
      {
       "metric": "cheap",
@@ -4856,58 +5273,16 @@
    "price_out": 10
   },
   {
-   "key": "bulk:kimi-k3.1-pro",
-   "job": "bulk",
-   "job_name": "Cheap bulk work",
-   "weights": "Overall score 45%, low token price 55%",
-   "rank": 15,
-   "id": "kimi-k3.1-pro",
-   "model": "Kimi K3.1 Pro",
-   "org": "Moonshot AI",
-   "open_weights": "Open",
-   "score": 53.3,
-   "coverage": 100,
-   "breakdown": {
-    "coverage": 100,
-    "parts": [
-     {
-      "metric": "overall",
-      "name": "Overall score",
-      "source": null,
-      "date": "2026-12-23",
-      "status": "derived",
-      "value": 75.7230731502,
-      "default_weight": 45.0,
-      "weight": 45.0,
-      "contribution": 34.0753829176
-     },
-     {
-      "metric": "cheap",
-      "name": "low token price",
-      "source": "openrouter_prices",
-      "date": "2026-12-14",
-      "status": "measured",
-      "value": 34.8879079021,
-      "default_weight": 55.0,
-      "weight": 55.0,
-      "contribution": 19.1883493462
-     }
-    ]
-   },
-   "price_in": 0.21,
-   "price_out": 8.1
-  },
-  {
    "key": "bulk:amazon-ergo",
    "job": "bulk",
    "job_name": "Cheap bulk work",
    "weights": "Overall score 45%, low token price 55%",
-   "rank": 16,
+   "rank": 15,
    "id": "amazon-ergo",
    "model": "Amazon Ergo",
    "org": "Amazon",
    "open_weights": "Open",
-   "score": 53.2,
+   "score": 53.0,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -4918,10 +5293,10 @@
       "source": null,
       "date": "2026-12-23",
       "status": "derived",
-      "value": 67.4859320044,
+      "value": 67.0012974563,
       "default_weight": 45.0,
       "weight": 45.0,
-      "contribution": 30.368669402
+      "contribution": 30.1505838553
      },
      {
       "metric": "cheap",
@@ -4940,16 +5315,16 @@
    "price_out": 3
   },
   {
-   "key": "bulk:sonnet-5.5",
+   "key": "bulk:kimi-k3.1-pro",
    "job": "bulk",
    "job_name": "Cheap bulk work",
    "weights": "Overall score 45%, low token price 55%",
-   "rank": 17,
-   "id": "sonnet-5.5",
-   "model": "Claude Sonnet 5.5",
-   "org": "Anthropic",
-   "open_weights": "Closed",
-   "score": 52.9,
+   "rank": 15,
+   "id": "kimi-k3.1-pro",
+   "model": "Kimi K3.1 Pro",
+   "org": "Moonshot AI",
+   "open_weights": "Open",
+   "score": 53.0,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -4960,10 +5335,52 @@
       "source": null,
       "date": "2026-12-23",
       "status": "derived",
-      "value": 87.8506402045,
+      "value": 75.1919777693,
       "default_weight": 45.0,
       "weight": 45.0,
-      "contribution": 39.532788092
+      "contribution": 33.8363899962
+     },
+     {
+      "metric": "cheap",
+      "name": "low token price",
+      "source": "openrouter_prices",
+      "date": "2026-12-14",
+      "status": "measured",
+      "value": 34.8879079021,
+      "default_weight": 55.0,
+      "weight": 55.0,
+      "contribution": 19.1883493462
+     }
+    ]
+   },
+   "price_in": 0.21,
+   "price_out": 8.1
+  },
+  {
+   "key": "bulk:sonnet-5.5",
+   "job": "bulk",
+   "job_name": "Cheap bulk work",
+   "weights": "Overall score 45%, low token price 55%",
+   "rank": 17,
+   "id": "sonnet-5.5",
+   "model": "Claude Sonnet 5.5",
+   "org": "Anthropic",
+   "open_weights": "Closed",
+   "score": 52.6,
+   "coverage": 100,
+   "breakdown": {
+    "coverage": 100,
+    "parts": [
+     {
+      "metric": "overall",
+      "name": "Overall score",
+      "source": null,
+      "date": "2026-12-23",
+      "status": "derived",
+      "value": 87.2466493792,
+      "default_weight": 45.0,
+      "weight": 45.0,
+      "contribution": 39.2609922206
      },
      {
       "metric": "cheap",
@@ -4991,7 +5408,7 @@
    "model": "Gemini 4 Neon",
    "org": "Google",
    "open_weights": "Closed",
-   "score": 52.6,
+   "score": 52.4,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -5002,10 +5419,10 @@
       "source": null,
       "date": "2026-12-23",
       "status": "derived",
-      "value": 95.938199605,
+      "value": 95.3546755776,
       "default_weight": 45.0,
       "weight": 45.0,
-      "contribution": 43.1721898223
+      "contribution": 42.9096040099
      },
      {
       "metric": "cheap",
@@ -5028,12 +5445,12 @@
    "job": "bulk",
    "job_name": "Cheap bulk work",
    "weights": "Overall score 45%, low token price 55%",
-   "rank": 18,
+   "rank": 19,
    "id": "qwen4-max",
    "model": "Qwen4 Max",
    "org": "Alibaba",
    "open_weights": "Closed",
-   "score": 52.6,
+   "score": 52.3,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -5044,10 +5461,10 @@
       "source": null,
       "date": "2026-12-23",
       "status": "derived",
-      "value": 73.8443486519,
+      "value": 73.2863962744,
       "default_weight": 45.0,
       "weight": 45.0,
-      "contribution": 33.2299568933
+      "contribution": 32.9788783235
      },
      {
       "metric": "cheap",
@@ -5117,7 +5534,7 @@
    "model": "GLM-5.4",
    "org": "Z.ai",
    "open_weights": "Closed",
-   "score": 51.0,
+   "score": 50.7,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -5128,10 +5545,10 @@
       "source": null,
       "date": "2026-12-23",
       "status": "derived",
-      "value": 70.3083032705,
+      "value": 69.7788099873,
       "default_weight": 45.0,
       "weight": 45.0,
-      "contribution": 31.6387364717
+      "contribution": 31.4004644943
      },
      {
       "metric": "cheap",
@@ -5159,7 +5576,7 @@
    "model": "Gemini 4 Carbon",
    "org": "Google",
    "open_weights": "Closed",
-   "score": 48.7,
+   "score": 48.4,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -5170,10 +5587,10 @@
       "source": null,
       "date": "2026-12-23",
       "status": "derived",
-      "value": 93.2986640415,
+      "value": 92.738971217,
       "default_weight": 45.0,
       "weight": 45.0,
-      "contribution": 41.9843988187
+      "contribution": 41.7325370476
      },
      {
       "metric": "cheap",
@@ -5201,7 +5618,7 @@
    "model": "Claude Opus 5.5",
    "org": "Anthropic",
    "open_weights": "Closed",
-   "score": 48.2,
+   "score": 48.0,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -5212,10 +5629,10 @@
       "source": null,
       "date": "2026-12-23",
       "status": "derived",
-      "value": 92.2963067692,
+      "value": 91.7359330532,
       "default_weight": 45.0,
       "weight": 45.0,
-      "contribution": 41.5333380461
+      "contribution": 41.2811698739
      },
      {
       "metric": "cheap",
@@ -5243,7 +5660,7 @@
    "model": "Grok 4.7",
    "org": "xAI",
    "open_weights": "Closed",
-   "score": 46.5,
+   "score": 46.3,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -5254,10 +5671,10 @@
       "source": null,
       "date": "2026-12-23",
       "status": "derived",
-      "value": 67.6010488103,
+      "value": 67.0977119916,
       "default_weight": 45.0,
       "weight": 45.0,
-      "contribution": 30.4204719646
+      "contribution": 30.1939703962
      },
      {
       "metric": "cheap",
@@ -5285,7 +5702,7 @@
    "model": "GPT-6.3 Astra",
    "org": "OpenAI",
    "open_weights": "Closed",
-   "score": 43.9,
+   "score": 43.6,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -5296,10 +5713,10 @@
       "source": null,
       "date": "2026-12-23",
       "status": "derived",
-      "value": 97.5397709573,
+      "value": 96.8588794433,
       "default_weight": 45.0,
       "weight": 45.0,
-      "contribution": 43.8928969308
+      "contribution": 43.5864957495
      },
      {
       "metric": "cheap",
@@ -5327,7 +5744,7 @@
    "model": "Claude Fable 5.2",
    "org": "Anthropic",
    "open_weights": "Closed",
-   "score": 43.6,
+   "score": 43.4,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -5338,10 +5755,10 @@
       "source": null,
       "date": "2026-12-23",
       "status": "derived",
-      "value": 96.9156939667,
+      "value": 96.3362552884,
       "default_weight": 45.0,
       "weight": 45.0,
-      "contribution": 43.612062285
+      "contribution": 43.3513148798
      },
      {
       "metric": "cheap",
@@ -5369,7 +5786,7 @@
    "model": "Muse Wonder",
    "org": "Meta",
    "open_weights": "Closed",
-   "score": 42.1,
+   "score": 41.9,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -5380,10 +5797,10 @@
       "source": null,
       "date": "2026-12-23",
       "status": "derived",
-      "value": 78.6412852422,
+      "value": 78.1796407957,
       "default_weight": 45.0,
       "weight": 45.0,
-      "contribution": 35.388578359
+      "contribution": 35.1808383581
      },
      {
       "metric": "cheap",
@@ -5402,11 +5819,86 @@
    "price_out": 20
   },
   {
-   "key": "reasoning:fable-5.2",
+   "key": "reasoning:opus-5.6",
    "job": "reasoning",
    "job_name": "Hard reasoning and research",
    "weights": "LiveBench Reasoning 25%, ARC-AGI-2 20%, ARC-AGI-3 20%, LiveBench Research 20%, Vals Index 15%",
    "rank": 1,
+   "id": "opus-5.6",
+   "model": "Claude Opus 5.6",
+   "org": "Anthropic",
+   "open_weights": "Closed",
+   "score": 99.3,
+   "coverage": 100,
+   "breakdown": {
+    "coverage": 100,
+    "parts": [
+     {
+      "metric": "lb_reasoning",
+      "name": "LiveBench Reasoning",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 99.8915401302,
+      "default_weight": 25.0,
+      "weight": 25.0,
+      "contribution": 24.9728850325
+     },
+     {
+      "metric": "arc_agi_2",
+      "name": "ARC-AGI-2",
+      "source": "arc",
+      "date": "2026-12-21",
+      "status": "measured",
+      "value": 99.5824634656,
+      "default_weight": 20.0,
+      "weight": 20.0,
+      "contribution": 19.9164926931
+     },
+     {
+      "metric": "arc_agi_3",
+      "name": "ARC-AGI-3",
+      "source": "arc",
+      "date": "2026-12-21",
+      "status": "measured",
+      "value": 100.0,
+      "default_weight": 20.0,
+      "weight": 20.0,
+      "contribution": 20.0
+     },
+     {
+      "metric": "lb_research",
+      "name": "LiveBench Research",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 98.835978836,
+      "default_weight": 20.0,
+      "weight": 20.0,
+      "contribution": 19.7671957672
+     },
+     {
+      "metric": "vals_index",
+      "name": "Vals Index",
+      "source": "vals",
+      "date": "2026-12-22",
+      "status": "measured",
+      "value": 97.6163925286,
+      "default_weight": 15.0,
+      "weight": 15.0,
+      "contribution": 14.6424588793
+     }
+    ]
+   },
+   "price_in": 4,
+   "price_out": 20
+  },
+  {
+   "key": "reasoning:fable-5.2",
+   "job": "reasoning",
+   "job_name": "Hard reasoning and research",
+   "weights": "LiveBench Reasoning 25%, ARC-AGI-2 20%, ARC-AGI-3 20%, LiveBench Research 20%, Vals Index 15%",
+   "rank": 2,
    "id": "fable-5.2",
    "model": "Claude Fable 5.2",
    "org": "Anthropic",
@@ -5481,7 +5973,7 @@
    "job": "reasoning",
    "job_name": "Hard reasoning and research",
    "weights": "LiveBench Reasoning 25%, ARC-AGI-2 20%, ARC-AGI-3 20%, LiveBench Research 20%, Vals Index 15%",
-   "rank": 2,
+   "rank": 3,
    "id": "gpt-6.3-astra",
    "model": "GPT-6.3 Astra",
    "org": "OpenAI",
@@ -5556,12 +6048,12 @@
    "job": "reasoning",
    "job_name": "Hard reasoning and research",
    "weights": "LiveBench Reasoning 25%, ARC-AGI-2 20%, ARC-AGI-3 20%, LiveBench Research 20%, Vals Index 15%",
-   "rank": 3,
+   "rank": 4,
    "id": "gemini-4-neon",
    "model": "Gemini 4 Neon",
    "org": "Google",
    "open_weights": "Closed",
-   "score": 93.4,
+   "score": 94.8,
    "coverage": 80,
    "breakdown": {
     "coverage": 80,
@@ -5594,10 +6086,10 @@
       "source": "arc",
       "date": "2026-12-21",
       "status": "estimated",
-      "value": 74.769811713,
+      "value": 81.4860324158,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 14.9539623426
+      "contribution": 16.2972064832
      },
      {
       "metric": "lb_research",
@@ -5631,7 +6123,7 @@
    "job": "reasoning",
    "job_name": "Hard reasoning and research",
    "weights": "LiveBench Reasoning 25%, ARC-AGI-2 20%, ARC-AGI-3 20%, LiveBench Research 20%, Vals Index 15%",
-   "rank": 4,
+   "rank": 5,
    "id": "gemini-4-carbon",
    "model": "Gemini 4 Carbon",
    "org": "Google",
@@ -5706,12 +6198,12 @@
    "job": "reasoning",
    "job_name": "Hard reasoning and research",
    "weights": "LiveBench Reasoning 25%, ARC-AGI-2 20%, ARC-AGI-3 20%, LiveBench Research 20%, Vals Index 15%",
-   "rank": 5,
+   "rank": 6,
    "id": "opus-5.5",
    "model": "Claude Opus 5.5",
    "org": "Anthropic",
    "open_weights": "Closed",
-   "score": 91.6,
+   "score": 92.9,
    "coverage": 80,
    "breakdown": {
     "coverage": 80,
@@ -5744,10 +6236,10 @@
       "source": "arc",
       "date": "2026-12-21",
       "status": "estimated",
-      "value": 70.0231568441,
+      "value": 76.2694488243,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 14.0046313688
+      "contribution": 15.2538897649
      },
      {
       "metric": "lb_research",
@@ -5777,16 +6269,91 @@
    "price_out": 20
   },
   {
+   "key": "reasoning:sonnet-5.6",
+   "job": "reasoning",
+   "job_name": "Hard reasoning and research",
+   "weights": "LiveBench Reasoning 25%, ARC-AGI-2 20%, ARC-AGI-3 20%, LiveBench Research 20%, Vals Index 15%",
+   "rank": 7,
+   "id": "sonnet-5.6",
+   "model": "Claude Sonnet 5.6",
+   "org": "Anthropic",
+   "open_weights": "Closed",
+   "score": 92.3,
+   "coverage": 100,
+   "breakdown": {
+    "coverage": 100,
+    "parts": [
+     {
+      "metric": "lb_reasoning",
+      "name": "LiveBench Reasoning",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 96.7462039046,
+      "default_weight": 25.0,
+      "weight": 25.0,
+      "contribution": 24.1865509761
+     },
+     {
+      "metric": "arc_agi_2",
+      "name": "ARC-AGI-2",
+      "source": "arc",
+      "date": "2026-12-21",
+      "status": "measured",
+      "value": 96.1377870564,
+      "default_weight": 20.0,
+      "weight": 20.0,
+      "contribution": 19.2275574113
+     },
+     {
+      "metric": "arc_agi_3",
+      "name": "ARC-AGI-3",
+      "source": "arc",
+      "date": "2026-12-21",
+      "status": "measured",
+      "value": 81.6397228637,
+      "default_weight": 20.0,
+      "weight": 20.0,
+      "contribution": 16.3279445727
+     },
+     {
+      "metric": "lb_research",
+      "name": "LiveBench Research",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 91.3227513228,
+      "default_weight": 20.0,
+      "weight": 20.0,
+      "contribution": 18.2645502646
+     },
+     {
+      "metric": "vals_index",
+      "name": "Vals Index",
+      "source": "vals",
+      "date": "2026-12-22",
+      "status": "measured",
+      "value": 95.1770281572,
+      "default_weight": 15.0,
+      "weight": 15.0,
+      "contribution": 14.2765542236
+     }
+    ]
+   },
+   "price_in": 2,
+   "price_out": 10
+  },
+  {
    "key": "reasoning:muse-wonder",
    "job": "reasoning",
    "job_name": "Hard reasoning and research",
    "weights": "LiveBench Reasoning 25%, ARC-AGI-2 20%, ARC-AGI-3 20%, LiveBench Research 20%, Vals Index 15%",
-   "rank": 6,
+   "rank": 8,
    "id": "muse-wonder",
    "model": "Muse Wonder",
    "org": "Meta",
    "open_weights": "Closed",
-   "score": 90.2,
+   "score": 91.1,
    "coverage": 60,
    "breakdown": {
     "coverage": 60,
@@ -5808,10 +6375,10 @@
       "source": "arc",
       "date": "2026-12-21",
       "status": "estimated",
-      "value": 97.3956950409,
+      "value": 96.7448842103,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 19.4791390082
+      "contribution": 19.3489768421
      },
      {
       "metric": "arc_agi_3",
@@ -5819,10 +6386,10 @@
       "source": "arc",
       "date": "2026-12-21",
       "status": "estimated",
-      "value": 66.1236935763,
+      "value": 71.1630155757,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 13.2247387153
+      "contribution": 14.2326031151
      },
      {
       "metric": "lb_research",
@@ -5856,12 +6423,12 @@
    "job": "reasoning",
    "job_name": "Hard reasoning and research",
    "weights": "LiveBench Reasoning 25%, ARC-AGI-2 20%, ARC-AGI-3 20%, LiveBench Research 20%, Vals Index 15%",
-   "rank": 7,
+   "rank": 9,
    "id": "gemini-helium",
    "model": "Gemini Helium",
    "org": "Google",
    "open_weights": "Closed",
-   "score": 88.2,
+   "score": 89.0,
    "coverage": 60,
    "breakdown": {
     "coverage": 60,
@@ -5883,10 +6450,10 @@
       "source": "arc",
       "date": "2026-12-21",
       "status": "estimated",
-      "value": 94.7459675654,
+      "value": 94.072952764,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 18.9491935131
+      "contribution": 18.8145905528
      },
      {
       "metric": "arc_agi_3",
@@ -5894,10 +6461,10 @@
       "source": "arc",
       "date": "2026-12-21",
       "status": "estimated",
-      "value": 60.8527416721,
+      "value": 65.342231608,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 12.1705483344
+      "contribution": 13.0684463216
      },
      {
       "metric": "lb_research",
@@ -5927,11 +6494,86 @@
    "price_out": null
   },
   {
+   "key": "reasoning:gemini-4-hydrogen",
+   "job": "reasoning",
+   "job_name": "Hard reasoning and research",
+   "weights": "LiveBench Reasoning 25%, ARC-AGI-2 20%, ARC-AGI-3 20%, LiveBench Research 20%, Vals Index 15%",
+   "rank": 10,
+   "id": "gemini-4-hydrogen",
+   "model": "Gemini 4 Hydrogen",
+   "org": "Google",
+   "open_weights": "Closed",
+   "score": 88.7,
+   "coverage": 80,
+   "breakdown": {
+    "coverage": 80,
+    "parts": [
+     {
+      "metric": "lb_reasoning",
+      "name": "LiveBench Reasoning",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 96.0954446855,
+      "default_weight": 25.0,
+      "weight": 25.0,
+      "contribution": 24.0238611714
+     },
+     {
+      "metric": "arc_agi_2",
+      "name": "ARC-AGI-2",
+      "source": "arc",
+      "date": "2026-12-21",
+      "status": "measured",
+      "value": 96.5553235908,
+      "default_weight": 20.0,
+      "weight": 20.0,
+      "contribution": 19.3110647182
+     },
+     {
+      "metric": "arc_agi_3",
+      "name": "ARC-AGI-3",
+      "source": "arc",
+      "date": "2026-12-21",
+      "status": "estimated",
+      "value": 64.5423103868,
+      "default_weight": 20.0,
+      "weight": 20.0,
+      "contribution": 12.9084620774
+     },
+     {
+      "metric": "lb_research",
+      "name": "LiveBench Research",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 91.8518518519,
+      "default_weight": 20.0,
+      "weight": 20.0,
+      "contribution": 18.3703703704
+     },
+     {
+      "metric": "vals_index",
+      "name": "Vals Index",
+      "source": "vals",
+      "date": "2026-12-22",
+      "status": "measured",
+      "value": 93.8109841093,
+      "default_weight": 15.0,
+      "weight": 15.0,
+      "contribution": 14.0716476164
+     }
+    ]
+   },
+   "price_in": 1.5,
+   "price_out": 7.5
+  },
+  {
    "key": "reasoning:gpt-6.2-sol",
    "job": "reasoning",
    "job_name": "Hard reasoning and research",
    "weights": "LiveBench Reasoning 25%, ARC-AGI-2 20%, ARC-AGI-3 20%, LiveBench Research 20%, Vals Index 15%",
-   "rank": 8,
+   "rank": 11,
    "id": "gpt-6.2-sol",
    "model": "GPT-6.2 Sol",
    "org": "OpenAI",
@@ -6002,91 +6644,16 @@
    "price_out": 10
   },
   {
-   "key": "reasoning:gemini-4-hydrogen",
-   "job": "reasoning",
-   "job_name": "Hard reasoning and research",
-   "weights": "LiveBench Reasoning 25%, ARC-AGI-2 20%, ARC-AGI-3 20%, LiveBench Research 20%, Vals Index 15%",
-   "rank": 9,
-   "id": "gemini-4-hydrogen",
-   "model": "Gemini 4 Hydrogen",
-   "org": "Google",
-   "open_weights": "Closed",
-   "score": 87.6,
-   "coverage": 80,
-   "breakdown": {
-    "coverage": 80,
-    "parts": [
-     {
-      "metric": "lb_reasoning",
-      "name": "LiveBench Reasoning",
-      "source": "lb",
-      "date": "2026-12-16",
-      "status": "measured",
-      "value": 96.0954446855,
-      "default_weight": 25.0,
-      "weight": 25.0,
-      "contribution": 24.0238611714
-     },
-     {
-      "metric": "arc_agi_2",
-      "name": "ARC-AGI-2",
-      "source": "arc",
-      "date": "2026-12-21",
-      "status": "measured",
-      "value": 96.5553235908,
-      "default_weight": 20.0,
-      "weight": 20.0,
-      "contribution": 19.3110647182
-     },
-     {
-      "metric": "arc_agi_3",
-      "name": "ARC-AGI-3",
-      "source": "arc",
-      "date": "2026-12-21",
-      "status": "estimated",
-      "value": 59.3524414637,
-      "default_weight": 20.0,
-      "weight": 20.0,
-      "contribution": 11.8704882927
-     },
-     {
-      "metric": "lb_research",
-      "name": "LiveBench Research",
-      "source": "lb",
-      "date": "2026-12-16",
-      "status": "measured",
-      "value": 91.8518518519,
-      "default_weight": 20.0,
-      "weight": 20.0,
-      "contribution": 18.3703703704
-     },
-     {
-      "metric": "vals_index",
-      "name": "Vals Index",
-      "source": "vals",
-      "date": "2026-12-22",
-      "status": "measured",
-      "value": 93.8109841093,
-      "default_weight": 15.0,
-      "weight": 15.0,
-      "contribution": 14.0716476164
-     }
-    ]
-   },
-   "price_in": 1.5,
-   "price_out": 7.5
-  },
-  {
    "key": "reasoning:muse-ember-1.1",
    "job": "reasoning",
    "job_name": "Hard reasoning and research",
    "weights": "LiveBench Reasoning 25%, ARC-AGI-2 20%, ARC-AGI-3 20%, LiveBench Research 20%, Vals Index 15%",
-   "rank": 10,
+   "rank": 12,
    "id": "muse-ember-1.1",
    "model": "Muse Ember 1.1",
    "org": "Meta",
    "open_weights": "Closed",
-   "score": 86.3,
+   "score": 86.9,
    "coverage": 60,
    "breakdown": {
     "coverage": 60,
@@ -6108,10 +6675,10 @@
       "source": "arc",
       "date": "2026-12-21",
       "status": "estimated",
-      "value": 92.1545315965,
+      "value": 91.4598012906,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 18.4309063193
+      "contribution": 18.2919602581
      },
      {
       "metric": "arc_agi_3",
@@ -6119,10 +6686,10 @@
       "source": "arc",
       "date": "2026-12-21",
       "status": "estimated",
-      "value": 55.6977457407,
+      "value": 59.6494994001,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 11.1395491481
+      "contribution": 11.92989988
      },
      {
       "metric": "lb_research",
@@ -6156,7 +6723,7 @@
    "job": "reasoning",
    "job_name": "Hard reasoning and research",
    "weights": "LiveBench Reasoning 25%, ARC-AGI-2 20%, ARC-AGI-3 20%, LiveBench Research 20%, Vals Index 15%",
-   "rank": 11,
+   "rank": 13,
    "id": "sonnet-5.5",
    "model": "Claude Sonnet 5.5",
    "org": "Anthropic",
@@ -6231,12 +6798,12 @@
    "job": "reasoning",
    "job_name": "Hard reasoning and research",
    "weights": "LiveBench Reasoning 25%, ARC-AGI-2 20%, ARC-AGI-3 20%, LiveBench Research 20%, Vals Index 15%",
-   "rank": 12,
+   "rank": 14,
    "id": "kimi-k3.1-pro",
    "model": "Kimi K3.1 Pro",
    "org": "Moonshot AI",
    "open_weights": "Open",
-   "score": 76.9,
+   "score": 77.0,
    "coverage": 60,
    "breakdown": {
     "coverage": 60,
@@ -6258,10 +6825,10 @@
       "source": "arc",
       "date": "2026-12-21",
       "status": "estimated",
-      "value": 79.5650734481,
+      "value": 78.7648470245,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 15.9130146896
+      "contribution": 15.7529694049
      },
      {
       "metric": "arc_agi_3",
@@ -6269,10 +6836,10 @@
       "source": "arc",
       "date": "2026-12-21",
       "status": "estimated",
-      "value": 30.6542539043,
+      "value": 31.9936303224,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 6.1308507809
+      "contribution": 6.3987260645
      },
      {
       "metric": "lb_research",
@@ -6306,7 +6873,7 @@
    "job": "reasoning",
    "job_name": "Hard reasoning and research",
    "weights": "LiveBench Reasoning 25%, ARC-AGI-2 20%, ARC-AGI-3 20%, LiveBench Research 20%, Vals Index 15%",
-   "rank": 13,
+   "rank": 15,
    "id": "minimax-m4",
    "model": "MiniMax-M4",
    "org": "MiniMax",
@@ -6333,10 +6900,10 @@
       "source": "arc",
       "date": "2026-12-21",
       "status": "estimated",
-      "value": 77.6175817618,
+      "value": 76.8010359057,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 15.5235163524
+      "contribution": 15.3602071811
      },
      {
       "metric": "arc_agi_3",
@@ -6344,10 +6911,10 @@
       "source": "arc",
       "date": "2026-12-21",
       "status": "estimated",
-      "value": 26.780219647,
+      "value": 27.7154815354,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 5.3560439294
+      "contribution": 5.5430963071
      },
      {
       "metric": "lb_research",
@@ -6381,7 +6948,7 @@
    "job": "reasoning",
    "job_name": "Hard reasoning and research",
    "weights": "LiveBench Reasoning 25%, ARC-AGI-2 20%, ARC-AGI-3 20%, LiveBench Research 20%, Vals Index 15%",
-   "rank": 14,
+   "rank": 16,
    "id": "deepseek-v4.1-flash-1214",
    "model": "DeepSeek V4.1 Flash 1214",
    "org": "DeepSeek",
@@ -6456,7 +7023,7 @@
    "job": "reasoning",
    "job_name": "Hard reasoning and research",
    "weights": "LiveBench Reasoning 25%, ARC-AGI-2 20%, ARC-AGI-3 20%, LiveBench Research 20%, Vals Index 15%",
-   "rank": 15,
+   "rank": 17,
    "id": "inkling-2-small",
    "model": "Inkling 2 Small",
    "org": "Thinking Machines",
@@ -6531,12 +7098,12 @@
    "job": "reasoning",
    "job_name": "Hard reasoning and research",
    "weights": "LiveBench Reasoning 25%, ARC-AGI-2 20%, ARC-AGI-3 20%, LiveBench Research 20%, Vals Index 15%",
-   "rank": 16,
+   "rank": 18,
    "id": "mistral-5-flash",
    "model": "Mistral 5 Flash",
    "org": "Mistral",
    "open_weights": "Open",
-   "score": 70.6,
+   "score": 70.4,
    "coverage": 60,
    "breakdown": {
     "coverage": 60,
@@ -6558,10 +7125,10 @@
       "source": "arc",
       "date": "2026-12-21",
       "status": "estimated",
-      "value": 71.123702172,
+      "value": 70.2527394316,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 14.2247404344
+      "contribution": 14.0505478863
      },
      {
       "metric": "arc_agi_3",
@@ -6569,10 +7136,10 @@
       "source": "arc",
       "date": "2026-12-21",
       "status": "estimated",
-      "value": 13.8623149541,
+      "value": 13.4500634668,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 2.7724629908
+      "contribution": 2.6900126934
      },
      {
       "metric": "lb_research",
@@ -6606,7 +7173,7 @@
    "job": "reasoning",
    "job_name": "Hard reasoning and research",
    "weights": "LiveBench Reasoning 25%, ARC-AGI-2 20%, ARC-AGI-3 20%, LiveBench Research 20%, Vals Index 15%",
-   "rank": 17,
+   "rank": 19,
    "id": "deepseek-v4.1-flash-1017",
    "model": "DeepSeek V4.1 Flash 1017",
    "org": "DeepSeek",
@@ -6681,12 +7248,12 @@
    "job": "reasoning",
    "job_name": "Hard reasoning and research",
    "weights": "LiveBench Reasoning 25%, ARC-AGI-2 20%, ARC-AGI-3 20%, LiveBench Research 20%, Vals Index 15%",
-   "rank": 18,
+   "rank": 20,
    "id": "gpt-6.1-terra",
    "model": "GPT-6.1 Terra",
    "org": "OpenAI",
    "open_weights": "Closed",
-   "score": 69.0,
+   "score": 68.6,
    "coverage": 60,
    "breakdown": {
     "coverage": 60,
@@ -6708,10 +7275,10 @@
       "source": "arc",
       "date": "2026-12-21",
       "status": "estimated",
-      "value": 68.9291477108,
+      "value": 68.0397952214,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 13.7858295422
+      "contribution": 13.6079590443
      },
      {
       "metric": "arc_agi_3",
@@ -6719,10 +7286,10 @@
       "source": "arc",
       "date": "2026-12-21",
       "status": "estimated",
-      "value": 9.4968127946,
+      "value": 8.6291799825,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 1.8993625589
+      "contribution": 1.7258359965
      },
      {
       "metric": "lb_research",
@@ -6756,12 +7323,12 @@
    "job": "reasoning",
    "job_name": "Hard reasoning and research",
    "weights": "LiveBench Reasoning 25%, ARC-AGI-2 20%, ARC-AGI-3 20%, LiveBench Research 20%, Vals Index 15%",
-   "rank": 19,
+   "rank": 21,
    "id": "glm-5.4",
    "model": "GLM-5.4",
    "org": "Z.ai",
    "open_weights": "Closed",
-   "score": 67.6,
+   "score": 67.2,
    "coverage": 60,
    "breakdown": {
     "coverage": 60,
@@ -6783,10 +7350,10 @@
       "source": "arc",
       "date": "2026-12-21",
       "status": "estimated",
-      "value": 67.0688132734,
+      "value": 66.1638717048,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 13.4137626547
+      "contribution": 13.232774341
      },
      {
       "metric": "arc_agi_3",
@@ -6794,10 +7361,10 @@
       "source": "arc",
       "date": "2026-12-21",
       "status": "estimated",
-      "value": 5.796155487,
+      "value": 4.5424937222,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 1.1592310974
+      "contribution": 0.9084987444
      },
      {
       "metric": "lb_research",
@@ -6831,7 +7398,7 @@
    "job": "reasoning",
    "job_name": "Hard reasoning and research",
    "weights": "LiveBench Reasoning 25%, ARC-AGI-2 20%, ARC-AGI-3 20%, LiveBench Research 20%, Vals Index 15%",
-   "rank": 20,
+   "rank": 22,
    "id": "grok-4.7",
    "model": "Grok 4.7",
    "org": "xAI",
@@ -6891,10 +7458,10 @@
       "source": "vals",
       "date": "2026-12-22",
       "status": "estimated",
-      "value": 75.7584442278,
+      "value": 76.0261812846,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 11.3637666342
+      "contribution": 11.4039271927
      }
     ]
    },
@@ -6902,11 +7469,86 @@
    "price_out": 6
   },
   {
+   "key": "reasoning:muse-glimmer-1.5",
+   "job": "reasoning",
+   "job_name": "Hard reasoning and research",
+   "weights": "LiveBench Reasoning 25%, ARC-AGI-2 20%, ARC-AGI-3 20%, LiveBench Research 20%, Vals Index 15%",
+   "rank": 23,
+   "id": "muse-glimmer-1.5",
+   "model": "Muse Glimmer 1.5",
+   "org": "Meta",
+   "open_weights": "Open",
+   "score": 65.4,
+   "coverage": 60,
+   "breakdown": {
+    "coverage": 60,
+    "parts": [
+     {
+      "metric": "lb_reasoning",
+      "name": "LiveBench Reasoning",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 94.251626898,
+      "default_weight": 25.0,
+      "weight": 25.0,
+      "contribution": 23.5629067245
+     },
+     {
+      "metric": "arc_agi_2",
+      "name": "ARC-AGI-2",
+      "source": "arc",
+      "date": "2026-12-21",
+      "status": "estimated",
+      "value": 63.9301889301,
+      "default_weight": 20.0,
+      "weight": 20.0,
+      "contribution": 12.786037786
+     },
+     {
+      "metric": "arc_agi_3",
+      "name": "ARC-AGI-3",
+      "source": "arc",
+      "date": "2026-12-21",
+      "status": "estimated",
+      "value": 0.0,
+      "default_weight": 20.0,
+      "weight": 20.0,
+      "contribution": 0.0
+     },
+     {
+      "metric": "lb_research",
+      "name": "LiveBench Research",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 86.0317460317,
+      "default_weight": 20.0,
+      "weight": 20.0,
+      "contribution": 17.2063492063
+     },
+     {
+      "metric": "vals_index",
+      "name": "Vals Index",
+      "source": "vals",
+      "date": "2026-12-22",
+      "status": "measured",
+      "value": 79.1469194313,
+      "default_weight": 15.0,
+      "weight": 15.0,
+      "contribution": 11.8720379147
+     }
+    ]
+   },
+   "price_in": 0.13,
+   "price_out": 0.9
+  },
+  {
    "key": "reasoning:haiku-5.5",
    "job": "reasoning",
    "job_name": "Hard reasoning and research",
    "weights": "LiveBench Reasoning 25%, ARC-AGI-2 20%, ARC-AGI-3 20%, LiveBench Research 20%, Vals Index 15%",
-   "rank": 21,
+   "rank": 24,
    "id": "haiku-5.5",
    "model": "Claude Haiku 5.5",
    "org": "Anthropic",
@@ -6981,7 +7623,7 @@
    "job": "reasoning",
    "job_name": "Hard reasoning and research",
    "weights": "LiveBench Reasoning 25%, ARC-AGI-2 20%, ARC-AGI-3 20%, LiveBench Research 20%, Vals Index 15%",
-   "rank": 22,
+   "rank": 25,
    "id": "amazon-ergo",
    "model": "Amazon Ergo",
    "org": "Amazon",
@@ -7056,7 +7698,7 @@
    "job": "reasoning",
    "job_name": "Hard reasoning and research",
    "weights": "LiveBench Reasoning 25%, ARC-AGI-2 20%, ARC-AGI-3 20%, LiveBench Research 20%, Vals Index 15%",
-   "rank": 23,
+   "rank": 26,
    "id": "mistral-large-4",
    "model": "Mistral Large 4",
    "org": "Mistral",
@@ -7083,10 +7725,10 @@
       "source": "arc",
       "date": "2026-12-21",
       "status": "estimated",
-      "value": 62.1442747153,
+      "value": 61.9811876835,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 12.4288549431
+      "contribution": 12.3962375367
      },
      {
       "metric": "arc_agi_3",
@@ -7131,7 +7773,7 @@
    "job": "reasoning",
    "job_name": "Hard reasoning and research",
    "weights": "LiveBench Reasoning 25%, ARC-AGI-2 20%, ARC-AGI-3 20%, LiveBench Research 20%, Vals Index 15%",
-   "rank": 24,
+   "rank": 27,
    "id": "mistral-5-nano",
    "model": "Mistral 5 Nano",
    "org": "Mistral",
@@ -7158,10 +7800,10 @@
       "source": "arc",
       "date": "2026-12-21",
       "status": "estimated",
-      "value": 61.6063393586,
+      "value": 61.4771614224,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 12.3212678717
+      "contribution": 12.2954322845
      },
      {
       "metric": "arc_agi_3",
@@ -7206,7 +7848,7 @@
    "job": "reasoning",
    "job_name": "Hard reasoning and research",
    "weights": "LiveBench Reasoning 25%, ARC-AGI-2 20%, ARC-AGI-3 20%, LiveBench Research 20%, Vals Index 15%",
-   "rank": 25,
+   "rank": 28,
    "id": "minimax-m3.1-flash",
    "model": "MiniMax M3.1 Flash",
    "org": "MiniMax",
@@ -7233,10 +7875,10 @@
       "source": "arc",
       "date": "2026-12-21",
       "status": "estimated",
-      "value": 58.5627265401,
+      "value": 58.6254046639,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 11.712545308
+      "contribution": 11.7250809328
      },
      {
       "metric": "arc_agi_3",
@@ -7281,7 +7923,7 @@
    "job": "reasoning",
    "job_name": "Hard reasoning and research",
    "weights": "LiveBench Reasoning 25%, ARC-AGI-2 20%, ARC-AGI-3 20%, LiveBench Research 20%, Vals Index 15%",
-   "rank": 26,
+   "rank": 29,
    "id": "glm-5.3-flash",
    "model": "GLM-5.3 Flash",
    "org": "Z.ai",
@@ -7356,7 +7998,7 @@
    "job": "reasoning",
    "job_name": "Hard reasoning and research",
    "weights": "LiveBench Reasoning 25%, ARC-AGI-2 20%, ARC-AGI-3 20%, LiveBench Research 20%, Vals Index 15%",
-   "rank": 27,
+   "rank": 30,
    "id": "inkling-2-mini",
    "model": "Inkling 2 Mini",
    "org": "Thinking Machines",
@@ -7431,12 +8073,12 @@
    "job": "reasoning",
    "job_name": "Hard reasoning and research",
    "weights": "LiveBench Reasoning 25%, ARC-AGI-2 20%, ARC-AGI-3 20%, LiveBench Research 20%, Vals Index 15%",
-   "rank": 28,
+   "rank": 31,
    "id": "gpt-6-luna",
    "model": "GPT-6 Luna",
    "org": "OpenAI",
    "open_weights": "Closed",
-   "score": 54.9,
+   "score": 55.0,
    "coverage": 85,
    "breakdown": {
     "coverage": 85,
@@ -7491,10 +8133,10 @@
       "source": "vals",
       "date": "2026-12-22",
       "status": "estimated",
-      "value": 66.8497086899,
+      "value": 67.6566991629,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 10.0274563035
+      "contribution": 10.1485048744
      }
     ]
    },
@@ -7506,7 +8148,7 @@
    "job": "reasoning",
    "job_name": "Hard reasoning and research",
    "weights": "LiveBench Reasoning 25%, ARC-AGI-2 20%, ARC-AGI-3 20%, LiveBench Research 20%, Vals Index 15%",
-   "rank": 29,
+   "rank": 32,
    "id": "nemotron-3.5-super-vl",
    "model": "Nemotron 3.5 Super VL",
    "org": "NVIDIA",
@@ -7630,11 +8272,64 @@
    "price_out": 20
   },
   {
-   "key": "data:gemini-4-neon",
+   "key": "data:opus-5.6",
    "job": "data",
    "job_name": "Data analysis",
    "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
    "rank": 2,
+   "id": "opus-5.6",
+   "model": "Claude Opus 5.6",
+   "org": "Anthropic",
+   "open_weights": "Closed",
+   "score": 98.3,
+   "coverage": 100,
+   "breakdown": {
+    "coverage": 100,
+    "parts": [
+     {
+      "metric": "lb_data",
+      "name": "LiveBench Data Analysis",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 98.1502890173,
+      "default_weight": 50.0,
+      "weight": 50.0,
+      "contribution": 49.0751445087
+     },
+     {
+      "metric": "vals_index",
+      "name": "Vals Index",
+      "source": "vals",
+      "date": "2026-12-22",
+      "status": "measured",
+      "value": 97.6163925286,
+      "default_weight": 30.0,
+      "weight": 30.0,
+      "contribution": 29.2849177586
+     },
+     {
+      "metric": "lb_reasoning",
+      "name": "LiveBench Reasoning",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 99.8915401302,
+      "default_weight": 20.0,
+      "weight": 20.0,
+      "contribution": 19.978308026
+     }
+    ]
+   },
+   "price_in": 4,
+   "price_out": 20
+  },
+  {
+   "key": "data:gemini-4-neon",
+   "job": "data",
+   "job_name": "Data analysis",
+   "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
+   "rank": 3,
    "id": "gemini-4-neon",
    "model": "Gemini 4 Neon",
    "org": "Google",
@@ -7687,7 +8382,7 @@
    "job": "data",
    "job_name": "Data analysis",
    "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
-   "rank": 3,
+   "rank": 4,
    "id": "gpt-6.3-astra",
    "model": "GPT-6.3 Astra",
    "org": "OpenAI",
@@ -7740,12 +8435,12 @@
    "job": "data",
    "job_name": "Data analysis",
    "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
-   "rank": 4,
+   "rank": 5,
    "id": "qwen4-max",
    "model": "Qwen4 Max",
    "org": "Alibaba",
    "open_weights": "Closed",
-   "score": 96.5,
+   "score": 96.6,
    "coverage": 70,
    "breakdown": {
     "coverage": 70,
@@ -7767,10 +8462,10 @@
       "source": "vals",
       "date": "2026-12-22",
       "status": "estimated",
-      "value": 94.214219347,
+      "value": 94.7965188565,
       "default_weight": 30.0,
       "weight": 30.0,
-      "contribution": 28.2642658041
+      "contribution": 28.438955657
      },
      {
       "metric": "lb_reasoning",
@@ -7793,7 +8488,7 @@
    "job": "data",
    "job_name": "Data analysis",
    "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
-   "rank": 5,
+   "rank": 6,
    "id": "fable-5.2",
    "model": "Claude Fable 5.2",
    "org": "Anthropic",
@@ -7846,7 +8541,7 @@
    "job": "data",
    "job_name": "Data analysis",
    "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
-   "rank": 6,
+   "rank": 7,
    "id": "gemini-4-hydrogen",
    "model": "Gemini 4 Hydrogen",
    "org": "Google",
@@ -7899,7 +8594,7 @@
    "job": "data",
    "job_name": "Data analysis",
    "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
-   "rank": 7,
+   "rank": 8,
    "id": "opus-5.5",
    "model": "Claude Opus 5.5",
    "org": "Anthropic",
@@ -7952,7 +8647,7 @@
    "job": "data",
    "job_name": "Data analysis",
    "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
-   "rank": 8,
+   "rank": 9,
    "id": "gpt-6.2-sol",
    "model": "GPT-6.2 Sol",
    "org": "OpenAI",
@@ -8005,7 +8700,7 @@
    "job": "data",
    "job_name": "Data analysis",
    "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
-   "rank": 9,
+   "rank": 10,
    "id": "gemini-helium",
    "model": "Gemini Helium",
    "org": "Google",
@@ -8058,7 +8753,7 @@
    "job": "data",
    "job_name": "Data analysis",
    "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
-   "rank": 10,
+   "rank": 11,
    "id": "muse-wonder",
    "model": "Muse Wonder",
    "org": "Meta",
@@ -8111,7 +8806,7 @@
    "job": "data",
    "job_name": "Data analysis",
    "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
-   "rank": 11,
+   "rank": 12,
    "id": "mistral-5-flash",
    "model": "Mistral 5 Flash",
    "org": "Mistral",
@@ -8160,11 +8855,64 @@
    "price_out": null
   },
   {
+   "key": "data:muse-spark-1.3",
+   "job": "data",
+   "job_name": "Data analysis",
+   "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
+   "rank": 13,
+   "id": "muse-spark-1.3",
+   "model": "Muse Spark 1.3",
+   "org": "Meta",
+   "open_weights": "Closed",
+   "score": 91.9,
+   "coverage": 70,
+   "breakdown": {
+    "coverage": 70,
+    "parts": [
+     {
+      "metric": "lb_data",
+      "name": "LiveBench Data Analysis",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 92.0231213873,
+      "default_weight": 50.0,
+      "weight": 50.0,
+      "contribution": 46.0115606936
+     },
+     {
+      "metric": "vals_index",
+      "name": "Vals Index",
+      "source": "vals",
+      "date": "2026-12-22",
+      "status": "estimated",
+      "value": 88.2457689559,
+      "default_weight": 30.0,
+      "weight": 30.0,
+      "contribution": 26.4737306868
+     },
+     {
+      "metric": "lb_reasoning",
+      "name": "LiveBench Reasoning",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 97.2885032538,
+      "default_weight": 20.0,
+      "weight": 20.0,
+      "contribution": 19.4577006508
+     }
+    ]
+   },
+   "price_in": 1.25,
+   "price_out": 4.25
+  },
+  {
    "key": "data:gpt-6.1-terra",
    "job": "data",
    "job_name": "Data analysis",
    "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
-   "rank": 12,
+   "rank": 14,
    "id": "gpt-6.1-terra",
    "model": "GPT-6.1 Terra",
    "org": "OpenAI",
@@ -8213,19 +8961,19 @@
    "price_out": 5
   },
   {
-   "key": "data:muse-spark-1.3",
+   "key": "data:sonnet-5.6",
    "job": "data",
    "job_name": "Data analysis",
    "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
-   "rank": 12,
-   "id": "muse-spark-1.3",
-   "model": "Muse Spark 1.3",
-   "org": "Meta",
+   "rank": 15,
+   "id": "sonnet-5.6",
+   "model": "Claude Sonnet 5.6",
+   "org": "Anthropic",
    "open_weights": "Closed",
-   "score": 91.8,
-   "coverage": 70,
+   "score": 91.7,
+   "coverage": 100,
    "breakdown": {
-    "coverage": 70,
+    "coverage": 100,
     "parts": [
      {
       "metric": "lb_data",
@@ -8233,21 +8981,21 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 92.0231213873,
+      "value": 87.5144508671,
       "default_weight": 50.0,
       "weight": 50.0,
-      "contribution": 46.0115606936
+      "contribution": 43.7572254335
      },
      {
       "metric": "vals_index",
       "name": "Vals Index",
       "source": "vals",
       "date": "2026-12-22",
-      "status": "estimated",
-      "value": 87.8117748837,
+      "status": "measured",
+      "value": 95.1770281572,
       "default_weight": 30.0,
       "weight": 30.0,
-      "contribution": 26.3435324651
+      "contribution": 28.5531084472
      },
      {
       "metric": "lb_reasoning",
@@ -8255,22 +9003,22 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 97.2885032538,
+      "value": 96.7462039046,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 19.4577006508
+      "contribution": 19.3492407809
      }
     ]
    },
-   "price_in": 1.25,
-   "price_out": 4.25
+   "price_in": 2,
+   "price_out": 10
   },
   {
    "key": "data:muse-ember-1.1",
    "job": "data",
    "job_name": "Data analysis",
    "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
-   "rank": 14,
+   "rank": 15,
    "id": "muse-ember-1.1",
    "model": "Muse Ember 1.1",
    "org": "Meta",
@@ -8323,7 +9071,7 @@
    "job": "data",
    "job_name": "Data analysis",
    "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
-   "rank": 15,
+   "rank": 17,
    "id": "deepseek-v4.1-flash-1214",
    "model": "DeepSeek V4.1 Flash 1214",
    "org": "DeepSeek",
@@ -8376,7 +9124,7 @@
    "job": "data",
    "job_name": "Data analysis",
    "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
-   "rank": 16,
+   "rank": 18,
    "id": "kimi-k3.1-pro",
    "model": "Kimi K3.1 Pro",
    "org": "Moonshot AI",
@@ -8429,7 +9177,7 @@
    "job": "data",
    "job_name": "Data analysis",
    "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
-   "rank": 17,
+   "rank": 19,
    "id": "deepseek-v4.1-flash-1017",
    "model": "DeepSeek V4.1 Flash 1017",
    "org": "DeepSeek",
@@ -8482,7 +9230,7 @@
    "job": "data",
    "job_name": "Data analysis",
    "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
-   "rank": 18,
+   "rank": 20,
    "id": "minimax-m4",
    "model": "MiniMax-M4",
    "org": "MiniMax",
@@ -8535,7 +9283,7 @@
    "job": "data",
    "job_name": "Data analysis",
    "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
-   "rank": 19,
+   "rank": 21,
    "id": "mistral-5-nano",
    "model": "Mistral 5 Nano",
    "org": "Mistral",
@@ -8588,7 +9336,7 @@
    "job": "data",
    "job_name": "Data analysis",
    "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
-   "rank": 20,
+   "rank": 22,
    "id": "amazon-ergo",
    "model": "Amazon Ergo",
    "org": "Amazon",
@@ -8637,11 +9385,64 @@
    "price_out": 3
   },
   {
+   "key": "data:muse-glimmer-1.5",
+   "job": "data",
+   "job_name": "Data analysis",
+   "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
+   "rank": 23,
+   "id": "muse-glimmer-1.5",
+   "model": "Muse Glimmer 1.5",
+   "org": "Meta",
+   "open_weights": "Open",
+   "score": 87.2,
+   "coverage": 100,
+   "breakdown": {
+    "coverage": 100,
+    "parts": [
+     {
+      "metric": "lb_data",
+      "name": "LiveBench Data Analysis",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 89.2485549133,
+      "default_weight": 50.0,
+      "weight": 50.0,
+      "contribution": 44.6242774566
+     },
+     {
+      "metric": "vals_index",
+      "name": "Vals Index",
+      "source": "vals",
+      "date": "2026-12-22",
+      "status": "measured",
+      "value": 79.1469194313,
+      "default_weight": 30.0,
+      "weight": 30.0,
+      "contribution": 23.7440758294
+     },
+     {
+      "metric": "lb_reasoning",
+      "name": "LiveBench Reasoning",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 94.251626898,
+      "default_weight": 20.0,
+      "weight": 20.0,
+      "contribution": 18.8503253796
+     }
+    ]
+   },
+   "price_in": 0.13,
+   "price_out": 0.9
+  },
+  {
    "key": "data:inkling-2-small",
    "job": "data",
    "job_name": "Data analysis",
    "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
-   "rank": 21,
+   "rank": 24,
    "id": "inkling-2-small",
    "model": "Inkling 2 Small",
    "org": "Thinking Machines",
@@ -8694,12 +9495,12 @@
    "job": "data",
    "job_name": "Data analysis",
    "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
-   "rank": 22,
+   "rank": 25,
    "id": "grok-4.7",
    "model": "Grok 4.7",
    "org": "xAI",
    "open_weights": "Closed",
-   "score": 86.6,
+   "score": 86.7,
    "coverage": 70,
    "breakdown": {
     "coverage": 70,
@@ -8721,10 +9522,10 @@
       "source": "vals",
       "date": "2026-12-22",
       "status": "estimated",
-      "value": 80.6138245708,
+      "value": 80.8810862058,
       "default_weight": 30.0,
       "weight": 30.0,
-      "contribution": 24.1841473712
+      "contribution": 24.2643258617
      },
      {
       "metric": "lb_reasoning",
@@ -8747,7 +9548,7 @@
    "job": "data",
    "job_name": "Data analysis",
    "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
-   "rank": 23,
+   "rank": 26,
    "id": "mistral-large-4",
    "model": "Mistral Large 4",
    "org": "Mistral",
@@ -8800,7 +9601,7 @@
    "job": "data",
    "job_name": "Data analysis",
    "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
-   "rank": 24,
+   "rank": 27,
    "id": "glm-5.4",
    "model": "GLM-5.4",
    "org": "Z.ai",
@@ -8853,7 +9654,7 @@
    "job": "data",
    "job_name": "Data analysis",
    "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
-   "rank": 25,
+   "rank": 28,
    "id": "sonnet-5.5",
    "model": "Claude Sonnet 5.5",
    "org": "Anthropic",
@@ -8906,7 +9707,7 @@
    "job": "data",
    "job_name": "Data analysis",
    "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
-   "rank": 26,
+   "rank": 29,
    "id": "gpt-6-luna",
    "model": "GPT-6 Luna",
    "org": "OpenAI",
@@ -8933,10 +9734,10 @@
       "source": "vals",
       "date": "2026-12-22",
       "status": "estimated",
-      "value": 75.4280878384,
+      "value": 75.5752277045,
       "default_weight": 30.0,
       "weight": 30.0,
-      "contribution": 22.6284263515
+      "contribution": 22.6725683114
      },
      {
       "metric": "lb_reasoning",
@@ -8959,7 +9760,7 @@
    "job": "data",
    "job_name": "Data analysis",
    "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
-   "rank": 27,
+   "rank": 30,
    "id": "glm-5.3-flash",
    "model": "GLM-5.3 Flash",
    "org": "Z.ai",
@@ -9012,7 +9813,7 @@
    "job": "data",
    "job_name": "Data analysis",
    "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
-   "rank": 28,
+   "rank": 31,
    "id": "qwen4-35b-a3b",
    "model": "Qwen4-35B-A3B",
    "org": "Alibaba",
@@ -9039,10 +9840,10 @@
       "source": "vals",
       "date": "2026-12-22",
       "status": "estimated",
-      "value": 73.4665826263,
+      "value": 73.5682864265,
       "default_weight": 30.0,
       "weight": 30.0,
-      "contribution": 22.0399747879
+      "contribution": 22.070485928
      },
      {
       "metric": "lb_reasoning",
@@ -9065,7 +9866,7 @@
    "job": "data",
    "job_name": "Data analysis",
    "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
-   "rank": 29,
+   "rank": 32,
    "id": "mimo-v2.6-pro",
    "model": "MiMo V2.6 Pro",
    "org": "Xiaomi",
@@ -9092,10 +9893,10 @@
       "source": "vals",
       "date": "2026-12-22",
       "status": "estimated",
-      "value": 72.8261330016,
+      "value": 72.9130015054,
       "default_weight": 30.0,
       "weight": 30.0,
-      "contribution": 21.8478399005
+      "contribution": 21.8739004516
      },
      {
       "metric": "lb_reasoning",
@@ -9118,7 +9919,7 @@
    "job": "data",
    "job_name": "Data analysis",
    "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
-   "rank": 29,
+   "rank": 32,
    "id": "minimax-m3.1-flash",
    "model": "MiniMax M3.1 Flash",
    "org": "MiniMax",
@@ -9171,7 +9972,7 @@
    "job": "data",
    "job_name": "Data analysis",
    "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
-   "rank": 31,
+   "rank": 34,
    "id": "inkling-2-mini",
    "model": "Inkling 2 Mini",
    "org": "Thinking Machines",
@@ -9224,7 +10025,7 @@
    "job": "data",
    "job_name": "Data analysis",
    "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
-   "rank": 32,
+   "rank": 35,
    "id": "haiku-5.5",
    "model": "Claude Haiku 5.5",
    "org": "Anthropic",
@@ -9277,7 +10078,7 @@
    "job": "data",
    "job_name": "Data analysis",
    "weights": "LiveBench Data Analysis 50%, Vals Index 30%, LiveBench Reasoning 20%",
-   "rank": 33,
+   "rank": 36,
    "id": "nemotron-3.5-super-vl",
    "model": "Nemotron 3.5 Super VL",
    "org": "NVIDIA",
@@ -9379,11 +10180,117 @@
    "price_out": 40
   },
   {
-   "key": "frontend:fable-5.2",
+   "key": "frontend:sonnet-5.6",
    "job": "frontend",
    "job_name": "Web and UI building",
    "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
    "rank": 2,
+   "id": "sonnet-5.6",
+   "model": "Claude Sonnet 5.6",
+   "org": "Anthropic",
+   "open_weights": "Closed",
+   "score": 91.2,
+   "coverage": 65,
+   "breakdown": {
+    "coverage": 65,
+    "parts": [
+     {
+      "metric": "lb_design",
+      "name": "LiveBench Design",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 98.1502890173,
+      "default_weight": 40.0,
+      "weight": 40.0,
+      "contribution": 39.2601156069
+     },
+     {
+      "metric": "arena_webdev",
+      "name": "LMArena WebDev",
+      "source": "arena_webdev",
+      "date": "2026-12-15",
+      "status": "estimated",
+      "value": 77.2716419814,
+      "default_weight": 35.0,
+      "weight": 35.0,
+      "contribution": 27.0450746935
+     },
+     {
+      "metric": "lb_coding",
+      "name": "LiveBench Coding",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 99.4356659142,
+      "default_weight": 25.0,
+      "weight": 25.0,
+      "contribution": 24.8589164786
+     }
+    ]
+   },
+   "price_in": 2,
+   "price_out": 10
+  },
+  {
+   "key": "frontend:opus-5.6",
+   "job": "frontend",
+   "job_name": "Web and UI building",
+   "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
+   "rank": 3,
+   "id": "opus-5.6",
+   "model": "Claude Opus 5.6",
+   "org": "Anthropic",
+   "open_weights": "Closed",
+   "score": 90.6,
+   "coverage": 65,
+   "breakdown": {
+    "coverage": 65,
+    "parts": [
+     {
+      "metric": "lb_design",
+      "name": "LiveBench Design",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 96.8786127168,
+      "default_weight": 40.0,
+      "weight": 40.0,
+      "contribution": 38.7514450867
+     },
+     {
+      "metric": "arena_webdev",
+      "name": "LMArena WebDev",
+      "source": "arena_webdev",
+      "date": "2026-12-15",
+      "status": "estimated",
+      "value": 76.7651331693,
+      "default_weight": 35.0,
+      "weight": 35.0,
+      "contribution": 26.8677966093
+     },
+     {
+      "metric": "lb_coding",
+      "name": "LiveBench Coding",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 99.8871331828,
+      "default_weight": 25.0,
+      "weight": 25.0,
+      "contribution": 24.9717832957
+     }
+    ]
+   },
+   "price_in": 4,
+   "price_out": 20
+  },
+  {
+   "key": "frontend:fable-5.2",
+   "job": "frontend",
+   "job_name": "Web and UI building",
+   "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
+   "rank": 4,
    "id": "fable-5.2",
    "model": "Claude Fable 5.2",
    "org": "Anthropic",
@@ -9436,7 +10343,7 @@
    "job": "frontend",
    "job_name": "Web and UI building",
    "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
-   "rank": 3,
+   "rank": 5,
    "id": "opus-5.5",
    "model": "Claude Opus 5.5",
    "org": "Anthropic",
@@ -9489,7 +10396,7 @@
    "job": "frontend",
    "job_name": "Web and UI building",
    "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
-   "rank": 4,
+   "rank": 6,
    "id": "gemini-4-carbon",
    "model": "Gemini 4 Carbon",
    "org": "Google",
@@ -9542,7 +10449,7 @@
    "job": "frontend",
    "job_name": "Web and UI building",
    "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
-   "rank": 5,
+   "rank": 7,
    "id": "gpt-6.2-sol",
    "model": "GPT-6.2 Sol",
    "org": "OpenAI",
@@ -9595,7 +10502,7 @@
    "job": "frontend",
    "job_name": "Web and UI building",
    "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
-   "rank": 6,
+   "rank": 8,
    "id": "gemini-4-neon",
    "model": "Gemini 4 Neon",
    "org": "Google",
@@ -9648,7 +10555,7 @@
    "job": "frontend",
    "job_name": "Web and UI building",
    "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
-   "rank": 7,
+   "rank": 9,
    "id": "sonnet-5.5",
    "model": "Claude Sonnet 5.5",
    "org": "Anthropic",
@@ -9701,7 +10608,7 @@
    "job": "frontend",
    "job_name": "Web and UI building",
    "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
-   "rank": 8,
+   "rank": 10,
    "id": "gpt-6.1-terra",
    "model": "GPT-6.1 Terra",
    "org": "OpenAI",
@@ -9754,7 +10661,7 @@
    "job": "frontend",
    "job_name": "Web and UI building",
    "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
-   "rank": 9,
+   "rank": 11,
    "id": "gemini-helium",
    "model": "Gemini Helium",
    "org": "Google",
@@ -9807,7 +10714,7 @@
    "job": "frontend",
    "job_name": "Web and UI building",
    "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
-   "rank": 10,
+   "rank": 12,
    "id": "mistral-5-flash",
    "model": "Mistral 5 Flash",
    "org": "Mistral",
@@ -9860,7 +10767,7 @@
    "job": "frontend",
    "job_name": "Web and UI building",
    "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
-   "rank": 11,
+   "rank": 13,
    "id": "haiku-5.5",
    "model": "Claude Haiku 5.5",
    "org": "Anthropic",
@@ -9913,7 +10820,7 @@
    "job": "frontend",
    "job_name": "Web and UI building",
    "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
-   "rank": 12,
+   "rank": 14,
    "id": "gemini-4-hydrogen",
    "model": "Gemini 4 Hydrogen",
    "org": "Google",
@@ -9966,7 +10873,7 @@
    "job": "frontend",
    "job_name": "Web and UI building",
    "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
-   "rank": 13,
+   "rank": 15,
    "id": "deepseek-v4.1-flash-1017",
    "model": "DeepSeek V4.1 Flash 1017",
    "org": "DeepSeek",
@@ -10019,7 +10926,7 @@
    "job": "frontend",
    "job_name": "Web and UI building",
    "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
-   "rank": 14,
+   "rank": 16,
    "id": "deepseek-v4.1-flash-1214",
    "model": "DeepSeek V4.1 Flash 1214",
    "org": "DeepSeek",
@@ -10072,7 +10979,7 @@
    "job": "frontend",
    "job_name": "Web and UI building",
    "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
-   "rank": 15,
+   "rank": 17,
    "id": "minimax-m4",
    "model": "MiniMax-M4",
    "org": "MiniMax",
@@ -10125,7 +11032,7 @@
    "job": "frontend",
    "job_name": "Web and UI building",
    "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
-   "rank": 15,
+   "rank": 17,
    "id": "mistral-5-nano",
    "model": "Mistral 5 Nano",
    "org": "Mistral",
@@ -10178,7 +11085,7 @@
    "job": "frontend",
    "job_name": "Web and UI building",
    "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
-   "rank": 17,
+   "rank": 19,
    "id": "muse-spark-1.3",
    "model": "Muse Spark 1.3",
    "org": "Meta",
@@ -10231,7 +11138,7 @@
    "job": "frontend",
    "job_name": "Web and UI building",
    "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
-   "rank": 18,
+   "rank": 20,
    "id": "mistral-large-4",
    "model": "Mistral Large 4",
    "org": "Mistral",
@@ -10284,7 +11191,7 @@
    "job": "frontend",
    "job_name": "Web and UI building",
    "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
-   "rank": 19,
+   "rank": 21,
    "id": "amazon-ergo",
    "model": "Amazon Ergo",
    "org": "Amazon",
@@ -10337,7 +11244,7 @@
    "job": "frontend",
    "job_name": "Web and UI building",
    "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
-   "rank": 20,
+   "rank": 22,
    "id": "glm-5.4",
    "model": "GLM-5.4",
    "org": "Z.ai",
@@ -10390,7 +11297,7 @@
    "job": "frontend",
    "job_name": "Web and UI building",
    "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
-   "rank": 21,
+   "rank": 23,
    "id": "glm-5.3-flash",
    "model": "GLM-5.3 Flash",
    "org": "Z.ai",
@@ -10443,7 +11350,7 @@
    "job": "frontend",
    "job_name": "Web and UI building",
    "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
-   "rank": 22,
+   "rank": 24,
    "id": "gpt-6-luna",
    "model": "GPT-6 Luna",
    "org": "OpenAI",
@@ -10496,7 +11403,7 @@
    "job": "frontend",
    "job_name": "Web and UI building",
    "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
-   "rank": 23,
+   "rank": 25,
    "id": "qwen4-max",
    "model": "Qwen4 Max",
    "org": "Alibaba",
@@ -10549,7 +11456,7 @@
    "job": "frontend",
    "job_name": "Web and UI building",
    "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
-   "rank": 24,
+   "rank": 26,
    "id": "inkling-2-small",
    "model": "Inkling 2 Small",
    "org": "Thinking Machines",
@@ -10602,7 +11509,7 @@
    "job": "frontend",
    "job_name": "Web and UI building",
    "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
-   "rank": 25,
+   "rank": 27,
    "id": "kimi-k3.1-pro",
    "model": "Kimi K3.1 Pro",
    "org": "Moonshot AI",
@@ -10655,7 +11562,7 @@
    "job": "frontend",
    "job_name": "Web and UI building",
    "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
-   "rank": 26,
+   "rank": 28,
    "id": "grok-4.7",
    "model": "Grok 4.7",
    "org": "xAI",
@@ -10708,7 +11615,7 @@
    "job": "frontend",
    "job_name": "Web and UI building",
    "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
-   "rank": 27,
+   "rank": 29,
    "id": "muse-wonder",
    "model": "Muse Wonder",
    "org": "Meta",
@@ -10761,7 +11668,7 @@
    "job": "frontend",
    "job_name": "Web and UI building",
    "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
-   "rank": 28,
+   "rank": 30,
    "id": "muse-ember-1.1",
    "model": "Muse Ember 1.1",
    "org": "Meta",
@@ -10814,7 +11721,7 @@
    "job": "frontend",
    "job_name": "Web and UI building",
    "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
-   "rank": 29,
+   "rank": 31,
    "id": "minimax-m3.1-flash",
    "model": "MiniMax M3.1 Flash",
    "org": "MiniMax",
@@ -10867,7 +11774,7 @@
    "job": "frontend",
    "job_name": "Web and UI building",
    "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
-   "rank": 30,
+   "rank": 32,
    "id": "qwen4-35b-a3b",
    "model": "Qwen4-35B-A3B",
    "org": "Alibaba",
@@ -10920,7 +11827,7 @@
    "job": "frontend",
    "job_name": "Web and UI building",
    "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
-   "rank": 31,
+   "rank": 33,
    "id": "inkling-2-mini",
    "model": "Inkling 2 Mini",
    "org": "Thinking Machines",
@@ -10973,7 +11880,7 @@
    "job": "frontend",
    "job_name": "Web and UI building",
    "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
-   "rank": 32,
+   "rank": 34,
    "id": "mimo-v2.6-pro",
    "model": "MiMo V2.6 Pro",
    "org": "Xiaomi",
@@ -11022,11 +11929,64 @@
    "price_out": 0.87
   },
   {
+   "key": "frontend:muse-glimmer-1.5",
+   "job": "frontend",
+   "job_name": "Web and UI building",
+   "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
+   "rank": 35,
+   "id": "muse-glimmer-1.5",
+   "model": "Muse Glimmer 1.5",
+   "org": "Meta",
+   "open_weights": "Open",
+   "score": 65.4,
+   "coverage": 65,
+   "breakdown": {
+    "coverage": 65,
+    "parts": [
+     {
+      "metric": "lb_design",
+      "name": "LiveBench Design",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 76.6473988439,
+      "default_weight": 40.0,
+      "weight": 40.0,
+      "contribution": 30.6589595376
+     },
+     {
+      "metric": "arena_webdev",
+      "name": "LMArena WebDev",
+      "source": "arena_webdev",
+      "date": "2026-12-15",
+      "status": "estimated",
+      "value": 54.5293979873,
+      "default_weight": 35.0,
+      "weight": 35.0,
+      "contribution": 19.0852892956
+     },
+     {
+      "metric": "lb_coding",
+      "name": "LiveBench Coding",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 62.7539503386,
+      "default_weight": 25.0,
+      "weight": 25.0,
+      "contribution": 15.6884875847
+     }
+    ]
+   },
+   "price_in": 0.13,
+   "price_out": 0.9
+  },
+  {
    "key": "frontend:nemotron-3.5-super-vl",
    "job": "frontend",
    "job_name": "Web and UI building",
    "weights": "LiveBench Design 40%, LMArena WebDev 35%, LiveBench Coding 25%",
-   "rank": 33,
+   "rank": 36,
    "id": "nemotron-3.5-super-vl",
    "model": "Nemotron 3.5 Super VL",
    "org": "NVIDIA",
