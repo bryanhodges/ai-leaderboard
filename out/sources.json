@@ -8,9 +8,14 @@
    "read_how": "browser",
    "used_for": "Overall, Value, Speed",
    "status": "used",
-   "note": "Best variant per model (usually max effort). Also cost per task (USD) and time per task (minutes). Opus 5.5 and Sonnet 5.5 moved to Legacy. Gemini 4 Argon has had no index score since Dec 19. Muse Glimmer 1.5 has an index score only.",
+   "note": "Best variant per model (usually max effort). Also cost per task (USD) and time per task (minutes). Opus 5.5 and Sonnet 5.5 moved to Legacy, so their last listed numbers are kept. Gemini 4 Argon has had no index score since Dec 19. Kimi K3.2 Flash has an index score and cost only.",
    "age_days": 0,
-   "scored": true
+   "scored": true,
+   "trust": "Public tests",
+   "trust_factor": 0.75,
+   "w_overall": 19,
+   "w_coding": null,
+   "w_reasoning": null
   },
   {
    "id": "lb",
@@ -22,7 +27,12 @@
    "status": "used",
    "note": "Overall plus the Coding, Agentic, Design, Browser Use, Data Analysis, Research and Reasoning suites, and cost per successful task. Marks open-weight models. Claude Opus 5.6, Claude Sonnet 5.6 and Muse Glimmer 1.5 were added to this release after its date.",
    "age_days": 7,
-   "scored": true
+   "scored": true,
+   "trust": "Fresh questions",
+   "trust_factor": 1.5,
+   "w_overall": 39,
+   "w_coding": 48,
+   "w_reasoning": 50
   },
   {
    "id": "arena_text",
@@ -34,7 +44,12 @@
    "status": "partial",
    "note": "arena.ai can't be opened from here, so these are the scores from a saved copy dated Nov 22, top 15 only. They drop out of the scores once the copy is more than 45 days old.",
    "age_days": 31,
-   "scored": true
+   "scored": true,
+   "trust": "Human votes",
+   "trust_factor": 0.75,
+   "w_overall": 10,
+   "w_coding": null,
+   "w_reasoning": null
   },
   {
    "id": "arena_webdev",
@@ -46,7 +61,12 @@
    "status": "partial",
    "note": "arena.ai can't be opened from here, so these are the Dec 15 scores, top 15 only. They drop out of the scores once they are more than 45 days old.",
    "age_days": 8,
-   "scored": true
+   "scored": true,
+   "trust": "Human votes",
+   "trust_factor": 0.75,
+   "w_overall": null,
+   "w_coding": 20,
+   "w_reasoning": null
   },
   {
    "id": "arc",
@@ -58,7 +78,12 @@
    "status": "used",
    "note": "Only labs' verified entries, not Kaggle winners. Every current model listed there is now included.",
    "age_days": 2,
-   "scored": true
+   "scored": true,
+   "trust": "Private questions",
+   "trust_factor": 1.5,
+   "w_overall": null,
+   "w_coding": null,
+   "w_reasoning": 50
   },
   {
    "id": "vals",
@@ -70,7 +95,12 @@
    "status": "used",
    "note": "Weighted blend of Vals AI's own benchmarks, with cost per test. 'Wonder' and 'Wonder Full' are read as Meta's Muse Wonder models, and the newer Ergo 1.0 run as Amazon Ergo.",
    "age_days": 1,
-   "scored": true
+   "scored": true,
+   "trust": "Private questions",
+   "trust_factor": 1.5,
+   "w_overall": 32,
+   "w_coding": null,
+   "w_reasoning": null
   },
   {
    "id": "tbench",
@@ -82,7 +112,12 @@
    "status": "used",
    "note": "Hard agentic tasks in a terminal, every model in the same harness. Accuracy %.",
    "age_days": 1,
-   "scored": true
+   "scored": true,
+   "trust": "Public tasks, fixed harness",
+   "trust_factor": 1.0,
+   "w_overall": null,
+   "w_coding": 32,
+   "w_reasoning": null
   },
   {
    "id": "hle",
@@ -94,19 +129,29 @@
    "status": "stale",
    "note": "Last board update Sept 17, 2026, more than 45 days old, so it is shown on model profiles but no longer scored.",
    "age_days": 97,
-   "scored": false
+   "scored": false,
+   "trust": "Public tests",
+   "trust_factor": 0.75,
+   "w_overall": null,
+   "w_coding": null,
+   "w_reasoning": null
   },
   {
    "id": "openrouter",
    "name": "OpenRouter usage rankings (weekly tokens)",
    "url": "https://openrouter.ai/rankings",
    "board_date": "2026-12-22",
-   "read_how": "cached copy",
-   "used_for": "Popularity (not scored)",
+   "read_how": "fetch",
+   "used_for": "Usage (shown beside the rankings, not scored)",
    "status": "used",
-   "note": "Top 10 by tokens processed in the week to Dec 22.",
+   "note": "Top 10 by tokens processed in the week to Dec 22, and the top 10 by share of spend in OpenRouter's Implementation (coding) category. Only the top 10 of each are readable. Usage reflects price and free tiers as much as quality, so it is shown on its own, never mixed into the scores.",
    "age_days": 1,
-   "scored": false
+   "scored": false,
+   "trust": "",
+   "trust_factor": null,
+   "w_overall": null,
+   "w_coding": null,
+   "w_reasoning": null
   },
   {
    "id": "epoch",
@@ -118,7 +163,12 @@
    "status": "partial",
    "note": "Only one score is readable as text: GPT-Ada set a record at 177 on Dec 21 (passing GPT-6.3 Astra's 175 from Dec 15). The rest is an interactive chart.",
    "age_days": 0,
-   "scored": false
+   "scored": false,
+   "trust": "",
+   "trust_factor": null,
+   "w_overall": null,
+   "w_coding": null,
+   "w_reasoning": null
   },
   {
    "id": "anthropic_prices",
@@ -130,7 +180,12 @@
    "status": "used",
    "note": "Per 1M tokens, standard rate.",
    "age_days": 0,
-   "scored": false
+   "scored": false,
+   "trust": "",
+   "trust_factor": null,
+   "w_overall": null,
+   "w_coding": null,
+   "w_reasoning": null
   },
   {
    "id": "deepseek_prices",
@@ -142,7 +197,12 @@
    "status": "used",
    "note": "Peak-hour rate; off-peak is half.",
    "age_days": 0,
-   "scored": false
+   "scored": false,
+   "trust": "",
+   "trust_factor": null,
+   "w_overall": null,
+   "w_coding": null,
+   "w_reasoning": null
   },
   {
    "id": "openrouter_prices",
@@ -154,7 +214,12 @@
    "status": "used",
    "note": "OpenRouter's per-token prices for models whose makers' own price pages couldn't be read. Anthropic and DeepSeek prices come from their own pages. Still the Dec 14 read when checked on Dec 21.",
    "age_days": 9,
-   "scored": false
+   "scored": false,
+   "trust": "",
+   "trust_factor": null,
+   "w_overall": null,
+   "w_coding": null,
+   "w_reasoning": null
   },
   {
    "id": "swebench",
@@ -166,7 +231,12 @@
    "status": "stale",
    "note": "Archived by Vals AI on Sep 1, 2026 because scores saturated; no current models. SWE-Bench Pro on Scale's site is also behind (newest Muse Spark 1.1). Left out.",
    "age_days": 113,
-   "scored": false
+   "scored": false,
+   "trust": "",
+   "trust_factor": null,
+   "w_overall": null,
+   "w_coding": null,
+   "w_reasoning": null
   },
   {
    "id": "aider",
@@ -178,7 +248,12 @@
    "status": "stale",
    "note": "Last updated Nov 20, 2025.",
    "age_days": 398,
-   "scored": false
+   "scored": false,
+   "trust": "",
+   "trust_factor": null,
+   "w_overall": null,
+   "w_coding": null,
+   "w_reasoning": null
   },
   {
    "id": "aa_coding",
@@ -190,7 +265,12 @@
    "status": "unreadable",
    "note": "Scores are only in interactive charts that didn't come through. Terminal-Bench 4.1 covers agentic coding instead.",
    "age_days": null,
-   "scored": false
+   "scored": false,
+   "trust": "",
+   "trust_factor": null,
+   "w_overall": null,
+   "w_coding": null,
+   "w_reasoning": null
   },
   {
    "id": "openai_prices",
@@ -202,7 +282,12 @@
    "status": "unreadable",
    "note": "The copies I could read didn't list GPT-6.x or Gemini 4 prices. Value uses each board's cost per task instead.",
    "age_days": null,
-   "scored": false
+   "scored": false,
+   "trust": "",
+   "trust_factor": null,
+   "w_overall": null,
+   "w_coding": null,
+   "w_reasoning": null
   }
  ],
  "meta": [
@@ -213,6 +298,18 @@
   {
    "label": "OpenRouter models outside this table",
    "value": "DeepSeek V4.1 Flash (base) 11.5T; Hy4 flash (Tencent) 6.27T; Nemotron 3.5 Super VL (free) 4.26T"
+  },
+  {
+   "label": "OpenRouter coding spend outside this table",
+   "value": "DeepSeek V4.1 Flash (listed twice, version not shown) 8.1%"
+  },
+  {
+   "label": "Tie rule",
+   "value": "Ranks are shared when two models are within 1.96 standard errors of their difference"
+  },
+  {
+   "label": "Max margin",
+   "value": 12.0
   }
  ]
 }

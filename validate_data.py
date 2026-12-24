@@ -1,6 +1,7 @@
 """Offline preflight for a refresh. Optionally rebuild and compare committed data."""
 import argparse
 import json
+import math
 from pathlib import Path
 import shutil
 import subprocess
@@ -110,7 +111,7 @@ def validate_inputs(raw, watch, history):
     validate_specs(raw)
 
     scores = raw["scores"]
-    boards = build.SCORED_METRICS | {"openrouter_tokens_t"}
+    boards = build.SCORED_METRICS | {"openrouter_tokens_t", "openrouter_coding_share"}
     unknown = scores.keys() - boards - {"price_in", "price_out"}
     if unknown:
         raise ValueError(f"raw.json: unknown score metrics {sorted(unknown)}")
@@ -139,10 +140,9 @@ def validate_inputs(raw, watch, history):
         raise ValueError(f"raw.json: no dated source for {sorted(missing)}")
     for metric in build.ELO_METRICS & scores.keys():
         board = raw["arena_boards"].get(metric)
-        if (not isinstance(board, dict) or not isinstance(board.get("impute"), bool)
-                or not build.is_number(board.get("median")) or not build.is_number(board.get("cutoff"))
+        if (not isinstance(board, dict) or not build.is_number(board.get("median")) or not build.is_number(board.get("cutoff"))
                 or not 0 < board["cutoff"] <= board["median"]):
-            raise ValueError(f"raw.json: invalid median, cutoff or impute for {metric}")
+            raise ValueError(f"raw.json: invalid median or cutoff for {metric}")
 
     price_in, price_out = scores.get("price_in", {}), scores.get("price_out", {})
     unpaired = price_in.keys() ^ price_out.keys()
@@ -156,11 +156,16 @@ def validate_inputs(raw, watch, history):
         # Match the source lookup used by the low-price component in build.py.
         if not by_id.get(f"{vendor.lower()}_prices", {}).get("board_date"):
             raise ValueError(f"raw.json price_sources[{key}]: missing dated price source for {vendor!r}")
-    for i, other in enumerate(records(raw, "openrouter_other", "raw.json")):
-        where = f"raw.json openrouter_other[{i}]"
-        require_text(other, where, "model")
-        if not build.is_number(other.get("tokens_week_t")) or other["tokens_week_t"] < 0:
-            raise ValueError(f"{where}: invalid tokens_week_t")
+    # OpenRouter's top models that this table doesn't track, by tokens and by coding spend.
+    others = [("openrouter_other", "tokens_week_t", math.inf)]
+    if "openrouter_coding_other" in raw:
+        others.append(("openrouter_coding_other", "share_pct", 100))
+    for name, field, high in others:
+        for i, other in enumerate(records(raw, name, "raw.json")):
+            where = f"raw.json {name}[{i}]"
+            require_text(other, where, "model")
+            if not build.is_number(other.get(field)) or not 0 <= other[field] <= high:
+                raise ValueError(f"{where}: invalid {field}")
 
     titles = set()
     for i, item in enumerate(records(raw, "news", "raw.json")):

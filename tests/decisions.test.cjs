@@ -10,7 +10,7 @@ const script = page.match(/<script id="lb-decisions">([\s\S]*?)<\/script>/);
 assert.ok(script, 'missing lb-decisions script in index.html');
 const LB = {};
 vm.runInNewContext(script[1], { LB, URLSearchParams });
-const { monthly, shortlist, preview, parse, hash } = LB.decisions;
+const { monthly, shortlist, close, preview, parse, hash } = LB.decisions;
 
 const workload = { job: 'qa', input: 50, output: 10, budget: 300, open: false };
 const offer = (id, score, price, coverage = 100) => ({
@@ -55,25 +55,56 @@ test('score ties favor lower cost, higher coverage, then stable ID', () => {
   assert.equal(shortlist(ties, workload).pick.id, 'a');
 });
 
-const part = (metric, value, default_weight, status = 'measured') => ({ metric, value, default_weight, status });
-const model = (name, ...parts) => ({ model: name, breakdowns: { coding: { parts } } });
+const rule = { z: 1.96, max_margin: 12, min_cover: 0.75, min_boards: 2 };
+const part = (metric, value, default_weight, extra = {}) => ({
+  metric, value, default_weight, se: 1, status: value === null ? 'missing' : 'measured', ...extra });
+const model = (id, ...parts) => ({ id, model: id, breakdowns: { coding: { parts } } });
 
-test('custom scores renormalize available weights and require some measured evidence', () => {
-  const rows = [model('A', part('a', 100, 50), part('b', 60, 20, 'estimated'),
-                     part('c', 40, 10, 'cutoff'), part('d', null, 20, 'stale'))];
-  const [baseline] = preview(rows, 'coding', {}, false, 0);
-  assert.equal(baseline.preview, 82.5);
-  assert.equal(baseline.measured, 63);
-  assert.equal(preview(rows, 'coding', { a: 10, b: 30, c: 0 }, false, 0)[0].preview, 70);
-  assert.equal(preview(rows, 'coding', {}, true, 0)[0].preview, 100);
-  assert.equal(preview(rows, 'coding', { a: 0 }, false, 0).length, 0);
+test('a gap inside the margin of the difference is too close to call', () => {
+  assert.equal(close({ score: 88, margin: 3 }, { score: 84, margin: 3 }), true);
+  assert.equal(close({ score: 88, margin: 3 }, { score: 83, margin: 3 }), false);
+  assert.equal(close({ score: 88, margin: 3 }, { score: 88 }), false);
+  assert.equal(close(undefined, { score: 88, margin: 3 }), false);
+});
+
+test('custom weights count measured boards only and follow the published ranking rule', () => {
+  const rows = [model('a', part('x', 100, 50), part('y', 60, 30), part('z', null, 20, { gap_sd: 5 }),
+                      part('old', null, 0, { status: 'stale' }))];
+  const [base] = preview(rows, 'coding', {}, rule);
+  assert.equal(base.preview, 85); // z adds nothing: its weight moves to x and y
+  assert.equal(base.measured, 80);
+  assert.ok(Math.abs(base.preview_se - Math.hypot(5 / 8, 3 / 8, 1)) < 1e-9); // the gap widens the margin
+  assert.equal(preview(rows, 'coding', { x: 10, y: 30, z: 0 }, rule)[0].preview, 70);
+  assert.equal(preview(rows, 'coding', { x: 10, y: 10, z: 20 }, rule).length, 0); // half the weight is missing
+  assert.equal(preview(rows, 'coding', { x: 10, y: 0, z: 1 }, rule).length, 0); // one board of the two that count
+  assert.equal(preview(rows, 'coding', { x: 10, y: 0, z: 0 }, rule)[0].preview, 100); // only one board counts
+  assert.equal(preview(rows, 'coding', { z: 40 }, { ...rule, min_cover: 0.5, max_margin: 1 }).length, 0);
   assert.equal(rows[0].preview, undefined);
 });
 
 test('tie bands use the group leader, avoiding a chain of near ties', () => {
   const rows = [90, 89.6, 90.4, 89.6].map((score, i) => model(String(i), part('x', score, 100)));
-  assert.deepEqual(Array.from(preview(rows, 'coding', {}, false, 0.4), r => r.preview_rank), [1, 1, 3, 3]);
-  assert.deepEqual(Array.from(preview(rows, 'coding', {}, false, 0), r => r.preview_rank), [1, 2, 3, 3]);
+  const ranks = tie => Array.from(preview(rows, 'coding', {}, rule, tie), r => r.preview_rank);
+  assert.deepEqual(ranks(0.4), [1, 1, 3, 3]);
+  assert.deepEqual(ranks(0), [1, 2, 3, 3]);
+  assert.deepEqual(ranks('margin'), [1, 1, 1, 1]);
+});
+
+test('untouched weights reproduce every published score, margin and rank', () => {
+  const { rows, meta } = JSON.parse(readFileSync(join(__dirname, '..', 'out', 'models.json'), 'utf8'));
+  const published = meta.find(m => m.label === 'Ranking rule').value;
+  for (const key of ['overall', 'coding', 'reasoning']) {
+    const expected = rows.filter(r => r[key + '_rank'] !== null).sort((a, b) => a[key + '_pos'] - b[key + '_pos']);
+    const got = preview(rows, key, {}, published);
+    assert.ok(expected.length > 5);
+    assert.deepEqual(ids(got), ids(expected), key);
+    got.forEach((r, i) => {
+      assert.equal(r.preview_rank, expected[i][key + '_rank'], key + ' ' + r.id);
+      assert.ok(Math.abs(r.preview - expected[i][key]) < 0.051, key + ' ' + r.id);
+      assert.ok(Math.abs(r.preview_margin - expected[i][key + '_margin']) < 0.051, key + ' ' + r.id);
+      assert.equal(r.measured, expected[i][key + '_cover']);
+    });
+  }
 });
 
 test('share links round-trip selections, cap unique IDs and discard invalid amounts', () => {

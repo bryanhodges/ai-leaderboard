@@ -66,6 +66,28 @@ class TestRefresh(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "price pairs"):
             self.check()
 
+    def test_arena_boards_and_usage_shares(self):
+        self.raw["sources"] += [
+            {"id": "arena_text", "name": "Arena", "status": "used", "metrics": ["arena_text"],
+             "url": "https://example.com/arena", "board_date": "2026-12-15"},
+            {"id": "openrouter", "name": "OpenRouter", "status": "used", "metrics": ["openrouter_coding_share"],
+             "url": "https://example.com/usage", "board_date": "2026-12-19"}]
+        self.raw["scores"].update(arena_text={"a": 1500}, openrouter_coding_share={"a": 12.5})
+        self.raw["arena_boards"]["arena_text"] = {"median": 1500, "cutoff": 1450}
+        self.raw["openrouter_coding_other"] = [{"model": "Other", "share_pct": 8.1}]
+        self.check()
+        self.raw["openrouter_coding_other"][0]["share_pct"] = 120
+        with self.assertRaisesRegex(ValueError, "share_pct"):
+            self.check()
+        self.raw["openrouter_coding_other"] = []
+        self.raw["scores"]["openrouter_coding_share"]["a"] = 101
+        with self.assertRaisesRegex(SystemExit, "exceeds 100"):
+            self.check()
+        self.raw["scores"]["openrouter_coding_share"]["a"] = 1
+        self.raw["arena_boards"]["arena_text"]["cutoff"] = 1600
+        with self.assertRaisesRegex(ValueError, "cutoff"):
+            self.check()
+
     def test_editorial_data_and_history(self):
         for item, key, value in [
             (self.raw["news"][0], "url", "https:///missing-host"),

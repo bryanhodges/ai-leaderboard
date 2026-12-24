@@ -50,26 +50,74 @@ class TestBuildScoring(unittest.TestCase):
         res = build.score(r)
         self.assertIn("value", res)
 
+    def test_scores_use_only_measured_boards(self):
+        raw = load_raw()
+        res = build.score(raw)
+        stale = build.stale_metrics(raw)
+        sc = {m: v for m, v in raw["scores"].items() if m not in stale}
+        w = build.COMBOS["reasoning"]["weights"]
+        for k, v in res["combined"]["reasoning"].items():
+            have = [m for m in w if m in sc and k in sc[m]]
+            normed = {m: build.norm(m, sc[m], raw["arena_boards"]) for m in have}
+            expect = sum(w[m] * normed[m][k] for m in have) / sum(w[m] for m in have)
+            self.assertAlmostEqual(v["score"], expect, places=6, msg=k)
+        # A model missing a board is never given a score for it, and the gap widens its margin.
+        for k, v in res["combined"]["coding"].items():
+            if v["missing"]:
+                full = [x for x in res["combined"]["coding"].values() if not x["missing"]]
+                self.assertGreater(v["se"], min(x["se"] for x in full))
+
     def test_missing_board_does_not_inflate_weaker_models(self):
         res = build.score(load_raw())
-        ov = {k: v[0] for k, v in res["combined"]["overall"].items()}
-        reas = {k: v[0] for k, v in res["combined"]["reasoning"].items()}
-        # DeepSeek 1214 beats 1017 on every shared board; missing aa_index must not flip them.
-        self.assertGreater(ov["deepseek-v4.1-flash-1214"], ov["deepseek-v4.1-flash-1017"])
-        # Muse Wonder beats Muse Spark 1.3 on every shared board.
-        self.assertGreater(ov["muse-wonder"], ov["muse-spark-1.3"])
-        # Claude Opus 5.6 & GPT-6.3 Astra lead Reasoning; Carbon beats Hydrogen.
-        self.assertIn(res["ranks"]["reasoning"]["gpt-6.3-astra"], (1, 2))
-        self.assertGreater(reas["gemini-4-carbon"], reas["gemini-4-hydrogen"])
+        ov = {k: v["score"] for k, v in res["combined"]["overall"].items()}
+        # A quarter or more of the weight missing keeps a model out of the ranking
+        # rather than letting it skip a hard board.
+        self.assertIn("deepseek-v4.1-flash-1214", ov)
+        for v in res["combined"]["overall"].values():
+            self.assertGreaterEqual(v["cover"], 0.75 - 1e-9)
+        self.assertNotIn("muse-spark-1.3", ov)  # LiveBench and an old Arena copy only
+        # Without ARC-AGI-3 a model's Reasoning place is too uncertain to rank.
+        self.assertNotIn("opus-5.5", res["combined"]["reasoning"])
+        self.assertEqual(res["ranks"]["reasoning"]["gpt-6.3-astra"], 1)
+
+    def test_trust_weights_favor_hard_to_game_boards(self):
+        for name, c in build.COMBOS.items():
+            self.assertAlmostEqual(sum(c["weights"].values()), 1.0, places=9, msg=name)
+        ow = build.COMBOS["overall"]["weights"]
+        ob = build.COMBOS["overall"]["base"]
+        # LiveBench (fresh) gains weight and the AA index (public tests) loses it.
+        self.assertGreater(ow["lb_overall"] / ob["lb_overall"], ow["aa_index"] / ob["aa_index"])
+        self.assertGreater(ow["lb_overall"], ow["aa_index"])
+
+    def test_close_models_share_a_rank(self):
+        res = {"a": {"score": 90.0, "se": 1.0}, "b": {"score": 89.0, "se": 1.0},
+               "c": {"score": 80.0, "se": 1.0}, "d": {"score": 79.5, "se": 10.0}}
+        ranks, pos = build.stat_rank(res)
+        self.assertEqual(ranks["a"], 1)
+        self.assertEqual(ranks["b"], 1)
+        self.assertEqual(ranks["c"], 3)
+        self.assertGreaterEqual(ranks["d"], ranks["c"])  # never above a higher-scored model
+        self.assertEqual([k for k in sorted(pos, key=pos.get)], ["a", "b", "c", "d"])
+
+    def test_usage_is_not_mixed_into_scores(self):
+        raw = load_raw()
+        base = build.score(raw)
+        r = copy.deepcopy(raw)
+        r["scores"]["openrouter_tokens_t"] = {k: 1.0 for k in r["scores"]["openrouter_tokens_t"]}
+        r["scores"].pop("openrouter_coding_share", None)
+        res = build.score(r)
+        for n in ("overall", "coding", "reasoning"):
+            self.assertEqual({k: v["score"] for k, v in base["combined"][n].items()},
+                             {k: v["score"] for k, v in res["combined"][n].items()})
 
     def test_jobs_coverage_counts_real_boards_only(self):
         raw = load_raw()
         res = build.score(raw)
         webdev_real = set(raw["scores"]["arena_webdev"])
         for job in ("agents", "frontend"):
-            for k, (_val, cover) in res["jobs"][job].items():
+            for k, v in res["jobs"][job].items():
                 if k not in webdev_real:
-                    self.assertLess(round(cover * 100), 100, f"{job}:{k} should not report 100% coverage")
+                    self.assertLess(round(v["cover"] * 100), 100, f"{job}:{k} should not report 100% coverage")
 
     def test_validation_rejects_bad_inputs(self):
         raw = load_raw()
@@ -114,19 +162,19 @@ class TestBuildScoring(unittest.TestCase):
         with self.assertRaises(SystemExit):
             build.validate_raw(bad_rel)
 
-    def test_post_snapshot_models_skip_arena_cutoff_penalty(self):
-        raw = load_raw()
-        res = build.score(raw)
-        coding = {k: v[0] for k, v in res["combined"]["coding"].items()}
-        # Opus 5.6 & Sonnet 5.6 launched Dec 21 (after Dec 15 WebDev snapshot):
-        # they must not be flagged below WebDev's top-15 cutoff, and beat 5.5.
-        self.assertNotIn("opus-5.6", res["imputed"]["arena_webdev"])
-        self.assertNotIn("sonnet-5.6", res["imputed"]["arena_webdev"])
-        self.assertGreater(coding["opus-5.6"], coding["opus-5.5"])
-        self.assertGreater(coding["sonnet-5.6"], coding["sonnet-5.5"])
-        # Pre-snapshot models absent from WebDev top 15 still receive the cutoff floor.
-        self.assertIn("gpt-6.1-terra", res["imputed"]["arena_webdev"])
-        self.assertGreater(coding["gpt-6.2-sol"], coding["gpt-6.1-terra"])
+    def test_models_newer_than_an_arena_snapshot_show_a_gap(self):
+        res = build.score(load_raw())
+        coding = {k: v["score"] for k, v in res["combined"]["coding"].items()}
+        # Opus 5.6 & Sonnet 5.6 launched Dec 21, after the Dec 15 WebDev snapshot, so they
+        # couldn't have been on it: a gap, not "not in top 15".
+        for k in ("opus-5.6", "sonnet-5.6"):
+            self.assertNotIn(k, res["below_cutoff"]["arena_webdev"])
+            self.assertIn("arena_webdev", res["measured"]["coding"][k]["missing"])
+            self.assertGreater(coding[k], coding[k.replace("5.6", "5.5")])
+        # Older models absent from its top 15 say so, and still get no made-up score.
+        self.assertIn("gpt-6.1-terra", res["below_cutoff"]["arena_webdev"])
+        part, = [p for p in res["breakdowns"]["coding"]["gpt-6.1-terra"]["parts"] if p["metric"] == "arena_webdev"]
+        self.assertIsNone(part["value"])
 
 
 class TestBuildEndToEnd(unittest.TestCase):
@@ -277,8 +325,8 @@ class TestBuildEndToEnd(unittest.TestCase):
                     "lb_coding": {"a-model": 80, "z-model": 80},
                 },
                 "arena_boards": {
-                    "arena_text": {"median": 1500, "cutoff": 1490, "impute": False},
-                    "arena_webdev": {"median": 1750, "cutoff": 1720, "impute": False},
+                    "arena_text": {"median": 1500, "cutoff": 1490},
+                    "arena_webdev": {"median": 1750, "cutoff": 1720},
                 },
                 "news": [],
             }
@@ -292,6 +340,33 @@ class TestBuildEndToEnd(unittest.TestCase):
             self.assertNotIn("LEADER CHANGE:", res.stdout)
             changes = json.loads((tdp / "out" / "changes.json").read_text(encoding="utf-8"))["rows"]
             self.assertFalse(any(c["kind"] == "leader" for c in changes))
+
+    def test_leader_changes_tell_a_sole_first_place_from_a_shared_one(self):
+        raw = {
+            "models": {k: {"name": k.upper(), "org": "Lab", "open": False} for k in ("a", "b", "c")},
+            "sources": [{"id": "lb", "name": "LB", "board_date": "2026-12-20",
+                         "metrics": ["lb_reasoning", "arc_agi_2"]}],
+            "arena_boards": {},
+        }
+        days = [  # scores for a, b, c on the two Reasoning boards, then the leader line expected
+            ((95, 60, 50), None),
+            ((60, 95, 50), "B replaced A"),
+            ((94, 95, 50), "A now shares #1 with B"),
+            ((94, 95, 95), "C now shares #1 with A, B"),
+            ((60, 95, 50), "B now holds #1 alone, ahead of A, C"),
+            ((60, 95, 50), None),
+        ]
+        with tempfile.TemporaryDirectory() as td:
+            tdp = pathlib.Path(td)
+            for i, (scores, line) in enumerate(days):
+                raw["read_on"] = f"2026-12-{20 + i}"
+                values = dict(zip("abc", scores))
+                raw["scores"] = {"lb_reasoning": values, "arc_agi_2": values}
+                (tdp / "raw.json").write_text(json.dumps(raw), encoding="utf-8")
+                res = self._run_build(tdp)
+                self.assertEqual(res.returncode, 0, res.stderr)
+                printed = [x for x in res.stdout.splitlines() if x.startswith("LEADER CHANGE: Reasoning")]
+                self.assertEqual(printed, [f"LEADER CHANGE: Reasoning - {line}"] if line else [], raw["read_on"])
 
     def test_upcoming_hides_only_ranked_models_and_writes_empty_without_watchlist(self):
         with tempfile.TemporaryDirectory() as td:

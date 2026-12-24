@@ -12,7 +12,7 @@
    "read_how": "browser",
    "used_for": "Overall, Value, Speed",
    "status": "used",
-   "note": "Best variant per model (usually max effort). Also cost per task (USD) and time per task (minutes). Opus 5.5 and Sonnet 5.5 moved to Legacy. Gemini 4 Argon has had no index score since Dec 19. Muse Glimmer 1.5 has an index score only.",
+   "note": "Best variant per model (usually max effort). Also cost per task (USD) and time per task (minutes). Opus 5.5 and Sonnet 5.5 moved to Legacy, so their last listed numbers are kept. Gemini 4 Argon has had no index score since Dec 19. Kimi K3.2 Flash has an index score and cost only.",
    "metrics": [
     "aa_index",
     "aa_cost_per_task",
@@ -125,12 +125,13 @@
    "name": "OpenRouter usage rankings (weekly tokens)",
    "url": "https://openrouter.ai/rankings",
    "board_date": "2026-12-22",
-   "read_how": "cached copy",
-   "used_for": "Popularity (not scored)",
+   "read_how": "fetch",
+   "used_for": "Usage (shown beside the rankings, not scored)",
    "status": "used",
-   "note": "Top 10 by tokens processed in the week to Dec 22.",
+   "note": "Top 10 by tokens processed in the week to Dec 22, and the top 10 by share of spend in OpenRouter's Implementation (coding) category. Only the top 10 of each are readable. Usage reflects price and free tiers as much as quality, so it is shown on its own, never mixed into the scores.",
    "metrics": [
-    "openrouter_tokens_t"
+    "openrouter_tokens_t",
+    "openrouter_coding_share"
    ]
   },
   {
@@ -486,6 +487,12 @@
    "open": false,
    "released": "2026-12-21",
    "aliases": "AA: Max, Default Fallback"
+  },
+  "kimi-k3.2-flash": {
+   "name": "Kimi K3.2 Flash",
+   "org": "Moonshot AI",
+   "open": false,
+   "released": "2026-12-22"
   }
  },
  "model_specs": {
@@ -1312,7 +1319,8 @@
    "muse-glimmer-1.5": 31,
    "opus-5.6": 65,
    "sonnet-5.6": 59,
-   "deepseek-v4.1-flash-1017": 31
+   "deepseek-v4.1-flash-1017": 31,
+   "kimi-k3.2-flash": 43
   },
   "aa_cost_per_task": {
    "fable-5.2": 32.63,
@@ -1352,7 +1360,8 @@
    "opus-5.6": 11.56,
    "sonnet-5.6": 7.89,
    "deepseek-v4.1-flash-1017": 0.69,
-   "muse-glimmer-1.5": 2.77
+   "muse-glimmer-1.5": 2.77,
+   "kimi-k3.2-flash": 1.54
   },
   "aa_minutes_per_task": {
    "fable-5.2": 51.2,
@@ -1678,6 +1687,16 @@
    "opus-5.5": 8.02,
    "gpt-6-luna": 8.1,
    "kimi-k3.1-pro": 4.71
+  },
+  "openrouter_coding_share": {
+   "opus-5.5": 17.3,
+   "kimi-k3.1-pro": 11.7,
+   "gemini-4-neon": 10.3,
+   "fable-5.2": 8.2,
+   "sonnet-5.5": 3.4,
+   "glm-5.4": 3.1,
+   "gpt-6.2-sol": 3.1,
+   "gpt-6.3-astra": 2.9
   },
   "price_in": {
    "fable-5.2": 8,
@@ -2034,17 +2053,21 @@
    "tokens_week_t": 4.26
   }
  ],
+ "openrouter_coding_other": [
+  {
+   "model": "DeepSeek V4.1 Flash (listed twice, version not shown)",
+   "share_pct": 8.1
+  }
+ ],
  "arena_boards": {
-  "_about": "LMArena lists only the top 15 here. median = middle of those 15 scores, used to turn Elo into a win rate. cutoff = 15th-place score; a model scored elsewhere but missing from the list is counted at this score, the most it could have. Only done for a board read this week: the Arena Text copy is from Nov 22, before some current models came out, so missing models there just go without an Arena score.",
+  "_about": "LMArena lists only the top 15 here. median = middle of those 15 scores, used to turn Elo into a win rate. cutoff = 15th-place score, kept for reference: a model missing from the list is shown as not in the top 15 (or as a gap if it came out later), and never given a score.",
   "arena_text": {
    "median": 1502,
-   "cutoff": 1493,
-   "impute": false
+   "cutoff": 1493
   },
   "arena_webdev": {
    "median": 1758,
-   "cutoff": 1722,
-   "impute": true
+   "cutoff": 1722
   }
  },
  "price_sources": {
