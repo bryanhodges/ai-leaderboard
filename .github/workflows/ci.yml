@@ -1,0 +1,27 @@
+name: Leaderboard checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+      - name: Validate inputs, rebuild data and website, and check generated files
+        run: python -I validate_data.py --check-generated
+      - name: Run regression tests
+        run: python -I -m unittest discover -s tests -v
+      - name: Test model selection and comparison
+        run: node --test tests/*.test.cjs

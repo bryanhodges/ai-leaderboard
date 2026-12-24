@@ -223,7 +223,7 @@ def blended_price(sc, k):
     return (3 * pi + po) / 4
 
 
-def blend_scores(normed, weights, elig, regressable=None):
+def blend_scores(normed, weights, elig, regressable=None, *, inputs=None):
     """Weighted average with iterative OLS estimation for missing full-range boards.
 
     Models present on every board keep their exact weighted average. When a model is
@@ -232,6 +232,9 @@ def blend_scores(normed, weights, elig, regressable=None):
     preventing missing harder/wider-spread boards from inflating a model's score.
     Non-regressable top-N-only boards (e.g., Arena Text with impute=false) redistribute
     their weight across the remaining boards rather than extrapolating from top-15 models.
+
+    When supplied, inputs records the actual normalized values used on the last
+    iteration. Re-estimating missing values from rounded scores would change them.
     """
     active = {m: w for m, w in weights.items() if m in normed and normed[m]}
     if not active or not elig:
@@ -246,6 +249,8 @@ def blend_scores(normed, weights, elig, regressable=None):
     elig_keys = list(scores)
     if not elig_keys:
         return {}
+    if inputs is not None:
+        inputs.update({k: {} for k in elig_keys})
     for _ in range(60):
         reg = {}
         for m in regressable:
@@ -276,6 +281,8 @@ def blend_scores(normed, weights, elig, regressable=None):
                     val = max(0.0, min(100.0, a * scores[k] + b))
                 else:
                     continue
+                if inputs is not None:
+                    inputs[k][m] = val
                 num += val * w
                 den += w
             updated[k] = num / den if den > 0 else scores[k]
@@ -286,6 +293,53 @@ def blend_scores(normed, weights, elig, regressable=None):
     return scores
 
 
+def score_breakdowns(inputs, weights, normed, raw, stale):
+    """Explain a blend without changing its scores or eligibility.
+
+    Coverage uses the configured weights, just like job eligibility. Effective
+    weights sum to 100 after excluding stale boards and missing top-N results.
+    The bulk job counts Overall as an available input, but its own breakdown
+    distinguishes measurements from estimates inside that composite.
+    """
+    sources = {x["id"]: x for x in raw["sources"]}
+    by_metric = {m: x for x in sources.values() for m in x.get("metrics", [])}
+    configured = sum(weights.values())
+    result = {}
+    for k, values in inputs.items():
+        used = sum(weights[m] for m in values)
+        covered = 0.0
+        parts = []
+        for m, w in weights.items():
+            source = by_metric.get(m, {})
+            if m == "cheap":
+                vendor = str(raw.get("price_sources", {}).get(k, ""))
+                source = sources.get(f"{vendor.lower()}_prices", {})
+            val = values.get(m)
+            if m in stale:
+                status = "stale"
+            elif not normed.get(m):
+                status = "unavailable"
+            elif val is None:
+                status = "missing"
+            elif k not in normed[m]:
+                status = "estimated"
+            elif m in ELO_METRICS and k not in raw["scores"].get(m, {}):
+                status = "cutoff"
+            else:
+                status = "derived" if m == "overall" else "measured"
+                covered += w
+            weight = w / used if val is not None else 0
+            parts.append({
+                "metric": m, "name": METRIC_NAMES[m], "source": source.get("id"),
+                "date": raw["read_on"] if m == "overall" else source.get("board_date") or None,
+                "status": status, "value": round(val, 10) if val is not None else None,
+                "default_weight": round(100 * w / configured, 8), "weight": round(100 * weight, 8),
+                "contribution": round(val * weight, 10) if val is not None else None,
+            })
+        result[k] = {"coverage": round(100 * (covered / configured)), "parts": parts}
+    return result
+
+
 def score(raw):
     """All combined scores and ranks for one raw.json."""
     validate_raw(raw)
@@ -294,7 +348,7 @@ def score(raw):
     board_dates = metric_board_dates(raw)
     sc = {m: v for m, v in raw["scores"].items() if m not in stale}
 
-    combined, imputed = {}, {m: set() for m in ELO_METRICS}
+    combined, breakdowns, imputed = {}, {}, {m: set() for m in ELO_METRICS}
     for name, c in COMBOS.items():
         # A model scored on this combo's other boards but missing from an
         # Arena top-15 list is counted at the 15th-place score when the board
@@ -317,7 +371,9 @@ def score(raw):
             if real_n >= c["min_n"]:
                 elig[k] = real_n
         regressable = {m for m in normed if not (m in ELO_METRICS and not boards[m].get("impute"))}
-        blended = blend_scores(normed, c["weights"], list(elig), regressable)
+        inputs = {}
+        blended = blend_scores(normed, c["weights"], list(elig), regressable, inputs=inputs)
+        breakdowns[name] = score_breakdowns(inputs, c["weights"], normed, raw, stale)
         combined[name] = {k: (blended[k], elig[k]) for k in blended}
 
     overall = {k: v[0] for k, v in combined["overall"].items()}
@@ -371,7 +427,7 @@ def score(raw):
     base_pct["overall"] = overall
     real_sets["overall"] = set(overall)
 
-    jobs = {}
+    jobs, job_breakdowns = {}, {}
     for j, spec in JOBS.items():
         w_spec = spec["weights"]
         tw = sum(w_spec.values())
@@ -397,10 +453,13 @@ def score(raw):
             if cover >= MIN_JOB_COVER:
                 covs[k] = cover
         regressable = {m for m in job_pct if not (m in ELO_METRICS and not boards[m].get("impute"))}
-        blended = blend_scores(job_pct, w_spec, list(covs), regressable)
+        inputs = {}
+        blended = blend_scores(job_pct, w_spec, list(covs), regressable, inputs=inputs)
+        job_breakdowns[j] = score_breakdowns(inputs, w_spec, job_pct, raw, stale)
         jobs[j] = {k: (blended[k], covs[k]) for k in blended}
     return {"combined": combined, "value": value, "speed": mins, "ranks": ranks,
-            "imputed": imputed, "stale": stale, "jobs": jobs}
+            "imputed": imputed, "stale": stale, "jobs": jobs,
+            "breakdowns": breakdowns, "job_breakdowns": job_breakdowns}
 
 
 def r1(x):
@@ -508,6 +567,10 @@ def main():
         row["compared_with"] = prev_date or ""
         row["value_floor"] = VALUE_FLOOR
         row["speed_floor"] = SPEED_FLOOR
+        row["breakdowns"] = {n: b[k] for n, b in s["breakdowns"].items() if k in b}
+        specs = raw.get("model_specs", {}).get(k)
+        if specs is not None:
+            row["specs"] = specs
         if any(row[c + "_rank"] is not None for c in CATS):
             rows.append(row)
         elif row["price_in"] is not None and row["price_out"] is not None:
@@ -656,6 +719,7 @@ def main():
                              "rank": rk[k], "id": k, "model": m["name"], "org": m["org"],
                              "open_weights": "Open" if m["open"] else "Closed",
                              "score": r1(val), "coverage": round(cover * 100),
+                             "breakdown": s["job_breakdowns"][j][k],
                              "price_in": sc.get("price_in", {}).get(k), "price_out": sc.get("price_out", {}).get(k)})
     job_rows.sort(key=lambda r: (list(JOBS).index(r["job"]), r["rank"], r["model"]))
     dump("jobs.json", {"rows": job_rows, "meta": [{"label": "Date", "value": today},
