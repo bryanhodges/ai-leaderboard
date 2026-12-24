@@ -306,7 +306,9 @@
   .lb-workload .lb-field { font-size:12px; justify-content:space-between; }
   #lb-tools .lb-workload .lb-field:first-child, #lb-tools .lb-workload .lb-field:last-child { grid-column:1/-1; }
   .lb .lb-badge { border-radius:12px; }
-  .lb-badge-sep { display:none; }
+  .lb-badge-sep, .lb-takeaway-sep, .lb-meta-dot { display:none; }
+  .lb-takeaway-items { gap:6px 14px; }
+  .lb-meta-bar { gap:4px 12px; }
   .lb .lb-badge-date { display:block; flex-basis:100%; }
   .lb-usage .lb-presets { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%; }
   .lb-usage .lb-presets button { line-height:1.4; border-radius:10px; text-wrap:balance; }
@@ -335,20 +337,21 @@
   <header class="lb-header">
     <div class="lb-badge">
       <span class="lb-badge-pulse" aria-hidden="true"></span>
-      <span>Benchmark snapshot</span>
+      <span>AI Benchmark Intelligence</span>
       <span class="lb-badge-sep" aria-hidden="true">•</span>
       <time class="lb-badge-date" data-draw="edition-badge">—</time>
     </div>
     <h1 id="title">AI Model Leaderboard</h1>
+    <p class="lb-subtitle">Unified rankings across intelligence, coding, reasoning, value, speed, open weights, and popularity from over a dozen verified public benchmarks.</p>
     <nav class="lb-main-nav" aria-label="Leaderboard">
+      <a href="#overall" data-view="rankings" aria-current="page">Rankings</a>
       <a href="#finder" data-view="finder">Model finder</a>
       <a href="#compare" data-view="compare">Compare</a>
-      <a href="#overall" data-view="rankings">Rankings</a>
       <a href="#updates" data-view="updates">Updates</a>
     </nav>
   </header>
 
-  <div id="lb-tools">
+  <div id="lb-tools" hidden>
     <div class="lb-toolbar">
       <h2 id="lb-tool-title">Find a model for your workload</h2>
       <button type="button" class="lb-action" id="lb-share">Copy link</button>
@@ -389,7 +392,7 @@
     <p class="lb-how">Costs use list prices for billable tokens. Include thinking tokens in your output estimate. Caching, long-context premiums, batch discounts and tool fees can change the bill.</p>
   </div>
 
-  <div id="lb-rankings" hidden>
+  <div id="lb-rankings">
     <div class="lb-takeaway-bar" id="takeaway">
       <div class="lb-takeaway-label">
         <span>⚡ Leaders</span>
@@ -895,7 +898,7 @@ LB.decisions = (() => {
       return v?.trim() && amount(Number(v)) && Number(v) <= 1e9 ? Number(v) : fallback;
     };
     const ids = [...new Set(q.getAll('model').filter(Boolean))].slice(0, 4);
-    return { view: view || 'finder', ids, job: q.get('job') || 'qa', input: number('in', 50),
+    return { view: view || 'overall', ids, job: q.get('job') || 'qa', input: number('in', 50),
       output: number('out', 10), budget: number('budget', 300), open: q.get('open') === '1' };
   }
   function hash(view, state) {
@@ -999,11 +1002,15 @@ LB.bar = (d, max) => (v) => {
   w.append(i, b);
   return w;
 };
-LB.openModel = (id, trigger) => {
+LB.openModel = (id, trigger, push = true) => {
+  if (!id) return;
   LB.state.selected = id;
+  if (LB.currentTab && LB.currentTab !== 'model') LB.lastTab = LB.currentTab;
+  else if (!LB.lastTab) LB.lastTab = 'overall';
+  LB.currentTab = 'model';
+  if (trigger) LB.lastTrigger = trigger;
+  else if (push && document.activeElement) LB.lastTrigger = document.activeElement;
   document.querySelectorAll('#lb-tools, #lb-updates, #lb-rankings').forEach(el => { el.hidden = true; });
-  LB.lastTab = LB.currentTab || 'overall';
-  LB.lastTrigger = trigger || document.activeElement;
   document.querySelectorAll('#filters').forEach((f) => { f.hidden = true; });
   document.querySelectorAll('.lb-section').forEach((s) => { s.hidden = true; });
   document.querySelectorAll('#model').forEach((s) => { s.hidden = false; });
@@ -1011,6 +1018,20 @@ LB.openModel = (id, trigger) => {
     t.setAttribute('aria-selected', 'false');
     t.tabIndex = t.dataset.tab === LB.lastTab ? 0 : -1;
   });
+  if (push) {
+    const next = '#model?id=' + encodeURIComponent(id);
+    if (location.hash !== next) {
+      try {
+        history.pushState(null, '', next);
+        LB.syncedHash = location.hash;
+        LB.pushedModel = true;
+      } catch {
+        LB.pushedModel = false;
+      }
+    }
+  } else {
+    LB.pushedModel = false;
+  }
   dash.draw('model-detail');
   dash.draw('model-spark');
   const panel = document.querySelector('#model');
@@ -1764,10 +1785,7 @@ dash.draw('t-job', (el) => {
     ['price_in', LB.money, 'lb-x'], ['price_out', LB.money, 'lb-x']
   ], { key: 'key', modelKey: 'id', rows: fake });
 });
-LB.calcCost = (r) => {
-  if (!LB.isNum(r.price_in) || !LB.isNum(r.price_out)) return null;
-  return Number(r.price_in) * LB.state.calcIn + Number(r.price_out) * LB.state.calcOut;
-};
+LB.calcCost = (r) => LB.decisions.monthly(r, LB.state.calcIn, LB.state.calcOut);
 LB.usd = (v) => !LB.isNum(v) ? '—' : (v >= 100 ? '$' + d3.format(',.0f')(v) : '$' + d3.format(',.2f')(v));
 dash.draw('t-cost', (el) => {
   const d = dash.data('models');
@@ -2075,14 +2093,18 @@ LB.comparisonDetails = (el, models) => {
   function sync(push = false) {
     const next = hash(LB.currentTab, state);
     if (location.hash === next) return;
-    try { history[push ? 'pushState' : 'replaceState'](null, '', next); }
+    try { history[push ? 'pushState' : 'replaceState'](null, '', next); LB.syncedHash = location.hash; }
     catch { /* Embedded dashboards may not permit history updates. */ }
   }
   function changed() {
     if (!valid()) return;
     for (const [name, field] of Object.entries(fields)) state[name] = field.valueAsNumber;
     state.job = job.value || state.job; state.open = open.checked;
+    LB.state.calcIn = state.input; LB.state.calcOut = state.output;
+    document.querySelectorAll('.lb-calc-in').forEach((i) => { i.value = state.input; });
+    document.querySelectorAll('.lb-calc-out').forEach((i) => { i.value = state.output; });
     fill(); sync();
+    dash.draw('t-cost');
     dash.draw(LB.currentTab === 'compare' ? 'compare-models' : 'recommendations');
   }
   for (const field of Object.values(fields)) {
@@ -2333,10 +2355,14 @@ dash.draw('compare-models', el => {
   };
   const nav = document.querySelectorAll('.lb-main-nav a');
   const show = (id, link, restore = false) => {
-    if (id === 'rankings') id = LB.lastRanking || 'overall';
+    if (id === 'rankings') {
+      const onRanking = sections().some(s => s.id === LB.currentTab);
+      id = onRanking ? 'overall' : (LB.lastRanking || 'overall');
+    }
     const ranking = sections().some(s => s.id === id);
-    if (!ranking && !['compare','finder','updates'].includes(id)) id = 'finder';
+    if (!ranking && !['compare','finder','updates'].includes(id)) id = 'overall';
     LB.currentTab = id;
+    LB.pushedModel = false;
     if (ranking) LB.lastRanking = id;
     models().forEach(s => { s.hidden = true; });
     document.getElementById('lb-updates').hidden = id !== 'updates';
@@ -2362,7 +2388,7 @@ dash.draw('compare-models', el => {
     });
     if (id === 'value') dash.draw('value-chart');
     else if (id === 'trends') dash.draw('trend-chart');
-    if (link && (ranking || id === 'updates')) dash.setLink(id);
+    if (link && (ranking || id === 'updates')) { dash.setLink(id); LB.syncedHash = location.hash; }
     if (link && !document.getElementById('tab-' + id)?.matches(':focus')) {
       document.querySelector('.lb-main-nav').scrollIntoView({ block: 'nearest' });
     }
@@ -2372,9 +2398,7 @@ dash.draw('compare-models', el => {
     e.preventDefault(); show(a.dataset.view,true);
   }));
   LB.showTab = show;
-  const closeModel = () => {
-    const targetTab = LB.lastTab || 'finder';
-    show(targetTab, false);
+  const restoreFocus = (targetTab) => {
     const trigger = LB.lastTrigger;
     LB.lastTrigger = null;
     if (trigger && trigger.isConnected && typeof trigger.focus === 'function') {
@@ -2383,6 +2407,17 @@ dash.draw('compare-models', el => {
       const activeTab = document.querySelector(`.lb-tab[data-tab="${targetTab}"]`);
       (activeTab || document.querySelector('.lb-main-nav [aria-current]'))?.focus();
     }
+  };
+  const closeModel = () => {
+    const targetTab = LB.lastTab || 'overall';
+    if (LB.pushedModel && location.hash.startsWith('#model?')) {
+      LB.pushedModel = false;
+      LB.pendingFocus = targetTab;
+      history.back();
+      return;
+    }
+    show(targetTab, true);
+    restoreFocus(targetTab);
   };
   tabs().forEach((t) => t.addEventListener('click', () => show(t.dataset.tab, true)));
   document.querySelectorAll('.lb-tabs').forEach((bar) => {
@@ -2421,6 +2456,12 @@ dash.draw('compare-models', el => {
     document.querySelectorAll('.lb-calc-in').forEach((i) => { const v = parseFloat(i.value); LB.state.calcIn = Number.isFinite(v) && v >= 0 ? v : 0; });
     document.querySelectorAll('.lb-calc-out').forEach((i) => { const v = parseFloat(i.value); LB.state.calcOut = Number.isFinite(v) && v >= 0 ? v : 0; });
     document.querySelectorAll('.lb-calc-strong').forEach((c) => { LB.state.calcStrong = c.checked; });
+    LB.finder.input = LB.state.calcIn;
+    LB.finder.output = LB.state.calcOut;
+    const fIn = document.getElementById('lb-in');
+    const fOut = document.getElementById('lb-out');
+    if (fIn && fIn.valueAsNumber !== LB.state.calcIn) fIn.value = LB.state.calcIn;
+    if (fOut && fOut.valueAsNumber !== LB.state.calcOut) fOut.value = LB.state.calcOut;
     dash.draw('t-cost');
   };
   document.querySelectorAll('.lb-calc-in, .lb-calc-out').forEach((i) => i.addEventListener('input', calcSync));
@@ -2434,15 +2475,27 @@ dash.draw('compare-models', el => {
     LB.state.job = b.dataset.job; dash.draw('job-select'); dash.draw('job-weights'); dash.draw('t-job');
   }));
   document.querySelectorAll('#lb-trend-metric').forEach((s) => s.addEventListener('change', () => { LB.state.trend = s.value; dash.draw('trend-chart'); }));
-  const syncFromHash = () => {
+  const syncFromHash = (fromEvent = false) => {
+    if (fromEvent && LB.syncedHash === location.hash) return;
+    LB.syncedHash = location.hash;
+    const [rawView, query] = location.hash.replace(/^#/, '').split('?');
+    if (rawView === 'filters' || rawView === 'method') return;
+    if (rawView === 'model') {
+      const modelId = new URLSearchParams(query).get('id');
+      if (modelId) { LB.openModel(modelId, null, false); return; }
+    }
     const { view } = LB.decisions.parse(location.hash);
-    if (view === 'filters' || view === 'method') return;
     show(view, false, true);
+    if (LB.pendingFocus) {
+      const target = LB.pendingFocus;
+      LB.pendingFocus = null;
+      restoreFocus(target);
+    }
   };
-  if (location.hash === '#filters') show('overall',false);
-  else if (location.hash === '#method') show('finder',false);
-  else syncFromHash();
-  window.addEventListener('hashchange', syncFromHash);
+  if (location.hash === '#filters' || location.hash === '#method') { LB.syncedHash = location.hash; show('overall', false); }
+  else syncFromHash(false);
+  window.addEventListener('hashchange', () => syncFromHash(true));
+  window.addEventListener('popstate', () => syncFromHash(true));
   if (typeof ResizeObserver === 'function') {
     const root = document.querySelector('.lb');
     let lastW = root ? root.clientWidth : 0;

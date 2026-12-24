@@ -387,10 +387,13 @@ class TestBuildWeb(unittest.TestCase):
             self.assertNotIn('name="dash-form"', dist_html)
             self.assertNotIn("__DATA_VER__", dist_html)
             self.assertIn("./out/${name}.json?v=", dist_html)
+            self.assertIn('rel="icon"', dist_html)
             self.assertIn("Popularity among tracked models", dist_html)
             self.assertIn('data-field="popularity_move"', dist_html)
             for name in ("models", "sources", "history", "changes", "labs", "jobs", "news", "upcoming"):
-                self.assertTrue((tdp / "dist" / "out" / f"{name}.json").is_file())
+                p = tdp / "dist" / "out" / f"{name}.json"
+                self.assertTrue(p.is_file())
+                self.assertIn("rows", json.loads(p.read_text(encoding="utf-8")))
 
     def test_vercel_json_is_valid_and_matches_dist(self):
         cfg = json.loads((REPO / "vercel.json").read_text(encoding="utf-8"))

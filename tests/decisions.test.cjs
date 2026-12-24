@@ -83,4 +83,5 @@ test('share links round-trip selections, cap unique IDs and discard invalid amou
   assert.equal(parse(hash('finder', state)).ids.length, 0);
   const bad = parse('#compare?in=-1&out=NaN&budget=1e50&model=a&model=a&model=&model=b&model=c&model=d&model=e');
   assert.deepEqual({ ...bad, ids: [...bad.ids] }, { view: 'compare', ...workload, ids: ['a', 'b', 'c', 'd'] });
+  assert.equal(parse('').view, 'overall');
 });

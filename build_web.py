@@ -7,6 +7,7 @@ a lightweight window.dash fetch runtime) and copies out/*.json to dist/out/*.jso
 Keeps index.html untouched so the Claude artifact workflow continues to work.
 """
 import hashlib
+import json
 import os
 import re
 import shutil
@@ -25,6 +26,7 @@ SHELL_HEAD = """<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>AI Model Leaderboard</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c1b18'/%3E%3Crect x='6' y='16' width='5' height='10' rx='1.5' fill='%2360a5fa'/%3E%3Crect x='13.5' y='8' width='5' height='18' rx='1.5' fill='%234cd08a'/%3E%3Crect x='21' y='12' width='5' height='14' rx='1.5' fill='%23f2f0ea'/%3E%3C/svg%3E">
   <meta name="description" content="Combined public AI model rankings across overall capability, coding, reasoning, value, speed, open weights, and popularity.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -289,12 +291,12 @@ def build_web(src_html=SRC_HTML, out_dir=OUT_DIR, dist_dir=DIST_DIR):
         if not os.path.exists(src):
             missing.append(f"out/{name}.json")
             continue
-        with open(src, "rb") as sf:
-            data = sf.read()
+        with open(src, encoding="utf-8") as sf:
+            compact = json.dumps(json.load(sf), separators=(",", ":")).encode("utf-8")
         digest.update(name.encode("utf-8"))
-        digest.update(data)
+        digest.update(compact)
         with open(os.path.join(dist_out, f"{name}.json"), "wb") as df:
-            df.write(data)
+            df.write(compact)
     if missing:
         raise SystemExit(f"missing built datasets: {', '.join(missing)}")
 
