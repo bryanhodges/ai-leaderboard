@@ -1,6 +1,46 @@
 {
  "rows": [
   {
+   "key": "2026-12-24:meta-memor-6b-spatial-foundation-model",
+   "date": "2026-12-24",
+   "kind": "launch",
+   "org": "Meta",
+   "title": "Memor 6B spatial foundation model",
+   "detail": "Meta and CMU open-sourced Memor, a 6B parameter foundation model encoding up to 1,024 camera views into a single scene representation for 3D reconstruction and robotics.",
+   "source_name": "AI Weekly, Dec 24, 2026",
+   "url": "https://aiweekly.co/ai-news-today/edition/2026-12-24"
+  },
+  {
+   "key": "2026-12-24:anthropic-421-pinnacle-lean-mathematical-library",
+   "date": "2026-12-24",
+   "kind": "research",
+   "org": "Anthropic",
+   "title": "421-pinnacle Lean mathematical library",
+   "detail": "Formalized library of 421 pinnacle theorems in Lean with over 1,800 supporting proofs and 24,000 definitions across 77 million lines of code.",
+   "source_name": "AI Weekly, Dec 24, 2026",
+   "url": "https://aiweekly.co/ai-news-today/edition/2026-12-24"
+  },
+  {
+   "key": "2026-12-23:z-ai-glm-5-4-open-weights-release",
+   "date": "2026-12-23",
+   "kind": "launch",
+   "org": "Z.ai",
+   "title": "GLM-5.4 open weights release",
+   "detail": "Z.ai published open weights for GLM-5.4 (754B parameters) on Hugging Face using a Loop Transformer architecture that reuses blocks for depth.",
+   "source_name": "AI Weekly, Dec 24, 2026",
+   "url": "https://aiweekly.co/ai-news-today/edition/2026-12-24"
+  },
+  {
+   "key": "2026-12-23:openai-chatgpt-for-financial-services-upgraded-w",
+   "date": "2026-12-23",
+   "kind": "product",
+   "org": "OpenAI",
+   "title": "ChatGPT for Financial Services upgraded with GPT-6.3 Astra",
+   "detail": "OpenAI deployed GPT-6.3 Astra into ChatGPT for Financial Services with investment banking benchmark scores and 70% lower inference costs than Claude Fable 5.2.",
+   "source_name": "AI Weekly, Dec 23, 2026",
+   "url": "https://aiweekly.co/ai-news-today/edition/2026-12-23"
+  },
+  {
    "key": "2026-12-23:google-research-multi-agent-nmr-molecular-struct",
    "date": "2026-12-23",
    "kind": "research",
@@ -234,7 +274,7 @@
  "meta": [
   {
    "label": "Date",
-   "value": "2026-12-23"
+   "value": "2026-12-24"
   },
   {
    "label": "Window",

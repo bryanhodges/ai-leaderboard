@@ -151,11 +151,24 @@
    "expected": "No date given",
    "expected_by": "",
    "status": "rumored",
-   "basis": "Both names come from a leaker on X and from code on GitHub. Google hasn't confirmed either.",
-   "source_name": "AIVerso upcoming models, Dec 20",
-   "url": "https://aiverso.net/compare/upcoming-ai-models",
+   "basis": "Alleged internal testing reported on Dec 24 indicates Krypton is an extended-reasoning Pro model generating roughly 2x code output versus Gemini 4 Carbon on complex coding tasks, alongside appearances in Google developer tooling test files.",
+   "source_name": "NPowerUser, Dec 24",
+   "url": "https://nokiapoweruser.com/google-gemini-4-krypton-model-leak/",
    "model_key": "gemini-4-krypton",
    "added": "2026-12-20"
+  },
+  {
+   "key": "gemini-4-neon-2",
+   "model": "Gemini 4 Neon 2",
+   "org": "Google",
+   "expected": "Late December 2026 or early 2027",
+   "expected_by": "2027-01-31",
+   "status": "rumored",
+   "basis": "A new model identifier (gemini-4-neon-2-qcd) was spotted in Google Cloud Vertex AI infrastructure, pointing to an upgraded Neon checkpoint potentially timed around a year-end holiday quota reset.",
+   "source_name": "NPowerUser, Dec 23",
+   "url": "https://nokiapoweruser.com/gemini-4-neon-2-google-ai-model-leak/",
+   "model_key": "gemini-4-neon-2",
+   "added": "2026-12-24"
   },
   {
    "key": "gemini-5",

@@ -1,8 +1,8 @@
 {
  "_about": "Raw scores read by hand from each public leaderboard. A refresh session re-reads each source's url, edits the numbers, dates and status here, then runs build.py. Model keys are this file's own ids; 'aliases' notes how each board names the model.",
- "read_on": "2026-12-23",
- "edition_date": "2026-12-23",
- "edition": "Afternoon",
+ "read_on": "2026-12-24",
+ "edition_date": "2026-12-24",
+ "edition": "Morning",
  "sources": [
   {
    "id": "aa",
@@ -98,7 +98,7 @@
    "id": "tbench",
    "name": "Terminal-Bench 4.1 (Vals AI)",
    "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
-   "board_date": "2026-12-22",
+   "board_date": "2026-12-21",
    "read_how": "fetch",
    "used_for": "Coding, Best model for\u2026",
    "status": "used",
@@ -124,11 +124,11 @@
    "id": "openrouter",
    "name": "OpenRouter usage rankings (weekly tokens)",
    "url": "https://openrouter.ai/rankings",
-   "board_date": "2026-12-22",
+   "board_date": "2026-12-23",
    "read_how": "cached copy",
    "used_for": "Popularity (not scored)",
    "status": "used",
-   "note": "Top 10 by tokens processed in the week to Dec 22.",
+   "note": "Top 10 by tokens processed in the week to Dec 23.",
    "metrics": [
     "openrouter_tokens_t"
    ]
@@ -137,7 +137,7 @@
    "id": "epoch",
    "name": "Epoch Capabilities Index",
    "url": "https://epoch.ai/benchmarks",
-   "board_date": "2026-12-23",
+   "board_date": "2026-12-24",
    "read_how": "cached copy",
    "used_for": "Not scored",
    "status": "partial",
@@ -1671,13 +1671,13 @@
    "haiku-5.5": 30.12
   },
   "openrouter_tokens_t": {
-   "deepseek-v4.1-flash-1214": 131.0,
-   "deepseek-v4.1-flash-1017": 39.5,
-   "muse-ember-1.1": 5.59,
-   "glm-5.3-flash": 7.73,
-   "opus-5.5": 8.02,
-   "gpt-6-luna": 8.1,
-   "kimi-k3.1-pro": 4.71
+   "deepseek-v4.1-flash-1214": 124.0,
+   "deepseek-v4.1-flash-1017": 37.1,
+   "gpt-6-luna": 7.87,
+   "opus-5.5": 7.51,
+   "glm-5.3-flash": 7.37,
+   "muse-ember-1.1": 6.14,
+   "kimi-k3.1-pro": 4.84
   },
   "price_in": {
    "fable-5.2": 8,
@@ -2023,15 +2023,15 @@
  "openrouter_other": [
   {
    "model": "DeepSeek V4.1 Flash (base)",
-   "tokens_week_t": 11.5
+   "tokens_week_t": 11.4
   },
   {
    "model": "Hy4 flash (Tencent)",
-   "tokens_week_t": 6.27
+   "tokens_week_t": 6.52
   },
   {
    "model": "Nemotron 3.5 Super VL (free)",
-   "tokens_week_t": 4.26
+   "tokens_week_t": 4.1
   }
  ],
  "arena_boards": {
@@ -2088,6 +2088,42 @@
   "sonnet-5.6": "Anthropic"
  },
  "news": [
+  {
+   "date": "2026-12-24",
+   "kind": "research",
+   "org": "Anthropic",
+   "title": "421-pinnacle Lean mathematical library",
+   "detail": "Formalized library of 421 pinnacle theorems in Lean with over 1,800 supporting proofs and 24,000 definitions across 77 million lines of code.",
+   "source_name": "AI Weekly, Dec 24, 2026",
+   "url": "https://aiweekly.co/ai-news-today/edition/2026-12-24"
+  },
+  {
+   "date": "2026-12-24",
+   "kind": "launch",
+   "org": "Meta",
+   "title": "Memor 6B spatial foundation model",
+   "detail": "Meta and CMU open-sourced Memor, a 6B parameter foundation model encoding up to 1,024 camera views into a single scene representation for 3D reconstruction and robotics.",
+   "source_name": "AI Weekly, Dec 24, 2026",
+   "url": "https://aiweekly.co/ai-news-today/edition/2026-12-24"
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "launch",
+   "org": "Z.ai",
+   "title": "GLM-5.4 open weights release",
+   "detail": "Z.ai published open weights for GLM-5.4 (754B parameters) on Hugging Face using a Loop Transformer architecture that reuses blocks for depth.",
+   "source_name": "AI Weekly, Dec 24, 2026",
+   "url": "https://aiweekly.co/ai-news-today/edition/2026-12-24"
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "product",
+   "org": "OpenAI",
+   "title": "ChatGPT for Financial Services upgraded with GPT-6.3 Astra",
+   "detail": "OpenAI deployed GPT-6.3 Astra into ChatGPT for Financial Services with investment banking benchmark scores and 70% lower inference costs than Claude Fable 5.2.",
+   "source_name": "AI Weekly, Dec 23, 2026",
+   "url": "https://aiweekly.co/ai-news-today/edition/2026-12-23"
+  },
   {
    "date": "2026-12-23",
    "kind": "research",
