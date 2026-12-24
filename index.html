@@ -209,7 +209,7 @@
   .lb-tab, .lb-more, .lb-back, .lb-presets button { min-height: 40px; }
 }
 @media print {
-  .lb-tabs, .lb-filters, .lb-back, .lb-more { display: none; }
+  .lb-tabs, .lb-filters, .lb-back, .lb-more, #lb-watchlist, #lb-alert-count { display: none; }
   .lb-section + .lb-section { break-before: page; }
 }
 /* Workload controls and side-by-side decisions */
@@ -220,6 +220,37 @@
 .lb-main-nav { display:flex; gap:clamp(12px,4vw,32px); margin:16px 0 0; border-bottom:1px solid var(--color-border-line); }
 .lb-main-nav a { display:block; text-decoration:none; font-size:clamp(12px,2.6vw,15px); padding:10px 0 12px; margin-bottom:-1px; color:var(--color-fg-muted); font-weight:600; border-bottom:3px solid transparent; }
 .lb-main-nav a[aria-current], .lb-main-nav a:hover { color:var(--accent); border-color:currentColor; }
+.lb-main-nav a[data-view="watchlist"] { position:relative; }
+#lb-alert-count:not(:empty) { position:absolute; right:-8px; top:-5px; background:var(--color-fg); color:var(--color-bg); padding:2px 5px; border-radius:10px; font-size:11px; }
+.lb-watch-row { display:grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto auto; align-items:center; gap:10px 20px; border-top:1px solid var(--color-border-line); padding:18px 0; }
+.lb-watch-row small, .lb-price-legend small { display:block; margin-top:4px; font-size:12px; color:var(--color-fg-muted); }
+.lb-watch-row .dash-select { max-width:100%; }
+.lb-watch-row .lb-toolbar { margin:0; }
+.lb-watch-row .lb-alert { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:12px; align-items:center; color:var(--color-ok); }
+.lb-watch-row.selected { box-shadow:inset 3px 0 var(--accent); }
+.lb-watch-row > div:first-child { padding-left:14px; }
+.lb-price-history { margin-top:18px; padding-top:16px; border-top:1px solid var(--color-border-line); font-variant-numeric:tabular-nums; }
+.lb-price-history h3 { margin:0 0 6px; }
+.lb-price-history svg { width:100%; display:block; }
+.lb-price-history details { margin-top:10px; font-size:var(--cds-font-size-caption); }
+.lb-price-history summary { color:var(--accent); cursor:pointer; }
+.lb-price-history .lb-wrap { max-height:240px; overflow:auto; }
+.lb-price-legend { display:flex; gap:24px; flex-wrap:wrap; font-weight:600; }
+.lb-price-legend span::before { content:""; display:inline-block; width:18px; border-top:3px solid var(--accent); margin:0 6px 4px 0; }
+.lb-price-legend span + span::before { border-color:var(--color-ok); border-top-style:dashed; }
+.lb-save-note { display:block; color:var(--color-bad); font-size:var(--cds-font-size-caption); }
+.lb-d-head .lb-action + .lb-action { margin-left:8px; }
+@media (max-width:880px) {
+  .lb-watch-row { grid-template-columns:minmax(0,1fr) auto; gap:12px; }
+  .lb-watch-row .lb-toolbar { justify-content:flex-end; }
+}
+@media (max-width:480px) {
+  .lb-watch-row { grid-template-columns:minmax(0,1fr); padding-left:12px; }
+  .lb-watch-row > div:first-child { padding-left:0; }
+  .lb-watch-row .lb-toolbar { justify-content:flex-start; }
+  .lb-price-legend { gap:12px; font-size:13px; }
+  .lb .lb-main-nav a { font-size:clamp(10px,3.05vw,13px); }
+}
 .lb-toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
 .lb-toolbar h2 { margin:0 auto 0 0; letter-spacing:-.03em; }
 .lb-toolbar .lb-field { flex:1 1 200px; max-width:430px; }
@@ -347,6 +378,7 @@
       <a href="#overall" data-view="rankings" aria-current="page">Rankings</a>
       <a href="#finder" data-view="finder">Model finder</a>
       <a href="#compare" data-view="compare">Compare</a>
+      <a href="#watchlist" data-view="watchlist">Watchlist<span id="lb-alert-count"></span></a>
       <a href="#updates" data-view="updates">Updates</a>
     </nav>
   </header>
@@ -788,6 +820,16 @@
 
   </div>
 
+  <section class="lb-card" id="lb-watchlist" hidden aria-labelledby="lb-watch-title">
+    <div class="lb-toolbar">
+      <h2 id="lb-watch-title">Your watchlist</h2>
+      <label class="lb-field"><select class="dash-select" id="lb-watch-add" aria-label="Watch a model"></select></label>
+    </div>
+    <p class="lb-how">Saved in this browser. On each visit, alerts compare the latest input and output rates with the prices you saved. Mark a drop as seen to track further drops from the new rates.</p>
+    <div data-draw="watch-list"></div>
+    <div data-draw="watch-prices"></div>
+  </section>
+
   <div class="lb-feed-grid" id="lb-updates" hidden>
     <div class="lb-feed-col">
       <div class="lb-card" id="changes" data-embeddable>
@@ -817,6 +859,7 @@
   <section class="lb-card" id="model" hidden aria-label="Model profile">
     <button class="lb-back" type="button">← Back</button>
     <div data-draw="model-detail" data-source="models"></div>
+    <div data-draw="profile-prices" data-source="history"></div>
     <h3 class="lb-muted" style="font-size: var(--cds-font-size-caption); font-weight: 400; margin: var(--cds-gap-md) 0 var(--cds-gap-xs)">Overall score by day</h3>
     <div class="lb-spark" data-draw="model-spark" data-source="history"></div>
   </section>
@@ -1010,7 +1053,7 @@ LB.openModel = (id, trigger, push = true) => {
   LB.currentTab = 'model';
   if (trigger) LB.lastTrigger = trigger;
   else if (push && document.activeElement) LB.lastTrigger = document.activeElement;
-  document.querySelectorAll('#lb-tools, #lb-updates, #lb-rankings').forEach(el => { el.hidden = true; });
+  document.querySelectorAll('#lb-tools, #lb-updates, #lb-rankings, #lb-watchlist').forEach(el => { el.hidden = true; });
   document.querySelectorAll('#filters').forEach((f) => { f.hidden = true; });
   document.querySelectorAll('.lb-section').forEach((s) => { s.hidden = true; });
   document.querySelectorAll('#model').forEach((s) => { s.hidden = false; });
@@ -1033,6 +1076,7 @@ LB.openModel = (id, trigger, push = true) => {
     LB.pushedModel = false;
   }
   dash.draw('model-detail');
+  dash.draw('profile-prices');
   dash.draw('model-spark');
   const panel = document.querySelector('#model');
   if (panel) {
@@ -1666,6 +1710,273 @@ dash.draw('trend-chart', (el) => {
 });
 </script>
 
+<script id="lb-tracking">
+LB.tracking = (() => {
+  const valid = n => Number.isFinite(n) && n >= 0;
+  const priced = row => valid(row?.price_in) && valid(row?.price_out);
+  const thresholds = new Map([[0,'Any drop'], [5,'5% drop'], [10,'10% drop'], [20,'20% drop'], [-1,'Off']]);
+  const save = (row, date, threshold = 0) => ({
+    id: row.id, threshold,
+    ...(priced(row) ? { price_in: row.price_in, price_out: row.price_out, date } : {})
+  });
+  function parse(value) {
+    const items = new Map();
+    let rows;
+    try { rows = JSON.parse(value); } catch { return items; }
+    if (Array.isArray(rows)) for (const row of rows) {
+      if (typeof row?.id !== 'string' || !row.id || !thresholds.has(row.threshold)) continue;
+      if (priced(row) && (typeof row.date !== 'string' || !/^\d{4}-\d\d-\d\d$/.test(row.date) ||
+          !Number.isFinite(Date.parse(row.date)) || new Date(row.date).toISOString().slice(0,10) !== row.date)) continue;
+      items.set(row.id, save(row, row.date, row.threshold));
+    }
+    return items;
+  }
+  function drops(saved, row, date) {
+    if (saved.threshold < 0 || !priced(saved) || !priced(row) || date < saved.date) return [];
+    return ['price_in', 'price_out'].filter(k =>
+      row[k] < saved[k] && row[k] * 100 <= saved[k] * (100 - saved.threshold) + Number.EPSILON * 100 * saved[k]);
+  }
+  function series(days, id) {
+    return Object.keys(days || {}).sort().filter(date => priced(days[date]?.[id]))
+      .map(date => ({ ...days[date][id], date, time: Date.parse(date + 'T00:00:00Z') }))
+      .filter(p => Number.isFinite(p.time));
+  }
+  return { priced, thresholds, save, parse, drops, series };
+})();
+</script>
+
+<script>
+/* Personal watchlists never enter the share URL or the public release calendar. */
+(() => {
+  const { priced, thresholds, save, parse, drops, series } = LB.tracking;
+  const mk = LB.node, btn = LB.button;
+  const key = 'ai-leaderboard.watch.v1';
+  const add = document.getElementById('lb-watch-add');
+  const snapshot = () => dash.data('models').meta?.find(m => m.label === 'Scores read on')?.value || '';
+  const rate = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits:2, maximumFractionDigits:8 });
+  let temporary = false, selected;
+  let items = new Map();
+  try { items = parse(localStorage.getItem(key)); } catch { temporary = true; }
+
+  function persist() {
+    try { localStorage.setItem(key, JSON.stringify([...items.values()])); }
+    catch { temporary = true; }
+  }
+  function redraw() {
+    dash.draw('watch-list');
+    dash.draw('watch-prices');
+    if (LB.currentTab === 'model') dash.draw('model-detail');
+  }
+  window.addEventListener('storage', event => {
+    if (!temporary && (event.key === key || event.key === null)) {
+      items = parse(event.newValue);
+      redraw();
+    }
+  });
+  function toggle(row) {
+    if (items.has(row.id)) items.delete(row.id);
+    else {
+      items.set(row.id, save(row, snapshot()));
+      selected = row.id;
+    }
+    persist();
+    redraw();
+  }
+  add.onchange = () => {
+    const model = LB.rows('models').find(row => row.id === add.value);
+    if (model && !items.has(model.id)) toggle(model);
+  };
+  LB.saveNote = () => mk('span', 'lb-save-note', temporary ? 'Storage unavailable. Watches last until you reload this page.' : '');
+  LB.watchButton = row => btn(items.has(row.id) ? 'Remove from watchlist' : 'Watch model', () => {
+    toggle(row);
+    document.querySelector('#model .lb-watch-toggle')?.focus();
+  }, 'lb-action lb-watch-toggle');
+
+  function watchRow(saved, row, alerts) {
+    const id = saved.id;
+    const box = mk('article', 'lb-watch-row' + (selected === id ? ' selected' : ''));
+    const info = mk('div');
+    if (row) {
+      const model = btn(row.model, () => LB.openModel(id, model), 'lb-model-link');
+      info.append(model, mk('small', null, row.org + (row.overall_rank ? ' · #' + row.overall_rank + ' overall' : ' · Unranked')));
+    } else info.append(mk('strong', null, id), mk('small', null, 'No longer listed'));
+    const prices = mk('div', 'lb-fine', priced(row) ? rate(row.price_in) + ' in · ' + rate(row.price_out) + ' out' : 'Price unavailable');
+    prices.append(mk('small', null, priced(saved)
+      ? 'Saved ' + LB.shortDate(saved.date) + ' · ' + rate(saved.price_in) + ' / ' + rate(saved.price_out)
+      : 'Waiting for a first quote'));
+    const label = mk('label', 'lb-field');
+    const select = mk('select', 'dash-select');
+    select.setAttribute('aria-label', 'Price alert for ' + (row?.model || id));
+    thresholds.forEach((name, value) => select.add(new Option(name, value)));
+    select.value = saved.threshold;
+    select.onchange = () => {
+      saved.threshold = Number(select.value);
+      persist(); redraw();
+      document.getElementById(select.id)?.focus();
+    };
+    select.id = 'lb-alert-' + id;
+    label.append(select);
+    const actions = mk('div', 'lb-toolbar');
+    if (row) {
+      const chart = btn('Price history', () => {
+        selected = id;
+        redraw();
+        document.querySelector('#lb-watchlist .lb-price-history h3')?.focus();
+      }, 'lb-action');
+      chart.setAttribute('aria-pressed', String(selected === id));
+      actions.append(chart);
+    }
+    const remove = btn('Remove', () => { toggle(saved); add.focus(); }, 'lb-linkish lb-muted');
+    remove.setAttribute('aria-label', 'Remove ' + (row?.model || id) + ' from watchlist');
+    actions.append(remove);
+    box.append(info, prices, label, actions);
+    if (alerts.length) {
+      const line = mk('div', 'lb-alert');
+      for (const k of alerts) {
+        const percent = (1 - row[k] / saved[k]) * 100;
+        const change = percent < 0.1 ? '<0.1' : Number(percent.toFixed(1));
+        line.append(mk('strong', null, (k === 'price_in' ? 'Input' : 'Output') + ' down ' + change + '% · ' + rate(saved[k]) + ' → ' + rate(row[k])));
+      }
+      line.append(btn('Mark seen', () => {
+        items.set(id, save(row, snapshot(), saved.threshold));
+        persist(); redraw();
+        document.getElementById(select.id)?.focus();
+      }));
+      box.append(line);
+    }
+    return box;
+  }
+
+  dash.draw('watch-list', el => {
+    if (!LB.ok('models')) {
+      add.disabled = true;
+      el.textContent = dash.data('models').status === 'error' ? 'Could not load model prices.' : 'Loading models…';
+      return;
+    }
+    const models = new Map(LB.rows('models').map(r => [r.id, r]));
+    let initiated = false;
+    for (const [id, saved] of items) {
+      const row = models.get(id);
+      if (!priced(saved) && priced(row)) {
+        items.set(id, save(row, snapshot(), saved.threshold));
+        initiated = true;
+      }
+    }
+    if (initiated) persist();
+    const rows = [...items.values()].map(saved => {
+      const row = models.get(saved.id);
+      return { saved, row, alerts: drops(saved, row, snapshot()) };
+    }).sort((a,b) => b.alerts.length - a.alerts.length);
+    const count = rows.filter(w => w.alerts.length).length;
+    const badge = document.getElementById('lb-alert-count');
+    badge.textContent = count || '';
+    badge.setAttribute('aria-label', count ? ' · ' + count + ' price alerts' : '');
+    if (!items.has(selected) || !models.has(selected)) selected = rows.find(w => w.row)?.saved.id;
+    if (document.getElementById('lb-watchlist').hidden) return;
+    const available = [...models.values()].filter(r => !items.has(r.id)).sort((a,b) => a.model.localeCompare(b.model));
+    add.disabled = !available.length;
+    add.replaceChildren(new Option(available.length ? '+ Watch a model' : 'Watching all models', ''),
+      ...available.map(r => new Option(r.model, r.id)));
+    el.replaceChildren(LB.saveNote());
+    if (!rows.length) {
+      el.append(mk('h3', null, 'Choose your first model'), mk('p', 'lb-how', 'Use the menu above or select Watch model on any profile to follow its rank and price history here.'));
+      return;
+    }
+    el.append(mk('p', 'lb-eyebrow', (count ? count + (count === 1 ? ' price alert' : ' price alerts') : 'No price alerts') +
+      ' · USD per 1M tokens · ' + LB.date(snapshot())));
+    for (const w of rows) el.append(watchRow(w.saved, w.row, w.alerts));
+  });
+
+  function plot(el, points) {
+    const width = Math.max(245, el.clientWidth), height = 178;
+    const first = points[0], last = points.at(-1);
+    const left = 52, right = width - 24, bottom = height - 28;
+    const x = p => first === last ? (left + right) / 2 :
+      left + (p.time - first.time) / (last.time - first.time) * (right - left);
+    const max = Math.max(...points.map(p => Math.max(p.price_in, p.price_out))) || 1;
+    const y = v => bottom - (bottom - 20) * v / max;
+    function draw(parent, tag, attrs, text) {
+      const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      Object.entries(attrs).forEach(([k,v]) => node.setAttribute(k,v));
+      if (text) node.textContent = text;
+      parent.append(node);
+      return node;
+    }
+    const svg = draw(el, 'svg', {viewBox:'0 0 ' + width + ' ' + height, role:'img',
+      'aria-label':'Daily token prices from ' + LB.date(first.date) + ' to ' + LB.date(last.date) + '. See the price table for each quote.'});
+    const label = (x, y, text, anchor) => draw(svg,'text',{ x, y, 'font-size':11, fill:'var(--color-fg-muted)', 'text-anchor':anchor },text);
+    for (const v of [0, max/2, max]) {
+      draw(svg,'line',{x1:left, x2:right, y1:y(v), y2:y(v), stroke:'var(--color-border-line)'});
+      label(left - 8, y(v) + 4, '$' + Number(v.toPrecision(3)), 'end');
+    }
+    let previous = -Infinity;
+    for (const p of points) {
+      if (p === last || (x(p) - previous >= 72 && (p === first || x(last) - x(p) >= 72))) {
+        label(x(p), height - 6, LB.shortDate(p.date), 'middle');
+        previous = x(p);
+      }
+    }
+    for (const [field, color] of [['price_in','var(--accent)'],['price_out','var(--color-ok)']]) {
+      const path = points.map((p,i) => i && p.time - points[i-1].time === 86400000
+        ? 'H' + x(p) + 'V' + y(p[field]) : 'M' + x(p) + ' ' + y(p[field])).join('');
+      draw(svg,'path',{d:path, stroke:color, 'stroke-width':2.5, fill:'none', 'stroke-dasharray':field === 'price_out' ? '6 4' : 'none'});
+      for (const p of points) {
+        const dot = draw(svg,'circle',{cx:x(p), cy:y(p[field]), r:points.length < 45 ? 3 : 1.5, fill:color});
+        draw(dot,'title',{}, LB.date(p.date) + ' · ' + rate(p.price_in) + ' input · ' + rate(p.price_out) + ' output');
+      }
+    }
+  }
+  function history(el, id) {
+    const row = LB.rows('models').find(r => r.id === id);
+    const wasOpen = el.dataset.model === id && el.querySelector('details')?.open;
+    el.dataset.model = id || '';
+    el.replaceChildren();
+    el.className = '';
+    if (!row) return;
+    el.className = 'lb-price-history';
+    const heading = mk('h3', null, 'Price history · ' + row.model);
+    heading.tabIndex = -1;
+    el.append(heading);
+    const data = dash.data('history');
+    if (data.status !== 'ok') {
+      el.append(mk('p','lb-how', data.status === 'error' ? 'Price history unavailable.' : 'Loading prices…'));
+      return;
+    }
+    const points = series(data.meta?.find(m => m.label === 'Daily prices')?.value, id);
+    if (!points.length) {
+      el.append(mk('p','lb-how','No recorded token prices for this model.'));
+      return;
+    }
+    const last = points.at(-1);
+    const legend = mk('div', 'lb-price-legend');
+    legend.append(mk('span', null, 'Input ' + rate(last.price_in)), mk('span', null, 'Output ' + rate(last.price_out)));
+    el.append(mk('p','lb-how','USD per 1M tokens · Last recorded ' + LB.date(last.date) +
+      ' · ' + last.source + (last.source_date ? ' as of ' + LB.date(last.source_date) : '')), legend);
+    plot(el, points);
+    const details = mk('details');
+    details.open = !!wasOpen;
+    const wrap = mk('div','lb-wrap');
+    const table = mk('table','lb-table');
+    const header = table.createTHead().insertRow();
+    for (const title of ['Snapshot','Input','Output','Source','Source date']) header.append(mk('th',null,title));
+    const body = table.createTBody();
+    for (const p of points.reverse()) {
+      const tr = body.insertRow();
+      for (const value of [LB.date(p.date),rate(p.price_in),rate(p.price_out),p.source,LB.date(p.source_date)]) tr.insertCell().textContent = value;
+    }
+    wrap.append(table);
+    details.append(mk('summary',null,'View daily prices (' + points.length + ')'), wrap);
+    el.append(details);
+  }
+  dash.draw('watch-prices', el => {
+    if (LB.currentTab === 'watchlist') history(el, selected);
+  });
+  dash.draw('profile-prices', el => {
+    if (LB.currentTab === 'model') history(el, LB.state.selected);
+  });
+})();
+</script>
+
 <script>
 /* Model profile */
 dash.draw('model-detail', (el) => {
@@ -1722,7 +2033,7 @@ dash.draw('model-detail', (el) => {
       ['Minutes per AA task', 'aa_minutes_per_task', LB.s1], ['$ per 1M input tokens', 'price_in', LB.money], ['$ per 1M output tokens', 'price_out', LB.money],
       ['OpenRouter tokens a week (T)', 'tokens_week_t', LB.s1]])
   );
-  head.append(LB.addToComparison(r));
+  head.append(LB.addToComparison(r), LB.watchButton(r), LB.saveNote());
   el.replaceChildren(head, cats, LB.scoreDetails(r), grid);
 });
 dash.draw('model-spark', (el) => {
@@ -2351,7 +2662,8 @@ dash.draw('compare-models', el => {
     const trEl = document.getElementById('trends');
     if (trEl && !trEl.hidden) dash.draw('trend-chart');
     const modEl = document.getElementById('model');
-    if (modEl && !modEl.hidden) dash.draw('model-spark');
+    if (modEl && !modEl.hidden) { dash.draw('model-spark'); dash.draw('profile-prices'); }
+    if (LB.currentTab === 'watchlist') dash.draw('watch-prices');
   };
   const nav = document.querySelectorAll('.lb-main-nav a');
   const show = (id, link, restore = false) => {
@@ -2360,12 +2672,13 @@ dash.draw('compare-models', el => {
       id = onRanking ? 'overall' : (LB.lastRanking || 'overall');
     }
     const ranking = sections().some(s => s.id === id);
-    if (!ranking && !['compare','finder','updates'].includes(id)) id = 'overall';
+    if (!ranking && !['compare','finder','updates','watchlist'].includes(id)) id = 'overall';
     LB.currentTab = id;
     LB.pushedModel = false;
     if (ranking) LB.lastRanking = id;
     models().forEach(s => { s.hidden = true; });
     document.getElementById('lb-updates').hidden = id !== 'updates';
+    document.getElementById('lb-watchlist').hidden = id !== 'watchlist';
     document.getElementById('lb-rankings').hidden = !ranking;
     nav.forEach(a => {
       if (a.dataset.view === (ranking ? 'rankings' : id)) a.setAttribute('aria-current','page');
@@ -2388,7 +2701,8 @@ dash.draw('compare-models', el => {
     });
     if (id === 'value') dash.draw('value-chart');
     else if (id === 'trends') dash.draw('trend-chart');
-    if (link && (ranking || id === 'updates')) { dash.setLink(id); LB.syncedHash = location.hash; }
+    else if (id === 'watchlist') { dash.draw('watch-list'); dash.draw('watch-prices'); }
+    if (link && (ranking || id === 'updates' || id === 'watchlist')) { dash.setLink(id); LB.syncedHash = location.hash; }
     if (link && !document.getElementById('tab-' + id)?.matches(':focus')) {
       document.querySelector('.lb-main-nav').scrollIntoView({ block: 'nearest' });
     }

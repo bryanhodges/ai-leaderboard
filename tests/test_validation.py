@@ -85,6 +85,48 @@ class TestRefresh(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate news"):
             self.check()
 
+    def test_daily_prices_allow_legacy_history_retired_models_and_free_rates(self):
+        self.history["meta"] = [{"label": "Days", "value": 1}]
+        self.check()
+        price = {"price_in": 0, "price_out": 0.15, "source": "Former provider"}
+        self.history["meta"].append({"label": "Daily prices", "value": {
+            "2026-12-18": {"retired": price},
+            "2026-12-19": {"retired": dict(price, source_date=None)},
+            "2026-12-20": {},
+        }})
+        self.check()
+
+    def test_daily_prices_require_valid_snapshots_and_pairs(self):
+        day = "2026-12-18"
+        price = {"price_in": 1, "price_out": 0, "source": "Lab", "source_date": day}
+        entry = {"label": "Daily prices", "value": {day: {"retired": price}}}
+        self.history["meta"] = [entry]
+        self.check()
+        for field in ("price_in", "price_out"):
+            for value in (None, True, "1", -1, float("nan"), float("inf")):
+                with self.subTest(field=field, value=value):
+                    invalid = dict(price)
+                    if value is None:
+                        del invalid[field]
+                    else:
+                        invalid[field] = value
+                    entry["value"] = {day: {"retired": invalid}}
+                    with self.assertRaisesRegex(ValueError, field):
+                        self.check()
+        for value in (None, [], {"2026-02-30": {}}, {"2026-12-21": {}}, {day: []},
+                      {day: {"": price}}, {day: {"retired": None}},
+                      {day: {"retired": dict(price, source="")}},
+                      {day: {"retired": dict(price, source_date="")}},
+                      {day: {"retired": dict(price, source_date="2026-12-19")}}):
+            with self.subTest(value=value):
+                entry["value"] = value
+                with self.assertRaisesRegex(ValueError, "Daily prices"):
+                    self.check()
+        entry["value"] = {}
+        self.history["meta"].append(entry)
+        with self.assertRaisesRegex(ValueError, "Daily prices"):
+            self.check()
+
     def test_specs_require_valid_types_and_known_models(self):
         spec = self.raw["model_specs"]["a"]
         for key, value in [("context_tokens", True), ("inputs", "text"), ("features", [7]),

@@ -1,0 +1,94 @@
+name: Collect leaderboard data
+
+on:
+  schedule:
+    - cron: '37 12 * * *'
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Feeds to collect
+        type: choice
+        default: all
+        options: [all, livebench, vals, rankings, prices]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: leaderboard-refresh
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main' && !github.event.repository.fork
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+      - name: Collect supported feeds
+        id: data
+        shell: bash
+        env:
+          SOURCE: ${{ inputs.source || 'all' }}
+        run: |
+          args=()
+          if [[ "$SOURCE" != all ]]; then args+=(--source "$SOURCE"); fi
+          python -I collect.py --write "${args[@]}" | tee collection.txt
+          if ! git diff --quiet -- raw.json; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'No data changes.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Rebuild and check the candidate
+        if: steps.data.outputs.changed == 'true'
+        run: |
+          python -I build.py
+          python -I validate_data.py --check-generated
+          python -I -m unittest discover -s tests
+          node --test tests/*.test.cjs
+          git diff --check
+          git diff --binary -- raw.json history.json out/*.json > refresh.patch
+      - uses: actions/upload-artifact@v7
+        if: steps.data.outputs.changed == 'true'
+        with:
+          name: leaderboard-refresh
+          path: |
+            collection.txt
+            refresh.patch
+          retention-days: 14
+      - name: Propose the checked data for review
+        if: steps.data.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pending=$(gh pr list --base main --state open --limit 100 --json headRefName,url,isCrossRepository \
+            --jq '.[] | select(.isCrossRepository == false) | select(.headRefName | startswith("bot/leaderboard-refresh-")) | .url')
+          if [[ -n "$pending" ]]; then
+            echo "A refresh is already in review at $pending. The latest patch is in the run artifacts." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          gh auth setup-git
+          if [[ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$GITHUB_SHA" ]]; then
+            echo 'The base changed. Rerun on the current main branch.' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          branch="bot/leaderboard-refresh-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- raw.json history.json out/*.json
+          git commit -m "Refresh leaderboard data for $(date -u +%F)"
+          git push origin "HEAD:refs/heads/$branch"
+          run="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if ! gh pr create --base main --head "$branch" --title "$(git log -1 --format=%s)" \
+            --body "Please review source dates, model matches, price changes and ranking movements. The [collection log and patch]($run) include the checked data. This run passed the offline build and regression tests."; then
+            echo "PR creation failed. Review the [candidate branch]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch) or use the run artifact." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
