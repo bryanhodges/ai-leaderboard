@@ -15,10 +15,12 @@ The live page is a Claude artifact (`index.html`). Its data comes from the JSON 
 | LMArena Text and WebDev | Overall and coding (kept at their last scores; drop out after 45 days) |
 | ARC-AGI-2 and ARC-AGI-3 | Reasoning |
 | Humanity's Last Exam (Scale Labs) | Reasoning, when the board is fresh |
-| OpenRouter rankings | Popularity (weekly tokens) |
+| OpenRouter rankings | Popularity by weekly tokens among tracked models |
 | Anthropic, DeepSeek and OpenRouter price pages | Token prices and the cost calculator |
 
 Any board whose own date is more than 45 days old drops out of the scores by itself.
+
+Popularity ranks and moves compare the tracked models on OpenRouter's weekly list. The Popularity tab lists other entries separately. The cost calculator includes every model with both token prices when the 80+ filter is off. Prices alone do not put a model in the rankings, history or maker counts.
 
 ## How the scores work
 
@@ -55,4 +57,6 @@ Run `build.py` from the folder holding `raw.json`. It validates the inputs, writ
 
 ## Daily refresh
 
-`REFRESH.md` has the full steps: re-read each board, update `raw.json` and `watchlist.json`, run `build.py`, and publish the updated files (to the Claude artifact and/or via a commit/PR to `main`, which triggers Vercel to rebuild `dist/` automatically). Check `raw.json`'s `read_on` field for the latest snapshot date.
+`REFRESH.md` covers how to re-read each board, update `raw.json` and `watchlist.json`, run `build.py`, and publish the updated files to the Claude artifact or GitHub. A commit or merge to `main` triggers Vercel to rebuild `dist/`.
+
+In `raw.json`, `read_on` dates the benchmark snapshot and rank comparisons. News and release countdowns use `edition_date`, falling back to `read_on` when the edition date is absent. This lets a news update advance the page without adding a day of unchanged scores to history.

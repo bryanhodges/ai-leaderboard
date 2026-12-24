@@ -163,6 +163,95 @@ class TestBuildEndToEnd(unittest.TestCase):
             self.assertEqual(m1["rows"][0]["edition_date"], raw.get("edition_date") or raw["read_on"])
             self.assertEqual(m1["rows"][0]["edition"], (raw.get("edition") or "").strip().capitalize())
 
+    def _popularity_raw(self):
+        return {
+            "read_on": "2026-12-20",
+            "models": {k: {"name": k.upper(), "org": "Lab", "open": False} for k in ("a", "b", "c")},
+            "sources": [{"id": "openrouter", "name": "OpenRouter", "board_date": "2026-12-20",
+                         "metrics": ["openrouter_tokens_t"]}],
+            "scores": {"openrouter_tokens_t": {"a": 10, "b": 8, "c": 6}},
+            "openrouter_other": [{"model": "Untracked", "tokens_week_t": 9}],
+            "arena_boards": {},
+        }
+
+    def test_news_only_refresh_uses_edition_date_and_preserves_snapshot(self):
+        with tempfile.TemporaryDirectory() as td:
+            tdp = pathlib.Path(td)
+            raw = self._popularity_raw()
+            raw["edition_date"] = "2026-12-21"
+            raw["news"] = [
+                {"date": date, "title": date, "url": "https://example.com/news"}
+                for date in ("2026-11-20", "2026-12-21", "2026-12-22")
+            ]
+            watch = {"items": [{"key": "next", "model": "Next", "url": "https://example.com/next",
+                                "expected_by": raw["edition_date"]}]}
+            (tdp / "raw.json").write_text(json.dumps(raw), encoding="utf-8")
+            (tdp / "watchlist.json").write_text(json.dumps(watch), encoding="utf-8")
+            res = self._run_build(tdp)
+            self.assertEqual(res.returncode, 0, res.stderr)
+
+            news = json.loads((tdp / "out" / "news.json").read_text(encoding="utf-8"))
+            upcoming = json.loads((tdp / "out" / "upcoming.json").read_text(encoding="utf-8"))
+            history = json.loads((tdp / "history.json").read_text(encoding="utf-8"))
+            self.assertEqual([n["date"] for n in news["rows"]], [raw["edition_date"]])
+            self.assertEqual(upcoming["rows"][0]["days_left"], 0)
+            self.assertFalse(upcoming["rows"][0]["overdue"])
+            for dataset in (news, upcoming):
+                self.assertIn({"label": "Date", "value": raw["edition_date"]}, dataset["meta"])
+            self.assertEqual({h["date"] for h in history["rows"]}, {raw["read_on"]})
+
+    def test_popularity_moves_among_tracked_models_survive_rebuild(self):
+        with tempfile.TemporaryDirectory() as td:
+            tdp = pathlib.Path(td)
+            raw = self._popularity_raw()
+            (tdp / "raw.json").write_text(json.dumps(raw), encoding="utf-8")
+            res = self._run_build(tdp)
+            self.assertEqual(res.returncode, 0, res.stderr)
+
+            raw["read_on"] = "2026-12-21"
+            raw["scores"]["openrouter_tokens_t"]["c"] = 8.5
+            (tdp / "raw.json").write_text(json.dumps(raw), encoding="utf-8")
+            for _ in range(2):
+                res = self._run_build(tdp)
+                self.assertEqual(res.returncode, 0, res.stderr)
+                changes = json.loads((tdp / "out" / "changes.json").read_text(encoding="utf-8"))
+                self.assertCountEqual(
+                    [(c["model_id"], c["kind"], c["from_value"], c["to_value"])
+                     for c in changes["rows"] if c["category"] == "Popularity"],
+                    [("b", "down", 2, 3), ("c", "up", 3, 2)],
+                )
+                models = json.loads((tdp / "out" / "models.json").read_text(encoding="utf-8"))
+                self.assertEqual(
+                    {r["id"]: (r["popularity_rank_prev"], r["popularity_move"]) for r in models["rows"]},
+                    {"a": (1, 0), "b": (2, -1), "c": (3, 1)},
+                )
+
+    def test_unranked_prices_reach_calculator_without_affecting_rankings(self):
+        with tempfile.TemporaryDirectory() as td:
+            tdp = pathlib.Path(td)
+            raw = self._popularity_raw()
+            raw["models"]["priced"] = {"name": "Priced", "org": "Other lab", "open": True}
+            raw["scores"].update(price_in={"priced": 0.30}, price_out={"priced": 0.90})
+            raw["price_sources"] = {"priced": "OpenRouter"}
+            watch = {"items": [{"key": "next", "model": "Priced", "model_key": "priced",
+                                "url": "https://example.com/next"}]}
+            (tdp / "watchlist.json").write_text(json.dumps(watch), encoding="utf-8")
+            (tdp / "raw.json").write_text(json.dumps(raw), encoding="utf-8")
+            res = self._run_build(tdp)
+            self.assertEqual(res.returncode, 0, res.stderr)
+
+            def rows(name):
+                return json.loads((tdp / "out" / f"{name}.json").read_text(encoding="utf-8"))["rows"]
+
+            priced, = [r for r in rows("models") if r["id"] == "priced"]
+            self.assertEqual((priced["price_in"], priced["price_out"], priced["price_source"]),
+                             (0.30, 0.90, "OpenRouter"))
+            self.assertIsNone(priced["first_seen"])
+            self.assertFalse(any(priced[c + "_rank"] for c in build.CATS))
+            self.assertNotIn("priced", {r["id"] for r in rows("history")})
+            self.assertNotIn("Other lab", {r["org"] for r in rows("labs")})
+            self.assertEqual([r["model"] for r in rows("upcoming")], ["Priced"])
+
     def test_tied_leaders_do_not_fire_spurious_leader_change(self):
         with tempfile.TemporaryDirectory() as td:
             tdp = pathlib.Path(td)
@@ -298,6 +387,8 @@ class TestBuildWeb(unittest.TestCase):
             self.assertNotIn('name="dash-form"', dist_html)
             self.assertNotIn("__DATA_VER__", dist_html)
             self.assertIn("./out/${name}.json?v=", dist_html)
+            self.assertIn("Popularity among tracked models", dist_html)
+            self.assertIn('data-field="popularity_move"', dist_html)
             for name in ("models", "sources", "history", "changes", "labs", "jobs", "news", "upcoming"):
                 self.assertTrue((tdp / "dist" / "out" / f"{name}.json").is_file())
 
