@@ -1,6 +1,6 @@
 # AI model leaderboard
 
-Choose a model for a workload and budget, compare up to four models, and inspect the evidence behind each score. The finder opens by default. Rankings, sources, trends and the original cost calculator remain available under Rankings. Updates contains news, changes and expected releases.
+Rankings opens by default. Use Model finder to choose a model for your workload and budget, Compare to inspect up to four models, and Watchlist to follow prices. Updates contains news, changes and expected releases.
 
 The dashboard is a self-contained Claude artifact fragment (`index.html`). It reads the eight JSON files in `out/`. The Vercel build wraps the same fragment in a static page.
 
@@ -13,6 +13,14 @@ Monthly estimates use the listed input and output rates and round to cents. Job 
 Compare the shortlist or add individual models. Savings use the first model as the baseline. Copy link preserves the workload, budget, open-weights preference and ordered comparison IDs in the URL fragment. Recipients see the latest available snapshot. The site does not require an account or a server-side database.
 
 Context windows, input types and selected features come from exact model matches in the [OpenRouter catalog](https://openrouter.ai/api/v1/models). Each record links to the provider listing and carries its check date. A missing listing is unknown. Route-specific limits can differ.
+
+## Watchlist and price history
+
+Select **Watch model** on a profile or add models from **Watchlist**. Choose any drop, 5%, 10%, 20% or off per model. The badge counts models where either the input or output rate dropped by at least the selected amount. **Mark seen** saves both current rates as the next baseline. A model without rates starts tracking at its first available quote.
+
+Alerts appear when you load the site. There are no background messages or accounts. The watchlist stays in this browser's local storage and is excluded from shared links. If storage is blocked, the page warns that selections will expire on reload. The repository's `watchlist.json` is a separate editorial calendar.
+
+Profiles and Watchlist show daily USD prices per million input and output tokens. Open the price table for exact rates, sources and source dates. Snapshot dates can be later than the underlying quote. Missing days remain gaps. The initial 187 observations use the final repository snapshot for each day from December 20 to 24, 2026. The builder retains up to 365 snapshots, including unranked models with price pairs.
 
 ## Boards it reads
 
@@ -30,7 +38,7 @@ Context windows, input types and selected features come from exact model matches
 
 Any board whose own date is more than 45 days old drops out of the scores by itself.
 
-Popularity ranks and moves compare the tracked models on OpenRouter's weekly list. The Popularity tab lists other entries separately. The cost calculator includes every model with both token prices when the 80+ filter is off. Prices alone do not put a model in the rankings, history or maker counts.
+Popularity ranks and moves compare the tracked models on OpenRouter's weekly list. The Popularity tab lists other entries separately. The cost calculator includes every model with both token prices when the 80+ filter is off. Prices alone do not put a model in the rankings, score history or maker counts.
 
 ## How the scores work
 
@@ -49,6 +57,7 @@ In Overall, Coding and Reasoning, **Try different weights and ties** opens a loc
 |---|---|
 | `index.html` | The page (a Claude artifact dashboard) |
 | `raw.json` | Scores, prices, models, dated specifications and news |
+| `collect.py`, `collectors/` | Preview or stage a refresh of supported public feeds |
 | `watchlist.json` | Expected model releases for the "Coming soon" area |
 | `history.json` | One snapshot per day; drives "What changed", moves and trends. Written by `build.py` |
 | `build.py` | Turns `raw.json`, `history.json` and `watchlist.json` into `out/*.json`. No network |
@@ -67,7 +76,7 @@ python3 -I validate_data.py
 python3 -I build.py
 python3 -I build_web.py
 python3 -m unittest discover -s tests
-node --test tests/decisions.test.cjs
+node --test tests/decisions.test.cjs tests/tracking.test.cjs
 python3 -I validate_data.py --check-generated
 ```
 
@@ -76,6 +85,14 @@ GitHub Actions runs these checks on pull requests and pushes to `main`. The last
 Run `build.py` from the folder holding `raw.json`. It validates the inputs, writes `out/*.json` and `history.json`, and prints the top models per category, stale boards and any leader change. `build_web.py` packages a standalone site into `dist/` (which Vercel builds automatically via `vercel.json`) without modifying `index.html`'s Claude artifact format. Python 3 standard library only.
 
 ## Daily refresh
+
+Run `python3 -I collect.py` to preview the public feeds. Use `--source livebench`, `--source vals`, `--source rankings` or `--source prices` to narrow the selection. Repeat the flag for multiple feeds. Add `--write` to replace `raw.json` after validation, then rebuild and test as above. A failed feed aborts the selected batch. An older board leaves its existing observations intact.
+
+The **Collect leaderboard data** workflow runs at 12:37 UTC daily on the main repository and supports manual runs on `main`. It stages changes in a review PR, runs the offline checks before pushing, and uploads the collection log and `refresh.patch` for 14 days when data changes. A pending refresh PR is left untouched. Review its date before merging. A newer run's patch is available in Actions.
+
+For automatic PR creation, enable [Allow GitHub Actions to create and approve pull requests](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository) if repository policy permits. The workflow never approves or merges. If PR creation is disabled, use the candidate branch linked in the run summary, or apply the downloaded patch with `git apply --check refresh.patch` followed by `git apply refresh.patch` on a clean branch at the run's base commit.
+
+See [the refresh guide](REFRESH.md) for coverage, attribution and manual review steps.
 
 `REFRESH.md` covers how to re-read each board, update `raw.json` and `watchlist.json`, run `build.py`, and publish the updated files to the Claude artifact or GitHub. A commit or merge to `main` triggers Vercel to rebuild `dist/`.
 

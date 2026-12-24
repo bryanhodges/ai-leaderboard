@@ -93,6 +93,32 @@ def validate_specs(raw):
         check_date(spec.get("checked"), f"{where} checked")
 
 
+def validate_daily_prices(history, snapshot):
+    if "meta" not in history:
+        return
+    entries = [m.get("value") for m in records(history, "meta", "history.json")
+               if m.get("label") == "Daily prices"]
+    if not entries:
+        return  # Older histories only tracked rankings.
+    label = "history.json Daily prices"
+    if len(entries) != 1 or not isinstance(entries[0], dict):
+        raise ValueError(f"{label}: expected one object keyed by date")
+    for day, models in entries[0].items():
+        check_date(day, label, snapshot)
+        if not isinstance(models, dict):
+            raise ValueError(f"{label}[{day}]: expected an object keyed by model")
+        for key, price in models.items():
+            where = f"{label}[{day}][{key}]"
+            if not isinstance(key, str) or not key.strip() or not isinstance(price, dict):
+                raise ValueError(f"{where}: expected a model id and price record")
+            require_text(price, where, "source")
+            for field in ("price_in", "price_out"):
+                if not build.is_number(price.get(field)) or price[field] < 0:
+                    raise ValueError(f"{where}: missing or invalid {field}")
+            if price.get("source_date") is not None:
+                check_date(price["source_date"], f"{where} source_date", day)
+
+
 def validate_inputs(raw, watch, history):
     sources = records(raw, "sources", "raw.json")
     items = records(watch, "items", "watchlist.json")
@@ -184,6 +210,7 @@ def validate_inputs(raw, watch, history):
         if not isinstance(item.get("model_key", ""), str):
             raise ValueError(f"{where}: invalid model_key")
 
+    validate_daily_prices(history, snapshot)
     snapshots = set()
     for row in records(history, "rows", "history.json"):
         require_text(row, "history.json", "id", "model", "org")

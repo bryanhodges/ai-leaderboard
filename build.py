@@ -489,6 +489,28 @@ def snapshot(raw, s):
     return rows
 
 
+def price_snapshot(raw):
+    """Published input/output USD per million tokens, including unranked models."""
+    scores = raw["scores"]
+    price_in, price_out = scores.get("price_in", {}), scores.get("price_out", {})
+    dates = {s["id"]: s.get("board_date") for s in raw["sources"]}
+    prices = {}
+    for key in sorted(price_in.keys() & price_out.keys()):
+        source = raw.get("price_sources", {}).get(key)
+        prices[key] = {
+            "price_in": price_in[key], "price_out": price_out[key],
+            "source": source, "source_date": dates.get(f"{source.lower()}_prices") if source else None,
+        }
+    return prices
+
+
+def daily_prices(raw, previous):
+    """Replace the full snapshot on rebuild. A price-only day may have no ranks."""
+    days = dict(previous) if isinstance(previous, dict) else {}
+    days[raw["read_on"]] = price_snapshot(raw)
+    return {date: days[date] for date in sorted(days)[-KEEP_DAYS:]}
+
+
 def main():
     with open(RAW, encoding="utf-8") as f:
         raw = json.load(f)
@@ -772,6 +794,7 @@ def main():
                                                  {"label": "Board dates", "value": board_dates},
                                                  {"label": "Board dates by day", "value": boards_by_day},
                                                  {"label": "First seen", "value": first_seen},
+                                                 {"label": "Daily prices", "value": daily_prices(raw, meta_val("Daily prices"))},
                                                  {"label": "Made by", "value": "build.py, one snapshot per daily run"}]})
     dump("changes.json", {"rows": changes, "meta": [{"label": "Date", "value": today},
                                                     {"label": "Compared with", "value": prev_date or ""}]})

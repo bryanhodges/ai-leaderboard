@@ -5804,6 +5804,1143 @@
    }
   },
   {
+   "label": "Daily prices",
+   "value": {
+    "2026-12-20": {
+     "amazon-ergo": {
+      "price_in": 1,
+      "price_out": 3,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "deepseek-v4.1-flash-1017": {
+      "price_in": 0.15,
+      "price_out": 0.6,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "deepseek-v4.1-flash-1214": {
+      "price_in": 0.3,
+      "price_out": 1.2,
+      "source": "DeepSeek",
+      "source_date": "2026-12-20"
+     },
+     "ernie-5.5-flash": {
+      "price_in": 0.28,
+      "price_out": 1.13,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "fable-5.2": {
+      "price_in": 8,
+      "price_out": 40,
+      "source": "Anthropic",
+      "source_date": "2026-12-20"
+     },
+     "gemini-4-carbon": {
+      "price_in": 4,
+      "price_out": 20,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gemini-4-hydrogen": {
+      "price_in": 1.5,
+      "price_out": 7.5,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gemini-4-neon": {
+      "price_in": 3,
+      "price_out": 15,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "glm-5.3-flash": {
+      "price_in": 0.074,
+      "price_out": 0.24,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "glm-5.4": {
+      "price_in": 1.4,
+      "price_out": 4.4,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gpt-6-luna": {
+      "price_in": 0.1,
+      "price_out": 0.5,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gpt-6.1-sol": {
+      "price_in": 2,
+      "price_out": 10,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gpt-6.1-terra": {
+      "price_in": 1,
+      "price_out": 5,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gpt-6.2-astra": {
+      "price_in": 8,
+      "price_out": 40,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gpt-6.2-sol": {
+      "price_in": 2,
+      "price_out": 10,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gpt-6.3-astra": {
+      "price_in": 8,
+      "price_out": 40,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "grok-4.7": {
+      "price_in": 2,
+      "price_out": 6,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "haiku-5.5": {
+      "price_in": 0.1,
+      "price_out": 0.5,
+      "source": "Anthropic",
+      "source_date": "2026-12-20"
+     },
+     "inkling-2-mini": {
+      "price_in": 0.075,
+      "price_out": 0.3,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "inkling-2-small": {
+      "price_in": 0.3,
+      "price_out": 1,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "kimi-k3.1-pro": {
+      "price_in": 0.21,
+      "price_out": 8.1,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "ling-3.2-flash": {
+      "price_in": 0.3,
+      "price_out": 0.9,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "mimo-v2.6-pro": {
+      "price_in": 0.43,
+      "price_out": 0.87,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "minimax-m3.1-flash": {
+      "price_in": 0.15,
+      "price_out": 0.6,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "minimax-m4": {
+      "price_in": 0.8,
+      "price_out": 3.1,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "mistral-large-4": {
+      "price_in": 0.7,
+      "price_out": 2.1,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "muse-spark-1.3": {
+      "price_in": 1.25,
+      "price_out": 4.25,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "muse-wonder": {
+      "price_in": 4,
+      "price_out": 20,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "nemotron-3.5-super-vl": {
+      "price_in": 0.15,
+      "price_out": 0.47,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "opus-5.5": {
+      "price_in": 4,
+      "price_out": 20,
+      "source": "Anthropic",
+      "source_date": "2026-12-20"
+     },
+     "qwen4-35b-a3b": {
+      "price_in": 0.024,
+      "price_out": 0.14,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "qwen4-max": {
+      "price_in": 1.43,
+      "price_out": 4.28,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "sonnet-5.5": {
+      "price_in": 2,
+      "price_out": 10,
+      "source": "Anthropic",
+      "source_date": "2026-12-20"
+     },
+     "step-5": {
+      "price_in": 1,
+      "price_out": 2.7,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "tencent-hy4": {
+      "price_in": 0.42,
+      "price_out": 1.25,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     }
+    },
+    "2026-12-21": {
+     "amazon-ergo": {
+      "price_in": 1,
+      "price_out": 3,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "deepseek-v4.1-flash-1017": {
+      "price_in": 0.15,
+      "price_out": 0.6,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "deepseek-v4.1-flash-1214": {
+      "price_in": 0.3,
+      "price_out": 1.2,
+      "source": "DeepSeek",
+      "source_date": "2026-12-21"
+     },
+     "ernie-5.5-flash": {
+      "price_in": 0.28,
+      "price_out": 1.13,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "fable-5.2": {
+      "price_in": 8,
+      "price_out": 40,
+      "source": "Anthropic",
+      "source_date": "2026-12-21"
+     },
+     "gemini-4-carbon": {
+      "price_in": 4,
+      "price_out": 20,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gemini-4-hydrogen": {
+      "price_in": 1.5,
+      "price_out": 7.5,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gemini-4-neon": {
+      "price_in": 3,
+      "price_out": 15,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "glm-5.3-flash": {
+      "price_in": 0.074,
+      "price_out": 0.24,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "glm-5.4": {
+      "price_in": 1.4,
+      "price_out": 4.4,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gpt-6-luna": {
+      "price_in": 0.1,
+      "price_out": 0.5,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gpt-6.1-sol": {
+      "price_in": 2,
+      "price_out": 10,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gpt-6.1-terra": {
+      "price_in": 1,
+      "price_out": 5,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gpt-6.2-astra": {
+      "price_in": 8,
+      "price_out": 40,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gpt-6.2-sol": {
+      "price_in": 2,
+      "price_out": 10,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gpt-6.3-astra": {
+      "price_in": 8,
+      "price_out": 40,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "grok-4.7": {
+      "price_in": 2,
+      "price_out": 6,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "haiku-5.5": {
+      "price_in": 0.1,
+      "price_out": 0.5,
+      "source": "Anthropic",
+      "source_date": "2026-12-21"
+     },
+     "inkling-2-mini": {
+      "price_in": 0.075,
+      "price_out": 0.3,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "inkling-2-small": {
+      "price_in": 0.3,
+      "price_out": 1,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "kimi-k3.1-pro": {
+      "price_in": 0.21,
+      "price_out": 8.1,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "ling-3.2-flash": {
+      "price_in": 0.3,
+      "price_out": 0.9,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "mimo-v2.6-pro": {
+      "price_in": 0.43,
+      "price_out": 0.87,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "minimax-m3.1-flash": {
+      "price_in": 0.15,
+      "price_out": 0.6,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "minimax-m4": {
+      "price_in": 0.8,
+      "price_out": 3.1,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "mistral-large-4": {
+      "price_in": 0.7,
+      "price_out": 2.1,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "muse-glimmer-1.5": {
+      "price_in": 0.13,
+      "price_out": 0.9,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "muse-spark-1.3": {
+      "price_in": 1.25,
+      "price_out": 4.25,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "muse-wonder": {
+      "price_in": 4,
+      "price_out": 20,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "nemotron-3.5-super-vl": {
+      "price_in": 0.15,
+      "price_out": 0.47,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "opus-5.5": {
+      "price_in": 4,
+      "price_out": 20,
+      "source": "Anthropic",
+      "source_date": "2026-12-21"
+     },
+     "opus-5.6": {
+      "price_in": 4,
+      "price_out": 20,
+      "source": "Anthropic",
+      "source_date": "2026-12-21"
+     },
+     "qwen4-35b-a3b": {
+      "price_in": 0.024,
+      "price_out": 0.14,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "qwen4-max": {
+      "price_in": 1.43,
+      "price_out": 4.28,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "sonnet-5.5": {
+      "price_in": 2,
+      "price_out": 10,
+      "source": "Anthropic",
+      "source_date": "2026-12-21"
+     },
+     "sonnet-5.6": {
+      "price_in": 2,
+      "price_out": 10,
+      "source": "Anthropic",
+      "source_date": "2026-12-21"
+     },
+     "step-5": {
+      "price_in": 1,
+      "price_out": 2.7,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "tencent-hy4": {
+      "price_in": 0.42,
+      "price_out": 1.25,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     }
+    },
+    "2026-12-22": {
+     "amazon-ergo": {
+      "price_in": 1,
+      "price_out": 3,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "deepseek-v4.1-flash-1017": {
+      "price_in": 0.15,
+      "price_out": 0.6,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "deepseek-v4.1-flash-1214": {
+      "price_in": 0.3,
+      "price_out": 1.2,
+      "source": "DeepSeek",
+      "source_date": "2026-12-22"
+     },
+     "ernie-5.5-flash": {
+      "price_in": 0.28,
+      "price_out": 1.13,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "fable-5.2": {
+      "price_in": 8,
+      "price_out": 40,
+      "source": "Anthropic",
+      "source_date": "2026-12-22"
+     },
+     "gemini-4-carbon": {
+      "price_in": 4,
+      "price_out": 20,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gemini-4-hydrogen": {
+      "price_in": 1.5,
+      "price_out": 7.5,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gemini-4-neon": {
+      "price_in": 3,
+      "price_out": 15,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "glm-5.3-flash": {
+      "price_in": 0.074,
+      "price_out": 0.24,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "glm-5.4": {
+      "price_in": 1.4,
+      "price_out": 4.4,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gpt-6-luna": {
+      "price_in": 0.1,
+      "price_out": 0.5,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gpt-6.1-sol": {
+      "price_in": 2,
+      "price_out": 10,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gpt-6.1-terra": {
+      "price_in": 1,
+      "price_out": 5,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gpt-6.2-astra": {
+      "price_in": 8,
+      "price_out": 40,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gpt-6.2-sol": {
+      "price_in": 2,
+      "price_out": 10,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gpt-6.3-astra": {
+      "price_in": 8,
+      "price_out": 40,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "grok-4.7": {
+      "price_in": 2,
+      "price_out": 6,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "haiku-5.5": {
+      "price_in": 0.1,
+      "price_out": 0.5,
+      "source": "Anthropic",
+      "source_date": "2026-12-22"
+     },
+     "inkling-2-mini": {
+      "price_in": 0.075,
+      "price_out": 0.3,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "inkling-2-small": {
+      "price_in": 0.3,
+      "price_out": 1,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "kimi-k3.1-pro": {
+      "price_in": 0.21,
+      "price_out": 8.1,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "ling-3.2-flash": {
+      "price_in": 0.3,
+      "price_out": 0.9,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "mimo-v2.6-pro": {
+      "price_in": 0.43,
+      "price_out": 0.87,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "minimax-m3.1-flash": {
+      "price_in": 0.15,
+      "price_out": 0.6,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "minimax-m4": {
+      "price_in": 0.8,
+      "price_out": 3.1,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "mistral-large-4": {
+      "price_in": 0.7,
+      "price_out": 2.1,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "muse-glimmer-1.5": {
+      "price_in": 0.13,
+      "price_out": 0.9,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "muse-spark-1.3": {
+      "price_in": 1.25,
+      "price_out": 4.25,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "muse-wonder": {
+      "price_in": 4,
+      "price_out": 20,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "nemotron-3.5-super-vl": {
+      "price_in": 0.15,
+      "price_out": 0.47,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "opus-5.5": {
+      "price_in": 4,
+      "price_out": 20,
+      "source": "Anthropic",
+      "source_date": "2026-12-22"
+     },
+     "opus-5.6": {
+      "price_in": 4,
+      "price_out": 20,
+      "source": "Anthropic",
+      "source_date": "2026-12-22"
+     },
+     "qwen4-35b-a3b": {
+      "price_in": 0.024,
+      "price_out": 0.14,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "qwen4-max": {
+      "price_in": 1.43,
+      "price_out": 4.28,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "sonnet-5.5": {
+      "price_in": 2,
+      "price_out": 10,
+      "source": "Anthropic",
+      "source_date": "2026-12-22"
+     },
+     "sonnet-5.6": {
+      "price_in": 2,
+      "price_out": 10,
+      "source": "Anthropic",
+      "source_date": "2026-12-22"
+     },
+     "step-5": {
+      "price_in": 1,
+      "price_out": 2.7,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "tencent-hy4": {
+      "price_in": 0.42,
+      "price_out": 1.25,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     }
+    },
+    "2026-12-23": {
+     "amazon-ergo": {
+      "price_in": 1,
+      "price_out": 3,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "deepseek-v4.1-flash-1017": {
+      "price_in": 0.15,
+      "price_out": 0.6,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "deepseek-v4.1-flash-1214": {
+      "price_in": 0.3,
+      "price_out": 1.2,
+      "source": "DeepSeek",
+      "source_date": "2026-12-23"
+     },
+     "ernie-5.5-flash": {
+      "price_in": 0.28,
+      "price_out": 1.13,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "fable-5.2": {
+      "price_in": 8,
+      "price_out": 40,
+      "source": "Anthropic",
+      "source_date": "2026-12-23"
+     },
+     "gemini-4-carbon": {
+      "price_in": 4,
+      "price_out": 20,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gemini-4-hydrogen": {
+      "price_in": 1.5,
+      "price_out": 7.5,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gemini-4-neon": {
+      "price_in": 3,
+      "price_out": 15,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "glm-5.3-flash": {
+      "price_in": 0.074,
+      "price_out": 0.24,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "glm-5.4": {
+      "price_in": 1.4,
+      "price_out": 4.4,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gpt-6-luna": {
+      "price_in": 0.1,
+      "price_out": 0.5,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gpt-6.1-sol": {
+      "price_in": 2,
+      "price_out": 10,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gpt-6.1-terra": {
+      "price_in": 1,
+      "price_out": 5,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gpt-6.2-astra": {
+      "price_in": 8,
+      "price_out": 40,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gpt-6.2-sol": {
+      "price_in": 2,
+      "price_out": 10,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gpt-6.3-astra": {
+      "price_in": 8,
+      "price_out": 40,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "grok-4.7": {
+      "price_in": 2,
+      "price_out": 6,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "haiku-5.5": {
+      "price_in": 0.1,
+      "price_out": 0.5,
+      "source": "Anthropic",
+      "source_date": "2026-12-23"
+     },
+     "inkling-2-mini": {
+      "price_in": 0.075,
+      "price_out": 0.3,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "inkling-2-small": {
+      "price_in": 0.3,
+      "price_out": 1,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "kimi-k3.1-pro": {
+      "price_in": 0.21,
+      "price_out": 8.1,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "ling-3.2-flash": {
+      "price_in": 0.3,
+      "price_out": 0.9,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "mimo-v2.6-pro": {
+      "price_in": 0.43,
+      "price_out": 0.87,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "minimax-m3.1-flash": {
+      "price_in": 0.15,
+      "price_out": 0.6,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "minimax-m4": {
+      "price_in": 0.8,
+      "price_out": 3.1,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "mistral-large-4": {
+      "price_in": 0.7,
+      "price_out": 2.1,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "muse-glimmer-1.5": {
+      "price_in": 0.13,
+      "price_out": 0.9,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "muse-spark-1.3": {
+      "price_in": 1.25,
+      "price_out": 4.25,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "muse-wonder": {
+      "price_in": 4,
+      "price_out": 20,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "nemotron-3.5-super-vl": {
+      "price_in": 0.15,
+      "price_out": 0.47,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "opus-5.5": {
+      "price_in": 4,
+      "price_out": 20,
+      "source": "Anthropic",
+      "source_date": "2026-12-23"
+     },
+     "opus-5.6": {
+      "price_in": 4,
+      "price_out": 20,
+      "source": "Anthropic",
+      "source_date": "2026-12-23"
+     },
+     "qwen4-35b-a3b": {
+      "price_in": 0.024,
+      "price_out": 0.14,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "qwen4-max": {
+      "price_in": 1.43,
+      "price_out": 4.28,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "sonnet-5.5": {
+      "price_in": 2,
+      "price_out": 10,
+      "source": "Anthropic",
+      "source_date": "2026-12-23"
+     },
+     "sonnet-5.6": {
+      "price_in": 2,
+      "price_out": 10,
+      "source": "Anthropic",
+      "source_date": "2026-12-23"
+     },
+     "step-5": {
+      "price_in": 1,
+      "price_out": 2.7,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "tencent-hy4": {
+      "price_in": 0.42,
+      "price_out": 1.25,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     }
+    },
+    "2026-12-24": {
+     "amazon-ergo": {
+      "price_in": 1,
+      "price_out": 3,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "deepseek-v4.1-flash-1017": {
+      "price_in": 0.15,
+      "price_out": 0.6,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "deepseek-v4.1-flash-1214": {
+      "price_in": 0.3,
+      "price_out": 1.2,
+      "source": "DeepSeek",
+      "source_date": "2026-12-23"
+     },
+     "ernie-5.5-flash": {
+      "price_in": 0.28,
+      "price_out": 1.13,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "fable-5.2": {
+      "price_in": 8,
+      "price_out": 40,
+      "source": "Anthropic",
+      "source_date": "2026-12-23"
+     },
+     "gemini-4-carbon": {
+      "price_in": 4,
+      "price_out": 20,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gemini-4-hydrogen": {
+      "price_in": 1.5,
+      "price_out": 7.5,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gemini-4-neon": {
+      "price_in": 3,
+      "price_out": 15,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "glm-5.3-flash": {
+      "price_in": 0.074,
+      "price_out": 0.24,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "glm-5.4": {
+      "price_in": 1.4,
+      "price_out": 4.4,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gpt-6-luna": {
+      "price_in": 0.1,
+      "price_out": 0.5,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gpt-6.1-sol": {
+      "price_in": 2,
+      "price_out": 10,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gpt-6.1-terra": {
+      "price_in": 1,
+      "price_out": 5,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gpt-6.2-astra": {
+      "price_in": 8,
+      "price_out": 40,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gpt-6.2-sol": {
+      "price_in": 2,
+      "price_out": 10,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "gpt-6.3-astra": {
+      "price_in": 8,
+      "price_out": 40,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "grok-4.7": {
+      "price_in": 2,
+      "price_out": 6,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "haiku-5.5": {
+      "price_in": 0.1,
+      "price_out": 0.5,
+      "source": "Anthropic",
+      "source_date": "2026-12-23"
+     },
+     "inkling-2-mini": {
+      "price_in": 0.075,
+      "price_out": 0.3,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "inkling-2-small": {
+      "price_in": 0.3,
+      "price_out": 1,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "kimi-k3.1-pro": {
+      "price_in": 0.21,
+      "price_out": 8.1,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "ling-3.2-flash": {
+      "price_in": 0.3,
+      "price_out": 0.9,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "mimo-v2.6-pro": {
+      "price_in": 0.43,
+      "price_out": 0.87,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "minimax-m3.1-flash": {
+      "price_in": 0.15,
+      "price_out": 0.6,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "minimax-m4": {
+      "price_in": 0.8,
+      "price_out": 3.1,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "mistral-large-4": {
+      "price_in": 0.7,
+      "price_out": 2.1,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "muse-glimmer-1.5": {
+      "price_in": 0.13,
+      "price_out": 0.9,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "muse-spark-1.3": {
+      "price_in": 1.25,
+      "price_out": 4.25,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "muse-wonder": {
+      "price_in": 4,
+      "price_out": 20,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "nemotron-3.5-super-vl": {
+      "price_in": 0.15,
+      "price_out": 0.47,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "opus-5.5": {
+      "price_in": 4,
+      "price_out": 20,
+      "source": "Anthropic",
+      "source_date": "2026-12-23"
+     },
+     "opus-5.6": {
+      "price_in": 4,
+      "price_out": 20,
+      "source": "Anthropic",
+      "source_date": "2026-12-23"
+     },
+     "qwen4-35b-a3b": {
+      "price_in": 0.024,
+      "price_out": 0.14,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "qwen4-max": {
+      "price_in": 1.43,
+      "price_out": 4.28,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "sonnet-5.5": {
+      "price_in": 2,
+      "price_out": 10,
+      "source": "Anthropic",
+      "source_date": "2026-12-23"
+     },
+     "sonnet-5.6": {
+      "price_in": 2,
+      "price_out": 10,
+      "source": "Anthropic",
+      "source_date": "2026-12-23"
+     },
+     "step-5": {
+      "price_in": 1,
+      "price_out": 2.7,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     },
+     "tencent-hy4": {
+      "price_in": 0.42,
+      "price_out": 1.25,
+      "source": "OpenRouter",
+      "source_date": "2026-12-14"
+     }
+    }
+   }
+  },
+  {
    "label": "Made by",
    "value": "build.py, one snapshot per daily run"
   }

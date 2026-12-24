@@ -1,5 +1,20 @@
 # Daily refresh: AI model leaderboard
 
+## Collect from the GitHub checkout
+
+Start with `python3 -I collect.py` for a read-only preview. Review changed values, skipped model IDs and source dates. Run `python3 -I collect.py --write` to fetch again and atomically update `raw.json` on success. Use `--source` to select feeds. The [Actions workflow](.github/workflows/collect.yml) does this in a separate checkout, rebuilds and proposes a PR. Reconcile any pending data PR with manual changes before publishing.
+
+| Feed | Coverage and review |
+|---|---|
+| `livebench` | [LiveBench 2.0](https://livebench.ai/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The collector reads the release list as text, weights and rounds seven suite results, and computes cost per success from the published tables. Review new IDs and open-weight flags manually. |
+| `vals` | Vals Index, cost per test and Terminal-Bench 4.1. Review new slugs, versions and harnesses before changing the mappings in `collectors/vals.py`. |
+| `rankings` | OpenRouter's complete weekly top ten. Exact provider routes determine tracked models. Check the remaining entries under `openrouter_other`. |
+| `prices` | [OpenRouter base token rates](https://openrouter.ai/api/v1/models) for models already assigned to OpenRouter. Multiply prompt and completion rates by one million. This source uses the UTC retrieval date. Review the first switch from BenchLM for rounding and route differences. Anthropic and DeepSeek rates remain manual. |
+
+If a page changes format, a tracked benchmark row goes missing or validation fails, the batch stops without replacing the file. Check the parser and rerun a smaller selection if needed. No downloaded JavaScript is executed. The collector never accesses arena.ai. Check the remaining permitted boards, new model identities, specifications, news and release calendar by hand. Rebuild and test using the [repository instructions](README.md#rebuild-and-test).
+
+## Manual artifact refresh
+
 Page: https://claude.ai/artifact/A7VZTQpTVGN8Ba8RZXGrJF
 Artifact slug: 49ca4f9f-3b0e-481e-93c8-425d79fc2484 (Data type dashboard)
 
@@ -39,7 +54,7 @@ Set `"edition_date"` to today's date in US Central (`America/Chicago`, `YYYY-MM-
 | openrouter | https://openrouter.ai/rankings | WebFetch | openrouter_tokens_t (weekly tokens, trillions); models not in "models" go in openrouter_other. |
 | epoch | https://epoch.ai/benchmarks | WebFetch | not scored; update the note if new text is readable. |
 | anthropic_prices, deepseek_prices | https://platform.claude.com/docs/en/about-claude/pricing, https://api-docs.deepseek.com/quick_start/pricing | WebFetch | price_in, price_out (USD per 1M tokens) for their models; price_sources[id] = "Anthropic" or "DeepSeek". |
-| openrouter_prices | https://benchlm.ai/hosts/openrouter | WebFetch, about once a week (Mondays) | price_in, price_out for every other tracked model; price_sources[id] = "OpenRouter". Set board_date to the date that page says it read OpenRouter. |
+| openrouter_prices | https://openrouter.ai/api/v1/models | Use the exact provider_id for each tracked OpenRouter model. | price_in and price_out in USD per million tokens. Set board_date to the UTC retrieval date only after checking all assigned routes. |
 | swebench, aider, aa_coding, openai_prices | their urls | try once a week (Mondays) | still not used. If one now lists current models, say so in the report instead of changing build.py. |
 
 ### News (every run)
