@@ -1,6 +1,26 @@
 {
  "rows": [
   {
+   "key": "2026-12-25:ant-group-ling-3-3-flash-open-weights-release",
+   "date": "2026-12-25",
+   "kind": "launch",
+   "org": "Ant Group",
+   "title": "Ling 3.3 Flash open weights release",
+   "detail": "Ant Group released Ling 3.3 Flash under an MIT license, an open-weights 560B-parameter (25B active) multimodal MoE model with a 1M context window and claimed 41 on the Artificial Analysis Intelligence Index v5.1.1.",
+   "source_name": "P. Pillitteri, Dec 25, 2026",
+   "url": "https://pasqualepillitteri.it/en/news/47034/ant-releases-ling-3-3-flash-mit-weights"
+  },
+  {
+   "key": "2026-12-24:tencent-hy4-1-flash-open-weight-model",
+   "date": "2026-12-24",
+   "kind": "launch",
+   "org": "Tencent",
+   "title": "Hy4.1 Flash open-weight model",
+   "detail": "Tencent released open weights for Hy4.1 Flash, a 220B-parameter (12B active) multimodal MoE model with a 1M token context window, reporting 74.9% on OSWorld 2.1 for desktop computer use.",
+   "source_name": "Atomic Agent, Dec 24, 2026",
+   "url": "https://atomicagent.io/blog/tencent-hy4-1-flash/"
+  },
+  {
    "key": "2026-12-24:meta-memor-6b-spatial-foundation-model",
    "date": "2026-12-24",
    "kind": "launch",
@@ -294,7 +314,7 @@
  "meta": [
   {
    "label": "Date",
-   "value": "2026-12-24"
+   "value": "2026-12-25"
   },
   {
    "label": "Window",
