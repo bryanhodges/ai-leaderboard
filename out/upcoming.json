@@ -4,14 +4,14 @@
    "key": "grok-4.8",
    "model": "Grok 4.8",
    "org": "xAI",
-   "expected": "Week of Dec 21, 2026",
-   "expected_by": "2026-12-27",
-   "days_left": 2,
+   "expected": "Shortly after Christmas 2026",
+   "expected_by": "2026-12-31",
+   "days_left": 6,
    "overdue": false,
    "status": "confirmed",
-   "basis": "Elon Musk confirmed on Dec 18 that Grok 4.8 is a 1.7T parameter model in reinforcement learning targeting release Dec 21-27, 2026, overtaking the earlier 2.5T candidate.",
-   "source_name": "EvoLink, Dec 21",
-   "url": "https://evolink.ai/blog/grok-4-8-release-date",
+   "basis": "Elon Musk stated on Dec 24 that Grok 4.8 will use a 1.8T looped model in reinforcement learning targeting at least a beta shortly after Christmas 2026, replacing the earlier 1.7T unlooped plan.",
+   "source_name": "Emergent, Dec 25",
+   "url": "https://emergent.sh/news/grok-4-8-looped-model-beta-expected",
    "added": "2026-12-20"
   },
   {
@@ -57,6 +57,20 @@
    "added": "2026-12-20"
   },
   {
+   "key": "xai-3.6t",
+   "model": "xAI 3.6T Looped Model",
+   "org": "xAI",
+   "expected": "Early 2027",
+   "expected_by": "2027-03-31",
+   "days_left": 96,
+   "overdue": false,
+   "status": "confirmed",
+   "basis": "Elon Musk noted on Dec 24 that a 3.6T looped model is training with more unique data and is roughly 20 days from training completion.",
+   "source_name": "Emergent, Dec 25",
+   "url": "https://emergent.sh/news/grok-4-8-looped-model-beta-expected",
+   "added": "2026-12-23"
+  },
+  {
    "key": "glm-5.5",
    "model": "GLM-5.5",
    "org": "Z.ai",
@@ -83,20 +97,6 @@
    "source_name": "CHOTTO BIT, Dec 19",
    "url": "https://note.com/chotto_bit/n/n67fbdbe442af?hl=en",
    "added": "2026-12-20"
-  },
-  {
-   "key": "xai-3.6t",
-   "model": "xAI 3.6T Looped Model",
-   "org": "xAI",
-   "expected": "2027",
-   "expected_by": "2027-12-31",
-   "days_left": 371,
-   "overdue": false,
-   "status": "confirmed",
-   "basis": "Elon Musk's December roadmap outlined a 3.6T looped architecture scheduled to begin training on December 24, 2026.",
-   "source_name": "EvoLink, Dec 21",
-   "url": "https://evolink.ai/blog/grok-4-8-release-date",
-   "added": "2026-12-23"
   },
   {
    "key": "deepseek-v5",

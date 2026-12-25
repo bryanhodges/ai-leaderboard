@@ -2,7 +2,7 @@
  "_about": "Raw scores read by hand from each public leaderboard. A refresh session re-reads each source's url, edits the numbers, dates and status here, then runs build.py. Model keys are this file's own ids; 'aliases' notes how each board names the model.",
  "read_on": "2026-12-25",
  "edition_date": "2026-12-25",
- "edition": "Morning",
+ "edition": "Afternoon",
  "sources": [
   {
    "id": "aa",
@@ -2088,6 +2088,42 @@
   "sonnet-5.6": "Anthropic"
  },
  "news": [
+  {
+   "date": "2026-12-25",
+   "kind": "product",
+   "org": "DeepSeek",
+   "title": "Search API image search support",
+   "detail": "DeepSeek added image search to its Search API, enabling text-to-image queries and image-similarity search with optional bounding box regions at the same price as text search.",
+   "source_name": "DeepSeek API Docs, Dec 25, 2026",
+   "url": "https://api-docs.deepseek.com/updates/"
+  },
+  {
+   "date": "2026-12-25",
+   "kind": "launch",
+   "org": "Alibaba",
+   "title": "Qwen Audio 3.1 Realtime Flash release",
+   "detail": "Alibaba released Qwen Audio 3.1 Realtime Flash with a 262K context window and tool calling, scoring 84.7 on the Artificial Analysis Speech to Speech Index at $0.49 per hour of input audio.",
+   "source_name": "Hermes AI News, Dec 25, 2026",
+   "url": "https://hermes-ai.net/news/alibaba-s-qwen-audio-3-1-flash-scores-84-7-at-the-lowest-price/"
+  },
+  {
+   "date": "2026-12-25",
+   "kind": "research",
+   "org": "Waterloo and Google",
+   "title": "RSIBench recursive scaffold improvement benchmark",
+   "detail": "A multi-institution research team published RSIBench, evaluating self-improving agent scaffolding and finding seven frontier models gained an average of 3.75 percentage points on held-out tasks primarily through execution-module edits.",
+   "source_name": "Emergent, Dec 25, 2026",
+   "url": "https://emergent.sh/news/rsibench-seven-frontier-agents-gain-editing-harnesses"
+  },
+  {
+   "date": "2026-12-24",
+   "kind": "product",
+   "org": "Anthropic",
+   "title": "Claude 3D Builds beta",
+   "detail": "Anthropic launched Claude 3D Builds in beta for Pro, Max, and Ultra plans, letting users generate, simulate, and export printable 3D models from conversational descriptions or sketches.",
+   "source_name": "Emergent, Dec 24, 2026",
+   "url": "https://emergent.sh/news/claude-3d-builds-beta-pro-max-ultra"
+  },
   {
    "date": "2026-12-25",
    "kind": "launch",
