@@ -1,14 +1,14 @@
 {
  "_about": "Raw scores read by hand from each public leaderboard. A refresh session re-reads each source's url, edits the numbers, dates and status here, then runs build.py. Model keys are this file's own ids; 'aliases' notes how each board names the model.",
- "read_on": "2026-12-24",
- "edition_date": "2026-12-24",
- "edition": "Afternoon",
+ "read_on": "2026-12-25",
+ "edition_date": "2026-12-25",
+ "edition": "Morning",
  "sources": [
   {
    "id": "aa",
    "name": "Artificial Analysis Intelligence Index",
    "url": "https://artificialanalysis.ai/leaderboards/models",
-   "board_date": "2026-12-24",
+   "board_date": "2026-12-25",
    "read_how": "browser",
    "used_for": "Overall, Value, Speed",
    "status": "used",
@@ -124,11 +124,11 @@
    "id": "openrouter",
    "name": "OpenRouter usage rankings (weekly tokens)",
    "url": "https://openrouter.ai/rankings",
-   "board_date": "2026-12-23",
+   "board_date": "2026-12-24",
    "read_how": "cached copy",
    "used_for": "Popularity (not scored)",
    "status": "used",
-   "note": "Top 10 by tokens processed in the week to Dec 23.",
+   "note": "Top 10 by tokens processed in the week ending 2026-12-24.",
    "metrics": [
     "openrouter_tokens_t"
    ]
@@ -137,7 +137,7 @@
    "id": "epoch",
    "name": "Epoch Capabilities Index",
    "url": "https://epoch.ai/benchmarks",
-   "board_date": "2026-12-24",
+   "board_date": "2026-12-25",
    "read_how": "cached copy",
    "used_for": "Not scored",
    "status": "partial",
@@ -1355,22 +1355,22 @@
    "muse-glimmer-1.5": 2.77
   },
   "aa_minutes_per_task": {
-   "fable-5.2": 51.4,
-   "gpt-6.3-astra": 17.6,
-   "gemini-4-neon": 20.2,
+   "fable-5.2": 51.8,
+   "gpt-6.3-astra": 18.9,
+   "gemini-4-neon": 20.7,
    "opus-5.5": 28.2,
-   "gemini-4-carbon": 26.8,
-   "gemini-helium": 11.6,
-   "gpt-6.2-sol": 11.8,
+   "gemini-4-carbon": 29.5,
+   "gemini-helium": 11.9,
+   "gpt-6.2-sol": 12.1,
    "sonnet-5.5": 37.9,
-   "gemini-4-hydrogen": 13.7,
+   "gemini-4-hydrogen": 14.0,
    "gpt-6.1-terra": 17.4,
    "kimi-k3.1-pro": 40.8,
    "minimax-m4": 31.8,
    "muse-wonder": 13.9,
    "qwen4-max": 23.3,
-   "deepseek-v4.1-flash-1214": 23.2,
-   "glm-5.4": 15.1,
+   "deepseek-v4.1-flash-1214": 23.3,
+   "glm-5.4": 16.2,
    "muse-ember-1.1": 6.7,
    "mistral-5-flash": 15.4,
    "step-5": 6.3,
@@ -1389,7 +1389,7 @@
    "qwen4-35b-a3b": 47.1,
    "inkling-2-mini": 42.7,
    "nemotron-3.5-super-vl": 5.2,
-   "opus-5.6": 26.4,
+   "opus-5.6": 26.6,
    "sonnet-5.6": 22.0,
    "deepseek-v4.1-flash-1017": 10.3,
    "muse-glimmer-1.5": 12.4
@@ -1671,13 +1671,13 @@
    "haiku-5.5": 30.12
   },
   "openrouter_tokens_t": {
-   "deepseek-v4.1-flash-1214": 124.0,
-   "deepseek-v4.1-flash-1017": 37.1,
-   "gpt-6-luna": 7.87,
-   "opus-5.5": 7.51,
-   "glm-5.3-flash": 7.37,
-   "muse-ember-1.1": 6.14,
-   "kimi-k3.1-pro": 4.84
+   "deepseek-v4.1-flash-1214": 110.0,
+   "deepseek-v4.1-flash-1017": 33.8,
+   "gpt-6-luna": 7.61,
+   "glm-5.3-flash": 6.85,
+   "opus-5.5": 6.76,
+   "muse-ember-1.1": 6.31,
+   "kimi-k3.1-pro": 5.03
   },
   "price_in": {
    "fable-5.2": 8,
@@ -2023,15 +2023,15 @@
  "openrouter_other": [
   {
    "model": "DeepSeek V4.1 Flash (base)",
-   "tokens_week_t": 11.4
+   "tokens_week_t": 11.2
   },
   {
    "model": "Hy4 flash (Tencent)",
-   "tokens_week_t": 6.52
+   "tokens_week_t": 5.84
   },
   {
    "model": "Nemotron 3.5 Super VL (free)",
-   "tokens_week_t": 4.1
+   "tokens_week_t": 3.99
   }
  ],
  "arena_boards": {
@@ -2088,6 +2088,24 @@
   "sonnet-5.6": "Anthropic"
  },
  "news": [
+  {
+   "date": "2026-12-25",
+   "kind": "launch",
+   "org": "Ant Group",
+   "title": "Ling 3.3 Flash open weights release",
+   "detail": "Ant Group released Ling 3.3 Flash under an MIT license, an open-weights 560B-parameter (25B active) multimodal MoE model with a 1M context window and claimed 41 on the Artificial Analysis Intelligence Index v5.1.1.",
+   "source_name": "P. Pillitteri, Dec 25, 2026",
+   "url": "https://pasqualepillitteri.it/en/news/47034/ant-releases-ling-3-3-flash-mit-weights"
+  },
+  {
+   "date": "2026-12-24",
+   "kind": "launch",
+   "org": "Tencent",
+   "title": "Hy4.1 Flash open-weight model",
+   "detail": "Tencent released open weights for Hy4.1 Flash, a 220B-parameter (12B active) multimodal MoE model with a 1M token context window, reporting 74.9% on OSWorld 2.1 for desktop computer use.",
+   "source_name": "Atomic Agent, Dec 24, 2026",
+   "url": "https://atomicagent.io/blog/tencent-hy4-1-flash/"
+  },
   {
    "date": "2026-12-23",
    "kind": "research",

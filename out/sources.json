@@ -4,7 +4,7 @@
    "id": "aa",
    "name": "Artificial Analysis Intelligence Index",
    "url": "https://artificialanalysis.ai/leaderboards/models",
-   "board_date": "2026-12-24",
+   "board_date": "2026-12-25",
    "read_how": "browser",
    "used_for": "Overall, Value, Speed",
    "status": "used",
@@ -21,7 +21,7 @@
    "used_for": "Overall, Coding, Reasoning, Value, Open weights, Best model for\u2026",
    "status": "used",
    "note": "Overall plus the Coding, Agentic, Design, Browser Use, Data Analysis, Research and Reasoning suites, and cost per successful task. Marks open-weight models. Claude Opus 5.6, Claude Sonnet 5.6 and Muse Glimmer 1.5 were added to this release after its date.",
-   "age_days": 8,
+   "age_days": 9,
    "scored": true
   },
   {
@@ -33,7 +33,7 @@
    "used_for": "Overall",
    "status": "partial",
    "note": "arena.ai can't be opened from here, so these are the scores from a saved copy dated Nov 22, top 15 only. They drop out of the scores once the copy is more than 45 days old.",
-   "age_days": 32,
+   "age_days": 33,
    "scored": true
   },
   {
@@ -45,7 +45,7 @@
    "used_for": "Coding",
    "status": "partial",
    "note": "arena.ai can't be opened from here, so these are the Dec 15 scores, top 15 only. They drop out of the scores once they are more than 45 days old.",
-   "age_days": 9,
+   "age_days": 10,
    "scored": true
   },
   {
@@ -57,7 +57,7 @@
    "used_for": "Reasoning, Best model for\u2026",
    "status": "used",
    "note": "Only labs' verified entries, not Kaggle winners. Every current model listed there is now included.",
-   "age_days": 3,
+   "age_days": 4,
    "scored": true
   },
   {
@@ -69,7 +69,7 @@
    "used_for": "Overall, Value, Best model for\u2026",
    "status": "used",
    "note": "Weighted blend of Vals AI's own benchmarks, with cost per test. 'Wonder' and 'Wonder Full' are read as Meta's Muse Wonder models, and the newer Ergo 1.0 run as Amazon Ergo.",
-   "age_days": 2,
+   "age_days": 3,
    "scored": true
   },
   {
@@ -81,7 +81,7 @@
    "used_for": "Coding, Best model for\u2026",
    "status": "used",
    "note": "Hard agentic tasks in a terminal, every model in the same harness. Accuracy %.",
-   "age_days": 2,
+   "age_days": 3,
    "scored": true
   },
   {
@@ -93,18 +93,18 @@
    "used_for": "Shown on model profiles, not scored (older than 45 days)",
    "status": "stale",
    "note": "Last board update Sept 17, 2026, more than 45 days old, so it is shown on model profiles but no longer scored.",
-   "age_days": 98,
+   "age_days": 99,
    "scored": false
   },
   {
    "id": "openrouter",
    "name": "OpenRouter usage rankings (weekly tokens)",
    "url": "https://openrouter.ai/rankings",
-   "board_date": "2026-12-23",
+   "board_date": "2026-12-24",
    "read_how": "cached copy",
    "used_for": "Popularity (not scored)",
    "status": "used",
-   "note": "Top 10 by tokens processed in the week to Dec 23.",
+   "note": "Top 10 by tokens processed in the week ending 2026-12-24.",
    "age_days": 1,
    "scored": false
   },
@@ -112,7 +112,7 @@
    "id": "epoch",
    "name": "Epoch Capabilities Index",
    "url": "https://epoch.ai/benchmarks",
-   "board_date": "2026-12-24",
+   "board_date": "2026-12-25",
    "read_how": "cached copy",
    "used_for": "Not scored",
    "status": "partial",
@@ -129,7 +129,7 @@
    "used_for": "Token prices, cost calculator",
    "status": "used",
    "note": "Per 1M tokens, standard rate.",
-   "age_days": 1,
+   "age_days": 2,
    "scored": false
   },
   {
@@ -141,7 +141,7 @@
    "used_for": "Token prices, cost calculator",
    "status": "used",
    "note": "Peak-hour rate; off-peak is half.",
-   "age_days": 1,
+   "age_days": 2,
    "scored": false
   },
   {
@@ -153,7 +153,7 @@
    "used_for": "Token prices, cost calculator",
    "status": "used",
    "note": "OpenRouter's per-token prices for models whose makers' own price pages couldn't be read. Anthropic and DeepSeek prices come from their own pages. Still the Dec 14 read when checked on Dec 21.",
-   "age_days": 10,
+   "age_days": 11,
    "scored": false
   },
   {
@@ -165,7 +165,7 @@
    "used_for": "Not used",
    "status": "stale",
    "note": "Archived by Vals AI on Sep 1, 2026 because scores saturated; no current models. SWE-Bench Pro on Scale's site is also behind (newest Muse Spark 1.1). Left out.",
-   "age_days": 114,
+   "age_days": 115,
    "scored": false
   },
   {
@@ -177,7 +177,7 @@
    "used_for": "Not used",
    "status": "stale",
    "note": "Last updated Nov 20, 2025.",
-   "age_days": 399,
+   "age_days": 400,
    "scored": false
   },
   {
@@ -208,11 +208,11 @@
  "meta": [
   {
    "label": "Read on",
-   "value": "2026-12-24"
+   "value": "2026-12-25"
   },
   {
    "label": "OpenRouter models outside this table",
-   "value": "DeepSeek V4.1 Flash (base) 11.4T; Hy4 flash (Tencent) 6.52T; Nemotron 3.5 Super VL (free) 4.1T"
+   "value": "DeepSeek V4.1 Flash (base) 11.2T; Hy4 flash (Tencent) 5.84T; Nemotron 3.5 Super VL (free) 3.99T"
   }
  ]
 }
