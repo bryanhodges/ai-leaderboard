@@ -71,6 +71,18 @@
    "n": 6,
    "date": "2026-12-25",
    "since": "2026-12-24"
+  },
+  {
+   "kind": "board",
+   "category": "Token prices, cost calculator",
+   "model": "OpenRouter list prices",
+   "model_id": "",
+   "from_value": "2026-12-14",
+   "to_value": "2026-12-25",
+   "weight": 30,
+   "n": 7,
+   "date": "2026-12-25",
+   "since": "2026-12-24"
   }
  ],
  "meta": [

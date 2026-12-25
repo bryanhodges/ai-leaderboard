@@ -10,7 +10,7 @@
    "model": "Claude Opus 5.6",
    "org": "Anthropic",
    "open_weights": "Closed",
-   "score": 84.7,
+   "score": 84.6,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -65,10 +65,10 @@
       "source": "anthropic_prices",
       "date": "2026-12-23",
       "status": "measured",
-      "value": 12.13906931,
+      "value": 11.7246039539,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 1.8208603965
+      "contribution": 1.7586905931
      }
     ]
    },
@@ -138,12 +138,12 @@
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
+      "date": "2026-12-25",
       "status": "measured",
-      "value": -0.0,
+      "value": 0.0,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": -0.0
+      "contribution": 0.0
      }
     ]
    },
@@ -160,7 +160,7 @@
    "model": "Gemini 4 Neon",
    "org": "Google",
    "open_weights": "Closed",
-   "score": 81.6,
+   "score": 81.5,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -213,12 +213,12 @@
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
+      "date": "2026-12-25",
       "status": "measured",
-      "value": 17.17723828,
+      "value": 16.5907542589,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 2.576585742
+      "contribution": 2.4886131388
      }
     ]
    },
@@ -235,7 +235,7 @@
    "model": "Claude Sonnet 5.6",
    "org": "Anthropic",
    "open_weights": "Closed",
-   "score": 81.1,
+   "score": 81.0,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -290,10 +290,10 @@
       "source": "anthropic_prices",
       "date": "2026-12-23",
       "status": "measured",
-      "value": 24.27813862,
+      "value": 23.4492079078,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 3.641720793
+      "contribution": 3.5173811862
      }
     ]
    },
@@ -365,10 +365,10 @@
       "source": "anthropic_prices",
       "date": "2026-12-23",
       "status": "measured",
-      "value": -0.0,
+      "value": 0.0,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": -0.0
+      "contribution": 0.0
      }
     ]
    },
@@ -385,7 +385,7 @@
    "model": "Claude Opus 5.5",
    "org": "Anthropic",
    "open_weights": "Closed",
-   "score": 77.2,
+   "score": 77.1,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -440,10 +440,10 @@
       "source": "anthropic_prices",
       "date": "2026-12-23",
       "status": "measured",
-      "value": 12.13906931,
+      "value": 11.7246039539,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 1.8208603965
+      "contribution": 1.7586905931
      }
     ]
    },
@@ -460,7 +460,7 @@
    "model": "Gemini 4 Carbon",
    "org": "Google",
    "open_weights": "Closed",
-   "score": 77.1,
+   "score": 77.0,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -513,12 +513,12 @@
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
+      "date": "2026-12-25",
       "status": "measured",
-      "value": 12.13906931,
+      "value": 11.7246039539,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 1.8208603965
+      "contribution": 1.7586905931
      }
     ]
    },
@@ -590,10 +590,10 @@
       "source": null,
       "date": null,
       "status": "estimated",
-      "value": 43.7123356165,
+      "value": 43.7431714139,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 6.5568503425
+      "contribution": 6.5614757121
      }
     ]
    },
@@ -610,7 +610,7 @@
    "model": "GPT-6.2 Sol",
    "org": "OpenAI",
    "open_weights": "Closed",
-   "score": 75.5,
+   "score": 75.3,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -663,12 +663,12 @@
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
+      "date": "2026-12-25",
       "status": "measured",
-      "value": 24.27813862,
+      "value": 23.4492079078,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 3.641720793
+      "contribution": 3.5173811862
      }
     ]
    },
@@ -685,7 +685,7 @@
    "model": "Claude Sonnet 5.5",
    "org": "Anthropic",
    "open_weights": "Closed",
-   "score": 74.9,
+   "score": 74.7,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -740,10 +740,10 @@
       "source": "anthropic_prices",
       "date": "2026-12-23",
       "status": "measured",
-      "value": 24.27813862,
+      "value": 23.4492079078,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 3.641720793
+      "contribution": 3.5173811862
      }
     ]
    },
@@ -760,7 +760,7 @@
    "model": "GPT-6.1 Terra",
    "org": "OpenAI",
    "open_weights": "Closed",
-   "score": 74.3,
+   "score": 74.1,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -813,12 +813,12 @@
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
+      "date": "2026-12-25",
       "status": "measured",
-      "value": 36.41720793,
+      "value": 35.1738118617,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 5.4625811895
+      "contribution": 5.2760717792
      }
     ]
    },
@@ -835,7 +835,7 @@
    "model": "Gemini 4 Hydrogen",
    "org": "Google",
    "open_weights": "Closed",
-   "score": 69.4,
+   "score": 69.3,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -888,12 +888,12 @@
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
+      "date": "2026-12-25",
       "status": "measured",
-      "value": 29.31630759,
+      "value": 28.3153582128,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 4.3974461385
+      "contribution": 4.2473037319
      }
     ]
    },
@@ -910,7 +910,7 @@
    "model": "DeepSeek V4.1 Flash 1214",
    "org": "DeepSeek",
    "open_weights": "Open",
-   "score": 66.5,
+   "score": 66.2,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -965,10 +965,10 @@
       "source": "deepseek_prices",
       "date": "2026-12-23",
       "status": "measured",
-      "value": 59.8408856201,
+      "value": 57.7977327773,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 8.976132843
+      "contribution": 8.6696599166
      }
     ]
    },
@@ -985,7 +985,7 @@
    "model": "Claude Haiku 5.5",
    "org": "Anthropic",
    "open_weights": "Closed",
-   "score": 66.4,
+   "score": 66.0,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -1040,10 +1040,10 @@
       "source": "anthropic_prices",
       "date": "2026-12-23",
       "status": "measured",
-      "value": 76.7423233167,
+      "value": 74.1221031375,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 11.5113484975
+      "contribution": 11.1183154706
      }
     ]
    },
@@ -1060,7 +1060,7 @@
    "model": "Kimi K3.1 Pro",
    "org": "Moonshot AI",
    "open_weights": "Open",
-   "score": 64.6,
+   "score": 64.3,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -1113,24 +1113,24 @@
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
+      "date": "2026-12-25",
       "status": "measured",
-      "value": 34.8879079021,
+      "value": 33.3705052101,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 5.2331861853
+      "contribution": 5.0055757815
      }
     ]
    },
-   "price_in": 0.21,
-   "price_out": 8.1
+   "price_in": 0.3,
+   "price_out": 8
   },
   {
    "key": "qa:mistral-5-flash",
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 16,
+   "rank": 15,
    "id": "mistral-5-flash",
    "model": "Mistral 5 Flash",
    "org": "Mistral",
@@ -1190,10 +1190,10 @@
       "source": null,
       "date": null,
       "status": "estimated",
-      "value": 43.7123356165,
+      "value": 43.7431714139,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 6.5568503425
+      "contribution": 6.5614757121
      }
     ]
    },
@@ -1201,241 +1201,16 @@
    "price_out": null
   },
   {
-   "key": "qa:minimax-m4",
-   "job": "qa",
-   "job_name": "Test automation and QA",
-   "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 17,
-   "id": "minimax-m4",
-   "model": "MiniMax-M4",
-   "org": "MiniMax",
-   "open_weights": "Open",
-   "score": 62.4,
-   "coverage": 100,
-   "breakdown": {
-    "coverage": 100,
-    "parts": [
-     {
-      "metric": "lb_coding",
-      "name": "LiveBench Coding",
-      "source": "lb",
-      "date": "2026-12-16",
-      "status": "measured",
-      "value": 67.9458239278,
-      "default_weight": 25.0,
-      "weight": 25.0,
-      "contribution": 16.9864559819
-     },
-     {
-      "metric": "tbench",
-      "name": "Terminal-Bench 4.1",
-      "source": "tbench",
-      "date": "2026-12-22",
-      "status": "measured",
-      "value": 62.6742889013,
-      "default_weight": 25.0,
-      "weight": 25.0,
-      "contribution": 15.6685722253
-     },
-     {
-      "metric": "lb_browser",
-      "name": "LiveBench Browser Use",
-      "source": "lb",
-      "date": "2026-12-16",
-      "status": "measured",
-      "value": 70.3285420945,
-      "default_weight": 20.0,
-      "weight": 20.0,
-      "contribution": 14.0657084189
-     },
-     {
-      "metric": "lb_agentic",
-      "name": "LiveBench Agentic",
-      "source": "lb",
-      "date": "2026-12-16",
-      "status": "measured",
-      "value": 61.3992762364,
-      "default_weight": 15.0,
-      "weight": 15.0,
-      "contribution": 9.2098914355
-     },
-     {
-      "metric": "cheap",
-      "name": "low token price",
-      "source": "openrouter_prices",
-      "date": "2026-12-14",
-      "status": "measured",
-      "value": 42.9792049782,
-      "default_weight": 15.0,
-      "weight": 15.0,
-      "contribution": 6.4468807467
-     }
-    ]
-   },
-   "price_in": 0.8,
-   "price_out": 3.1
-  },
-  {
-   "key": "qa:gpt-6-luna",
-   "job": "qa",
-   "job_name": "Test automation and QA",
-   "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 18,
-   "id": "gpt-6-luna",
-   "model": "GPT-6 Luna",
-   "org": "OpenAI",
-   "open_weights": "Closed",
-   "score": 61.9,
-   "coverage": 75,
-   "breakdown": {
-    "coverage": 75,
-    "parts": [
-     {
-      "metric": "lb_coding",
-      "name": "LiveBench Coding",
-      "source": "lb",
-      "date": "2026-12-16",
-      "status": "measured",
-      "value": 65.5756207675,
-      "default_weight": 25.0,
-      "weight": 25.0,
-      "contribution": 16.3939051919
-     },
-     {
-      "metric": "tbench",
-      "name": "Terminal-Bench 4.1",
-      "source": "tbench",
-      "date": "2026-12-22",
-      "status": "estimated",
-      "value": 60.5179036925,
-      "default_weight": 25.0,
-      "weight": 25.0,
-      "contribution": 15.1294759231
-     },
-     {
-      "metric": "lb_browser",
-      "name": "LiveBench Browser Use",
-      "source": "lb",
-      "date": "2026-12-16",
-      "status": "measured",
-      "value": 72.1765913758,
-      "default_weight": 20.0,
-      "weight": 20.0,
-      "contribution": 14.4353182752
-     },
-     {
-      "metric": "lb_agentic",
-      "name": "LiveBench Agentic",
-      "source": "lb",
-      "date": "2026-12-16",
-      "status": "measured",
-      "value": 29.794933655,
-      "default_weight": 15.0,
-      "weight": 15.0,
-      "contribution": 4.4692400483
-     },
-     {
-      "metric": "cheap",
-      "name": "low token price",
-      "source": "openrouter_prices",
-      "date": "2026-12-14",
-      "status": "measured",
-      "value": 76.7423233167,
-      "default_weight": 15.0,
-      "weight": 15.0,
-      "contribution": 11.5113484975
-     }
-    ]
-   },
-   "price_in": 0.1,
-   "price_out": 0.5
-  },
-  {
-   "key": "qa:qwen4-max",
-   "job": "qa",
-   "job_name": "Test automation and QA",
-   "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 19,
-   "id": "qwen4-max",
-   "model": "Qwen4 Max",
-   "org": "Alibaba",
-   "open_weights": "Closed",
-   "score": 60.8,
-   "coverage": 100,
-   "breakdown": {
-    "coverage": 100,
-    "parts": [
-     {
-      "metric": "lb_coding",
-      "name": "LiveBench Coding",
-      "source": "lb",
-      "date": "2026-12-16",
-      "status": "measured",
-      "value": 53.1602708804,
-      "default_weight": 25.0,
-      "weight": 25.0,
-      "contribution": 13.2900677201
-     },
-     {
-      "metric": "tbench",
-      "name": "Terminal-Bench 4.1",
-      "source": "tbench",
-      "date": "2026-12-22",
-      "status": "measured",
-      "value": 69.0044617959,
-      "default_weight": 25.0,
-      "weight": 25.0,
-      "contribution": 17.251115449
-     },
-     {
-      "metric": "lb_browser",
-      "name": "LiveBench Browser Use",
-      "source": "lb",
-      "date": "2026-12-16",
-      "status": "measured",
-      "value": 82.8542094456,
-      "default_weight": 20.0,
-      "weight": 20.0,
-      "contribution": 16.5708418891
-     },
-     {
-      "metric": "lb_agentic",
-      "name": "LiveBench Agentic",
-      "source": "lb",
-      "date": "2026-12-16",
-      "status": "measured",
-      "value": 56.2123039807,
-      "default_weight": 15.0,
-      "weight": 15.0,
-      "contribution": 8.4318455971
-     },
-     {
-      "metric": "cheap",
-      "name": "low token price",
-      "source": "openrouter_prices",
-      "date": "2026-12-14",
-      "status": "measured",
-      "value": 35.2118565624,
-      "default_weight": 15.0,
-      "weight": 15.0,
-      "contribution": 5.2817784844
-     }
-    ]
-   },
-   "price_in": 1.43,
-   "price_out": 4.28
-  },
-  {
    "key": "qa:deepseek-v4.1-flash-1017",
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 20,
+   "rank": 17,
    "id": "deepseek-v4.1-flash-1017",
    "model": "DeepSeek V4.1 Flash 1017",
    "org": "DeepSeek",
    "open_weights": "Open",
-   "score": 60.3,
+   "score": 62.2,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -1488,17 +1263,242 @@
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
+      "date": "2026-12-25",
       "status": "measured",
-      "value": 71.9799549301,
+      "value": 85.0214200993,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 10.7969932395
+      "contribution": 12.7532130149
      }
     ]
    },
-   "price_in": 0.15,
-   "price_out": 0.6
+   "price_in": 0.04,
+   "price_out": 0.3
+  },
+  {
+   "key": "qa:minimax-m4",
+   "job": "qa",
+   "job_name": "Test automation and QA",
+   "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
+   "rank": 17,
+   "id": "minimax-m4",
+   "model": "MiniMax-M4",
+   "org": "MiniMax",
+   "open_weights": "Open",
+   "score": 62.2,
+   "coverage": 100,
+   "breakdown": {
+    "coverage": 100,
+    "parts": [
+     {
+      "metric": "lb_coding",
+      "name": "LiveBench Coding",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 67.9458239278,
+      "default_weight": 25.0,
+      "weight": 25.0,
+      "contribution": 16.9864559819
+     },
+     {
+      "metric": "tbench",
+      "name": "Terminal-Bench 4.1",
+      "source": "tbench",
+      "date": "2026-12-22",
+      "status": "measured",
+      "value": 62.6742889013,
+      "default_weight": 25.0,
+      "weight": 25.0,
+      "contribution": 15.6685722253
+     },
+     {
+      "metric": "lb_browser",
+      "name": "LiveBench Browser Use",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 70.3285420945,
+      "default_weight": 20.0,
+      "weight": 20.0,
+      "contribution": 14.0657084189
+     },
+     {
+      "metric": "lb_agentic",
+      "name": "LiveBench Agentic",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 61.3992762364,
+      "default_weight": 15.0,
+      "weight": 15.0,
+      "contribution": 9.2098914355
+     },
+     {
+      "metric": "cheap",
+      "name": "low token price",
+      "source": "openrouter_prices",
+      "date": "2026-12-25",
+      "status": "measured",
+      "value": 41.5117620431,
+      "default_weight": 15.0,
+      "weight": 15.0,
+      "contribution": 6.2267643065
+     }
+    ]
+   },
+   "price_in": 0.8,
+   "price_out": 3.1
+  },
+  {
+   "key": "qa:gpt-6-luna",
+   "job": "qa",
+   "job_name": "Test automation and QA",
+   "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
+   "rank": 19,
+   "id": "gpt-6-luna",
+   "model": "GPT-6 Luna",
+   "org": "OpenAI",
+   "open_weights": "Closed",
+   "score": 61.3,
+   "coverage": 75,
+   "breakdown": {
+    "coverage": 75,
+    "parts": [
+     {
+      "metric": "lb_coding",
+      "name": "LiveBench Coding",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 65.5756207675,
+      "default_weight": 25.0,
+      "weight": 25.0,
+      "contribution": 16.3939051919
+     },
+     {
+      "metric": "tbench",
+      "name": "Terminal-Bench 4.1",
+      "source": "tbench",
+      "date": "2026-12-22",
+      "status": "estimated",
+      "value": 59.3515418912,
+      "default_weight": 25.0,
+      "weight": 25.0,
+      "contribution": 14.8378854728
+     },
+     {
+      "metric": "lb_browser",
+      "name": "LiveBench Browser Use",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 72.1765913758,
+      "default_weight": 20.0,
+      "weight": 20.0,
+      "contribution": 14.4353182752
+     },
+     {
+      "metric": "lb_agentic",
+      "name": "LiveBench Agentic",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 29.794933655,
+      "default_weight": 15.0,
+      "weight": 15.0,
+      "contribution": 4.4692400483
+     },
+     {
+      "metric": "cheap",
+      "name": "low token price",
+      "source": "openrouter_prices",
+      "date": "2026-12-25",
+      "status": "measured",
+      "value": 74.1221031375,
+      "default_weight": 15.0,
+      "weight": 15.0,
+      "contribution": 11.1183154706
+     }
+    ]
+   },
+   "price_in": 0.1,
+   "price_out": 0.5
+  },
+  {
+   "key": "qa:qwen4-max",
+   "job": "qa",
+   "job_name": "Test automation and QA",
+   "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
+   "rank": 20,
+   "id": "qwen4-max",
+   "model": "Qwen4 Max",
+   "org": "Alibaba",
+   "open_weights": "Closed",
+   "score": 60.7,
+   "coverage": 100,
+   "breakdown": {
+    "coverage": 100,
+    "parts": [
+     {
+      "metric": "lb_coding",
+      "name": "LiveBench Coding",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 53.1602708804,
+      "default_weight": 25.0,
+      "weight": 25.0,
+      "contribution": 13.2900677201
+     },
+     {
+      "metric": "tbench",
+      "name": "Terminal-Bench 4.1",
+      "source": "tbench",
+      "date": "2026-12-22",
+      "status": "measured",
+      "value": 69.0044617959,
+      "default_weight": 25.0,
+      "weight": 25.0,
+      "contribution": 17.251115449
+     },
+     {
+      "metric": "lb_browser",
+      "name": "LiveBench Browser Use",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 82.8542094456,
+      "default_weight": 20.0,
+      "weight": 20.0,
+      "contribution": 16.5708418891
+     },
+     {
+      "metric": "lb_agentic",
+      "name": "LiveBench Agentic",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 56.2123039807,
+      "default_weight": 15.0,
+      "weight": 15.0,
+      "contribution": 8.4318455971
+     },
+     {
+      "metric": "cheap",
+      "name": "low token price",
+      "source": "openrouter_prices",
+      "date": "2026-12-25",
+      "status": "measured",
+      "value": 34.0491360277,
+      "default_weight": 15.0,
+      "weight": 15.0,
+      "contribution": 5.1073704042
+     }
+    ]
+   },
+   "price_in": 1.425,
+   "price_out": 4.275
   },
   {
    "key": "qa:glm-5.3-flash",
@@ -1510,7 +1510,7 @@
    "model": "GLM-5.3 Flash",
    "org": "Z.ai",
    "open_weights": "Open",
-   "score": 59.9,
+   "score": 59.4,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -1563,17 +1563,17 @@
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
+      "date": "2026-12-25",
       "status": "measured",
-      "value": 86.3577668916,
+      "value": 82.939855187,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 12.9536650337
+      "contribution": 12.440978278
      }
     ]
    },
-   "price_in": 0.074,
-   "price_out": 0.24
+   "price_in": 0.075,
+   "price_out": 0.25
   },
   {
    "key": "qa:muse-ember-1.1",
@@ -1640,10 +1640,10 @@
       "source": null,
       "date": null,
       "status": "estimated",
-      "value": 43.7123356165,
+      "value": 43.7431714139,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 6.5568503425
+      "contribution": 6.5614757121
      }
     ]
    },
@@ -1660,7 +1660,7 @@
    "model": "Qwen4-35B-A3B",
    "org": "Alibaba",
    "open_weights": "Open",
-   "score": 58.4,
+   "score": 57.6,
    "coverage": 75,
    "breakdown": {
     "coverage": 75,
@@ -1682,10 +1682,10 @@
       "source": "tbench",
       "date": "2026-12-22",
       "status": "estimated",
-      "value": 54.9391556915,
+      "value": 53.5458328977,
       "default_weight": 25.0,
       "weight": 25.0,
-      "contribution": 13.7347889229
+      "contribution": 13.3864582244
      },
      {
       "metric": "lb_browser",
@@ -1713,179 +1713,29 @@
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
+      "date": "2026-12-25",
       "status": "measured",
-      "value": 100.0,
+      "value": 96.7460240532,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 15.0
+      "contribution": 14.511903608
      }
     ]
    },
-   "price_in": 0.024,
-   "price_out": 0.14
-  },
-  {
-   "key": "qa:glm-5.4",
-   "job": "qa",
-   "job_name": "Test automation and QA",
-   "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 24,
-   "id": "glm-5.4",
-   "model": "GLM-5.4",
-   "org": "Z.ai",
-   "open_weights": "Closed",
-   "score": 56.9,
-   "coverage": 100,
-   "breakdown": {
-    "coverage": 100,
-    "parts": [
-     {
-      "metric": "lb_coding",
-      "name": "LiveBench Coding",
-      "source": "lb",
-      "date": "2026-12-16",
-      "status": "measured",
-      "value": 68.1715575621,
-      "default_weight": 25.0,
-      "weight": 25.0,
-      "contribution": 17.0428893905
-     },
-     {
-      "metric": "tbench",
-      "name": "Terminal-Bench 4.1",
-      "source": "tbench",
-      "date": "2026-12-22",
-      "status": "measured",
-      "value": 55.6330172895,
-      "default_weight": 25.0,
-      "weight": 25.0,
-      "contribution": 13.9082543224
-     },
-     {
-      "metric": "lb_browser",
-      "name": "LiveBench Browser Use",
-      "source": "lb",
-      "date": "2026-12-16",
-      "status": "measured",
-      "value": 66.2217659138,
-      "default_weight": 20.0,
-      "weight": 20.0,
-      "contribution": 13.2443531828
-     },
-     {
-      "metric": "lb_agentic",
-      "name": "LiveBench Agentic",
-      "source": "lb",
-      "date": "2026-12-16",
-      "status": "measured",
-      "value": 49.8190591074,
-      "default_weight": 15.0,
-      "weight": 15.0,
-      "contribution": 7.4728588661
-     },
-     {
-      "metric": "cheap",
-      "name": "low token price",
-      "source": "openrouter_prices",
-      "date": "2026-12-14",
-      "status": "measured",
-      "value": 35.150657985,
-      "default_weight": 15.0,
-      "weight": 15.0,
-      "contribution": 5.2725986977
-     }
-    ]
-   },
-   "price_in": 1.4,
-   "price_out": 4.4
-  },
-  {
-   "key": "qa:muse-wonder",
-   "job": "qa",
-   "job_name": "Test automation and QA",
-   "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 25,
-   "id": "muse-wonder",
-   "model": "Muse Wonder",
-   "org": "Meta",
-   "open_weights": "Closed",
-   "score": 56.2,
-   "coverage": 100,
-   "breakdown": {
-    "coverage": 100,
-    "parts": [
-     {
-      "metric": "lb_coding",
-      "name": "LiveBench Coding",
-      "source": "lb",
-      "date": "2026-12-16",
-      "status": "measured",
-      "value": 64.2212189616,
-      "default_weight": 25.0,
-      "weight": 25.0,
-      "contribution": 16.0553047404
-     },
-     {
-      "metric": "tbench",
-      "name": "Terminal-Bench 4.1",
-      "source": "tbench",
-      "date": "2026-12-22",
-      "status": "measured",
-      "value": 70.4266592303,
-      "default_weight": 25.0,
-      "weight": 25.0,
-      "contribution": 17.6066648076
-     },
-     {
-      "metric": "lb_browser",
-      "name": "LiveBench Browser Use",
-      "source": "lb",
-      "date": "2026-12-16",
-      "status": "measured",
-      "value": 61.6016427105,
-      "default_weight": 20.0,
-      "weight": 20.0,
-      "contribution": 12.3203285421
-     },
-     {
-      "metric": "lb_agentic",
-      "name": "LiveBench Agentic",
-      "source": "lb",
-      "date": "2026-12-16",
-      "status": "measured",
-      "value": 55.7297949337,
-      "default_weight": 15.0,
-      "weight": 15.0,
-      "contribution": 8.35946924
-     },
-     {
-      "metric": "cheap",
-      "name": "low token price",
-      "source": "openrouter_prices",
-      "date": "2026-12-14",
-      "status": "measured",
-      "value": 12.13906931,
-      "default_weight": 15.0,
-      "weight": 15.0,
-      "contribution": 1.8208603965
-     }
-    ]
-   },
-   "price_in": 4,
-   "price_out": 20
+   "price_in": 0.02,
+   "price_out": 0.15
   },
   {
    "key": "qa:minimax-m3.1-flash",
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 26,
+   "rank": 24,
    "id": "minimax-m3.1-flash",
    "model": "MiniMax M3.1 Flash",
    "org": "MiniMax",
    "open_weights": "Open",
-   "score": 56.1,
+   "score": 57.5,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -1938,32 +1788,32 @@
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
+      "date": "2026-12-25",
       "status": "measured",
-      "value": 71.9799549301,
+      "value": 81.2469406851,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 10.7969932395
+      "contribution": 12.1870411028
      }
     ]
    },
-   "price_in": 0.15,
-   "price_out": 0.6
+   "price_in": 0.075,
+   "price_out": 0.3
   },
   {
-   "key": "qa:mimo-v2.6-pro",
+   "key": "qa:glm-5.4",
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 27,
-   "id": "mimo-v2.6-pro",
-   "model": "MiMo V2.6 Pro",
-   "org": "Xiaomi",
-   "open_weights": "Open",
-   "score": 56.0,
-   "coverage": 75,
+   "rank": 25,
+   "id": "glm-5.4",
+   "model": "GLM-5.4",
+   "org": "Z.ai",
+   "open_weights": "Closed",
+   "score": 56.8,
+   "coverage": 100,
    "breakdown": {
-    "coverage": 75,
+    "coverage": 100,
     "parts": [
      {
       "metric": "lb_coding",
@@ -1971,21 +1821,21 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 47.4040632054,
+      "value": 68.1715575621,
       "default_weight": 25.0,
       "weight": 25.0,
-      "contribution": 11.8510158014
+      "contribution": 17.0428893905
      },
      {
       "metric": "tbench",
       "name": "Terminal-Bench 4.1",
       "source": "tbench",
       "date": "2026-12-22",
-      "status": "estimated",
-      "value": 51.0106026455,
+      "status": "measured",
+      "value": 55.6330172895,
       "default_weight": 25.0,
       "weight": 25.0,
-      "contribution": 12.7526506614
+      "contribution": 13.9082543224
      },
      {
       "metric": "lb_browser",
@@ -1993,10 +1843,10 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 79.363449692,
+      "value": 66.2217659138,
       "default_weight": 20.0,
       "weight": 20.0,
-      "contribution": 15.8726899384
+      "contribution": 13.2443531828
      },
      {
       "metric": "lb_agentic",
@@ -2004,33 +1854,108 @@
       "source": "lb",
       "date": "2026-12-16",
       "status": "measured",
-      "value": 43.9083232811,
+      "value": 49.8190591074,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 6.5862484922
+      "contribution": 7.4728588661
      },
      {
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
+      "date": "2026-12-25",
       "status": "measured",
-      "value": 59.3475297534,
+      "value": 33.9505058475,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 8.902129463
+      "contribution": 5.0925758771
      }
     ]
    },
-   "price_in": 0.43,
-   "price_out": 0.87
+   "price_in": 1.4,
+   "price_out": 4.4
+  },
+  {
+   "key": "qa:muse-wonder",
+   "job": "qa",
+   "job_name": "Test automation and QA",
+   "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
+   "rank": 26,
+   "id": "muse-wonder",
+   "model": "Muse Wonder",
+   "org": "Meta",
+   "open_weights": "Closed",
+   "score": 56.1,
+   "coverage": 100,
+   "breakdown": {
+    "coverage": 100,
+    "parts": [
+     {
+      "metric": "lb_coding",
+      "name": "LiveBench Coding",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 64.2212189616,
+      "default_weight": 25.0,
+      "weight": 25.0,
+      "contribution": 16.0553047404
+     },
+     {
+      "metric": "tbench",
+      "name": "Terminal-Bench 4.1",
+      "source": "tbench",
+      "date": "2026-12-22",
+      "status": "measured",
+      "value": 70.4266592303,
+      "default_weight": 25.0,
+      "weight": 25.0,
+      "contribution": 17.6066648076
+     },
+     {
+      "metric": "lb_browser",
+      "name": "LiveBench Browser Use",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 61.6016427105,
+      "default_weight": 20.0,
+      "weight": 20.0,
+      "contribution": 12.3203285421
+     },
+     {
+      "metric": "lb_agentic",
+      "name": "LiveBench Agentic",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 55.7297949337,
+      "default_weight": 15.0,
+      "weight": 15.0,
+      "contribution": 8.35946924
+     },
+     {
+      "metric": "cheap",
+      "name": "low token price",
+      "source": "openrouter_prices",
+      "date": "2026-12-25",
+      "status": "measured",
+      "value": 11.7246039539,
+      "default_weight": 15.0,
+      "weight": 15.0,
+      "contribution": 1.7586905931
+     }
+    ]
+   },
+   "price_in": 4,
+   "price_out": 20
   },
   {
    "key": "qa:mistral-5-nano",
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 28,
+   "rank": 27,
    "id": "mistral-5-nano",
    "model": "Mistral 5 Nano",
    "org": "Mistral",
@@ -2090,10 +2015,10 @@
       "source": null,
       "date": null,
       "status": "estimated",
-      "value": 43.7123356165,
+      "value": 43.7431714139,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 6.5568503425
+      "contribution": 6.5614757121
      }
     ]
    },
@@ -2101,16 +2026,91 @@
    "price_out": null
   },
   {
-   "key": "qa:muse-glimmer-1.5",
+   "key": "qa:mimo-v2.6-pro",
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
    "rank": 28,
+   "id": "mimo-v2.6-pro",
+   "model": "MiMo V2.6 Pro",
+   "org": "Xiaomi",
+   "open_weights": "Open",
+   "score": 55.4,
+   "coverage": 75,
+   "breakdown": {
+    "coverage": 75,
+    "parts": [
+     {
+      "metric": "lb_coding",
+      "name": "LiveBench Coding",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 47.4040632054,
+      "default_weight": 25.0,
+      "weight": 25.0,
+      "contribution": 11.8510158014
+     },
+     {
+      "metric": "tbench",
+      "name": "Terminal-Bench 4.1",
+      "source": "tbench",
+      "date": "2026-12-22",
+      "status": "estimated",
+      "value": 50.0720223227,
+      "default_weight": 25.0,
+      "weight": 25.0,
+      "contribution": 12.5180055807
+     },
+     {
+      "metric": "lb_browser",
+      "name": "LiveBench Browser Use",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 79.363449692,
+      "default_weight": 20.0,
+      "weight": 20.0,
+      "contribution": 15.8726899384
+     },
+     {
+      "metric": "lb_agentic",
+      "name": "LiveBench Agentic",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 43.9083232811,
+      "default_weight": 15.0,
+      "weight": 15.0,
+      "contribution": 6.5862484922
+     },
+     {
+      "metric": "cheap",
+      "name": "low token price",
+      "source": "openrouter_prices",
+      "date": "2026-12-25",
+      "status": "measured",
+      "value": 57.2041621208,
+      "default_weight": 15.0,
+      "weight": 15.0,
+      "contribution": 8.5806243181
+     }
+    ]
+   },
+   "price_in": 0.435,
+   "price_out": 0.87
+  },
+  {
+   "key": "qa:muse-glimmer-1.5",
+   "job": "qa",
+   "job_name": "Test automation and QA",
+   "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
+   "rank": 29,
    "id": "muse-glimmer-1.5",
    "model": "Muse Glimmer 1.5",
    "org": "Meta",
    "open_weights": "Open",
-   "score": 55.6,
+   "score": 54.0,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -2163,17 +2163,17 @@
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
+      "date": "2026-12-25",
       "status": "measured",
-      "value": 68.3748730317,
+      "value": 57.7977327773,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 10.2562309547
+      "contribution": 8.6696599166
      }
     ]
    },
-   "price_in": 0.13,
-   "price_out": 0.9
+   "price_in": 0.3,
+   "price_out": 1.2
   },
   {
    "key": "qa:amazon-ergo",
@@ -2185,7 +2185,7 @@
    "model": "Amazon Ergo",
    "org": "Amazon",
    "open_weights": "Open",
-   "score": 49.7,
+   "score": 49.5,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -2238,12 +2238,12 @@
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
+      "date": "2026-12-25",
       "status": "measured",
-      "value": 41.4553769,
+      "value": 40.0399621667,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 6.218306535
+      "contribution": 6.005994325
      }
     ]
    },
@@ -2260,7 +2260,7 @@
    "model": "Muse Spark 1.3",
    "org": "Meta",
    "open_weights": "Closed",
-   "score": 48.2,
+   "score": 47.9,
    "coverage": 75,
    "breakdown": {
     "coverage": 75,
@@ -2282,10 +2282,10 @@
       "source": "tbench",
       "date": "2026-12-22",
       "status": "estimated",
-      "value": 38.6465475661,
+      "value": 38.1146539669,
       "default_weight": 25.0,
       "weight": 25.0,
-      "contribution": 9.6616368915
+      "contribution": 9.5286634917
      },
      {
       "metric": "lb_browser",
@@ -2313,12 +2313,12 @@
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
+      "date": "2026-12-25",
       "status": "measured",
-      "value": 36.41720793,
+      "value": 35.1738118617,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 5.4625811895
+      "contribution": 5.2760717792
      }
     ]
    },
@@ -2335,7 +2335,7 @@
    "model": "Inkling 2 Small",
    "org": "Thinking Machines",
    "open_weights": "Open",
-   "score": 46.0,
+   "score": 47.4,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -2388,17 +2388,17 @@
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
+      "date": "2026-12-25",
       "status": "measured",
-      "value": 61.5936447372,
+      "value": 71.2152512331,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 9.2390467106
+      "contribution": 10.682287685
      }
     ]
    },
-   "price_in": 0.3,
-   "price_out": 1
+   "price_in": 0.15,
+   "price_out": 0.5
   },
   {
    "key": "qa:grok-4.7",
@@ -2410,7 +2410,7 @@
    "model": "Grok 4.7",
    "org": "xAI",
    "open_weights": "Closed",
-   "score": 45.5,
+   "score": 45.2,
    "coverage": 75,
    "breakdown": {
     "coverage": 75,
@@ -2432,10 +2432,10 @@
       "source": "tbench",
       "date": "2026-12-22",
       "status": "estimated",
-      "value": 34.3575384074,
+      "value": 33.9391897063,
       "default_weight": 25.0,
       "weight": 25.0,
-      "contribution": 8.5893846018
+      "contribution": 8.4847974266
      },
      {
       "metric": "lb_browser",
@@ -2463,12 +2463,12 @@
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
+      "date": "2026-12-25",
       "status": "measured",
-      "value": 29.31630759,
+      "value": 28.3153582128,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 4.3974461385
+      "contribution": 4.2473037319
      }
     ]
    },
@@ -2476,91 +2476,16 @@
    "price_out": 6
   },
   {
-   "key": "qa:mistral-large-4",
-   "job": "qa",
-   "job_name": "Test automation and QA",
-   "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 34,
-   "id": "mistral-large-4",
-   "model": "Mistral Large 4",
-   "org": "Mistral",
-   "open_weights": "Open",
-   "score": 40.2,
-   "coverage": 100,
-   "breakdown": {
-    "coverage": 100,
-    "parts": [
-     {
-      "metric": "lb_coding",
-      "name": "LiveBench Coding",
-      "source": "lb",
-      "date": "2026-12-16",
-      "status": "measured",
-      "value": 63.2054176072,
-      "default_weight": 25.0,
-      "weight": 25.0,
-      "contribution": 15.8013544018
-     },
-     {
-      "metric": "tbench",
-      "name": "Terminal-Bench 4.1",
-      "source": "tbench",
-      "date": "2026-12-22",
-      "status": "measured",
-      "value": 36.6146123815,
-      "default_weight": 25.0,
-      "weight": 25.0,
-      "contribution": 9.1536530954
-     },
-     {
-      "metric": "lb_browser",
-      "name": "LiveBench Browser Use",
-      "source": "lb",
-      "date": "2026-12-16",
-      "status": "measured",
-      "value": 17.864476386,
-      "default_weight": 20.0,
-      "weight": 20.0,
-      "contribution": 3.5728952772
-     },
-     {
-      "metric": "lb_agentic",
-      "name": "LiveBench Agentic",
-      "source": "lb",
-      "date": "2026-12-16",
-      "status": "measured",
-      "value": 29.794933655,
-      "default_weight": 15.0,
-      "weight": 15.0,
-      "contribution": 4.4692400483
-     },
-     {
-      "metric": "cheap",
-      "name": "low token price",
-      "source": "openrouter_prices",
-      "date": "2026-12-14",
-      "status": "measured",
-      "value": 47.7018163101,
-      "default_weight": 15.0,
-      "weight": 15.0,
-      "contribution": 7.1552724465
-     }
-    ]
-   },
-   "price_in": 0.7,
-   "price_out": 2.1
-  },
-  {
    "key": "qa:inkling-2-mini",
    "job": "qa",
    "job_name": "Test automation and QA",
    "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
-   "rank": 35,
+   "rank": 34,
    "id": "inkling-2-mini",
    "model": "Inkling 2 Mini",
    "org": "Thinking Machines",
    "open_weights": "Open",
-   "score": 38.8,
+   "score": 41.1,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -2613,17 +2538,92 @@
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
+      "date": "2026-12-25",
       "status": "measured",
-      "value": 84.1190242401,
+      "value": 100.0,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 12.617853636
+      "contribution": 15.0
      }
     ]
    },
-   "price_in": 0.075,
-   "price_out": 0.3
+   "price_in": 0.02475,
+   "price_out": 0.099
+  },
+  {
+   "key": "qa:mistral-large-4",
+   "job": "qa",
+   "job_name": "Test automation and QA",
+   "weights": "LiveBench Coding 25%, Terminal-Bench 4.1 25%, LiveBench Browser Use 20%, LiveBench Agentic 15%, low token price 15%",
+   "rank": 35,
+   "id": "mistral-large-4",
+   "model": "Mistral Large 4",
+   "org": "Mistral",
+   "open_weights": "Open",
+   "score": 39.9,
+   "coverage": 100,
+   "breakdown": {
+    "coverage": 100,
+    "parts": [
+     {
+      "metric": "lb_coding",
+      "name": "LiveBench Coding",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 63.2054176072,
+      "default_weight": 25.0,
+      "weight": 25.0,
+      "contribution": 15.8013544018
+     },
+     {
+      "metric": "tbench",
+      "name": "Terminal-Bench 4.1",
+      "source": "tbench",
+      "date": "2026-12-22",
+      "status": "measured",
+      "value": 36.6146123815,
+      "default_weight": 25.0,
+      "weight": 25.0,
+      "contribution": 9.1536530954
+     },
+     {
+      "metric": "lb_browser",
+      "name": "LiveBench Browser Use",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 17.864476386,
+      "default_weight": 20.0,
+      "weight": 20.0,
+      "contribution": 3.5728952772
+     },
+     {
+      "metric": "lb_agentic",
+      "name": "LiveBench Agentic",
+      "source": "lb",
+      "date": "2026-12-16",
+      "status": "measured",
+      "value": 29.794933655,
+      "default_weight": 15.0,
+      "weight": 15.0,
+      "contribution": 4.4692400483
+     },
+     {
+      "metric": "cheap",
+      "name": "low token price",
+      "source": "openrouter_prices",
+      "date": "2026-12-25",
+      "status": "measured",
+      "value": 46.0731288234,
+      "default_weight": 15.0,
+      "weight": 15.0,
+      "contribution": 6.9109693235
+     }
+    ]
+   },
+   "price_in": 0.7,
+   "price_out": 2.1
   },
   {
    "key": "qa:nemotron-3.5-super-vl",
@@ -2635,7 +2635,7 @@
    "model": "Nemotron 3.5 Super VL",
    "org": "NVIDIA",
    "open_weights": "Open",
-   "score": 27.3,
+   "score": 26.9,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -2688,12 +2688,12 @@
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
+      "date": "2026-12-25",
       "status": "measured",
-      "value": 74.2946759008,
+      "value": 71.7580259716,
       "default_weight": 15.0,
       "weight": 15.0,
-      "contribution": 11.1442013851
+      "contribution": 10.7637038957
      }
     ]
    },
@@ -3529,8 +3529,8 @@
      }
     ]
    },
-   "price_in": 0.21,
-   "price_out": 8.1
+   "price_in": 0.3,
+   "price_out": 8
   },
   {
    "key": "agents:mistral-5-flash",
@@ -3913,8 +3913,8 @@
      }
     ]
    },
-   "price_in": 1.43,
-   "price_out": 4.28
+   "price_in": 1.425,
+   "price_out": 4.275
   },
   {
    "key": "agents:haiku-5.5",
@@ -4233,8 +4233,8 @@
      }
     ]
    },
-   "price_in": 0.13,
-   "price_out": 0.9
+   "price_in": 0.3,
+   "price_out": 1.2
   },
   {
    "key": "agents:deepseek-v4.1-flash-1017",
@@ -4297,8 +4297,8 @@
      }
     ]
    },
-   "price_in": 0.15,
-   "price_out": 0.6
+   "price_in": 0.04,
+   "price_out": 0.3
   },
   {
    "key": "agents:glm-5.3-flash",
@@ -4361,8 +4361,8 @@
      }
     ]
    },
-   "price_in": 0.074,
-   "price_out": 0.24
+   "price_in": 0.075,
+   "price_out": 0.25
   },
   {
    "key": "agents:mistral-large-4",
@@ -4489,8 +4489,8 @@
      }
     ]
    },
-   "price_in": 0.15,
-   "price_out": 0.6
+   "price_in": 0.075,
+   "price_out": 0.3
   },
   {
    "key": "agents:inkling-2-small",
@@ -4553,8 +4553,8 @@
      }
     ]
    },
-   "price_in": 0.3,
-   "price_out": 1
+   "price_in": 0.15,
+   "price_out": 0.5
   },
   {
    "key": "agents:inkling-2-mini",
@@ -4617,8 +4617,8 @@
      }
     ]
    },
-   "price_in": 0.075,
-   "price_out": 0.3
+   "price_in": 0.02475,
+   "price_out": 0.099
   },
   {
    "key": "agents:nemotron-3.5-super-vl",
@@ -4685,16 +4685,100 @@
    "price_out": 0.47
   },
   {
-   "key": "bulk:haiku-5.5",
+   "key": "bulk:deepseek-v4.1-flash-1017",
    "job": "bulk",
    "job_name": "Cheap bulk work",
    "weights": "Overall score 45%, low token price 55%",
    "rank": 1,
+   "id": "deepseek-v4.1-flash-1017",
+   "model": "DeepSeek V4.1 Flash 1017",
+   "org": "DeepSeek",
+   "open_weights": "Open",
+   "score": 77.6,
+   "coverage": 100,
+   "breakdown": {
+    "coverage": 100,
+    "parts": [
+     {
+      "metric": "overall",
+      "name": "Overall score",
+      "source": null,
+      "date": "2026-12-25",
+      "status": "derived",
+      "value": 68.6066434308,
+      "default_weight": 45.0,
+      "weight": 45.0,
+      "contribution": 30.8729895439
+     },
+     {
+      "metric": "cheap",
+      "name": "low token price",
+      "source": "openrouter_prices",
+      "date": "2026-12-25",
+      "status": "measured",
+      "value": 85.0214200993,
+      "default_weight": 55.0,
+      "weight": 55.0,
+      "contribution": 46.7617810546
+     }
+    ]
+   },
+   "price_in": 0.04,
+   "price_out": 0.3
+  },
+  {
+   "key": "bulk:minimax-m3.1-flash",
+   "job": "bulk",
+   "job_name": "Cheap bulk work",
+   "weights": "Overall score 45%, low token price 55%",
+   "rank": 2,
+   "id": "minimax-m3.1-flash",
+   "model": "MiniMax M3.1 Flash",
+   "org": "MiniMax",
+   "open_weights": "Open",
+   "score": 72.5,
+   "coverage": 100,
+   "breakdown": {
+    "coverage": 100,
+    "parts": [
+     {
+      "metric": "overall",
+      "name": "Overall score",
+      "source": null,
+      "date": "2026-12-25",
+      "status": "derived",
+      "value": 61.7228753998,
+      "default_weight": 45.0,
+      "weight": 45.0,
+      "contribution": 27.7752939299
+     },
+     {
+      "metric": "cheap",
+      "name": "low token price",
+      "source": "openrouter_prices",
+      "date": "2026-12-25",
+      "status": "measured",
+      "value": 81.2469406851,
+      "default_weight": 55.0,
+      "weight": 55.0,
+      "contribution": 44.6858173768
+     }
+    ]
+   },
+   "price_in": 0.075,
+   "price_out": 0.3
+  },
+  {
+   "key": "bulk:haiku-5.5",
+   "job": "bulk",
+   "job_name": "Cheap bulk work",
+   "weights": "Overall score 45%, low token price 55%",
+   "rank": 3,
    "id": "haiku-5.5",
    "model": "Claude Haiku 5.5",
    "org": "Anthropic",
    "open_weights": "Closed",
-   "score": 73.3,
+   "score": 71.9,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -4716,10 +4800,10 @@
       "source": "anthropic_prices",
       "date": "2026-12-23",
       "status": "measured",
-      "value": 76.7423233167,
+      "value": 74.1221031375,
       "default_weight": 55.0,
       "weight": 55.0,
-      "contribution": 42.2082778242
+      "contribution": 40.7671567256
      }
     ]
    },
@@ -4727,16 +4811,16 @@
    "price_out": 0.5
   },
   {
-   "key": "bulk:deepseek-v4.1-flash-1017",
+   "key": "bulk:inkling-2-small",
    "job": "bulk",
    "job_name": "Cheap bulk work",
    "weights": "Overall score 45%, low token price 55%",
-   "rank": 2,
-   "id": "deepseek-v4.1-flash-1017",
-   "model": "DeepSeek V4.1 Flash 1017",
-   "org": "DeepSeek",
+   "rank": 4,
+   "id": "inkling-2-small",
+   "model": "Inkling 2 Small",
+   "org": "Thinking Machines",
    "open_weights": "Open",
-   "score": 70.5,
+   "score": 67.2,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -4747,80 +4831,38 @@
       "source": null,
       "date": "2026-12-25",
       "status": "derived",
-      "value": 68.6066434308,
+      "value": 62.2566211997,
       "default_weight": 45.0,
       "weight": 45.0,
-      "contribution": 30.8729895439
+      "contribution": 28.0154795399
      },
      {
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
-      "status": "measured",
-      "value": 71.9799549301,
-      "default_weight": 55.0,
-      "weight": 55.0,
-      "contribution": 39.5889752116
-     }
-    ]
-   },
-   "price_in": 0.15,
-   "price_out": 0.6
-  },
-  {
-   "key": "bulk:minimax-m3.1-flash",
-   "job": "bulk",
-   "job_name": "Cheap bulk work",
-   "weights": "Overall score 45%, low token price 55%",
-   "rank": 3,
-   "id": "minimax-m3.1-flash",
-   "model": "MiniMax M3.1 Flash",
-   "org": "MiniMax",
-   "open_weights": "Open",
-   "score": 67.4,
-   "coverage": 100,
-   "breakdown": {
-    "coverage": 100,
-    "parts": [
-     {
-      "metric": "overall",
-      "name": "Overall score",
-      "source": null,
       "date": "2026-12-25",
-      "status": "derived",
-      "value": 61.7228753998,
-      "default_weight": 45.0,
-      "weight": 45.0,
-      "contribution": 27.7752939299
-     },
-     {
-      "metric": "cheap",
-      "name": "low token price",
-      "source": "openrouter_prices",
-      "date": "2026-12-14",
       "status": "measured",
-      "value": 71.9799549301,
+      "value": 71.2152512331,
       "default_weight": 55.0,
       "weight": 55.0,
-      "contribution": 39.5889752116
+      "contribution": 39.1683881782
      }
     ]
    },
    "price_in": 0.15,
-   "price_out": 0.6
+   "price_out": 0.5
   },
   {
    "key": "bulk:deepseek-v4.1-flash-1214",
    "job": "bulk",
    "job_name": "Cheap bulk work",
    "weights": "Overall score 45%, low token price 55%",
-   "rank": 4,
+   "rank": 5,
    "id": "deepseek-v4.1-flash-1214",
    "model": "DeepSeek V4.1 Flash 1214",
    "org": "DeepSeek",
    "open_weights": "Open",
-   "score": 66.8,
+   "score": 65.7,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -4842,10 +4884,10 @@
       "source": "deepseek_prices",
       "date": "2026-12-23",
       "status": "measured",
-      "value": 59.8408856201,
+      "value": 57.7977327773,
       "default_weight": 55.0,
       "weight": 55.0,
-      "contribution": 32.9124870911
+      "contribution": 31.7887530275
      }
     ]
    },
@@ -4857,12 +4899,12 @@
    "job": "bulk",
    "job_name": "Cheap bulk work",
    "weights": "Overall score 45%, low token price 55%",
-   "rank": 4,
+   "rank": 6,
    "id": "muse-glimmer-1.5",
    "model": "Muse Glimmer 1.5",
    "org": "Meta",
    "open_weights": "Open",
-   "score": 66.8,
+   "score": 61.0,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -4882,59 +4924,17 @@
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
-      "status": "measured",
-      "value": 68.3748730317,
-      "default_weight": 55.0,
-      "weight": 55.0,
-      "contribution": 37.6061801674
-     }
-    ]
-   },
-   "price_in": 0.13,
-   "price_out": 0.9
-  },
-  {
-   "key": "bulk:inkling-2-small",
-   "job": "bulk",
-   "job_name": "Cheap bulk work",
-   "weights": "Overall score 45%, low token price 55%",
-   "rank": 6,
-   "id": "inkling-2-small",
-   "model": "Inkling 2 Small",
-   "org": "Thinking Machines",
-   "open_weights": "Open",
-   "score": 61.9,
-   "coverage": 100,
-   "breakdown": {
-    "coverage": 100,
-    "parts": [
-     {
-      "metric": "overall",
-      "name": "Overall score",
-      "source": null,
       "date": "2026-12-25",
-      "status": "derived",
-      "value": 62.2566211997,
-      "default_weight": 45.0,
-      "weight": 45.0,
-      "contribution": 28.0154795399
-     },
-     {
-      "metric": "cheap",
-      "name": "low token price",
-      "source": "openrouter_prices",
-      "date": "2026-12-14",
       "status": "measured",
-      "value": 61.5936447372,
+      "value": 57.7977327773,
       "default_weight": 55.0,
       "weight": 55.0,
-      "contribution": 33.8765046054
+      "contribution": 31.7887530275
      }
     ]
    },
    "price_in": 0.3,
-   "price_out": 1
+   "price_out": 1.2
   },
   {
    "key": "bulk:mimo-v2.6-pro",
@@ -4946,7 +4946,7 @@
    "model": "MiMo V2.6 Pro",
    "org": "Xiaomi",
    "open_weights": "Open",
-   "score": 60.1,
+   "score": 59.0,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -4966,16 +4966,16 @@
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
+      "date": "2026-12-25",
       "status": "measured",
-      "value": 59.3475297534,
+      "value": 57.2041621208,
       "default_weight": 55.0,
       "weight": 55.0,
-      "contribution": 32.6411413644
+      "contribution": 31.4622891665
      }
     ]
    },
-   "price_in": 0.43,
+   "price_in": 0.435,
    "price_out": 0.87
   },
   {
@@ -4988,7 +4988,7 @@
    "model": "MiniMax-M4",
    "org": "MiniMax",
    "open_weights": "Open",
-   "score": 58.3,
+   "score": 57.5,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -5008,12 +5008,12 @@
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
+      "date": "2026-12-25",
       "status": "measured",
-      "value": 42.9792049782,
+      "value": 41.5117620431,
       "default_weight": 55.0,
       "weight": 55.0,
-      "contribution": 23.638562738
+      "contribution": 22.8314691237
      }
     ]
    },
@@ -5030,7 +5030,7 @@
    "model": "GPT-6.1 Terra",
    "org": "OpenAI",
    "open_weights": "Closed",
-   "score": 56.5,
+   "score": 55.8,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -5050,12 +5050,12 @@
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
+      "date": "2026-12-25",
       "status": "measured",
-      "value": 36.41720793,
+      "value": 35.1738118617,
       "default_weight": 55.0,
       "weight": 55.0,
-      "contribution": 20.0294643615
+      "contribution": 19.3455965239
      }
     ]
    },
@@ -5072,7 +5072,7 @@
    "model": "Claude Sonnet 5.6",
    "org": "Anthropic",
    "open_weights": "Closed",
-   "score": 55.4,
+   "score": 55.0,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -5094,10 +5094,10 @@
       "source": "anthropic_prices",
       "date": "2026-12-23",
       "status": "measured",
-      "value": 24.27813862,
+      "value": 23.4492079078,
       "default_weight": 55.0,
       "weight": 55.0,
-      "contribution": 13.352976241
+      "contribution": 12.8970643493
      }
     ]
    },
@@ -5105,58 +5105,16 @@
    "price_out": 10
   },
   {
-   "key": "bulk:muse-spark-1.3",
-   "job": "bulk",
-   "job_name": "Cheap bulk work",
-   "weights": "Overall score 45%, low token price 55%",
-   "rank": 11,
-   "id": "muse-spark-1.3",
-   "model": "Muse Spark 1.3",
-   "org": "Meta",
-   "open_weights": "Closed",
-   "score": 54.8,
-   "coverage": 100,
-   "breakdown": {
-    "coverage": 100,
-    "parts": [
-     {
-      "metric": "overall",
-      "name": "Overall score",
-      "source": null,
-      "date": "2026-12-25",
-      "status": "derived",
-      "value": 77.3780486382,
-      "default_weight": 45.0,
-      "weight": 45.0,
-      "contribution": 34.8201218872
-     },
-     {
-      "metric": "cheap",
-      "name": "low token price",
-      "source": "openrouter_prices",
-      "date": "2026-12-14",
-      "status": "measured",
-      "value": 36.41720793,
-      "default_weight": 55.0,
-      "weight": 55.0,
-      "contribution": 20.0294643615
-     }
-    ]
-   },
-   "price_in": 1.25,
-   "price_out": 4.25
-  },
-  {
    "key": "bulk:gemini-4-hydrogen",
    "job": "bulk",
    "job_name": "Cheap bulk work",
    "weights": "Overall score 45%, low token price 55%",
-   "rank": 12,
+   "rank": 11,
    "id": "gemini-4-hydrogen",
    "model": "Gemini 4 Hydrogen",
    "org": "Google",
    "open_weights": "Closed",
-   "score": 54.7,
+   "score": 54.2,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -5176,17 +5134,59 @@
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
+      "date": "2026-12-25",
       "status": "measured",
-      "value": 29.31630759,
+      "value": 28.3153582128,
       "default_weight": 55.0,
       "weight": 55.0,
-      "contribution": 16.1239691745
+      "contribution": 15.5734470171
      }
     ]
    },
    "price_in": 1.5,
    "price_out": 7.5
+  },
+  {
+   "key": "bulk:muse-spark-1.3",
+   "job": "bulk",
+   "job_name": "Cheap bulk work",
+   "weights": "Overall score 45%, low token price 55%",
+   "rank": 11,
+   "id": "muse-spark-1.3",
+   "model": "Muse Spark 1.3",
+   "org": "Meta",
+   "open_weights": "Closed",
+   "score": 54.2,
+   "coverage": 100,
+   "breakdown": {
+    "coverage": 100,
+    "parts": [
+     {
+      "metric": "overall",
+      "name": "Overall score",
+      "source": null,
+      "date": "2026-12-25",
+      "status": "derived",
+      "value": 77.3780486382,
+      "default_weight": 45.0,
+      "weight": 45.0,
+      "contribution": 34.8201218872
+     },
+     {
+      "metric": "cheap",
+      "name": "low token price",
+      "source": "openrouter_prices",
+      "date": "2026-12-25",
+      "status": "measured",
+      "value": 35.1738118617,
+      "default_weight": 55.0,
+      "weight": 55.0,
+      "contribution": 19.3455965239
+     }
+    ]
+   },
+   "price_in": 1.25,
+   "price_out": 4.25
   },
   {
    "key": "bulk:step-5",
@@ -5198,7 +5198,7 @@
    "model": "Step 5",
    "org": "StepFun",
    "open_weights": "Closed",
-   "score": 54.0,
+   "score": 53.2,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -5218,12 +5218,12 @@
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
+      "date": "2026-12-25",
       "status": "measured",
-      "value": 42.3536750872,
+      "value": 40.9075896765,
       "default_weight": 55.0,
       "weight": 55.0,
-      "contribution": 23.2945212979
+      "contribution": 22.4991743221
      }
     ]
    },
@@ -5240,7 +5240,7 @@
    "model": "GPT-6.2 Sol",
    "org": "OpenAI",
    "open_weights": "Closed",
-   "score": 53.1,
+   "score": 52.6,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -5260,12 +5260,12 @@
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
+      "date": "2026-12-25",
       "status": "measured",
-      "value": 24.27813862,
+      "value": 23.4492079078,
       "default_weight": 55.0,
       "weight": 55.0,
-      "contribution": 13.352976241
+      "contribution": 12.8970643493
      }
     ]
    },
@@ -5282,7 +5282,7 @@
    "model": "Amazon Ergo",
    "org": "Amazon",
    "open_weights": "Open",
-   "score": 53.0,
+   "score": 52.2,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -5302,12 +5302,12 @@
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
+      "date": "2026-12-25",
       "status": "measured",
-      "value": 41.4553769,
+      "value": 40.0399621667,
       "default_weight": 55.0,
       "weight": 55.0,
-      "contribution": 22.800457295
+      "contribution": 22.0219791917
      }
     ]
    },
@@ -5315,58 +5315,16 @@
    "price_out": 3
   },
   {
-   "key": "bulk:kimi-k3.1-pro",
-   "job": "bulk",
-   "job_name": "Cheap bulk work",
-   "weights": "Overall score 45%, low token price 55%",
-   "rank": 15,
-   "id": "kimi-k3.1-pro",
-   "model": "Kimi K3.1 Pro",
-   "org": "Moonshot AI",
-   "open_weights": "Open",
-   "score": 53.0,
-   "coverage": 100,
-   "breakdown": {
-    "coverage": 100,
-    "parts": [
-     {
-      "metric": "overall",
-      "name": "Overall score",
-      "source": null,
-      "date": "2026-12-25",
-      "status": "derived",
-      "value": 75.1919777693,
-      "default_weight": 45.0,
-      "weight": 45.0,
-      "contribution": 33.8363899962
-     },
-     {
-      "metric": "cheap",
-      "name": "low token price",
-      "source": "openrouter_prices",
-      "date": "2026-12-14",
-      "status": "measured",
-      "value": 34.8879079021,
-      "default_weight": 55.0,
-      "weight": 55.0,
-      "contribution": 19.1883493462
-     }
-    ]
-   },
-   "price_in": 0.21,
-   "price_out": 8.1
-  },
-  {
    "key": "bulk:sonnet-5.5",
    "job": "bulk",
    "job_name": "Cheap bulk work",
    "weights": "Overall score 45%, low token price 55%",
-   "rank": 17,
+   "rank": 15,
    "id": "sonnet-5.5",
    "model": "Claude Sonnet 5.5",
    "org": "Anthropic",
    "open_weights": "Closed",
-   "score": 52.6,
+   "score": 52.2,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -5388,15 +5346,57 @@
       "source": "anthropic_prices",
       "date": "2026-12-23",
       "status": "measured",
-      "value": 24.27813862,
+      "value": 23.4492079078,
       "default_weight": 55.0,
       "weight": 55.0,
-      "contribution": 13.352976241
+      "contribution": 12.8970643493
      }
     ]
    },
    "price_in": 2,
    "price_out": 10
+  },
+  {
+   "key": "bulk:kimi-k3.1-pro",
+   "job": "bulk",
+   "job_name": "Cheap bulk work",
+   "weights": "Overall score 45%, low token price 55%",
+   "rank": 15,
+   "id": "kimi-k3.1-pro",
+   "model": "Kimi K3.1 Pro",
+   "org": "Moonshot AI",
+   "open_weights": "Open",
+   "score": 52.2,
+   "coverage": 100,
+   "breakdown": {
+    "coverage": 100,
+    "parts": [
+     {
+      "metric": "overall",
+      "name": "Overall score",
+      "source": null,
+      "date": "2026-12-25",
+      "status": "derived",
+      "value": 75.1919777693,
+      "default_weight": 45.0,
+      "weight": 45.0,
+      "contribution": 33.8363899962
+     },
+     {
+      "metric": "cheap",
+      "name": "low token price",
+      "source": "openrouter_prices",
+      "date": "2026-12-25",
+      "status": "measured",
+      "value": 33.3705052101,
+      "default_weight": 55.0,
+      "weight": 55.0,
+      "contribution": 18.3537778656
+     }
+    ]
+   },
+   "price_in": 0.3,
+   "price_out": 8
   },
   {
    "key": "bulk:gemini-4-neon",
@@ -5408,7 +5408,7 @@
    "model": "Gemini 4 Neon",
    "org": "Google",
    "open_weights": "Closed",
-   "score": 52.4,
+   "score": 52.0,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -5428,12 +5428,12 @@
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
+      "date": "2026-12-25",
       "status": "measured",
-      "value": 17.17723828,
+      "value": 16.5907542589,
       "default_weight": 55.0,
       "weight": 55.0,
-      "contribution": 9.447481054
+      "contribution": 9.1249148424
      }
     ]
    },
@@ -5450,7 +5450,7 @@
    "model": "Qwen4 Max",
    "org": "Alibaba",
    "open_weights": "Closed",
-   "score": 52.3,
+   "score": 51.7,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -5470,17 +5470,17 @@
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
+      "date": "2026-12-25",
       "status": "measured",
-      "value": 35.2118565624,
+      "value": 34.0491360277,
       "default_weight": 55.0,
       "weight": 55.0,
-      "contribution": 19.3665211093
+      "contribution": 18.7270248152
      }
     ]
    },
-   "price_in": 1.43,
-   "price_out": 4.28
+   "price_in": 1.425,
+   "price_out": 4.275
   },
   {
    "key": "bulk:opus-5.6",
@@ -5492,7 +5492,7 @@
    "model": "Claude Opus 5.6",
    "org": "Anthropic",
    "open_weights": "Closed",
-   "score": 51.4,
+   "score": 51.1,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -5514,10 +5514,10 @@
       "source": "anthropic_prices",
       "date": "2026-12-23",
       "status": "measured",
-      "value": 12.13906931,
+      "value": 11.7246039539,
       "default_weight": 55.0,
       "weight": 55.0,
-      "contribution": 6.6764881205
+      "contribution": 6.4485321746
      }
     ]
    },
@@ -5534,7 +5534,7 @@
    "model": "GLM-5.4",
    "org": "Z.ai",
    "open_weights": "Closed",
-   "score": 50.7,
+   "score": 50.1,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -5554,12 +5554,12 @@
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
+      "date": "2026-12-25",
       "status": "measured",
-      "value": 35.150657985,
+      "value": 33.9505058475,
       "default_weight": 55.0,
       "weight": 55.0,
-      "contribution": 19.3328618917
+      "contribution": 18.6727782161
      }
     ]
    },
@@ -5576,7 +5576,7 @@
    "model": "Gemini 4 Carbon",
    "org": "Google",
    "open_weights": "Closed",
-   "score": 48.4,
+   "score": 48.2,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -5596,12 +5596,12 @@
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
+      "date": "2026-12-25",
       "status": "measured",
-      "value": 12.13906931,
+      "value": 11.7246039539,
       "default_weight": 55.0,
       "weight": 55.0,
-      "contribution": 6.6764881205
+      "contribution": 6.4485321746
      }
     ]
    },
@@ -5618,7 +5618,7 @@
    "model": "Claude Opus 5.5",
    "org": "Anthropic",
    "open_weights": "Closed",
-   "score": 48.0,
+   "score": 47.7,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -5640,10 +5640,10 @@
       "source": "anthropic_prices",
       "date": "2026-12-23",
       "status": "measured",
-      "value": 12.13906931,
+      "value": 11.7246039539,
       "default_weight": 55.0,
       "weight": 55.0,
-      "contribution": 6.6764881205
+      "contribution": 6.4485321746
      }
     ]
    },
@@ -5660,7 +5660,7 @@
    "model": "Grok 4.7",
    "org": "xAI",
    "open_weights": "Closed",
-   "score": 46.3,
+   "score": 45.8,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -5680,12 +5680,12 @@
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
+      "date": "2026-12-25",
       "status": "measured",
-      "value": 29.31630759,
+      "value": 28.3153582128,
       "default_weight": 55.0,
       "weight": 55.0,
-      "contribution": 16.1239691745
+      "contribution": 15.5734470171
      }
     ]
    },
@@ -5722,12 +5722,12 @@
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
+      "date": "2026-12-25",
       "status": "measured",
-      "value": -0.0,
+      "value": 0.0,
       "default_weight": 55.0,
       "weight": 55.0,
-      "contribution": -0.0
+      "contribution": 0.0
      }
     ]
    },
@@ -5766,10 +5766,10 @@
       "source": "anthropic_prices",
       "date": "2026-12-23",
       "status": "measured",
-      "value": -0.0,
+      "value": 0.0,
       "default_weight": 55.0,
       "weight": 55.0,
-      "contribution": -0.0
+      "contribution": 0.0
      }
     ]
    },
@@ -5786,7 +5786,7 @@
    "model": "Muse Wonder",
    "org": "Meta",
    "open_weights": "Closed",
-   "score": 41.9,
+   "score": 41.6,
    "coverage": 100,
    "breakdown": {
     "coverage": 100,
@@ -5806,12 +5806,12 @@
       "metric": "cheap",
       "name": "low token price",
       "source": "openrouter_prices",
-      "date": "2026-12-14",
+      "date": "2026-12-25",
       "status": "measured",
-      "value": 12.13906931,
+      "value": 11.7246039539,
       "default_weight": 55.0,
       "weight": 55.0,
-      "contribution": 6.6764881205
+      "contribution": 6.4485321746
      }
     ]
    },
@@ -6865,8 +6865,8 @@
      }
     ]
    },
-   "price_in": 0.21,
-   "price_out": 8.1
+   "price_in": 0.3,
+   "price_out": 8
   },
   {
    "key": "reasoning:minimax-m4",
@@ -7090,8 +7090,8 @@
      }
     ]
    },
-   "price_in": 0.3,
-   "price_out": 1
+   "price_in": 0.15,
+   "price_out": 0.5
   },
   {
    "key": "reasoning:mistral-5-flash",
@@ -7240,8 +7240,8 @@
      }
     ]
    },
-   "price_in": 0.15,
-   "price_out": 0.6
+   "price_in": 0.04,
+   "price_out": 0.3
   },
   {
    "key": "reasoning:gpt-6.1-terra",
@@ -7540,8 +7540,8 @@
      }
     ]
    },
-   "price_in": 0.13,
-   "price_out": 0.9
+   "price_in": 0.3,
+   "price_out": 1.2
   },
   {
    "key": "reasoning:haiku-5.5",
@@ -7915,8 +7915,8 @@
      }
     ]
    },
-   "price_in": 0.15,
-   "price_out": 0.6
+   "price_in": 0.075,
+   "price_out": 0.3
   },
   {
    "key": "reasoning:glm-5.3-flash",
@@ -7990,8 +7990,8 @@
      }
     ]
    },
-   "price_in": 0.074,
-   "price_out": 0.24
+   "price_in": 0.075,
+   "price_out": 0.25
   },
   {
    "key": "reasoning:inkling-2-mini",
@@ -8065,8 +8065,8 @@
      }
     ]
    },
-   "price_in": 0.075,
-   "price_out": 0.3
+   "price_in": 0.02475,
+   "price_out": 0.099
   },
   {
    "key": "reasoning:gpt-6-luna",
@@ -8480,8 +8480,8 @@
      }
     ]
    },
-   "price_in": 1.43,
-   "price_out": 4.28
+   "price_in": 1.425,
+   "price_out": 4.275
   },
   {
    "key": "data:fable-5.2",
@@ -9169,8 +9169,8 @@
      }
     ]
    },
-   "price_in": 0.21,
-   "price_out": 8.1
+   "price_in": 0.3,
+   "price_out": 8
   },
   {
    "key": "data:deepseek-v4.1-flash-1017",
@@ -9222,8 +9222,8 @@
      }
     ]
    },
-   "price_in": 0.15,
-   "price_out": 0.6
+   "price_in": 0.04,
+   "price_out": 0.3
   },
   {
    "key": "data:minimax-m4",
@@ -9434,8 +9434,8 @@
      }
     ]
    },
-   "price_in": 0.13,
-   "price_out": 0.9
+   "price_in": 0.3,
+   "price_out": 1.2
   },
   {
    "key": "data:inkling-2-small",
@@ -9487,8 +9487,8 @@
      }
     ]
    },
-   "price_in": 0.3,
-   "price_out": 1
+   "price_in": 0.15,
+   "price_out": 0.5
   },
   {
    "key": "data:grok-4.7",
@@ -9805,8 +9805,8 @@
      }
     ]
    },
-   "price_in": 0.074,
-   "price_out": 0.24
+   "price_in": 0.075,
+   "price_out": 0.25
   },
   {
    "key": "data:qwen4-35b-a3b",
@@ -9858,8 +9858,8 @@
      }
     ]
    },
-   "price_in": 0.024,
-   "price_out": 0.14
+   "price_in": 0.02,
+   "price_out": 0.15
   },
   {
    "key": "data:mimo-v2.6-pro",
@@ -9911,7 +9911,7 @@
      }
     ]
    },
-   "price_in": 0.43,
+   "price_in": 0.435,
    "price_out": 0.87
   },
   {
@@ -9964,8 +9964,8 @@
      }
     ]
    },
-   "price_in": 0.15,
-   "price_out": 0.6
+   "price_in": 0.075,
+   "price_out": 0.3
   },
   {
    "key": "data:inkling-2-mini",
@@ -10017,8 +10017,8 @@
      }
     ]
    },
-   "price_in": 0.075,
-   "price_out": 0.3
+   "price_in": 0.02475,
+   "price_out": 0.099
   },
   {
    "key": "data:haiku-5.5",
@@ -10918,8 +10918,8 @@
      }
     ]
    },
-   "price_in": 0.15,
-   "price_out": 0.6
+   "price_in": 0.04,
+   "price_out": 0.3
   },
   {
    "key": "frontend:deepseek-v4.1-flash-1214",
@@ -11342,8 +11342,8 @@
      }
     ]
    },
-   "price_in": 0.074,
-   "price_out": 0.24
+   "price_in": 0.075,
+   "price_out": 0.25
   },
   {
    "key": "frontend:gpt-6-luna",
@@ -11448,8 +11448,8 @@
      }
     ]
    },
-   "price_in": 1.43,
-   "price_out": 4.28
+   "price_in": 1.425,
+   "price_out": 4.275
   },
   {
    "key": "frontend:inkling-2-small",
@@ -11501,8 +11501,8 @@
      }
     ]
    },
-   "price_in": 0.3,
-   "price_out": 1
+   "price_in": 0.15,
+   "price_out": 0.5
   },
   {
    "key": "frontend:kimi-k3.1-pro",
@@ -11554,8 +11554,8 @@
      }
     ]
    },
-   "price_in": 0.21,
-   "price_out": 8.1
+   "price_in": 0.3,
+   "price_out": 8
   },
   {
    "key": "frontend:grok-4.7",
@@ -11766,8 +11766,8 @@
      }
     ]
    },
-   "price_in": 0.15,
-   "price_out": 0.6
+   "price_in": 0.075,
+   "price_out": 0.3
   },
   {
    "key": "frontend:qwen4-35b-a3b",
@@ -11819,8 +11819,8 @@
      }
     ]
    },
-   "price_in": 0.024,
-   "price_out": 0.14
+   "price_in": 0.02,
+   "price_out": 0.15
   },
   {
    "key": "frontend:inkling-2-mini",
@@ -11872,8 +11872,8 @@
      }
     ]
    },
-   "price_in": 0.075,
-   "price_out": 0.3
+   "price_in": 0.02475,
+   "price_out": 0.099
   },
   {
    "key": "frontend:mimo-v2.6-pro",
@@ -11925,7 +11925,7 @@
      }
     ]
    },
-   "price_in": 0.43,
+   "price_in": 0.435,
    "price_out": 0.87
   },
   {
@@ -11978,8 +11978,8 @@
      }
     ]
    },
-   "price_in": 0.13,
-   "price_out": 0.9
+   "price_in": 0.3,
+   "price_out": 1.2
   },
   {
    "key": "frontend:nemotron-3.5-super-vl",

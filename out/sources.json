@@ -146,14 +146,14 @@
   },
   {
    "id": "openrouter_prices",
-   "name": "OpenRouter list prices (via BenchLM)",
-   "url": "https://benchlm.ai/hosts/openrouter",
-   "board_date": "2026-12-14",
+   "name": "OpenRouter list prices",
+   "url": "https://openrouter.ai/api/v1/models",
+   "board_date": "2026-12-25",
    "read_how": "fetch",
    "used_for": "Token prices, cost calculator",
    "status": "used",
-   "note": "OpenRouter's per-token prices for models whose makers' own price pages couldn't be read. Anthropic and DeepSeek prices come from their own pages. Still the Dec 14 read when checked on Dec 21.",
-   "age_days": 11,
+   "note": "Base prompt and completion rates from the OpenRouter models API, converted to USD per million tokens. The date is when prices were retrieved.",
+   "age_days": 0,
    "scored": false
   },
   {
