@@ -1,20 +1,6 @@
 {
  "rows": [
   {
-   "key": "grok-4.8",
-   "model": "Grok 4.8",
-   "org": "xAI",
-   "expected": "Shortly after Christmas 2026",
-   "expected_by": "2026-12-31",
-   "days_left": 6,
-   "overdue": false,
-   "status": "confirmed",
-   "basis": "Elon Musk stated on Dec 24 that Grok 4.8 will use a 1.8T looped model in reinforcement learning targeting at least a beta shortly after Christmas 2026, replacing the earlier 1.7T unlooped plan.",
-   "source_name": "Emergent, Dec 25",
-   "url": "https://emergent.sh/news/grok-4-8-looped-model-beta-expected",
-   "added": "2026-12-20"
-  },
-  {
    "key": "grok-4.9",
    "model": "Grok 4.9",
    "org": "xAI",
@@ -55,20 +41,6 @@
    "source_name": "NVIDIA Newsroom, Dec 1",
    "url": "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries",
    "added": "2026-12-20"
-  },
-  {
-   "key": "xai-3.6t",
-   "model": "xAI 3.6T Looped Model",
-   "org": "xAI",
-   "expected": "Early 2027",
-   "expected_by": "2027-03-31",
-   "days_left": 96,
-   "overdue": false,
-   "status": "confirmed",
-   "basis": "Elon Musk noted on Dec 24 that a 3.6T looped model is training with more unique data and is roughly 20 days from training completion.",
-   "source_name": "Emergent, Dec 25",
-   "url": "https://emergent.sh/news/grok-4-8-looped-model-beta-expected",
-   "added": "2026-12-23"
   },
   {
    "key": "glm-5.5",
@@ -141,6 +113,20 @@
    "added": "2026-12-20"
   },
   {
+   "key": "grok-4.8",
+   "model": "Grok 4.8",
+   "org": "xAI",
+   "expected": "Beta targeted shortly after Christmas 2026",
+   "expected_by": "",
+   "days_left": null,
+   "overdue": false,
+   "status": "confirmed",
+   "basis": "On Dec 24, Elon Musk said xAI was aiming for a Grok 4.8 beta using a 1.8T looped model. He gave no firm release date.",
+   "source_name": "Emergent, Dec 25",
+   "url": "https://emergent.sh/news/grok-4-8-looped-model-beta-expected",
+   "added": "2026-12-20"
+  },
+  {
    "key": "qwen4-family",
    "model": "Qwen 4 Plus, Flash and 27B",
    "org": "Alibaba",
@@ -153,6 +139,20 @@
    "source_name": "AIVerso upcoming models, Dec 20",
    "url": "https://aiverso.net/compare/upcoming-ai-models",
    "added": "2026-12-20"
+  },
+  {
+   "key": "xai-3.6t",
+   "model": "xAI 3.6T Looped Model",
+   "org": "xAI",
+   "expected": "No release date given",
+   "expected_by": "",
+   "days_left": null,
+   "overdue": false,
+   "status": "confirmed",
+   "basis": "On Dec 24, Elon Musk estimated that the 3.6T looped model had roughly 20 days of training left. He gave no timeline for public availability.",
+   "source_name": "Emergent, Dec 25",
+   "url": "https://emergent.sh/news/grok-4-8-looped-model-beta-expected",
+   "added": "2026-12-23"
   },
   {
    "key": "grok-5",

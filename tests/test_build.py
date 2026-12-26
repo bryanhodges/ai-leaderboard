@@ -184,7 +184,9 @@ class TestBuildEndToEnd(unittest.TestCase):
                 for date in ("2026-11-20", "2026-12-21", "2026-12-22")
             ]
             watch = {"items": [{"key": "next", "model": "Next", "url": "https://example.com/next",
-                                "expected_by": raw["edition_date"]}]}
+                                "expected_by": raw["edition_date"]},
+                               {"key": "beta", "model": "Beta", "url": "https://example.com/beta",
+                                "expected": "Beta planned", "expected_by": ""}]}
             (tdp / "raw.json").write_text(json.dumps(raw), encoding="utf-8")
             (tdp / "watchlist.json").write_text(json.dumps(watch), encoding="utf-8")
             res = self._run_build(tdp)
@@ -196,9 +198,16 @@ class TestBuildEndToEnd(unittest.TestCase):
             self.assertEqual([n["date"] for n in news["rows"]], [raw["edition_date"]])
             self.assertEqual(upcoming["rows"][0]["days_left"], 0)
             self.assertFalse(upcoming["rows"][0]["overdue"])
+            self.assertIsNone(upcoming["rows"][1]["days_left"])
+            self.assertFalse(upcoming["rows"][1]["overdue"])
             for dataset in (news, upcoming):
                 self.assertIn({"label": "Date", "value": raw["edition_date"]}, dataset["meta"])
             self.assertEqual({h["date"] for h in history["rows"]}, {raw["read_on"]})
+
+    def test_popularity_ties_only_equal_token_totals(self):
+        raw = self._popularity_raw()
+        raw["scores"]["openrouter_tokens_t"] = {"a": 6.841, "b": 6.841, "c": 6.84}
+        self.assertEqual(build.score(raw)["ranks"]["popularity"], {"a": 1, "b": 1, "c": 3})
 
     def test_popularity_moves_among_tracked_models_survive_rebuild(self):
         with tempfile.TemporaryDirectory() as td:
@@ -209,7 +218,8 @@ class TestBuildEndToEnd(unittest.TestCase):
             self.assertEqual(res.returncode, 0, res.stderr)
 
             raw["read_on"] = "2026-12-21"
-            raw["scores"]["openrouter_tokens_t"]["c"] = 8.5
+            # Both totals round to 6.8T, but C overtakes B by 90 billion tokens.
+            raw["scores"]["openrouter_tokens_t"].update(b=6.76, c=6.85)
             (tdp / "raw.json").write_text(json.dumps(raw), encoding="utf-8")
             for _ in range(2):
                 res = self._run_build(tdp)

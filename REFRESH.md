@@ -67,12 +67,15 @@ Run 2 or 3 WebSearch queries for the last two days covering major frontier labs 
 
 Rules for news: use only pages you read yourself; the url is that page's address as you fetched it, https only, never a link copied from inside a page; no duplicates (same org and title); route unconfirmed upcoming-model rumors to `watchlist.json` (status `"rumored"` / `"reported"`) rather than `news`; skip generic policy and funding stories unless they change a model, capability, or price; drop items older than 60 days from the list.
 
+Check the original announcement date before labeling a story as a launch. For later coverage of the same event, update the existing item. Use `research` for a new benchmark result on an existing model.
+
 ### Expected releases (every run)
 
 Keep watchlist.json's "items" current. Each item: key (short unique id), model, org, expected (the window in words, e.g. "Week of Dec 21, 2026", "Early 2027", "No date given"), expected_by (YYYY-MM-DD, the last day of that window, or "" if none), status, basis (one or two sentences in your own words on who said what and when), source_name ("Site, date"), url (the https page you read), model_key (the raw.json model id it will get, if you can tell, else ""), added (date you added it).
 
 - status: "confirmed" only when the maker or one of its leaders said it publicly; "reported" for credible press citing sources; "rumored" for leaks, testers, code strings or betting markets. Never upgrade a status without a new source that supports it.
 - Run 1 or 2 WebSearch queries a day, for example "upcoming AI model release" or "release date" with the next month and year, and check the existing items' sources when a date is near or has passed. Use only pages you read yourself; the url is that page's address, never a link copied from inside it.
+- Leave `expected_by` blank when the source gives only a training estimate or an informal target with no end date. Keep that context in `basis`.
 - When a model ships: remove its item and add a "launch" item to raw.json news. If it also lands on the boards under a new raw.json model id, build.py hides the item by itself once model_key matches.
 - When a date passes without a launch, keep the item but update expected, expected_by and basis from the latest report, or mark it with expected "Slipped, no new date" and expected_by "".
 - Drop rumored items with no new mention for 60 days.

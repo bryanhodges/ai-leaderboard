@@ -167,12 +167,13 @@ def log_scale(values):
             for k, v in pos.items()}
 
 
-def rank(scores, reverse=False):
+def rank(scores, reverse=False, *, precision=1):
+    """Tie scores at the published precision, or only on exact matches for None."""
     sign = 1 if reverse else -1
     order = sorted(scores, key=lambda k: (sign * scores[k], k))
     out, prev, prev_rank = {}, None, 0
     for i, k in enumerate(order, 1):
-        s = round(scores[k], 1)
+        s = scores[k] if precision is None else round(scores[k], precision)
         r = prev_rank if s == prev else i
         out[k] = r
         prev, prev_rank = s, r
@@ -408,7 +409,7 @@ def score(raw):
     ranks["speed"] = rank(mins, reverse=True)
     # Open weights: ranked on LiveBench overall, the one board that scores them all.
     ranks["open"] = rank({k: v for k, v in lb_ov.items() if models[k]["open"]})
-    ranks["popularity"] = rank(sc.get("openrouter_tokens_t", {}))
+    ranks["popularity"] = rank(sc.get("openrouter_tokens_t", {}), precision=None)
 
     # "Best model for..." jobs.
     base_pct, real_sets = {}, {}
