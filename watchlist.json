@@ -28,6 +28,19 @@
    "added": "2026-12-23"
   },
   {
+   "key": "anthropic-next",
+   "model": "Anthropic next frontier model (internally Model 8 / Model 9)",
+   "org": "Anthropic",
+   "expected": "January 2027 at the earliest",
+   "expected_by": "2027-01-31",
+   "status": "confirmed",
+   "basis": "CEO Dario Amodei confirmed Anthropic delayed pretraining of its next frontier model from November to January 2027 at the earliest to strengthen safeguards. Unconfirmed rumors circulated on Dec 24 calling the successor 'Model 9'.",
+   "source_name": "Webly Studio, Dec 26",
+   "url": "https://weblystudio.com/blog/anthropic-model-9/",
+   "model_key": "",
+   "added": "2026-12-26"
+  },
+  {
    "key": "gpt-6.3-sol",
    "model": "GPT-6.3 Sol",
    "org": "OpenAI",
