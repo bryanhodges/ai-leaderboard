@@ -1036,11 +1036,11 @@ LB.name = (v, r, ctx) => {
   f.appendChild(s);
   return f;
 };
-LB.bar = (d, max) => (v) => {
+LB.bar = (max, format = LB.s1) => (v) => {
   const w = document.createElement('span'); w.className = 'lb-bar';
   const i = document.createElement('i');
   const b = document.createElement('b');
-  if (LB.isNum(v)) { i.style.width = `calc(var(--lb-bar) * ${Math.max(0.03, Math.min(1, Number(v) / max)).toFixed(3)})`; b.textContent = Number(v).toFixed(d); }
+  if (LB.isNum(v)) { i.style.width = `calc(var(--lb-bar) * ${Math.max(0.03, Math.min(1, Number(v) / max)).toFixed(3)})`; b.textContent = format(v); }
   else b.textContent = '—';
   w.append(i, b);
   return w;
@@ -1129,6 +1129,7 @@ LB.table = (el, sourceId, rankKey, cols, opts) => {
 };
 LB.rank = (v) => (LB.isNum(v) ? String(v) : '—');
 LB.s1 = (v) => LB.num(v, 1);
+LB.weeklyTokens = (v) => LB.isNum(v) ? Number(v) + 'T' : '—';
 LB.s0 = (v) => LB.num(v, 0);
 LB.redrawAll = () => {
   document.querySelectorAll('.lb-weight-host').forEach(host => host.refresh?.());
@@ -1198,7 +1199,7 @@ const LEADS = {
   },
   speed: { rank: 'speed_rank', num: (r) => LB.num(r.speed_min, 1) + ' min per task', sub: (a, b) => tieOr2nd(b, 'speed_rank', `2nd: ${b.model}, ${LB.num(b.speed_min, 1)} min`) },
   open: { rank: 'open_rank', num: (r) => LB.num(r.lb_overall, 1) + ' on LiveBench', sub: (a, b) => tieOr2nd(b, 'open_rank', `2nd: ${b.model}, ${LB.num(b.lb_overall, 1)}`) },
-  popularity: { rank: 'popularity_rank', num: (r) => LB.num(r.tokens_week_t, 1) + 'T tokens a week', sub: (a, b) => tieOr2nd(b, 'popularity_rank', `2nd: ${b.model}, ${LB.num(b.tokens_week_t, 1)}T`) },
+  popularity: { rank: 'popularity_rank', num: (r) => LB.weeklyTokens(r.tokens_week_t) + ' tokens a week', sub: (a, b) => tieOr2nd(b, 'popularity_rank', `2nd: ${b.model}, ${LB.weeklyTokens(b.tokens_week_t)}`) },
 };
 Object.entries(LEADS).forEach(([cat, c]) => {
   dash.draw(`lead-${cat}-name`, (el) => LB.text(el, ['models'], () => (LB.first(c.rank) || {}).model));
@@ -1429,23 +1430,23 @@ for (const key of ['overall', 'coding', 'reasoning']) {
 const mv = (key) => [key + '_move', (v, r) => LB.move(v, r)];
 dash.draw('t-overall', (el) => LB.table(el, 'models', 'overall_rank', [
   ['overall_rank', LB.rank, 'lb-rank'], ['model', LB.name, 'lb-l lb-name'],
-  ['overall', LB.bar(1, 100)], mv('overall'), LB.coverage('overall'),
+  ['overall', LB.bar(100)], mv('overall'), LB.coverage('overall'),
   ['aa_index', LB.s0, 'lb-x'], ['lb_overall', LB.s1, 'lb-x'], ['vals_index', LB.s1, 'lb-x'], ['arena_text', LB.s0, 'lb-x']
 ]));
 dash.draw('t-coding', (el) => LB.table(el, 'models', 'coding_rank', [
   ['coding_rank', LB.rank, 'lb-rank'], ['model', LB.name, 'lb-l lb-name'],
-  ['coding', LB.bar(1, 100)], mv('coding'), LB.coverage('coding'),
+  ['coding', LB.bar(100)], mv('coding'), LB.coverage('coding'),
   ['lb_coding', LB.s1, 'lb-x'], ['tbench', LB.s1, 'lb-x'],
   ['arena_webdev', (v, r) => LB.isNum(v) ? String(v) : (r.arena_webdev_below_cutoff ? 'not in top 15' : '—'), 'lb-x']
 ]));
 dash.draw('t-reasoning', (el) => LB.table(el, 'models', 'reasoning_rank', [
   ['reasoning_rank', LB.rank, 'lb-rank'], ['model', LB.name, 'lb-l lb-name'],
-  ['reasoning', LB.bar(1, 100)], mv('reasoning'), LB.coverage('reasoning'),
+  ['reasoning', LB.bar(100)], mv('reasoning'), LB.coverage('reasoning'),
   ['lb_reasoning', LB.s1, 'lb-x'], ['arc_agi_2', LB.s1, 'lb-x'], ['arc_agi_3', LB.s1, 'lb-x'], ['hle', LB.s1, 'lb-x']
 ]));
 dash.draw('t-value', (el) => LB.table(el, 'models', 'value_rank', [
   ['value_rank', LB.rank, 'lb-rank'], ['model', LB.name, 'lb-l lb-name'],
-  ['value', LB.bar(1, 100)], mv('value'),
+  ['value', LB.bar(100)], mv('value'),
   ['aa_cost_per_task', LB.money], ['overall', LB.s1, 'lb-x'],
   ['lb_cost_per_success', LB.money, 'lb-x'], ['price_in', LB.money, 'lb-x'], ['price_out', LB.money, 'lb-x']
 ]));
@@ -1453,13 +1454,13 @@ dash.draw('t-speed', (el) => {
   const max = d3.max(LB.rows('models'), (r) => LB.isNum(r.speed_min) ? Number(r.speed_min) : 0) || 1;
   LB.table(el, 'models', 'speed_rank', [
     ['speed_rank', LB.rank, 'lb-rank'], ['model', LB.name, 'lb-l lb-name'],
-    ['speed_min', LB.bar(1, max)], mv('speed'),
+    ['speed_min', LB.bar(max)], mv('speed'),
     ['aa_index', LB.s0, 'lb-x'], ['overall', LB.s1, 'lb-x']
   ]);
 });
 dash.draw('t-open', (el) => LB.table(el, 'models', 'open_rank', [
   ['open_rank', LB.rank, 'lb-rank'], ['model', LB.name, 'lb-l lb-name'],
-  ['lb_overall', LB.bar(1, 100)], mv('open'),
+  ['lb_overall', LB.bar(100)], mv('open'),
   ['overall', LB.s1, 'lb-x'], ['lb_coding', LB.s1, 'lb-x'], ['lb_cost_per_success', LB.money, 'lb-x']
 ]));
 dash.draw('popularity-others', (el) => {
@@ -1472,7 +1473,7 @@ dash.draw('t-popularity', (el) => {
   const max = d3.max(LB.rows('models'), (r) => LB.isNum(r.tokens_week_t) ? Number(r.tokens_week_t) : 0) || 1;
   LB.table(el, 'models', 'popularity_rank', [
     ['popularity_rank', LB.rank, 'lb-rank'], ['model', LB.name, 'lb-l lb-name'],
-    ['tokens_week_t', (v) => { const w = LB.bar(1, max)(v); const b = w.querySelector('b'); if (LB.isNum(v)) b.textContent = Number(v).toFixed(1) + 'T'; return w; }],
+    ['tokens_week_t', LB.bar(max, LB.weeklyTokens)],
     mv('popularity'),
     ['overall', LB.s1, 'lb-x'], ['value', LB.s1, 'lb-x']
   ]);
@@ -2003,7 +2004,7 @@ dash.draw('model-detail', (el) => {
       rankLine.append(LB.move(r[k + '_move'], r));
       const scoreText = k === 'speed' ? `${LB.num(r.speed_min, 1)} min per task`
         : k === 'open' ? `LiveBench ${LB.num(r.lb_overall, 1)}`
-        : k === 'popularity' ? `${LB.num(r.tokens_week_t, 1)}T tokens a week`
+        : k === 'popularity' ? `${LB.weeklyTokens(r.tokens_week_t)} tokens a week`
         : `Score ${LB.num(r[k], 1)}`;
       c.append(mk('div', null, label), rankLine, mk('div', 'lb-d-score', scoreText));
       cats.appendChild(c);
@@ -2031,7 +2032,7 @@ dash.draw('model-detail', (el) => {
       ['ARC-AGI-3 %', 'arc_agi_3', LB.s1], ["Humanity's Last Exam %", 'hle', LB.s1], ['LMArena Text Elo', 'arena_text', LB.s0], ['LMArena WebDev Elo', 'arena_webdev', LB.s0]]),
     kv('Cost and speed', [['Cost per AA test run', 'aa_cost_per_task', LB.money], ['LiveBench $ per solved task', 'lb_cost_per_success', LB.money], ['Vals $ per test', 'vals_cost_per_test', LB.money],
       ['Minutes per AA task', 'aa_minutes_per_task', LB.s1], ['$ per 1M input tokens', 'price_in', LB.money], ['$ per 1M output tokens', 'price_out', LB.money],
-      ['OpenRouter tokens a week (T)', 'tokens_week_t', LB.s1]])
+      ['OpenRouter tokens a week', 'tokens_week_t', LB.weeklyTokens]])
   );
   head.append(LB.addToComparison(r), LB.watchButton(r), LB.saveNote());
   el.replaceChildren(head, cats, LB.scoreDetails(r), grid);
@@ -2092,7 +2093,7 @@ dash.draw('t-job', (el) => {
   const fake = d.status === 'ok' ? { status: 'ok', data: d.data.filter((r) => r.job === LB.state.job) } : { status: d.status, data: [] };
   LB.table(el, '__job', 'rank', [
     ['rank', LB.rank, 'lb-rank'], ['model', (v, r, ctx) => LB.name(v, models.get(r.id) || r, ctx), 'lb-l lb-name'],
-    ['score', LB.bar(1, 100)], ['coverage', (v) => LB.isNum(v) ? v + '%' : '—', 'lb-x'],
+    ['score', LB.bar(100)], ['coverage', (v) => LB.isNum(v) ? v + '%' : '—', 'lb-x'],
     ['price_in', LB.money, 'lb-x'], ['price_out', LB.money, 'lb-x']
   ], { key: 'key', modelKey: 'id', rows: fake });
 });

@@ -31,14 +31,14 @@
    "url": "https://pasqualepillitteri.it/en/news/47034/ant-releases-ling-3-3-flash-mit-weights"
   },
   {
-   "key": "2026-12-25:alibaba-qwen-audio-3-1-realtime-flash-release",
+   "key": "2026-12-25:alibaba-qwen-audio-3-1-realtime-flash-speech-ben",
    "date": "2026-12-25",
-   "kind": "launch",
+   "kind": "research",
    "org": "Alibaba",
-   "title": "Qwen Audio 3.1 Realtime Flash release",
-   "detail": "Alibaba released Qwen Audio 3.1 Realtime Flash with a 262K context window and tool calling, scoring 84.7 on the Artificial Analysis Speech to Speech Index at $0.49 per hour of input audio.",
-   "source_name": "Hermes AI News, Dec 25, 2026",
-   "url": "https://hermes-ai.net/news/alibaba-s-qwen-audio-3-1-flash-scores-84-7-at-the-lowest-price/"
+   "title": "Qwen Audio 3.1 Realtime Flash speech benchmark",
+   "detail": "Artificial Analysis scored Qwen Audio 3.1 Realtime Flash at 84.7 on its Speech to Speech Index and estimated the cost at $0.49 per hour of input audio.",
+   "source_name": "OrcaRouter, Dec 25, 2026",
+   "url": "https://www.orcarouter.ai/blog/qwen-audio-3-1-realtime-flash-84-7-speech-to-speech"
   },
   {
    "key": "2026-12-24:tencent-hy4-1-flash-open-weight-model",
@@ -59,16 +59,6 @@
    "detail": "Meta and CMU open-sourced Memor, a 6B parameter foundation model encoding up to 1,024 camera views into a single scene representation for 3D reconstruction and robotics.",
    "source_name": "AI Weekly, Dec 24, 2026",
    "url": "https://aiweekly.co/ai-news-today/edition/2026-12-24"
-  },
-  {
-   "key": "2026-12-24:anthropic-claude-3d-builds-beta",
-   "date": "2026-12-24",
-   "kind": "product",
-   "org": "Anthropic",
-   "title": "Claude 3D Builds beta",
-   "detail": "Anthropic launched Claude 3D Builds in beta for Pro, Max, and Ultra plans, letting users generate, simulate, and export printable 3D models from conversational descriptions or sketches.",
-   "source_name": "Emergent, Dec 24, 2026",
-   "url": "https://emergent.sh/news/claude-3d-builds-beta-pro-max-ultra"
   },
   {
    "key": "2026-12-24:anthropic-421-pinnacle-lean-mathematical-library",
@@ -216,7 +206,7 @@
    "kind": "launch",
    "org": "Anthropic",
    "title": "Claude Opus 5.6 and Sonnet 5.6",
-   "detail": "Anthropic released Claude Opus 5.6 ($4/$20 per 1M tokens) and Sonnet 5.6 ($2/$10, now the Free plan default) at flat API prices alongside a Claude 3D Builds beta and Constitution v2. Anthropic says both improve agentic coding, legal, healthcare and robotics performance.",
+   "detail": "Anthropic released Claude Opus 5.6 ($4/$20 per 1M tokens) and Sonnet 5.6 ($2/$10, now the Free plan default) at flat API prices alongside Constitution v2. The Claude 3D Builds beta lets users turn prompts and sketches into 3D designs they can simulate and print.",
    "source_name": "VentureBeat, Dec 21",
    "url": "https://venturebeat.com/technology/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-at-flat-api-prices-debuts-claude-3d-builds-and-new-multi-agent-constitution"
   },

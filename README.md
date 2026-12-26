@@ -38,7 +38,7 @@ Profiles and Watchlist show daily USD prices per million input and output tokens
 
 Any board whose own date is more than 45 days old drops out of the scores by itself.
 
-Popularity ranks and moves compare the tracked models on OpenRouter's weekly list. The Popularity tab lists other entries separately. The cost calculator includes every model with both token prices when the 80+ filter is off. Prices alone do not put a model in the rankings, score history or maker counts.
+Popularity ranks and moves compare the tracked models on OpenRouter's weekly list. Only equal weekly token totals tie. The Popularity tab lists other entries separately. The cost calculator includes every model with both token prices when the 80+ filter is off. Prices alone do not put a model in the rankings, score history or maker counts.
 
 ## How the scores work
 

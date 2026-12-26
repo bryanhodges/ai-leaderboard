@@ -1,6 +1,18 @@
 {
  "rows": [
   {
+   "kind": "down",
+   "category": "Popularity",
+   "model": "Claude Opus 5.5",
+   "model_id": "opus-5.5",
+   "from_value": 4,
+   "to_value": 5,
+   "weight": 57,
+   "n": 1,
+   "date": "2026-12-25",
+   "since": "2026-12-24"
+  },
+  {
    "kind": "up",
    "category": "Popularity",
    "model": "GLM-5.3 Flash",
@@ -8,7 +20,7 @@
    "from_value": 5,
    "to_value": 4,
    "weight": 57,
-   "n": 1,
+   "n": 2,
    "date": "2026-12-25",
    "since": "2026-12-24"
   },
@@ -20,7 +32,7 @@
    "from_value": 9,
    "to_value": 10,
    "weight": 52,
-   "n": 2,
+   "n": 3,
    "date": "2026-12-25",
    "since": "2026-12-24"
   },
@@ -32,7 +44,7 @@
    "from_value": 10,
    "to_value": 9,
    "weight": 52,
-   "n": 3,
+   "n": 4,
    "date": "2026-12-25",
    "since": "2026-12-24"
   },
@@ -44,7 +56,7 @@
    "from_value": "2026-12-24",
    "to_value": "2026-12-25",
    "weight": 30,
-   "n": 4,
+   "n": 5,
    "date": "2026-12-25",
    "since": "2026-12-24"
   },
@@ -56,7 +68,7 @@
    "from_value": "2026-12-24",
    "to_value": "2026-12-25",
    "weight": 30,
-   "n": 5,
+   "n": 6,
    "date": "2026-12-25",
    "since": "2026-12-24"
   },
@@ -68,7 +80,7 @@
    "from_value": "2026-12-23",
    "to_value": "2026-12-24",
    "weight": 30,
-   "n": 6,
+   "n": 7,
    "date": "2026-12-25",
    "since": "2026-12-24"
   }
