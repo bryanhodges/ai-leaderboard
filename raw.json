@@ -1,14 +1,14 @@
 {
  "_about": "Raw scores read by hand from each public leaderboard. A refresh session re-reads each source's url, edits the numbers, dates and status here, then runs build.py. Model keys are this file's own ids; 'aliases' notes how each board names the model.",
- "read_on": "2026-12-25",
- "edition_date": "2026-12-25",
- "edition": "Afternoon",
+ "read_on": "2026-12-26",
+ "edition_date": "2026-12-26",
+ "edition": "Morning",
  "sources": [
   {
    "id": "aa",
    "name": "Artificial Analysis Intelligence Index",
    "url": "https://artificialanalysis.ai/leaderboards/models",
-   "board_date": "2026-12-25",
+   "board_date": "2026-12-26",
    "read_how": "browser",
    "used_for": "Overall, Value, Speed",
    "status": "used",
@@ -25,7 +25,7 @@
    "url": "https://livebench.ai/",
    "board_date": "2026-12-16",
    "read_how": "browser",
-   "used_for": "Overall, Coding, Reasoning, Value, Open weights, Best model for\u2026",
+   "used_for": "Overall, Coding, Reasoning, Value, Open weights, Best model for…",
    "status": "used",
    "note": "Overall plus the Coding, Agentic, Design, Browser Use, Data Analysis, Research and Reasoning suites, and cost per successful task. Marks open-weight models. Claude Opus 5.6, Claude Sonnet 5.6 and Muse Glimmer 1.5 were added to this release after its date.",
    "metrics": [
@@ -72,7 +72,7 @@
    "url": "https://arcprize.org/leaderboard",
    "board_date": "2026-12-21",
    "read_how": "fetch",
-   "used_for": "Reasoning, Best model for\u2026",
+   "used_for": "Reasoning, Best model for…",
    "status": "used",
    "note": "Only labs' verified entries, not Kaggle winners. Every current model listed there is now included.",
    "metrics": [
@@ -86,7 +86,7 @@
    "url": "https://www.vals.ai/benchmarks/vals_index",
    "board_date": "2026-12-22",
    "read_how": "fetch",
-   "used_for": "Overall, Value, Best model for\u2026",
+   "used_for": "Overall, Value, Best model for…",
    "status": "used",
    "metrics": [
     "vals_index",
@@ -100,7 +100,7 @@
    "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
    "board_date": "2026-12-22",
    "read_how": "fetch",
-   "used_for": "Coding, Best model for\u2026",
+   "used_for": "Coding, Best model for…",
    "status": "used",
    "metrics": [
     "tbench"
@@ -124,11 +124,11 @@
    "id": "openrouter",
    "name": "OpenRouter usage rankings (weekly tokens)",
    "url": "https://openrouter.ai/rankings",
-   "board_date": "2026-12-24",
+   "board_date": "2026-12-25",
    "read_how": "cached copy",
    "used_for": "Popularity (not scored)",
    "status": "used",
-   "note": "Top 10 by tokens processed in the week ending 2026-12-24.",
+   "note": "Top 10 by tokens processed in the week ending 2026-12-25.",
    "metrics": [
     "openrouter_tokens_t"
    ]
@@ -137,7 +137,7 @@
    "id": "epoch",
    "name": "Epoch Capabilities Index",
    "url": "https://epoch.ai/benchmarks",
-   "board_date": "2026-12-25",
+   "board_date": "2026-12-26",
    "read_how": "cached copy",
    "used_for": "Not scored",
    "status": "partial",
@@ -1355,44 +1355,44 @@
    "muse-glimmer-1.5": 2.77
   },
   "aa_minutes_per_task": {
-   "fable-5.2": 51.8,
-   "gpt-6.3-astra": 18.9,
-   "gemini-4-neon": 20.7,
+   "fable-5.2": 51.6,
+   "gpt-6.3-astra": 18.5,
+   "gemini-4-neon": 20.8,
    "opus-5.5": 28.2,
-   "gemini-4-carbon": 29.5,
-   "gemini-helium": 11.9,
-   "gpt-6.2-sol": 12.1,
+   "gemini-4-carbon": 28.6,
+   "gemini-helium": 12.1,
+   "gpt-6.2-sol": 11.5,
    "sonnet-5.5": 37.9,
-   "gemini-4-hydrogen": 14.0,
-   "gpt-6.1-terra": 17.4,
-   "kimi-k3.1-pro": 40.8,
-   "minimax-m4": 31.8,
-   "muse-wonder": 13.9,
-   "qwen4-max": 23.3,
-   "deepseek-v4.1-flash-1214": 23.3,
-   "glm-5.4": 16.2,
-   "muse-ember-1.1": 6.7,
-   "mistral-5-flash": 15.4,
-   "step-5": 6.3,
-   "amazon-ergo": 9.6,
-   "haiku-5.5": 18.4,
+   "gemini-4-hydrogen": 14.1,
+   "gpt-6.1-terra": 17.0,
+   "kimi-k3.1-pro": 40.7,
+   "minimax-m4": 34.2,
+   "muse-wonder": 11.3,
+   "qwen4-max": 24.5,
+   "deepseek-v4.1-flash-1214": 22.9,
+   "glm-5.4": 15.8,
+   "muse-ember-1.1": 6.8,
+   "mistral-5-flash": 14.6,
+   "step-5": 6.4,
+   "amazon-ergo": 9.9,
+   "haiku-5.5": 18.2,
    "grok-4.7": 32.6,
-   "mistral-5-nano": 7.9,
-   "tencent-hy4": 14.9,
-   "ling-3.2-flash": 39.4,
-   "ernie-5.5-flash": 10.6,
-   "inkling-2-small": 24.9,
-   "mimo-v2.6-pro": 44.9,
-   "glm-5.3-flash": 36.0,
-   "mistral-large-4": 15.6,
-   "gpt-6-luna": 10.5,
-   "qwen4-35b-a3b": 47.1,
-   "inkling-2-mini": 42.7,
-   "nemotron-3.5-super-vl": 5.2,
-   "opus-5.6": 26.6,
-   "sonnet-5.6": 22.0,
+   "mistral-5-nano": 7.8,
+   "tencent-hy4": 15.1,
+   "ling-3.2-flash": 40.8,
+   "ernie-5.5-flash": 11.0,
+   "inkling-2-small": 26.0,
+   "mimo-v2.6-pro": 40.2,
+   "glm-5.3-flash": 37.1,
+   "mistral-large-4": 16.0,
+   "gpt-6-luna": 10.9,
+   "qwen4-35b-a3b": 49.2,
+   "inkling-2-mini": 38.9,
+   "nemotron-3.5-super-vl": 5.5,
+   "opus-5.6": 26.5,
+   "sonnet-5.6": 21.9,
    "deepseek-v4.1-flash-1017": 10.3,
-   "muse-glimmer-1.5": 12.4
+   "muse-glimmer-1.5": 11.3
   },
   "lb_overall": {
    "gemini-4-neon": 85.7,
@@ -1671,13 +1671,13 @@
    "haiku-5.5": 30.12
   },
   "openrouter_tokens_t": {
-   "deepseek-v4.1-flash-1214": 110.0,
-   "deepseek-v4.1-flash-1017": 33.8,
-   "gpt-6-luna": 7.61,
-   "glm-5.3-flash": 6.85,
-   "opus-5.5": 6.76,
-   "muse-ember-1.1": 6.31,
-   "kimi-k3.1-pro": 5.03
+   "deepseek-v4.1-flash-1214": 107.0,
+   "deepseek-v4.1-flash-1017": 31.4,
+   "gpt-6-luna": 7.28,
+   "glm-5.3-flash": 6.6,
+   "opus-5.5": 5.85,
+   "muse-ember-1.1": 6.36,
+   "kimi-k3.1-pro": 5.09
   },
   "price_in": {
    "fable-5.2": 8,
@@ -2023,15 +2023,15 @@
  "openrouter_other": [
   {
    "model": "DeepSeek V4.1 Flash (base)",
-   "tokens_week_t": 11.2
+   "tokens_week_t": 11.0
+  },
+  {
+   "model": "Hy4.1 flash (Tencent)",
+   "tokens_week_t": 5.5
   },
   {
    "model": "Hy4 flash (Tencent)",
-   "tokens_week_t": 5.84
-  },
-  {
-   "model": "Nemotron 3.5 Super VL (free)",
-   "tokens_week_t": 3.99
+   "tokens_week_t": 4.89
   }
  ],
  "arena_boards": {
@@ -2088,6 +2088,15 @@
   "sonnet-5.6": "Anthropic"
  },
  "news": [
+  {
+   "date": "2026-12-26",
+   "kind": "product",
+   "org": "Anthropic",
+   "title": "Claude Saved Logins beta",
+   "detail": "Anthropic began rolling out a Saved Logins beta for US Pro, Max, and Ultra subscribers on web, iPhone, and Mac, enabling Claude to store credentials and sign in to websites using passkey verification or an autonomous sign-in mode.",
+   "source_name": "Emergent, Dec 26, 2026",
+   "url": "https://emergent.sh/news/claude-saved-logins-beta-paid-us-users"
+  },
   {
    "date": "2026-12-25",
    "kind": "product",

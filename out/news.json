@@ -1,6 +1,16 @@
 {
  "rows": [
   {
+   "key": "2026-12-26:anthropic-claude-saved-logins-beta",
+   "date": "2026-12-26",
+   "kind": "product",
+   "org": "Anthropic",
+   "title": "Claude Saved Logins beta",
+   "detail": "Anthropic began rolling out a Saved Logins beta for US Pro, Max, and Ultra subscribers on web, iPhone, and Mac, enabling Claude to store credentials and sign in to websites using passkey verification or an autonomous sign-in mode.",
+   "source_name": "Emergent, Dec 26, 2026",
+   "url": "https://emergent.sh/news/claude-saved-logins-beta-paid-us-users"
+  },
+  {
    "key": "2026-12-25:waterloo-and-google-rsibench-recursive-scaffold-",
    "date": "2026-12-25",
    "kind": "research",
@@ -344,7 +354,7 @@
  "meta": [
   {
    "label": "Date",
-   "value": "2026-12-25"
+   "value": "2026-12-26"
   },
   {
    "label": "Window",

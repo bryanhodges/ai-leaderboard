@@ -1,98 +1,110 @@
 {
  "rows": [
   {
-   "kind": "down",
-   "category": "Popularity",
-   "model": "Claude Opus 5.5",
-   "model_id": "opus-5.5",
-   "from_value": 4,
-   "to_value": 5,
-   "weight": 57,
+   "kind": "leader",
+   "category": "Speed",
+   "model": "GPT-6.2 Sol",
+   "model_id": "gpt-6.2-sol",
+   "from_value": "Gemini Helium",
+   "to_value": 1,
+   "weight": 90,
    "n": 1,
-   "date": "2026-12-25",
-   "since": "2026-12-24"
-  },
-  {
-   "kind": "up",
-   "category": "Popularity",
-   "model": "GLM-5.3 Flash",
-   "model_id": "glm-5.3-flash",
-   "from_value": 5,
-   "to_value": 4,
-   "weight": 57,
-   "n": 2,
-   "date": "2026-12-25",
-   "since": "2026-12-24"
+   "date": "2026-12-26",
+   "since": "2026-12-25"
   },
   {
    "kind": "down",
    "category": "Speed",
-   "model": "Gemini 4 Carbon",
-   "model_id": "gemini-4-carbon",
-   "from_value": 9,
-   "to_value": 10,
-   "weight": 52,
-   "n": 3,
-   "date": "2026-12-25",
-   "since": "2026-12-24"
+   "model": "Gemini Helium",
+   "model_id": "gemini-helium",
+   "from_value": 1,
+   "to_value": 2,
+   "weight": 60,
+   "n": 2,
+   "date": "2026-12-26",
+   "since": "2026-12-25"
   },
   {
    "kind": "up",
    "category": "Speed",
+   "model": "GPT-6.2 Sol",
+   "model_id": "gpt-6.2-sol",
+   "from_value": 2,
+   "to_value": 1,
+   "weight": 60,
+   "n": 3,
+   "date": "2026-12-26",
+   "since": "2026-12-25"
+  },
+  {
+   "kind": "down",
+   "category": "Popularity",
    "model": "Claude Opus 5.5",
    "model_id": "opus-5.5",
-   "from_value": 10,
-   "to_value": 9,
-   "weight": 52,
+   "from_value": 5,
+   "to_value": 6,
+   "weight": 56,
    "n": 4,
-   "date": "2026-12-25",
-   "since": "2026-12-24"
+   "date": "2026-12-26",
+   "since": "2026-12-25"
+  },
+  {
+   "kind": "up",
+   "category": "Popularity",
+   "model": "Muse Ember 1.1",
+   "model_id": "muse-ember-1.1",
+   "from_value": 6,
+   "to_value": 5,
+   "weight": 56,
+   "n": 5,
+   "date": "2026-12-26",
+   "since": "2026-12-25"
   },
   {
    "kind": "board",
    "category": "Not scored",
    "model": "Epoch Capabilities Index",
    "model_id": "",
-   "from_value": "2026-12-24",
-   "to_value": "2026-12-25",
+   "from_value": "2026-12-25",
+   "to_value": "2026-12-26",
    "weight": 30,
-   "n": 5,
-   "date": "2026-12-25",
-   "since": "2026-12-24"
+   "n": 6,
+   "date": "2026-12-26",
+   "since": "2026-12-25"
   },
   {
    "kind": "board",
    "category": "Overall, Value, Speed",
    "model": "Artificial Analysis Intelligence Index",
    "model_id": "",
-   "from_value": "2026-12-24",
-   "to_value": "2026-12-25",
+   "from_value": "2026-12-25",
+   "to_value": "2026-12-26",
    "weight": 30,
-   "n": 6,
-   "date": "2026-12-25",
-   "since": "2026-12-24"
+   "n": 7,
+   "date": "2026-12-26",
+   "since": "2026-12-25"
   },
   {
    "kind": "board",
    "category": "Popularity (not scored)",
    "model": "OpenRouter usage rankings (weekly tokens)",
    "model_id": "",
-   "from_value": "2026-12-23",
-   "to_value": "2026-12-24",
+   "from_value": "2026-12-24",
+   "to_value": "2026-12-25",
    "weight": 30,
-   "n": 7,
-   "date": "2026-12-25",
-   "since": "2026-12-24"
+   "n": 8,
+   "date": "2026-12-26",
+   "since": "2026-12-25"
   }
  ],
  "meta": [
   {
    "label": "Date",
-   "value": "2026-12-25"
+   "value": "2026-12-26"
   },
   {
    "label": "Compared with",
-   "value": "2026-12-24"
+   "value": "2026-12-25"
   }
  ]
 }
