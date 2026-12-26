@@ -2,7 +2,7 @@
  "_about": "Raw scores read by hand from each public leaderboard. A refresh session re-reads each source's url, edits the numbers, dates and status here, then runs build.py. Model keys are this file's own ids; 'aliases' notes how each board names the model.",
  "read_on": "2026-12-26",
  "edition_date": "2026-12-26",
- "edition": "Morning",
+ "edition": "Afternoon",
  "sources": [
   {
    "id": "aa",
@@ -2088,6 +2088,15 @@
   "sonnet-5.6": "Anthropic"
  },
  "news": [
+  {
+   "date": "2026-12-26",
+   "kind": "research",
+   "org": "NVIDIA",
+   "title": "nano-code2video multi-agent 3D generation",
+   "detail": "NVIDIA researchers open-sourced nano-code2video under Apache 2.0, coordinating 515 GPT-6.3 Astra agents over 33 hours and 6.28 billion tokens to render editable 3D scenes in Blender, and reported that its nano-skill cut code size by 51.4% and tokens by 68.7%.",
+   "source_name": "MLQ.ai, Dec 26, 2026",
+   "url": "https://mlq.ai/news/nvidia-researchers-rebuild-openais-gpt-ada-rally-film-with-515-agents/"
+  },
   {
    "date": "2026-12-26",
    "kind": "product",
