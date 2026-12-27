@@ -135,9 +135,9 @@
    "days_left": null,
    "overdue": false,
    "status": "confirmed",
-   "basis": "On Dec 24, Elon Musk said xAI was aiming for a Grok 4.8 beta using a 1.8T looped model. He gave no firm release date.",
-   "source_name": "Emergent, Dec 25",
-   "url": "https://emergent.sh/news/grok-4-8-looped-model-beta-expected",
+   "basis": "On Dec 24, Elon Musk said xAI was aiming for a Grok 4.8 beta using a 1.8T looped model. On Dec 27, he shared unreleased Artificial Analysis Index scores of 56.8 for the 1.8T model (behind Claude Opus 5.6 and Gemini 4 Neon) while confirming no public release has shipped yet.",
+   "source_name": "CellCog, Dec 27",
+   "url": "https://cellcog.ai/blog/grok-4-8-release-date/",
    "added": "2026-12-20"
   },
   {
