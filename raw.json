@@ -1,8 +1,8 @@
 {
  "_about": "Raw scores read by hand from each public leaderboard. A refresh session re-reads each source's url, edits the numbers, dates and status here, then runs build.py. Model keys are this file's own ids; 'aliases' notes how each board names the model.",
- "read_on": "2026-12-26",
- "edition_date": "2026-12-26",
- "edition": "Afternoon",
+ "read_on": "2026-12-27",
+ "edition_date": "2026-12-27",
+ "edition": "Morning",
  "sources": [
   {
    "id": "aa",
@@ -124,11 +124,11 @@
    "id": "openrouter",
    "name": "OpenRouter usage rankings (weekly tokens)",
    "url": "https://openrouter.ai/rankings",
-   "board_date": "2026-12-25",
+   "board_date": "2026-12-26",
    "read_how": "cached copy",
    "used_for": "Popularity (not scored)",
    "status": "used",
-   "note": "Top 10 by tokens processed in the week ending 2026-12-25.",
+   "note": "Top 10 by tokens processed in the week ending 2026-12-26.",
    "metrics": [
     "openrouter_tokens_t"
    ]
@@ -137,7 +137,7 @@
    "id": "epoch",
    "name": "Epoch Capabilities Index",
    "url": "https://epoch.ai/benchmarks",
-   "board_date": "2026-12-26",
+   "board_date": "2026-12-27",
    "read_how": "cached copy",
    "used_for": "Not scored",
    "status": "partial",
@@ -1671,13 +1671,13 @@
    "haiku-5.5": 30.12
   },
   "openrouter_tokens_t": {
-   "deepseek-v4.1-flash-1214": 107.0,
-   "deepseek-v4.1-flash-1017": 31.4,
-   "gpt-6-luna": 7.28,
-   "glm-5.3-flash": 6.6,
-   "opus-5.5": 5.85,
-   "muse-ember-1.1": 6.36,
-   "kimi-k3.1-pro": 5.09
+   "deepseek-v4.1-flash-1214": 110.0,
+   "deepseek-v4.1-flash-1017": 29.6,
+   "gpt-6-luna": 7.39,
+   "glm-5.3-flash": 6.54,
+   "opus-5.5": 5.22,
+   "muse-ember-1.1": 6.48,
+   "kimi-k3.1-pro": 5.16
   },
   "price_in": {
    "fable-5.2": 8,
@@ -2023,15 +2023,15 @@
  "openrouter_other": [
   {
    "model": "DeepSeek V4.1 Flash (base)",
-   "tokens_week_t": 11.0
+   "tokens_week_t": 10.7
   },
   {
    "model": "Hy4.1 flash (Tencent)",
-   "tokens_week_t": 5.5
+   "tokens_week_t": 9.64
   },
   {
    "model": "Hy4 flash (Tencent)",
-   "tokens_week_t": 4.89
+   "tokens_week_t": 4.17
   }
  ],
  "arena_boards": {
@@ -2088,6 +2088,15 @@
   "sonnet-5.6": "Anthropic"
  },
  "news": [
+  {
+   "date": "2026-12-26",
+   "kind": "research",
+   "org": "OpenAI",
+   "title": "jillclimb Rust JS engine via GPT-Ada Voyager fleet",
+   "detail": "OpenAI's Voyager partner program yielded its first open-source project, jillclimb, a dependency-free safe Rust JavaScript engine with execution state checkpointing built by ~70 GPT-Ada agents in two days passing 99,162 tests, alongside reported 72% GPU kernel cost reductions on GB300 and MI355X systems.",
+   "source_name": "DEV Community (Hiroki II), Dec 26, 2026",
+   "url": "https://dev.to/hiroki-ii-ai/ai-daily-digest-december-26-2026-anthropic-caps-its-own-models-nvidia-plots-five-frontiers-fd9"
+  },
   {
    "date": "2026-12-26",
    "kind": "research",

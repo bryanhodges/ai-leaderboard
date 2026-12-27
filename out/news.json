@@ -1,6 +1,16 @@
 {
  "rows": [
   {
+   "key": "2026-12-26:openai-jillclimb-rust-js-engine-via-gpt-ada-voya",
+   "date": "2026-12-26",
+   "kind": "research",
+   "org": "OpenAI",
+   "title": "jillclimb Rust JS engine via GPT-Ada Voyager fleet",
+   "detail": "OpenAI's Voyager partner program yielded its first open-source project, jillclimb, a dependency-free safe Rust JavaScript engine with execution state checkpointing built by ~70 GPT-Ada agents in two days passing 99,162 tests, alongside reported 72% GPU kernel cost reductions on GB300 and MI355X systems.",
+   "source_name": "DEV Community (Hiroki II), Dec 26, 2026",
+   "url": "https://dev.to/hiroki-ii-ai/ai-daily-digest-december-26-2026-anthropic-caps-its-own-models-nvidia-plots-five-frontiers-fd9"
+  },
+  {
    "key": "2026-12-26:nvidia-nano-code2video-multi-agent-3d-generation",
    "date": "2026-12-26",
    "kind": "research",
@@ -364,7 +374,7 @@
  "meta": [
   {
    "label": "Date",
-   "value": "2026-12-26"
+   "value": "2026-12-27"
   },
   {
    "label": "Window",

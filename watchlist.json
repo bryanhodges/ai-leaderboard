@@ -177,9 +177,9 @@
    "expected": "Late December 2026 or early 2027",
    "expected_by": "2027-01-31",
    "status": "rumored",
-   "basis": "A new model identifier (gemini-4-neon-2-qcd) was spotted in Google Cloud Vertex AI infrastructure, and a second German Gemini app interface screenshot showed a Neon 2 Early Access picker. Analysis from OrcaRouter on Dec 24 notes no official model card, changelog entry, or API availability has been released by Google.",
-   "source_name": "OrcaRouter, Dec 24",
-   "url": "https://www.orcarouter.ai/blog/gemini-4-neon-2-leak",
+   "basis": "Viral benchmark comparisons circulated on X and Reddit claiming top scores for Gemini 4 Neon 2, prompting comments from Elon Musk and Tim Sweeney; analysis confirmed the table was created using AI tools and explicitly labeled scores as projections, with Google having made no official announcement.",
+   "source_name": "Pasquale Pillitteri, Dec 27",
+   "url": "https://pasqualepillitteri.it/en/news/48292/gemini-4-neon-2-benchmarks-only-projections",
    "model_key": "gemini-4-neon-2",
    "added": "2026-12-24"
   },
