@@ -2,7 +2,7 @@
  "_about": "Raw scores read by hand from each public leaderboard. A refresh session re-reads each source's url, edits the numbers, dates and status here, then runs build.py. Model keys are this file's own ids; 'aliases' notes how each board names the model.",
  "read_on": "2026-12-27",
  "edition_date": "2026-12-27",
- "edition": "Morning",
+ "edition": "Afternoon",
  "sources": [
   {
    "id": "aa",
@@ -2420,6 +2420,15 @@
    "detail": "OpenAI highlighted two physics preprints in which researchers worked with GPT-Ada to build a simpler M-theory model of an accelerating universe and a spatial-lattice proof of principle for real-time Standard Model simulations.",
    "source_name": "OpenAI, Dec 21",
    "url": "https://openai.com/index/gpt-ada-physics/"
+  },
+  {
+   "date": "2026-12-27",
+   "kind": "product",
+   "org": "Google DeepMind",
+   "title": "Gemini dedicated cryptanalysis safeguards",
+   "detail": "Google DeepMind announced dedicated safeguards rolling out to Gemini 4 Carbon and Neon to prevent breaking widely used cryptographic schemes or weakening underlying hardness assumptions, alongside an explicit ban in its prohibited-use policy while preserving defensive post-quantum migration and research.",
+   "source_name": "Google DeepMind Blog, Dec 27",
+   "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
   }
  ]
 }

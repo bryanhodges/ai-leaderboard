@@ -1,6 +1,16 @@
 {
  "rows": [
   {
+   "key": "2026-12-27:google-deepmind-gemini-dedicated-cryptanalysis-s",
+   "date": "2026-12-27",
+   "kind": "product",
+   "org": "Google DeepMind",
+   "title": "Gemini dedicated cryptanalysis safeguards",
+   "detail": "Google DeepMind announced dedicated safeguards rolling out to Gemini 4 Carbon and Neon to prevent breaking widely used cryptographic schemes or weakening underlying hardness assumptions, alongside an explicit ban in its prohibited-use policy while preserving defensive post-quantum migration and research.",
+   "source_name": "Google DeepMind Blog, Dec 27",
+   "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+  },
+  {
    "key": "2026-12-26:openai-jillclimb-rust-js-engine-via-gpt-ada-voya",
    "date": "2026-12-26",
    "kind": "research",
