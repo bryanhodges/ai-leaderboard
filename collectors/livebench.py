@@ -7,6 +7,8 @@ import re
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 
+from provenance import record
+
 URL = "https://livebench.ai/"
 SUITES = {
     "long_agentic": "lb_agentic", "reasoning": "lb_reasoning", "coding": "lb_coding",
@@ -130,7 +132,7 @@ def collect(raw, fetch):
     costs = _table(fetch(base + "cost.csv"), cost=True)
     if table.keys() != costs.keys():
         raise ValueError("LiveBench score and cost tables disagree")
-    results, untracked, check_open = {}, [], []
+    results, slugs, untracked, check_open = {}, {}, [], []
     for slug, row in table.items():
         matches = {slug, ALIASES.get(slug)} & raw["models"].keys()
         if len(matches) > 1:
@@ -143,6 +145,7 @@ def collect(raw, fetch):
             raise ValueError(f"Multiple LiveBench results for {key}")
         if slug in opened and not raw["models"][key]["open"]:
             check_open.append(key)
+        slugs[key] = slug
         results[key] = _metrics(row, costs[slug], weights)
     if not results:
         raise ValueError("No tracked LiveBench models")
@@ -161,6 +164,8 @@ def collect(raw, fetch):
         source.update(board_date=updated.isoformat(), read_how="fetch", status="used",
                       note="Seven suites, weighted Overall and cost per successful task from LiveBench 2.0.")
         messages.append(f"lb: {updated}, {changed} changed values")
+    for name in (*SUITES.values(), "lb_overall", "lb_cost_per_success"):
+        record(raw, fetch, name, slugs, "LiveBench 2.0 · seven-suite release " + updated.isoformat())
     if check_open:
         messages.append(f"lb: review open weights for {', '.join(sorted(check_open))}")
     if untracked:

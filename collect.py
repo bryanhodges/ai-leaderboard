@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
+from provenance import RecordingFetch
 from collectors import livebench, openrouter, providers, rankings, specialists, vals
 from validate_data import read_json, validate_inputs
 
@@ -78,6 +79,7 @@ def refresh(root, names, now, *, write=False, download=fetch, keep_going=False):
     if today < original["read_on"] or local.date().isoformat() < original.get("edition_date", ""):
         raise ValueError("Cannot roll back the snapshot or edition date")
     raw = original
+    fetch_observed = RecordingFetch(download, now)
     succeeded = 0
     for name in dict.fromkeys(names):
         module = SOURCES[name]
@@ -88,7 +90,7 @@ def refresh(root, names, now, *, write=False, download=fetch, keep_going=False):
             args = (name,)
         draft = copy.deepcopy(raw)
         try:
-            messages = module.collect(draft, download, *args)
+            messages = module.collect(draft, fetch_observed, *args)
             if draft != raw:
                 previous = {s["id"]: s.get("board_date") or "" for s in raw["sources"]}
                 for source in draft["sources"]:
@@ -131,7 +133,7 @@ def refresh(root, names, now, *, write=False, download=fetch, keep_going=False):
             draft = Path(tmp) / "raw.json"
             draft.write_text(json.dumps(raw, indent=1, allow_nan=False), encoding="utf-8", newline="\n")
             draft.replace(path)
-        print("Updated raw.json. Run python -I build.py to rebuild the snapshot.")
+        print("Updated raw.json. Run python -I release_audit.py --base HEAD --write before rebuilding. See TRUST.md.")
     else:
         print("Preview only. Use --write to update raw.json.")
     return True

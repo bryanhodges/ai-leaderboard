@@ -6,7 +6,7 @@ The dashboard is a self-contained Claude artifact fragment (`index.html`). It re
 
 ## Finder and comparison
 
-Choose a job and enter monthly input and output in millions of tokens. The finder chooses the highest job score among priced models within budget, then shows the top priced result and the best strictly cheaper alternative when distinct. Tied scores favor lower cost, higher coverage and then a stable model ID. A missing price is never treated as free. If no model fits, the minimum cost is shown.
+Choose a job and enter monthly input and output in millions of tokens. Recommendations require a verified quote and Moderate or High job evidence. The finder chooses the highest eligible job score within budget, then shows the highest eligible result and the best strictly cheaper alternative when distinct. Tied scores favor lower cost, higher coverage and then a stable model ID. A missing price is never treated as free. If no model fits, the minimum cost is shown.
 
 Monthly estimates use the listed input and output rates and round to cents. Job scores retain the published benchmark weights, including any low-price component. Changing volume changes the cost estimate and budget eligibility.
 
@@ -16,7 +16,7 @@ Context windows, input types and selected features come from exact model matches
 
 ## Watchlist and price history
 
-Select **Watch model** on a profile or add models from **Watchlist**. Choose any drop, 5%, 10%, 20% or off per model. The badge counts models where either the input or output rate dropped by at least the selected amount. **Mark seen** saves both current rates as the next baseline. A model without rates starts tracking at its first available quote.
+Select **Watch model** on a profile or add models from **Watchlist**. Choose any drop, 5%, 10%, 20% or off per model. The badge compares a saved quote with the latest verified rates. A lower quote can reflect a different source, route or rounding. On December 28, 2026, OpenRouter quotes switched from BenchLM to the OpenRouter catalog. **Mark seen** saves both current rates as the next baseline. A model without rates starts tracking at its first available quote.
 
 Alerts appear when you load the site. There are no background messages or accounts. The watchlist stays in this browser's local storage and is excluded from shared links. If storage is blocked, the page warns that selections will expire on reload. The repository's `watchlist.json` is a separate editorial calendar.
 
@@ -61,7 +61,11 @@ Popularity ranks and moves compare the tracked models on OpenRouter's weekly lis
 - **Overall:** AA index 30%, LiveBench 30%, Vals Index 25%, Arena Text 15%.
 - **Coding:** LiveBench Coding 35%, Terminal-Bench 4.1 35%, Arena WebDev 30%.
 - **Reasoning:** LiveBench Reasoning 40%, ARC-AGI-2 20%, ARC-AGI-3 20%, HLE 20%.
-- Models present on every active board keep their exact weighted average. When a model is missing a full-range board, its expected score on that board is estimated linearly from overlapping models so skipping a harder board cannot inflate a score (top-15-only Arena Text still redistributes weight when missing). The "Best model for…" picker and the value, speed and popularity tabs are defined at the top of `build.py`.
+- Models present on every active board keep their weighted average. Full-range boards with missing results use a linear estimate fitted to overlapping models. Estimates can move a score up or down. Missing Arena Text weight is redistributed. For WebDev, the cutoff applies to models missing from the top 15 unless a later release is documented.
+
+Overall, Coding and Reasoning start on **Supported**. This view requires at least two benchmark publishers and direct measurements covering at least 60% of default weight. Other ranked entries appear under **Provisional**. **All** restores the full leaderboard. Rank numbers and historical moves always refer to the full list. All three views may include estimates or measurements with legacy records.
+
+Open **Rankings → Sources & audit** to see what happens when an entire publisher is removed or a known result is hidden. Read the [methodology, limitations and reproduction guide](TRUST.md) for how to check a snapshot or submit a correction.
 
 Click a model to inspect its scaled inputs, source dates, effective weights and point contributions. Coverage counts the configured weight of available measurements, with Overall counted as a composite input for bulk work. It is a measure of completeness. Estimates and cutoff substitutions are labeled separately. Missing or stale inputs with zero effective weight contribute no points.
 
@@ -80,7 +84,7 @@ The updated mixes reduce the share assigned to LiveBench. These are design choic
 
 ProgramBench is a proxy for implementing specified behavior under tests. For direct evidence of test writing, see SWT-Bench Verified or run the lab. Spreadsheet performance is only one part of data analysis.
 
-A job requires an observed skill result or eligible Overall score and 60% of the weight still available across all models. A missing measurement for just one model cannot lower this threshold. When an entire feed expires, the surviving results can still qualify, while reported coverage continues to use the full mix. Estimates and cutoff substitutions never qualify as measurements.
+A job requires an observed skill result or eligible Overall score and 60% of the weight still available across all models. A missing measurement for just one model cannot lower this threshold. When an entire feed expires, the surviving results can still qualify, while reported coverage continues to use the full mix. Estimates and cutoff substitutions never qualify as measurements. QA and bulk work also require a verified positive blended token price. These jobs weight three input tokens per output token and score cost on a log scale. The finder uses your own volumes to estimate monthly cost.
 
 Confidence is a rule of thumb for the strength of evidence, not a statistical interval. **High** requires at least two benchmark publishers, 80% measured weight and no contributing measurement older than 30 days at the score snapshot. **Moderate** requires two publishers and 60% measured weight. Other scores are **Limited**. Multiple Vals boards count as one publisher, as do the suites within LiveBench. A price contributes to coverage and age only. Bulk inherits the underlying evidence for its Overall component. Different publishers can share benchmark tasks.
 
@@ -91,6 +95,8 @@ Confidence is a rule of thumb for the strength of evidence, not a statistical in
 | `index.html` | The page (a Claude artifact dashboard) |
 | `raw.json` | Scores, prices, models, dated specifications and news |
 | `collect.py`, `collectors/` | Preview or stage a refresh of supported public feeds |
+| `provenance.py`, `stability.py` | Check measurements and token rates, then rerun scores with omitted data |
+| `release_audit.py`, `release.json` | Check snapshot hashes, method versions, review notes and corrections |
 | `watchlist.json` | Expected model releases for the "Coming soon" area |
 | `history.json` | One snapshot per day; drives "What changed", moves and trends. Written by `build.py` |
 | `build.py` | Turns `raw.json`, `history.json` and `watchlist.json` into `out/*.json`. No network |
@@ -105,11 +111,11 @@ Confidence is a rule of thumb for the strength of evidence, not a statistical in
 ## Rebuild and test
 
 ```
-python3 -I validate_data.py
+python3 -I release_audit.py
 python3 -I build.py
 python3 -I build_web.py
 python3 -m unittest discover -s tests
-node --test tests/decisions.test.cjs tests/tracking.test.cjs tests/fields.test.cjs
+node --test tests/*.test.cjs
 python3 -I validate_data.py --check-generated
 ```
 
@@ -119,9 +125,9 @@ Run `build.py` from the folder holding `raw.json`. It validates the inputs, writ
 
 ## Daily refresh
 
-Run `python3 -I collect.py` to preview public feeds, or repeat `--source` to select feeds. For example, `--source vals --source tbench` checks both the Vals Index and Terminal-Bench. Add `--write` to replace `raw.json` after validation, then rebuild and test as above. Local runs default to strict mode. The scheduled job uses `--keep-going` to discard an entire failed feed while keeping other valid updates. If every feed fails, the run fails without replacing the file.
+Run `python3 -I collect.py` to preview public feeds, or repeat `--source` to select feeds. For example, `--source vals --source tbench` checks both the Vals Index and Terminal-Bench. Add `--write` to replace `raw.json` after validation. Follow the [release checks](TRUST.md#prepare-a-refresh) to update the snapshot manifest before rebuilding. Local runs default to strict mode. The scheduled job uses `--keep-going` to discard an entire failed feed while keeping other valid updates. If every feed fails, the run fails without replacing the file.
 
-The **Collect leaderboard data** workflow is scheduled for 12:37 UTC daily and supports manual runs on `main`. It runs offline checks before pushing, then proposes changes for review. It retains the collection log and `refresh.patch` for 14 days when data changes. A pending refresh PR is left untouched. Review its date before merging. A newer run's patch is available in Actions.
+The **Collect leaderboard data** workflow is scheduled for 12:37 UTC daily and supports manual runs on `main`. It runs offline checks before pushing, then proposes changes for review. Proposals with skipped feeds open as drafts. It retains the collection log, audit results and `refresh.patch` for 14 days when data changes. A pending refresh PR is left untouched. Review its date before merging. A newer run's patch is available in Actions.
 
 For automatic PR creation, enable [Allow GitHub Actions to create and approve pull requests](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository) if repository policy permits. The workflow never approves or merges. If PR creation is disabled, use the candidate branch linked in the run summary, or apply the downloaded patch with `git apply --check refresh.patch` followed by `git apply refresh.patch` on a clean branch at the run's base commit.
 

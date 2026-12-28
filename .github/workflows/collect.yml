@@ -45,6 +45,8 @@ jobs:
           python -I collect.py --write --keep-going "${args[@]}" | tee collection.txt
           skipped=$(awk '/^\[[a-z]+\] skipped, retaining/ {print $1}' collection.txt)
           if [[ -n "$skipped" ]]; then
+            echo 'partial=true' >> "$GITHUB_OUTPUT"
+            skipped=$(echo "$skipped" | paste -sd ' ' -)
             echo "::warning::Some feeds failed. Check the collection log for details."
             echo "Retained prior data for $skipped. Check the collection log before merging." >> "$GITHUB_STEP_SUMMARY"
           fi
@@ -53,27 +55,37 @@ jobs:
           else
             echo 'No data changes.' >> "$GITHUB_STEP_SUMMARY"
           fi
+      - name: Audit the candidate against the published release
+        if: steps.data.outputs.changed == 'true'
+        shell: bash
+        run: |
+          # Preserve the inputs for manual inspection if the audit stops the refresh.
+          git diff --binary -- raw.json > refresh.patch
+          python -I release_audit.py --base HEAD --write 2>&1 | tee audit.txt
       - name: Rebuild and check the candidate
         if: steps.data.outputs.changed == 'true'
         run: |
           python -I build.py
+          python -I release_audit.py --base HEAD
           python -I validate_data.py --check-generated
           python -I -m unittest discover -s tests
           node --test tests/*.test.cjs
           git diff --check
-          git diff --binary -- raw.json history.json out/*.json > refresh.patch
+          git diff --binary -- raw.json release.json history.json out/*.json > refresh.patch
       - uses: actions/upload-artifact@v7
-        if: steps.data.outputs.changed == 'true'
+        if: always() && steps.data.outputs.changed == 'true'
         with:
           name: leaderboard-refresh
           path: |
             collection.txt
+            audit.txt
             refresh.patch
           retention-days: 14
       - name: Propose the checked data for review
-        if: steps.data.outputs.changed == 'true'
+        if: success() && steps.data.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          PARTIAL: ${{ steps.data.outputs.partial }}
         run: |
           pending=$(gh pr list --base main --state open --limit 100 --json headRefName,url,isCrossRepository \
             --jq '.[] | select(.isCrossRepository == false) | select(.headRefName | startswith("bot/leaderboard-refresh-")) | .url')
@@ -89,13 +101,19 @@ jobs:
           branch="bot/leaderboard-refresh-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- raw.json history.json out/*.json
+          git add -- raw.json release.json history.json out/*.json
           git commit -m "Refresh leaderboard data for $(date -u +%F)"
           git push origin "HEAD:refs/heads/$branch"
           run="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           compare="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1"
-          if result=$(gh pr create --base main --head "$branch" --title "$(git log -1 --format=%s)" \
-            --body "Review dates, skipped feeds, prices and ranking changes in the [collection log and patch]($run). Offline checks passed." 2>&1); then
+          flags=()
+          notice=""
+          if [[ "$PARTIAL" == true ]]; then
+            flags+=(--draft)
+            notice="Partial refresh. Some feeds retained earlier observations. "
+          fi
+          if result=$(gh pr create "${flags[@]}" --base main --head "$branch" --title "$(git log -1 --format=%s)" \
+            --body "${notice}Review dates, skipped feeds, prices and ranking changes in the [audit, collection log and patch]($run). Offline checks passed." 2>&1); then
             echo "Review the refresh at $result" >> "$GITHUB_STEP_SUMMARY"
           elif [[ "$result" == *'GitHub Actions is not permitted to create or approve pull requests'* ]]; then
             echo "::warning::Automatic PR creation is disabled. Open the checked branch from the run summary."

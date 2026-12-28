@@ -39,6 +39,16 @@ test('missing or invalid quotes do not create a baseline or a drop', () => {
   assert.equal(drops(saved, undefined, next).length, 0);
 });
 
+test('unverified live quotes cannot start tracking or trigger a drop', () => {
+  const saved = save(pair(1, 3), day);
+  for (const status of ['unverified','conflict','stale']) {
+    const row = { ...pair(0.5, 1), quote: { status } };
+    assert.ok(!priced(save(row, next)));
+    assert.equal(drops(saved, row, next).length, 0);
+  }
+  assert.equal(drops(saved, { ...pair(0.5, 1), quote: { status:'verified' } }, next).length, 2);
+});
+
 test('storage round trip keeps baselines, skips malformed records and deduplicates IDs', () => {
   for (const malformed of [null, 'x', '{}', '[null, {}, 3, {"id":"bad","threshold":1}]']) {
     assert.equal(parse(malformed).size, 0);

@@ -14,7 +14,13 @@ import math
 import os
 import re
 import shutil
+import sys
 from datetime import datetime, timezone
+from urllib.parse import urlsplit
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import stability
+import provenance
 
 HERE = os.getcwd()
 RAW = os.path.join(HERE, "raw.json")
@@ -26,7 +32,7 @@ VALUE_FLOOR = 60      # a model needs this Overall score to be ranked on Value
 SPEED_FLOOR = 45      # and this AA Intelligence Index to be ranked on Speed
 
 # Combined scores: metric -> weight. Missing full-range boards are estimated from
-# observed boards via linear calibration so skipping a harder board cannot inflate a score.
+# observed boards via linear calibration. Estimates can shift ranks in either direction.
 # min_n = fewest real metrics needed to be ranked.
 COMBOS = {
     "overall":   {"weights": {"aa_index": 0.3, "lb_overall": 0.3, "vals_index": 0.25, "arena_text": 0.15}, "min_n": 2},
@@ -230,8 +236,7 @@ def blend_scores(normed, weights, elig, regressable=None, *, inputs=None):
 
     Models present on every board keep their exact weighted average. When a model is
     missing a full-range board, that board's expected score is estimated linearly from
-    the model's combined score across overlapping models (slope >= 0, clipped to 0-100),
-    preventing missing harder/wider-spread boards from inflating a model's score.
+    the model's combined score across overlapping models (slope >= 0, clipped to 0-100).
     Non-regressable top-N-only boards (e.g., Arena Text with impute=false) redistribute
     their weight across the remaining boards rather than extrapolating from top-15 models.
 
@@ -295,6 +300,15 @@ def blend_scores(normed, weights, elig, regressable=None, *, inputs=None):
     return scores
 
 
+def publisher(source):
+    """Group boards from the same publisher before counting or omitting them."""
+    if source in ("vals", "tbench", *TASK_TESTS):
+        return "vals"
+    if source in ELO_METRICS:
+        return "arena"
+    return source
+
+
 def evidence_rating(parts, today, overall=None):
     """Describe support, not a probability. Count each publisher once."""
     publishers, dates = set(), []
@@ -313,11 +327,7 @@ def evidence_rating(parts, today, overall=None):
         direct += part["default_weight"]
         source = part["source"]
         if source and part["metric"] != "cheap":
-            if source in ("vals", "tbench", *TASK_TESTS):
-                source = "vals"
-            elif source in ELO_METRICS:
-                source = "arena"
-            publishers.add(source)
+            publishers.add(publisher(source))
     oldest = min(dates, default=None)
     rating = "Limited"
     if len(publishers) >= 2 and direct >= 60:
@@ -374,7 +384,7 @@ def score_breakdowns(inputs, weights, normed, raw, stale, overall=None):
     return result
 
 
-def score(raw):
+def score(raw, *, categories_only=False):
     """All combined scores and ranks for one raw.json."""
     validate_raw(raw)
     models, boards = raw["models"], raw["arena_boards"]
@@ -410,6 +420,9 @@ def score(raw):
         breakdowns[name] = score_breakdowns(inputs, c["weights"], normed, raw, stale)
         combined[name] = {k: (blended[k], elig[k]) for k in blended}
 
+    ranks = {n: rank({k: v[0] for k, v in combined[n].items()}) for n in combined}
+    if categories_only:
+        return {"combined": combined, "breakdowns": breakdowns, "ranks": ranks, "stale": stale}
     overall = {k: v[0] for k, v in combined["overall"].items()}
     eligible = [k for k, v in overall.items() if v >= VALUE_FLOOR]
     aa_idx = sc.get("aa_index", {})
@@ -437,7 +450,6 @@ def score(raw):
         cut = sorted(aa_idx.values(), reverse=True)[max(0, len(aa_idx) // 3 - 1)]
         mins = {k: v for k, v in aa_mins.items() if aa_idx.get(k, 0) >= cut}
 
-    ranks = {n: rank({k: v[0] for k, v in combined[n].items()}) for n in combined}
     ranks["value"] = rank({k: v[0] for k, v in value.items()})
     ranks["speed"] = rank(mins, reverse=True)
     # Open weights: ranked on LiveBench overall, the one board that scores them all.
@@ -455,7 +467,8 @@ def score(raw):
             if n_vals:
                 base_pct[m] = n_vals
                 real_sets[m] = set(vals)
-    prices = {k: blended_price(sc, k) for k in models}
+    prices = {k: blended_price(sc, k) for k, quote in provenance.prices(raw).items()
+              if quote["status"] == "verified"}
     base_pct["cheap"] = {k: 100 - v for k, v in log_scale({k: p for k, p in prices.items() if p and p > 0}).items()}
     real_sets["cheap"] = set(base_pct["cheap"])
     base_pct["overall"] = overall
@@ -482,6 +495,8 @@ def score(raw):
         active_weight = sum(w_spec[m] for m, values in job_pct.items() if values)
         covs = {}
         for k in models:
+            if "cheap" in w_spec and k not in real_sets["cheap"]:
+                continue
             if spec.get("min_overall") is not None and overall.get(k, -1) < spec["min_overall"]:
                 continue
             real_w = sum(w for m, w in w_spec.items() if k in real_sets.get(m, ()))
@@ -489,7 +504,8 @@ def score(raw):
             skill = any(m != "cheap" and k in real_sets.get(m, ()) for m in w_spec)
             if skill and real_w + 1e-9 >= MIN_JOB_COVER * active_weight:
                 covs[k] = cover
-        regressable = {m for m in job_pct if not (m in ELO_METRICS and not boards[m].get("impute"))}
+        # A skill score cannot predict the price of an API route.
+        regressable = {m for m in job_pct if m != "cheap" and not (m in ELO_METRICS and not boards[m].get("impute"))}
         inputs = {}
         blended = blend_scores(job_pct, w_spec, list(covs), regressable, inputs=inputs)
         job_breakdowns[j] = score_breakdowns(inputs, w_spec, job_pct, raw, stale, breakdowns["overall"])
@@ -506,6 +522,21 @@ def r1(x):
 def news_key(item):
     slug = re.sub(r"[^a-z0-9]+", "-", f"{item.get('org', '')}-{item.get('title', '')}".lower()).strip("-")
     return f"{item.get('date', '')}:{slug[:48]}"
+
+
+# Only the maker's own publication can substantiate a confirmed announcement.
+# An official host identifies the publisher, not the truth of its claims.
+OFFICIAL_HOSTS = {
+    "OpenAI": {"openai.com"}, "Anthropic": {"www.anthropic.com", "claude.com"},
+    "Google DeepMind": {"deepmind.google"}, "Google": {"deepmind.google", "blog.google"},
+    "DeepSeek": {"api-docs.deepseek.com"}, "Mistral": {"docs.mistral.ai", "mistral.ai"},
+    "Moonshot AI": {"platform.kimi.ai"}, "NVIDIA": {"nvidianews.nvidia.com", "blogs.nvidia.com"},
+    "xAI": {"x.ai"}, "Meta": {"ai.meta.com"}, "Alibaba": {"docs.qwencloud.com", "qwen.ai"},
+}
+
+
+def official(item):
+    return urlsplit(item.get("url", "")).hostname in OFFICIAL_HOSTS.get(item.get("org"), ())
 
 
 def snapshot(raw, s):
@@ -531,6 +562,7 @@ def price_snapshot(raw):
     scores = raw["scores"]
     price_in, price_out = scores.get("price_in", {}), scores.get("price_out", {})
     dates = {s["id"]: s.get("board_date") for s in raw["sources"]}
+    checks = provenance.prices(raw)
     prices = {}
     for key in sorted(price_in.keys() & price_out.keys()):
         source = raw.get("price_sources", {}).get(key)
@@ -538,6 +570,10 @@ def price_snapshot(raw):
             "price_in": price_in[key], "price_out": price_out[key],
             "source": source, "source_date": dates.get(f"{source.lower()}_prices") if source else None,
         }
+        quote = checks.get(key, {})
+        if quote.get("observed_at"):
+            prices[key].update(quote)
+            prices[key]["source_date"] = quote["observed_at"][:10]
     return prices
 
 
@@ -556,7 +592,19 @@ def main():
     edition_date = raw.get("edition_date") or today
     raw_edition = (raw.get("edition") or "").strip()
     edition = raw_edition.capitalize() if raw_edition else ""
+    provenance.validate(raw)
     s = score(raw)
+    audit = stability.analyze(raw, s, lambda sample: score(sample, categories_only=True), publisher_fn=publisher)
+    for category, report in audit.items():
+        for key, sensitivity in report.pop("models").items():
+            detail = s["breakdowns"][category][key]
+            detail["stability"] = sensitivity
+            detail["tier"] = "provisional" if detail["confidence"]["level"] == "Limited" else "supported"
+    quotes = provenance.prices(raw)
+    release = {}
+    if os.path.isfile("release.json"):
+        with open("release.json", encoding="utf-8") as f:
+            release = json.load(f)
     combined, value, ranks, imputed = s["combined"], s["value"], s["ranks"], s["imputed"]
 
     # History: earlier days from history.json, today's replaced by this run.
@@ -609,6 +657,12 @@ def main():
                        "price_in", "price_out"):
             row[metric] = sc.get(metric, {}).get(k)
         row["price_source"] = raw.get("price_sources", {}).get(k, "")
+        if k in quotes:
+            row["quote"] = quotes[k]
+        row["observations"] = {metric: records[k] for metric, records in raw.get("observations", {}).items()
+                               if k in records and metric != "provider_stats"}
+        if m.get("aliases"):
+            row["aliases"] = m["aliases"]
         p = prev.get(k)
         for c in CATS:
             pr = p.get(c + "_rank") if p else None
@@ -761,6 +815,7 @@ def main():
     src_rows = []
     for x in raw["sources"]:
         sr = {k: x.get(k, "") for k in ("id", "name", "url", "board_date", "read_how", "used_for", "status", "note")}
+        sr["metrics"] = x.get("metrics", [])
         sr["age_days"] = days_between(x.get("board_date"), today)
         src_metrics = set(x.get("metrics", []))
         scored_m = src_metrics & SCORED_METRICS
@@ -773,7 +828,14 @@ def main():
             sr["used_for"] = "Not used (older than %d days)" % STALE_DAYS
         src_rows.append(sr)
     other = "; ".join(f'{o["model"]} {o["tokens_week_t"]}T' for o in raw.get("openrouter_other", []))
+    coverage = {
+        "total": sum(map(len, sc.values())) + sum(map(len, raw.get("task_costs", {}).values())),
+        "recorded": sum(len(v) for m, v in raw.get("observations", {}).items() if m != "provider_stats"),
+    }
     dump("sources.json", {"rows": src_rows, "meta": [{"label": "Read on", "value": today},
+                                                     {"label": "Score audit", "value": audit},
+                                                     {"label": "Observation coverage", "value": coverage},
+                                                     {"label": "Release", "value": release},
                                                      {"label": "OpenRouter models outside this table", "value": other}]})
     job_rows = []
     for j, spec in JOBS.items():
@@ -787,6 +849,7 @@ def main():
                              "open_weights": "Open" if m["open"] else "Closed",
                              "score": r1(val), "coverage": round(cover * 100),
                              "breakdown": s["job_breakdowns"][j][k],
+                             "quote_status": quotes.get(k, {}).get("status"),
                              "price_in": sc.get("price_in", {}).get(k), "price_out": sc.get("price_out", {}).get(k)})
     job_rows.sort(key=lambda r: (list(JOBS).index(r["job"]), r["rank"], r["model"]))
     dump("jobs.json", {"rows": job_rows, "meta": [{"label": "Date", "value": today},
@@ -809,7 +872,8 @@ def main():
         seen_news.add(key)
         news.append({"key": key, "date": n["date"], "kind": n.get("kind", "other"), "org": n.get("org", ""),
                      "title": n.get("title", ""), "detail": n.get("detail", ""),
-                     "source_name": n.get("source_name", ""), "url": url})
+                     "source_name": n.get("source_name", ""), "url": url,
+                     "attribution": "Official source" if official(n) else "Reported"})
     news.sort(key=lambda n: (n["date"], n["key"]), reverse=True)
     dump("news.json", {"rows": news, "meta": [{"label": "Date", "value": edition_date},
                                               {"label": "Window", "value": f"last {NEWS_DAYS} days"}]})

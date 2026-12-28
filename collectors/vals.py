@@ -5,6 +5,8 @@ import re
 from datetime import date
 from html.parser import HTMLParser
 
+from provenance import record
+
 VALS_URL = "https://www.vals.ai/benchmarks/vals_index"
 TBENCH_URL = "https://www.vals.ai/benchmarks/terminal-bench-4-1"
 
@@ -135,7 +137,7 @@ def _read(data, url, models):
     required = {"Model", "Accuracy", "Cost / Test"} if url == VALS_URL else {"Model", "Harness", "Score"}
     if not required.issubset(headers) or len(set(headers)) != len(headers):
         raise ValueError(f"Unexpected Vals leaderboard columns at {url}")
-    runs = {}
+    runs, slugs = {}, {}
     for slug, cells in page.rows[1:]:
         if len(cells) != len(headers) or not slug:
             raise ValueError(f"Incomplete Vals leaderboard row at {url}")
@@ -159,11 +161,12 @@ def _read(data, url, models):
             if runs[key][0] > run:
                 continue
         runs[key] = (run, fields)
+        slugs[key] = slug
     if not runs:
         raise ValueError(f"No tracked models at {url}")
     if url == TBENCH_URL:
-        return updated, {"tbench": {k: _number(r["Score"], "%") for k, (_, r) in runs.items()}}
-    return updated, {
+        return updated, slugs, {"tbench": {k: _number(r["Score"], "%") for k, (_, r) in runs.items()}}
+    return updated, slugs, {
         "vals_index": {k: _number(r["Accuracy"], "%") for k, (_, r) in runs.items()},
         "vals_cost_per_test": {k: _number(r["Cost / Test"], "$") for k, (_, r) in runs.items()},
     }
@@ -179,7 +182,7 @@ def collect(raw, fetch, only=None):
         source = sources[sid]
         if source["url"] != url:
             raise ValueError(f"{sid} source changed. Review the benchmark version before collecting.")
-        updated, metrics = _read(fetch(url), url, raw["models"])
+        updated, slugs, metrics = _read(fetch(url), url, raw["models"])
         previous = date.fromisoformat(source["board_date"])
         if updated < previous:
             messages.append(f"{sid}: ignored older board ({updated}, have {previous})")
@@ -192,10 +195,14 @@ def collect(raw, fetch, only=None):
                 raise ValueError(f"{name} missing tracked results for {sorted(missing)}")
             changed += sum(old.get(k) != v for k, v in scores.items())
         if changed or updated > previous:
-            changes.append((source, updated, metrics))
             messages.append(f"{sid}: {updated}, {changed} changed values")
-    for source, updated, metrics in changes:
-        source.update(board_date=updated.isoformat(), status="used", read_how="fetch")
+        changes.append((source, updated, metrics, slugs, changed or updated > previous))
+    for source, updated, metrics, slugs, changed in changes:
+        if changed:
+            source.update(board_date=updated.isoformat(), status="used", read_how="fetch")
+        config = "Terminal-Bench 4.1 · Mini-SWE-agent" if source["id"] == "tbench" else "Vals Index"
         for name, scores in metrics.items():
-            raw["scores"][name].update(scores)
+            if changed:
+                raw["scores"][name].update(scores)
+            record(raw, fetch, name, slugs, config)
     return messages

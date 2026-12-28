@@ -3,6 +3,7 @@ from datetime import date
 import re
 
 from collectors import vals
+from provenance import record
 
 BOARDS = {
     "webapps": {
@@ -57,7 +58,7 @@ def _read(data, name, models):
     if not required.issubset(headers) or len(set(headers)) != len(headers):
         raise ValueError(f"Unexpected {name} columns")
 
-    runs, scores, costs = {}, {}, {}
+    runs, slugs, scores, costs = {}, {}, {}, {}
     for slug, cells in page.rows[1:]:
         if not slug or len(cells) != len(headers):
             raise ValueError(f"Incomplete {name} row")
@@ -80,6 +81,7 @@ def _read(data, name, models):
         runs[key].add(run)
         if run < max(runs[key]):
             continue
+        slugs[key] = slug
         scores[key] = vals._number(fields[metric], "%")
         # A dash means Vals did not publish a price, even for a measured zero.
         if fields["Cost / Test"] == "-":
@@ -88,7 +90,7 @@ def _read(data, name, models):
             costs[key] = vals._number(fields["Cost / Test"], "$")
     if not scores:
         raise ValueError(f"No tracked {name} measurements")
-    return updated.isoformat(), scores, costs
+    return updated.isoformat(), slugs, scores, costs
 
 
 def collect(raw, fetch, name):
@@ -98,7 +100,7 @@ def collect(raw, fetch, name):
     source = sources[0] if sources else None
     if len(sources) > 1 or source and (source["url"] != spec["url"] or source["metrics"] != [name]):
         raise ValueError(f"Review changed {name} source before collecting")
-    updated, scores, costs = _read(fetch(spec["url"]), name, raw["models"])
+    updated, slugs, scores, costs = _read(fetch(spec["url"]), name, raw["models"])
     if source and updated < source["board_date"]:
         return [f"{name}: ignored older board ({updated}, have {source['board_date']})"]
 
@@ -107,13 +109,19 @@ def collect(raw, fetch, name):
     missing = (previous.keys() - scores.keys()) | (old_costs.keys() - costs.keys())
     if missing:
         raise ValueError(f"{name} missing tracked results or costs for {sorted(missing)}")
-    if source and updated == source["board_date"] and scores == previous and costs == old_costs:
-        return []
+    unchanged = source and updated == source["board_date"] and scores == previous and costs == old_costs
 
     if source is None:
         source = {"id": name, **spec, "metrics": [name]}
         raw["sources"].append(source)
-    source.update(board_date=updated, status="used", read_how="fetch")
-    raw["scores"][name] = scores
-    raw.setdefault("task_costs", {})[name] = costs
+    if not unchanged:
+        source.update(board_date=updated, status="used", read_how="fetch")
+        raw["scores"][name] = scores
+        raw.setdefault("task_costs", {})[name] = costs
+    config = spec["name"] + (" · OpenHands" if name == "webapps" else "")
+    record(raw, fetch, name, slugs, config)
+    if costs:
+        record(raw, fetch, name + "_cost_per_test", {k: slugs[k] for k in costs}, config)
+    if unchanged:
+        return []
     return [f"{name}: {updated}, {len(scores)} scores, {len(costs)} costs"]

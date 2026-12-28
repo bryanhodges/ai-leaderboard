@@ -5,6 +5,8 @@ import json
 import math
 import re
 
+from provenance import record
+
 URL = "https://openrouter.ai/rankings"
 CAPTION = "Model rankings by tokens processed"
 SIZE = 10
@@ -140,11 +142,14 @@ def collect(raw, fetch):
             other.append({"model": LABELS.get(route, name), "tokens_week_t": total})
     if not scores:
         raise ValueError("No tracked OpenRouter models")
-    if updated == previous and scores == old and other == raw["openrouter_other"]:
+    unchanged = updated == previous and scores == old and other == raw["openrouter_other"]
+    if not unchanged:
+        raw["scores"]["openrouter_tokens_t"] = scores
+        raw["openrouter_other"] = other
+        source.update(board_date=updated.isoformat(), read_how="fetch", status="used",
+                      note=f"Top 10 by tokens processed in the week ending {updated}.")
+    record(raw, fetch, "openrouter_tokens_t", {k: specs[k]["provider_id"] for k in scores},
+           "OpenRouter weekly top ten · trillions of tokens", replace=True)
+    if unchanged:
         return []
-
-    raw["scores"]["openrouter_tokens_t"] = scores
-    raw["openrouter_other"] = other
-    source.update(board_date=updated.isoformat(), read_how="fetch", status="used",
-                  note=f"Top 10 by tokens processed in the week ending {updated}.")
     return [f"openrouter: {updated}, {len(scores)} tracked models and {len(other)} other models"]

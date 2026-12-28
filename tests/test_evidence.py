@@ -9,6 +9,7 @@ import unittest
 REPO = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 import build  # noqa: E402
+import provenance
 
 
 class ScoreEvidence(unittest.TestCase):
@@ -47,7 +48,8 @@ class ScoreEvidence(unittest.TestCase):
                                           "tbench", "lb_agentic", "lb_reasoning", "arc_agi_2", "hle")}
         sources = [{"id": m, "name": m, "board_date": "2026-09-01" if m == "hle" else "2026-12-20",
                     "metrics": [m]} for m in (*scores, "arena_text", "arena_webdev")]
-        sources.append({"id": "openrouter_prices", "name": "Prices", "board_date": today})
+        url = provenance.PRICE_URLS["OpenRouter"]
+        sources.append({"id": "openrouter_prices", "name": "Prices", "board_date": today, "url": url})
         raw = {
             "read_on": today, "models": models, "sources": sources,
             "model_specs": {"a": {"provider_id": "test/a", "context_tokens": 8192,
@@ -57,6 +59,13 @@ class ScoreEvidence(unittest.TestCase):
             "price_sources": {"a": "OpenRouter", "b": "OpenRouter"},
             "arena_boards": {m: {"median": 1500, "cutoff": 1500, "impute": m == "arena_webdev"}
                              for m in ("arena_text", "arena_webdev")},
+        }
+        raw["model_specs"]["b"] = dict(raw["model_specs"]["a"], provider_id="test/b")
+        raw["observations"] = {
+            m: {k: {"source_id": "openrouter_prices", "source_url": url, "board_date": today,
+                    "observed_at": today + "T12:00:00Z", "source_model": "test/" + k,
+                    "value": v, "config": provenance.PRICE_CONFIG} for k, v in raw["scores"][m].items()}
+            for m in provenance.PRICE_METRICS
         }
         with tempfile.TemporaryDirectory() as td:
             path = pathlib.Path(td)
@@ -68,7 +77,7 @@ class ScoreEvidence(unittest.TestCase):
         self.assertEqual([(r["id"], r["overall"], r["overall_rank"]) for r in rows],
                          [("a", 100, 1), ("b", 100, 1), ("c", 80, 3), ("d", 70, 4)])
         self.assertEqual(rows[0]["specs"], raw["model_specs"]["a"])
-        self.assertNotIn("specs", rows[1])
+        self.assertNotIn("specs", rows[2])
         by_model = {r["id"]: r["breakdowns"] for r in rows}
         by_job = {r["key"]: r["breakdown"] for r in jobs}
 
@@ -92,3 +101,8 @@ class ScoreEvidence(unittest.TestCase):
         self.assertEqual(part(bulk, "cheap")["source"], "openrouter_prices")
         self.assertEqual(part(bulk, "cheap")["date"], today)
         self.assertEqual(part(by_job["bulk:b"], "cheap")["value"], 0)
+        self.assertNotIn("qa:c", by_job)
+        self.assertEqual(by_model["a"]["overall"]["tier"], "supported")
+        self.assertIn("stability", by_model["a"]["overall"])
+        raw.pop("observations")
+        self.assertEqual(build.score(raw)["jobs"]["bulk"], {})

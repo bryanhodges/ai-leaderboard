@@ -15,6 +15,7 @@ const { monthly, shortlist, preview, parse, hash } = LB.decisions;
 const workload = { job: 'qa', input: 50, output: 10, budget: 300, open: false };
 const offer = (id, score, price, coverage = 100) => ({
   id, score, job: 'qa', price_in: price, price_out: 0, coverage, open_weights: 'Closed',
+  quote_status: 'verified', breakdown: { confidence: { level: 'Moderate' } },
 });
 const jobs = [
   offer('leader', 99, 16), offer('pick', 95, 6), offer('cheaper', 90, 4),
@@ -39,6 +40,17 @@ test('shortlist respects the job, exact budget, quality and open-weights filter'
   assert.equal(result.cheapest.id, 'free');
   assert.equal(shortlist(jobs, { ...workload, budget: 299.99 }).pick.id, 'cheaper');
   assert.deepEqual(ids(shortlist(jobs, { ...workload, open: true }).choices), ['free']);
+});
+
+test('finder withholds provisional results and missing, conflicting or stale price evidence', () => {
+  const blocked = ['conflict','unverified','stale',null,undefined].map((quote_status,i) => ({
+    ...offer('quote-' + i,99,1), quote_status,
+  }));
+  blocked.push({...offer('limited',100,1), breakdown:{confidence:{level:'Limited'}}});
+  const result = shortlist([...blocked,offer('ok',90,2)],workload);
+  assert.deepEqual(ids(result.choices), ['ok']);
+  assert.deepEqual(ids(result.withheld), ids(blocked));
+  assert.equal(shortlist(blocked,workload).pick,undefined);
 });
 
 test('shortlist has no duplicate picks or false recommendations at budget extremes', () => {

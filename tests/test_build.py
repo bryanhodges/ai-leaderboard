@@ -313,6 +313,11 @@ class TestBuildEndToEnd(unittest.TestCase):
                 if metric != "aa_index":
                     vals.pop("muse-glimmer-1.5", None)
             raw["price_sources"].pop("muse-glimmer-1.5", None)
+            for metric, records in list(raw.get("observations", {}).items()):
+                if metric != "aa_index":
+                    records.pop("muse-glimmer-1.5", None)
+                    if not records:
+                        del raw["observations"][metric]
             (tdp / "raw.json").write_text(json.dumps(raw, indent=1), encoding="utf-8")
             watch = {
                 "items": [

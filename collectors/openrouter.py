@@ -5,8 +5,10 @@ import json
 import math
 import re
 
+from provenance import PRICE_CONFIG, PRICE_METRICS, PRICE_URLS, record
 
-URL = "https://openrouter.ai/api/v1/models"
+
+URL = PRICE_URLS["OpenRouter"]
 
 
 def _unique_fields(pairs):
@@ -81,10 +83,14 @@ def collect(raw, fetch, today):
                 "converted to USD per million tokens. The date is when prices were retrieved.",
     }
     inputs, outputs = raw["scores"]["price_in"], raw["scores"]["price_out"]
-    changed = sum((inputs[key], outputs[key]) != quotes[route] for route, key in targets.items())
-    if not changed and all(source.get(k) == v for k, v in metadata.items()):
-        return []
+    changed = sum((inputs.get(key), outputs.get(key)) != quotes[route] for route, key in targets.items())
+    unchanged = not changed and all(source.get(k) == v for k, v in metadata.items())
     for route, key in targets.items():
         inputs[key], outputs[key] = quotes[route]
     source.update(metadata)
+    routes = {key: route for route, key in targets.items()}
+    for metric in PRICE_METRICS:
+        record(raw, fetch, metric, routes, PRICE_CONFIG)
+    if unchanged:
+        return []
     return [f"openrouter_prices: {today}, {len(targets)} models checked, {changed} changed"]
