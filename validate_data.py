@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))  # Allow python -I, matching the build commands.
 import build
 import build_web
+import provenance
 
 
 def read_json(path):
@@ -264,6 +265,7 @@ def validate_inputs(raw, watch, history):
         if not build.is_number(other.get("tokens_week_t")) or other["tokens_week_t"] < 0:
             raise ValueError(f"{where}: invalid tokens_week_t")
 
+    provenance.validate(raw)
     titles = set()
     for i, item in enumerate(records(raw, "news", "raw.json")):
         where = f"raw.json news[{i}]"
@@ -283,6 +285,13 @@ def validate_inputs(raw, watch, history):
         check_url(item, where)
         if item.get("status") not in ("confirmed", "reported", "rumored"):
             raise ValueError(f"{where}: unknown watchlist status")
+        if item["status"] == "confirmed" and not build.official(item):
+            raise ValueError(f"{where}: confirmed requires an official source for this maker")
+        if item.get("expected_by"):
+            basis = item.get("window_basis")
+            if item["status"] != "confirmed" or not isinstance(basis, str) or not basis.strip():
+                raise ValueError(f"{where}: countdown requires an official dated window and window_basis")
+            check_date(item["expected_by"], f"{where} expected_by")
         if not isinstance(item.get("model_key", ""), str):
             raise ValueError(f"{where}: invalid model_key")
 
@@ -310,7 +319,7 @@ def check_generated(root):
     """Run the deployment commands in a fresh directory without writing to the checkout."""
     with tempfile.TemporaryDirectory() as td:
         target = Path(td)
-        for name in ("raw.json", "watchlist.json", "history.json", "index.html"):
+        for name in ("raw.json", "watchlist.json", "history.json", "index.html", "release.json"):
             shutil.copyfile(root / name, target / name)
         for script in ("build.py", "build_web.py"):
             subprocess.run([sys.executable, "-I", str(root / script)], cwd=target, check=True)

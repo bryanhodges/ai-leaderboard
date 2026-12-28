@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "python3 -I build.py && python3 -I build_web.py",
+  "buildCommand": "python3 -I release_audit.py && python3 -I validate_data.py --check-generated && python3 -I build.py && python3 -I build_web.py",
   "outputDirectory": "dist",
   "headers": [
     {

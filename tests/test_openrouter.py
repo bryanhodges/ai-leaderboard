@@ -32,6 +32,13 @@ class TestOpenRouter(unittest.TestCase):
         self.assertEqual(url, "https://openrouter.ai/api/v1/models")
         return json.dumps(self.catalog).encode()
 
+    def test_newly_assigned_route_needs_no_placeholder_prices(self):
+        for metric in ("price_in", "price_out"):
+            del self.raw["scores"][metric]["b"]
+        openrouter.collect(self.raw, self.fetch, "2026-12-22")
+        self.assertEqual(self.raw["scores"]["price_in"]["b"], 0)
+        self.assertEqual(self.raw["scores"]["price_out"]["b"], 0.02475)
+
     def test_prices_and_provenance_only(self):
         messages = openrouter.collect(self.raw, self.fetch, "2026-12-22")
         self.assertTrue(messages)

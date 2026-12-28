@@ -7,24 +7,8 @@ import re
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 
-URL = "https://livebench.ai/"
-SUITES = {
-    "long_agentic": "lb_agentic", "reasoning": "lb_reasoning", "coding": "lb_coding",
-    "browser": "lb_browser", "data_analysis": "lb_data", "research": "lb_research",
-    "design": "lb_design",
-}
-ALIASES = {
-    "claude-fable-5.2": "fable-5.2",
-    "claude-haiku-5.5": "haiku-5.5",
-    "claude-opus-5.5": "opus-5.5",
-    "claude-opus-5.6": "opus-5.6",
-    "claude-sonnet-5.5": "sonnet-5.5",
-    "claude-sonnet-5.6": "sonnet-5.6",
-    "ergo-1.0": "amazon-ergo",
-    "muse-wonder-1.0": "muse-wonder",
-    "mistral-large-4-0": "mistral-large-4",
-    "nemotron-super-vl-3.5": "nemotron-3.5-super-vl",
-}
+from benchmark_sources import LIVEBENCH_URL as URL, SUITES, config, livebench_model
+from provenance import record
 
 
 def _release(fetch):
@@ -130,19 +114,17 @@ def collect(raw, fetch):
     costs = _table(fetch(base + "cost.csv"), cost=True)
     if table.keys() != costs.keys():
         raise ValueError("LiveBench score and cost tables disagree")
-    results, untracked, check_open = {}, [], []
+    results, slugs, untracked, check_open = {}, {}, [], []
     for slug, row in table.items():
-        matches = {slug, ALIASES.get(slug)} & raw["models"].keys()
-        if len(matches) > 1:
-            raise ValueError(f"Ambiguous LiveBench model {slug}")
-        if not matches:
+        key = livebench_model(slug, raw["models"])
+        if key is None:
             untracked.append(slug)
             continue
-        key = matches.pop()
         if key in results:
             raise ValueError(f"Multiple LiveBench results for {key}")
         if slug in opened and not raw["models"][key]["open"]:
             check_open.append(key)
+        slugs[key] = slug
         results[key] = _metrics(row, costs[slug], weights)
     if not results:
         raise ValueError("No tracked LiveBench models")
@@ -161,6 +143,8 @@ def collect(raw, fetch):
         source.update(board_date=updated.isoformat(), read_how="fetch", status="used",
                       note="Seven suites, weighted Overall and cost per successful task from LiveBench 2.0.")
         messages.append(f"lb: {updated}, {changed} changed values")
+    for name in (*SUITES.values(), "lb_overall", "lb_cost_per_success"):
+        record(raw, fetch, name, slugs, config("lb", updated.isoformat()))
     if check_open:
         messages.append(f"lb: review open weights for {', '.join(sorted(check_open))}")
     if untracked:

@@ -8,6 +8,7 @@ import re
 from time import monotonic
 
 from .openrouter import URL, _unique_fields
+from provenance import PROVIDERS_CONFIG, record
 
 MODEL_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9][A-Za-z0-9_.-]*")
 FIELDS = ("uptime_last_1d", "latency_last_30m", "throughput_last_30m")
@@ -82,7 +83,7 @@ def collect(raw, fetch, today):
             return None, str(exc)
 
     stats = {key: row for key, row in previous.items() if key in targets}
-    failures = []
+    failures, matched = [], {}
     keys = sorted(targets)
     with ThreadPoolExecutor(max_workers=3) as pool:
         for key, (routes, error) in zip(keys, pool.map(read, keys)):
@@ -90,10 +91,12 @@ def collect(raw, fetch, today):
                 failures.append(f"{key}: {error}")
             else:
                 stats[key] = {"date": today, "routes": routes}
+                matched[key] = targets[key]
     checked = len(keys) - len(failures)
     if not checked:
         raise ValueError(f"No provider snapshots passed validation. {failures[0]}")
+    raw["provider_stats"] = stats
+    record(raw, fetch, "provider_stats", matched, PROVIDERS_CONFIG)
     if stats == previous and not failures:
         return []
-    raw["provider_stats"] = stats
     return [f"{checked}/{len(keys)} models checked on {today}, {len(failures)} skipped", *failures]

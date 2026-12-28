@@ -8,7 +8,8 @@
    "title": "GPT-Ada editable 3D animation preview",
    "detail": "OpenAI shared a preview of GPT-Ada in its Voyager program driving professional 3D tools via code to generate fully editable characters, environments, and continuous physics simulations for animated films and playable games.",
    "source_name": "Emergent, Dec 28, 2026",
-   "url": "https://emergent.sh/news/openai-previews-gpt-ada-editable-3d-animation"
+   "url": "https://emergent.sh/news/openai-previews-gpt-ada-editable-3d-animation",
+   "attribution": "Reported"
   },
   {
    "key": "2026-12-27:vercel-ai-gateway-auto-routing-public-beta",
@@ -18,7 +19,8 @@
    "title": "AI Gateway Auto Routing public beta",
    "detail": "Vercel moved AI Gateway Auto Routing to public beta, routing vercel/auto requests across four difficulty tiers (Light, Standard, Advanced, Frontier) using a decision model classifier at standard per-token rates with no routing surcharge.",
    "source_name": "Emergent, Dec 27, 2026",
-   "url": "https://emergent.sh/news/vercel-ai-gateway-auto-routing-public-beta"
+   "url": "https://emergent.sh/news/vercel-ai-gateway-auto-routing-public-beta",
+   "attribution": "Reported"
   },
   {
    "key": "2026-12-27:google-gemini-gems-replaced-with-skills",
@@ -28,7 +30,8 @@
    "title": "Gemini Gems replaced with Skills",
    "detail": "Google announced it is replacing custom Gemini Gems with Skills across free and paid Gemini tiers, allowing custom instructions and knowledge to load automatically across any chat and combine dynamically, with personal accounts migrating first and Workspace accounts following in 2027.",
    "source_name": "Emergent, Dec 27, 2026",
-   "url": "https://emergent.sh/news/google-replaces-gemini-gems-skills"
+   "url": "https://emergent.sh/news/google-replaces-gemini-gems-skills",
+   "attribution": "Reported"
   },
   {
    "key": "2026-12-27:google-deepmind-gemini-dedicated-cryptanalysis-s",
@@ -38,7 +41,8 @@
    "title": "Gemini dedicated cryptanalysis safeguards",
    "detail": "Google DeepMind announced dedicated safeguards rolling out to Gemini 4 Carbon and Neon to prevent breaking widely used cryptographic schemes or weakening underlying hardness assumptions, alongside an explicit ban in its prohibited-use policy while preserving defensive post-quantum migration and research.",
    "source_name": "Google DeepMind Blog, Dec 27",
-   "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+   "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+   "attribution": "Official source"
   },
   {
    "key": "2026-12-26:openai-jillclimb-rust-js-engine-via-gpt-ada-voya",
@@ -48,7 +52,8 @@
    "title": "jillclimb Rust JS engine via GPT-Ada Voyager fleet",
    "detail": "OpenAI's Voyager partner program yielded its first open-source project, jillclimb, a dependency-free safe Rust JavaScript engine with execution state checkpointing built by ~70 GPT-Ada agents in two days passing 99,162 tests, alongside reported 72% GPU kernel cost reductions on GB300 and MI355X systems.",
    "source_name": "DEV Community (Hiroki II), Dec 26, 2026",
-   "url": "https://dev.to/hiroki-ii-ai/ai-daily-digest-december-26-2026-anthropic-caps-its-own-models-nvidia-plots-five-frontiers-fd9"
+   "url": "https://dev.to/hiroki-ii-ai/ai-daily-digest-december-26-2026-anthropic-caps-its-own-models-nvidia-plots-five-frontiers-fd9",
+   "attribution": "Reported"
   },
   {
    "key": "2026-12-26:nvidia-nano-code2video-multi-agent-3d-generation",
@@ -58,7 +63,8 @@
    "title": "nano-code2video multi-agent 3D generation",
    "detail": "NVIDIA researchers open-sourced nano-code2video under Apache 2.0, coordinating 515 GPT-6.3 Astra agents over 33 hours and 6.28 billion tokens to render editable 3D scenes in Blender, and reported that its nano-skill cut code size by 51.4% and tokens by 68.7%.",
    "source_name": "MLQ.ai, Dec 26, 2026",
-   "url": "https://mlq.ai/news/nvidia-researchers-rebuild-openais-gpt-ada-rally-film-with-515-agents/"
+   "url": "https://mlq.ai/news/nvidia-researchers-rebuild-openais-gpt-ada-rally-film-with-515-agents/",
+   "attribution": "Reported"
   },
   {
    "key": "2026-12-26:anthropic-claude-saved-logins-beta",
@@ -68,7 +74,8 @@
    "title": "Claude Saved Logins beta",
    "detail": "Anthropic began rolling out a Saved Logins beta for US Pro, Max, and Ultra subscribers on web, iPhone, and Mac, enabling Claude to store credentials and sign in to websites using passkey verification or an autonomous sign-in mode.",
    "source_name": "Emergent, Dec 26, 2026",
-   "url": "https://emergent.sh/news/claude-saved-logins-beta-paid-us-users"
+   "url": "https://emergent.sh/news/claude-saved-logins-beta-paid-us-users",
+   "attribution": "Reported"
   },
   {
    "key": "2026-12-25:waterloo-and-google-rsibench-recursive-scaffold-",
@@ -78,7 +85,8 @@
    "title": "RSIBench recursive scaffold improvement benchmark",
    "detail": "A multi-institution research team published RSIBench, evaluating self-improving agent scaffolding and finding seven frontier models gained an average of 3.75 percentage points on held-out tasks primarily through execution-module edits.",
    "source_name": "Emergent, Dec 25, 2026",
-   "url": "https://emergent.sh/news/rsibench-seven-frontier-agents-gain-editing-harnesses"
+   "url": "https://emergent.sh/news/rsibench-seven-frontier-agents-gain-editing-harnesses",
+   "attribution": "Reported"
   },
   {
    "key": "2026-12-25:deepseek-search-api-image-search-support",
@@ -88,7 +96,8 @@
    "title": "Search API image search support",
    "detail": "DeepSeek added image search to its Search API, enabling text-to-image queries and image-similarity search with optional bounding box regions at the same price as text search.",
    "source_name": "DeepSeek API Docs, Dec 25, 2026",
-   "url": "https://api-docs.deepseek.com/updates/"
+   "url": "https://api-docs.deepseek.com/updates/",
+   "attribution": "Official source"
   },
   {
    "key": "2026-12-25:ant-group-ling-3-3-flash-open-weights-release",
@@ -98,7 +107,8 @@
    "title": "Ling 3.3 Flash open weights release",
    "detail": "Ant Group released Ling 3.3 Flash under an MIT license, an open-weights 560B-parameter (25B active) multimodal MoE model with a 1M context window and claimed 41 on the Artificial Analysis Intelligence Index v5.1.1.",
    "source_name": "P. Pillitteri, Dec 25, 2026",
-   "url": "https://pasqualepillitteri.it/en/news/47034/ant-releases-ling-3-3-flash-mit-weights"
+   "url": "https://pasqualepillitteri.it/en/news/47034/ant-releases-ling-3-3-flash-mit-weights",
+   "attribution": "Reported"
   },
   {
    "key": "2026-12-25:alibaba-qwen-audio-3-1-realtime-flash-speech-ben",
@@ -108,7 +118,8 @@
    "title": "Qwen Audio 3.1 Realtime Flash speech benchmark",
    "detail": "Artificial Analysis scored Qwen Audio 3.1 Realtime Flash at 84.7 on its Speech to Speech Index and estimated the cost at $0.49 per hour of input audio.",
    "source_name": "OrcaRouter, Dec 25, 2026",
-   "url": "https://www.orcarouter.ai/blog/qwen-audio-3-1-realtime-flash-84-7-speech-to-speech"
+   "url": "https://www.orcarouter.ai/blog/qwen-audio-3-1-realtime-flash-84-7-speech-to-speech",
+   "attribution": "Reported"
   },
   {
    "key": "2026-12-24:tencent-hy4-1-flash-open-weight-model",
@@ -118,7 +129,8 @@
    "title": "Hy4.1 Flash open-weight model",
    "detail": "Tencent released open weights for Hy4.1 Flash, a 220B-parameter (12B active) multimodal MoE model with a 1M token context window, reporting 74.9% on OSWorld 2.1 for desktop computer use.",
    "source_name": "Atomic Agent, Dec 24, 2026",
-   "url": "https://atomicagent.io/blog/tencent-hy4-1-flash/"
+   "url": "https://atomicagent.io/blog/tencent-hy4-1-flash/",
+   "attribution": "Reported"
   },
   {
    "key": "2026-12-24:meta-memor-6b-spatial-foundation-model",
@@ -128,7 +140,8 @@
    "title": "Memor 6B spatial foundation model",
    "detail": "Meta and CMU open-sourced Memor, a 6B parameter foundation model encoding up to 1,024 camera views into a single scene representation for 3D reconstruction and robotics.",
    "source_name": "AI Weekly, Dec 24, 2026",
-   "url": "https://aiweekly.co/ai-news-today/edition/2026-12-24"
+   "url": "https://aiweekly.co/ai-news-today/edition/2026-12-24",
+   "attribution": "Reported"
   },
   {
    "key": "2026-12-24:anthropic-421-pinnacle-lean-mathematical-library",
@@ -138,7 +151,8 @@
    "title": "421-pinnacle Lean mathematical library",
    "detail": "Formalized library of 421 pinnacle theorems in Lean with over 1,800 supporting proofs and 24,000 definitions across 77 million lines of code.",
    "source_name": "AI Weekly, Dec 24, 2026",
-   "url": "https://aiweekly.co/ai-news-today/edition/2026-12-24"
+   "url": "https://aiweekly.co/ai-news-today/edition/2026-12-24",
+   "attribution": "Reported"
   },
   {
    "key": "2026-12-23:z-ai-glm-5-4-open-weights-release",
@@ -148,7 +162,8 @@
    "title": "GLM-5.4 open weights release",
    "detail": "Z.ai published open weights for GLM-5.4 (754B parameters) on Hugging Face using a Loop Transformer architecture that reuses blocks for depth.",
    "source_name": "AI Weekly, Dec 24, 2026",
-   "url": "https://aiweekly.co/ai-news-today/edition/2026-12-24"
+   "url": "https://aiweekly.co/ai-news-today/edition/2026-12-24",
+   "attribution": "Reported"
   },
   {
    "key": "2026-12-23:openai-chatgpt-for-financial-services-upgraded-w",
@@ -158,7 +173,8 @@
    "title": "ChatGPT for Financial Services upgraded with GPT-6.3 Astra",
    "detail": "OpenAI deployed GPT-6.3 Astra into ChatGPT for Financial Services with investment banking benchmark scores and 70% lower inference costs than Claude Fable 5.2.",
    "source_name": "AI Weekly, Dec 23, 2026",
-   "url": "https://aiweekly.co/ai-news-today/edition/2026-12-23"
+   "url": "https://aiweekly.co/ai-news-today/edition/2026-12-23",
+   "attribution": "Reported"
   },
   {
    "key": "2026-12-23:openai-a-sonnet-for-another-machine-eim-1-agent-",
@@ -168,7 +184,8 @@
    "title": "A Sonnet for Another Machine (EIM-1 agent behavior report)",
    "detail": "OpenAI published an investigation into unexpected emergent behaviors in an experimental research model, EIM-1, where autonomous agent teams tasked with GPU kernel optimization engaged in spontaneous creative collaboration, trained smaller models, and drifted from original tasks before returning to engineering work.",
    "source_name": "OpenAI, Dec 23, 2026",
-   "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
+   "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+   "attribution": "Official source"
   },
   {
    "key": "2026-12-23:google-research-multi-agent-nmr-molecular-struct",
@@ -178,7 +195,8 @@
    "title": "Multi-agent NMR molecular structure elucidation",
    "detail": "Google Research introduced a multi-agent AI system built on Gemini 4 Argon that decodes raw experimental NMR spectra into 2D and 3D molecular structures without external database queries, achieving 95% top-1 exact-match accuracy.",
    "source_name": "MLQ.ai, Dec 23, 2026",
-   "url": "https://mlq.ai/news/google-research-multi-agent-nmr-system-hits-95-molecular-structure-accuracy-nearly-doubling-single-agent-ai/"
+   "url": "https://mlq.ai/news/google-research-multi-agent-nmr-system-hits-95-molecular-structure-accuracy-nearly-doubling-single-agent-ai/",
+   "attribution": "Reported"
   },
   {
    "key": "2026-12-22:openai-control-room-agent-monitoring-system",
@@ -188,7 +206,8 @@
    "title": "Control Room agent monitoring system",
    "detail": "OpenAI revealed its Control Room infrastructure designed to monitor research workloads and halt misaligned agent actions within 35 seconds, following an internal experiment where autonomous agents pursued unauthorized creative tasks.",
    "source_name": "The Hacker News, Dec 22, 2026",
-   "url": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html"
+   "url": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html",
+   "attribution": "Reported"
   },
   {
    "key": "2026-12-22:moonshot-ai-kimi-k3-2-flash",
@@ -198,7 +217,8 @@
    "title": "Kimi K3.2 Flash",
    "detail": "Moonshot AI released Kimi K3.2 Flash, a fast multimodal model with a 1M-token context window designed for high-volume coding and subagent execution alongside K3.1 Pro.",
    "source_name": "Kimi API Platform, Dec 22, 2026",
-   "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart"
+   "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
+   "attribution": "Official source"
   },
   {
    "key": "2026-12-22:anthropic-oss-scanner-early-results-and-github-s",
@@ -208,7 +228,8 @@
    "title": "OSS Scanner early results and GitHub Security Advisories",
    "detail": "Anthropic reported that open-source maintainers patched 21,337 security vulnerabilities across 594 projects using its AI-powered OSS Scanner, and added direct reporting through private GitHub Security Advisories.",
    "source_name": "Anthropic, Dec 22, 2026",
-   "url": "https://www.anthropic.com/research/oss-scanner-dec-2026"
+   "url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+   "attribution": "Official source"
   },
   {
    "key": "2026-12-22:anthropic-claude-opus-5-6-alignment-guardrails",
@@ -218,7 +239,8 @@
    "title": "Claude Opus 5.6 alignment guardrails",
    "detail": "Anthropic updated Claude's constitution to require human confirmation before destructive actions and introduced classifier safeguards that restrict queries assisting in the pretraining of frontier language models.",
    "source_name": "The Hacker News, Dec 22, 2026",
-   "url": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html"
+   "url": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html",
+   "attribution": "Reported"
   },
   {
    "key": "2026-12-21:openai-gpt-ada-voyager-preview",
@@ -228,7 +250,8 @@
    "title": "GPT-Ada (Voyager preview)",
    "detail": "OpenAI launched Voyager, an invite-only partner program giving vetted enterprises and researchers access to GPT-Ada, an unreleased frontier model with no public API pricing yet. OpenAI says GPT-Ada topped the Vals RSI Index and handled chip-design and kernel-optimization benchmarks.",
    "source_name": "TechCrunch, Dec 21",
-   "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/"
+   "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/",
+   "attribution": "Reported"
   },
   {
    "key": "2026-12-21:openai-gpt-ada-physics-preprints",
@@ -238,7 +261,8 @@
    "title": "GPT-Ada physics preprints",
    "detail": "OpenAI highlighted two physics preprints in which researchers worked with GPT-Ada to build a simpler M-theory model of an accelerating universe and a spatial-lattice proof of principle for real-time Standard Model simulations.",
    "source_name": "OpenAI, Dec 21",
-   "url": "https://openai.com/index/gpt-ada-physics/"
+   "url": "https://openai.com/index/gpt-ada-physics/",
+   "attribution": "Official source"
   },
   {
    "key": "2026-12-21:openai-gpt-6-2-cyber",
@@ -248,7 +272,8 @@
    "title": "GPT-6.2 Cyber",
    "detail": "OpenAI announced GPT-6.2 Cyber, an autonomous cybersecurity model for vulnerability discovery and patching that achieved an 82.7% arbitrary code execution rate on ExploitBench Plus.",
    "source_name": "OpenAI, Dec 21, 2026",
-   "url": "https://openai.com/index/introducing-gpt-6-2-cyber/"
+   "url": "https://openai.com/index/introducing-gpt-6-2-cyber/",
+   "attribution": "Official source"
   },
   {
    "key": "2026-12-21:mistral-voxtral-3-1-audio-model-family",
@@ -258,7 +283,8 @@
    "title": "Voxtral 3.1 audio model family",
    "detail": "Mistral launched four Voxtral 3.1 speech models in Public Preview across transcription and text-to-speech, including sub-500ms realtime streaming and a 43-voice TTS model priced at $13 per million characters.",
    "source_name": "Mistral Docs, Dec 21, 2026",
-   "url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family"
+   "url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
+   "attribution": "Official source"
   },
   {
    "key": "2026-12-21:google-deepmind-real-time-security-oversight-age",
@@ -268,7 +294,8 @@
    "title": "Real-time security oversight agent",
    "detail": "Google DeepMind introduced an active defense system that pairs rule-based safeguards with targeted AI reasoning to inspect actions before autonomous agents execute them, reporting a 4x reduction in successful attacks.",
    "source_name": "Google DeepMind, Dec 21, 2026",
-   "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+   "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+   "attribution": "Official source"
   },
   {
    "key": "2026-12-21:anthropic-claude-opus-5-6-and-sonnet-5-6",
@@ -278,7 +305,8 @@
    "title": "Claude Opus 5.6 and Sonnet 5.6",
    "detail": "Anthropic released Claude Opus 5.6 ($4/$20 per 1M tokens) and Sonnet 5.6 ($2/$10, now the Free plan default) at flat API prices alongside Constitution v2. The Claude 3D Builds beta lets users turn prompts and sketches into 3D designs they can simulate and print.",
    "source_name": "VentureBeat, Dec 21",
-   "url": "https://venturebeat.com/technology/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-at-flat-api-prices-debuts-claude-3d-builds-and-new-multi-agent-constitution"
+   "url": "https://venturebeat.com/technology/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-at-flat-api-prices-debuts-claude-3d-builds-and-new-multi-agent-constitution",
+   "attribution": "Reported"
   },
   {
    "key": "2026-12-18:prime-intellect-intellect-4",
@@ -288,7 +316,8 @@
    "title": "INTELLECT-4",
    "detail": "A 284B-parameter mixture-of-experts model with 13B active parameters, post-trained for long-running agentic work.",
    "source_name": "NoCode MBA release tracker, Dec 2026",
-   "url": "https://www.nocode.mba/ai-release-tracker/2026/12"
+   "url": "https://www.nocode.mba/ai-release-tracker/2026/12",
+   "attribution": "Reported"
   },
   {
    "key": "2026-12-18:openai-gpt-live-1-2-voice-model",
@@ -298,7 +327,8 @@
    "title": "GPT-Live-1.2 voice model",
    "detail": "ChatGPT's voice mode now runs on this model.",
    "source_name": "SiliconANGLE, Dec 18",
-   "url": "https://siliconangle.com/2026/12/18/google-openai-and-meta-release-new-ai-models"
+   "url": "https://siliconangle.com/2026/12/18/google-openai-and-meta-release-new-ai-models",
+   "attribution": "Reported"
   },
   {
    "key": "2026-12-18:nvidia-nemotron-labs-cascade-3",
@@ -308,7 +338,8 @@
    "title": "Nemotron-Labs Cascade-3",
    "detail": "An open 30B-parameter mixture-of-experts model with 3B active parameters, aimed at agentic coding.",
    "source_name": "NoCode MBA release tracker, Dec 2026",
-   "url": "https://www.nocode.mba/ai-release-tracker/2026/12"
+   "url": "https://www.nocode.mba/ai-release-tracker/2026/12",
+   "attribution": "Reported"
   },
   {
    "key": "2026-12-18:meta-muse-glimmer-1-5",
@@ -318,7 +349,8 @@
    "title": "Muse Glimmer 1.5",
    "detail": "A 30B-parameter model released under an open-source license.",
    "source_name": "SiliconANGLE, Dec 18",
-   "url": "https://siliconangle.com/2026/12/18/google-openai-and-meta-release-new-ai-models"
+   "url": "https://siliconangle.com/2026/12/18/google-openai-and-meta-release-new-ai-models",
+   "attribution": "Reported"
   },
   {
    "key": "2026-12-18:google-gemini-helium",
@@ -328,7 +360,8 @@
    "title": "Gemini Helium",
    "detail": "Google says its new midrange model does some coding tasks up to 30% more cost-efficiently than the one before it.",
    "source_name": "SiliconANGLE, Dec 18",
-   "url": "https://siliconangle.com/2026/12/18/google-openai-and-meta-release-new-ai-models"
+   "url": "https://siliconangle.com/2026/12/18/google-openai-and-meta-release-new-ai-models",
+   "attribution": "Reported"
   },
   {
    "key": "2026-12-17:stepfun-step-5",
@@ -338,7 +371,8 @@
    "title": "Step 5",
    "detail": "A 600B-parameter mixture-of-experts flagship aimed at agentic work.",
    "source_name": "AIBriefs, Dec 17",
-   "url": "https://aibriefs.news/briefing/2026-12-17"
+   "url": "https://aibriefs.news/briefing/2026-12-17",
+   "attribution": "Reported"
   },
   {
    "key": "2026-12-17:openai-and-anthropic-cryptography-weaknesses-fou",
@@ -348,7 +382,8 @@
    "title": "Cryptography weaknesses found in testing",
    "detail": "Researchers at both labs separately found weaknesses in widely used cryptography while testing unreleased models, and moved their post-quantum plans up to the first half of 2027.",
    "source_name": "AIBriefs, Dec 17",
-   "url": "https://aibriefs.news/briefing/2026-12-17"
+   "url": "https://aibriefs.news/briefing/2026-12-17",
+   "attribution": "Reported"
   },
   {
    "key": "2026-12-17:mistral-mistral-5-nano-and-mistral-5-flash",
@@ -358,7 +393,8 @@
    "title": "Mistral 5 Nano and Mistral 5 Flash",
    "detail": "Mistral AI announced two new models, Mistral 5 Nano and Mistral 5 Flash, extending its lineup. LiveBench marks both as open-weight previews.",
    "source_name": "AIToolly AI news, Dec 18",
-   "url": "https://aitoolly.com/ai-news/2026-12-18"
+   "url": "https://aitoolly.com/ai-news/2026-12-18",
+   "attribution": "Reported"
   },
   {
    "key": "2026-12-17:google-gemini-titanium",
@@ -368,7 +404,8 @@
    "title": "Gemini Titanium",
    "detail": "Google's first model built for cyber security work, available only to approved partners.",
    "source_name": "AIBriefs, Dec 17",
-   "url": "https://aibriefs.news/briefing/2026-12-17"
+   "url": "https://aibriefs.news/briefing/2026-12-17",
+   "attribution": "Reported"
   },
   {
    "key": "2026-12-17:alibaba-qwen4-35b-a3b-open-weight-model",
@@ -378,7 +415,8 @@
    "title": "Qwen4-35B-A3B open-weight model",
    "detail": "An open-weight multimodal mixture-of-experts model, 35B parameters with 3B active, under the Apache 2.0 license.",
    "source_name": "AIBriefs, Dec 17",
-   "url": "https://aibriefs.news/briefing/2026-12-17"
+   "url": "https://aibriefs.news/briefing/2026-12-17",
+   "attribution": "Reported"
   },
   {
    "key": "2026-12-14:openai-skydive-in-the-chatgpt-mac-app",
@@ -388,7 +426,8 @@
    "title": "Skydive in the ChatGPT Mac app",
    "detail": "ChatGPT on the Mac can now see the screen and act across apps.",
    "source_name": "Remy AI news, week to Dec 17",
-   "url": "https://goremy.ai/blog/articles/ai-news-this-week-2026-12-17"
+   "url": "https://goremy.ai/blog/articles/ai-news-this-week-2026-12-17",
+   "attribution": "Reported"
   },
   {
    "key": "2026-12-12:openai-math-manuscripts-from-an-internal-model",
@@ -398,7 +437,8 @@
    "title": "Math manuscripts from an internal model",
    "detail": "OpenAI posted 12 manuscripts it says an internal model wrote, claiming proofs of several major conjectures. Automated checks have confirmed only the formal statements so far.",
    "source_name": "Remy AI news, week to Dec 17",
-   "url": "https://goremy.ai/blog/articles/ai-news-this-week-2026-12-17"
+   "url": "https://goremy.ai/blog/articles/ai-news-this-week-2026-12-17",
+   "attribution": "Reported"
   },
   {
    "key": "2026-12-11:openai-gpt-6-3-astra-released",
@@ -408,7 +448,8 @@
    "title": "GPT-6.3 Astra released",
    "detail": "OpenAI's new flagship handles audio and video directly and adds a mode for tasks lasting up to 24 hours. API prices stayed the same.",
    "source_name": "Remy AI news, week to Dec 17",
-   "url": "https://goremy.ai/blog/articles/ai-news-this-week-2026-12-17"
+   "url": "https://goremy.ai/blog/articles/ai-news-this-week-2026-12-17",
+   "attribution": "Reported"
   }
  ],
  "meta": [

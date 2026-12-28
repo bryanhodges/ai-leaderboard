@@ -323,8 +323,26 @@
 #benchmarks .lb-scroll { margin-bottom:12px; }
 .lb-route-box .lb-scroll { margin-bottom:8px; }
 .lb-table small.lb-support { display:block; font-size:11px; }
+.lb-tier { display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+.lb-tier button { font:inherit; font-size:13px; padding:7px 10px; border:1px solid var(--color-border-line); border-radius:8px; color:var(--color-fg); background:var(--color-panel); cursor:pointer; }
+.lb-tier button[aria-pressed="true"] { color:var(--color-panel); background:var(--color-fg); border-color:var(--color-fg); }
+.lb-tier .lb-linkish { margin-left:auto; border:0; color:var(--accent); }
+.lb-audit { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(215px,100%),1fr)); gap:12px; margin:15px 0; }
+.lb-audit section { padding:14px; border:1px solid var(--color-border-line); border-radius:12px; }
+.lb-audit section b { font-variant-numeric:tabular-nums; display:block; margin:8px 0 2px; font-size:20px; }
+.lb-audit details, .lb-records { font-size:var(--cds-font-size-caption); margin-top:10px; overflow-wrap:anywhere; }
+.lb-records > div { padding:9px 0; border-bottom:1px solid var(--color-border-line); }
+.lb-audit .lb-how { margin:4px 0; }
+.lb-tier button:focus-visible, .lb-records summary:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.lb-audit summary,.lb-records summary { cursor:pointer; font-weight:600; }
+.lb-trace { font-size:11px; display:block; color:var(--color-fg-muted); font-weight:400; }
+.lb-confirm { color:var(--color-ok); }
+.lb-warn { color:var(--color-warn); }
+.lb-dependency { display:block; font-weight:600; line-height:1.35; margin-top:3px; font-size:11px; }
+.lb-loss-note { font-size:var(--cds-font-size-caption); border-left:3px solid var(--color-warn); margin:10px 0; padding:5px 10px; line-height:1.5; }
+.lb-audit section .lb-loss { font-weight:600; display:block; margin:8px 0; font-size:14px; }
 @media(max-width:650px) {
-  #benchmarks .lb-bar i { display:none; }
+  :is(#benchmarks, #overall, #reasoning, #coding) .lb-bar i { display:none; }
   #benchmarks .lb-bar b { min-width:0; }
   .lb-table small.lb-support { display:none; }
 }
@@ -398,7 +416,7 @@
       <time class="lb-badge-date" data-draw="edition-badge">—</time>
     </div>
     <h1 id="title">AI Model Leaderboard</h1>
-    <p class="lb-subtitle">Unified rankings across intelligence, coding, reasoning, value, speed, open weights, and popularity from over a dozen verified public benchmarks.</p>
+    <p class="lb-subtitle">Compare models on public benchmarks. Inspect the measurements, estimates and sources behind each score.</p>
     <nav class="lb-main-nav" aria-label="Leaderboard">
       <a href="#overall" data-view="rankings" aria-current="page">Rankings</a>
       <a href="#finder" data-view="finder">Model finder</a>
@@ -590,7 +608,7 @@
     <button type="button" id="tab-popularity" class="lb-tab" role="tab" data-tab="popularity" aria-selected="false" tabindex="-1">Popularity</button>
     <button type="button" id="tab-makers" class="lb-tab" role="tab" data-tab="makers" aria-selected="false" tabindex="-1">Makers</button>
     <button type="button" id="tab-trends" class="lb-tab" role="tab" data-tab="trends" aria-selected="false" tabindex="-1">Trends</button>
-    <button type="button" id="tab-sources" class="lb-tab" role="tab" data-tab="sources" aria-selected="false" tabindex="-1">Sources</button>
+    <button type="button" id="tab-sources" class="lb-tab" role="tab" data-tab="sources" aria-selected="false" tabindex="-1">Sources &amp; audit</button>
   </div>
 
   <section class="lb-section lb-card" id="overall" role="tabpanel" aria-labelledby="tab-overall" data-embeddable>
@@ -598,6 +616,9 @@
     <p class="lb-how">Blend of the Artificial Analysis Intelligence Index (30%), LiveBench overall (30%), the Vals Index (25%) and LMArena Text human-preference Elo (15%), each scaled so its leader scores 100. A model needs at least two of these to be ranked. Tap a model for its full profile.</p>
     <p class="lb-age" data-draw="age-overall" hidden></p>
     <div class="lb-weight-host" data-draw="weights-overall"></div>
+    <div class="lb-tier" id="tier-overall" role="group" aria-label="Evidence filter"></div>
+    <p class="lb-how">Supported scores need two publishers and 60% measured weight. Filters keep original ranks. “Needs” names each publisher whose removal costs the model its rank. Rank ranges include the original rank and only the tests where the model still qualified.</p>
+    <p class="lb-loss-note" id="loss-overall" role="status" hidden></p>
     <div class="lb-wrap">
       <table class="lb-table" data-source="models" data-row-key="id">
         <thead><tr>
@@ -606,6 +627,7 @@
           <th scope="col" data-field="overall">Score</th>
           <th scope="col" data-field="overall_move">Move</th>
           <th scope="col">Measured</th>
+          <th scope="col" class="lb-x">Rank range</th>
           <th scope="col" class="lb-x" data-field="aa_index">AA index</th>
           <th scope="col" class="lb-x" data-field="lb_overall">LiveBench</th>
           <th scope="col" class="lb-x" data-field="vals_index">Vals</th>
@@ -621,6 +643,9 @@
     <p class="lb-how">Blend of LiveBench Coding (35%), Terminal-Bench 4.1 agentic terminal tasks (35%) and LMArena WebDev Elo (30%), each scaled so its leader scores 100. While WebDev is active, a model released by that snapshot date and missing from its top 15 is counted at the 15th-place score; newer models are estimated from overlapping coding boards. SWE-bench Verified, SWE-Bench Pro and Aider are left out because their boards have no current models.</p>
     <p class="lb-age" data-draw="age-coding" hidden></p>
     <div class="lb-weight-host" data-draw="weights-coding"></div>
+    <div class="lb-tier" id="tier-coding" role="group" aria-label="Evidence filter"></div>
+    <p class="lb-how">Supported scores need two publishers and 60% measured weight. Filters keep original ranks. “Needs” names each publisher whose removal costs the model its rank. Rank ranges include the original rank and only the tests where the model still qualified.</p>
+    <p class="lb-loss-note" id="loss-coding" role="status" hidden></p>
     <div class="lb-wrap">
       <table class="lb-table" data-source="models" data-row-key="id">
         <thead><tr>
@@ -629,6 +654,7 @@
           <th scope="col" data-field="coding">Score</th>
           <th scope="col" data-field="coding_move">Move</th>
           <th scope="col">Measured</th>
+          <th scope="col" class="lb-x">Rank range</th>
           <th scope="col" class="lb-x" data-field="lb_coding">LiveBench Coding</th>
           <th scope="col" class="lb-x" data-field="tbench">Terminal-Bench %</th>
           <th scope="col" class="lb-x" data-field="arena_webdev">WebDev Elo</th>
@@ -640,7 +666,7 @@
 
   <section class="lb-section lb-card" id="bestfor" role="tabpanel" aria-labelledby="tab-bestfor" hidden data-embeddable>
     <h2>Best model for…</h2>
-    <p class="lb-how">A job needs a skill result and at least <span data-draw="job-min">—</span> in observed inputs. A missing board reduces the threshold for everyone. Coverage still uses all default weights. Open a model for its confidence rating and supporting results.</p>
+    <p class="lb-how">A job needs a skill result and at least <span data-draw="job-min">—</span> in observed inputs. A missing board reduces the threshold for everyone. Coverage still uses all default weights. QA and bulk work also require verified prices. Open a model for its evidence rating and supporting results.</p>
     <div class="lb-row">
       <label for="lb-job">Job</label>
       <select class="dash-select" id="lb-job" data-draw="job-select" aria-label="Job" data-source="jobs"></select>
@@ -695,6 +721,9 @@
     <p class="lb-how">Blend of LiveBench Reasoning (40%), ARC-AGI-2 (20%), ARC-AGI-3 (20%) and Humanity's Last Exam (20%), each scaled so its leader scores 100. Only models with at least two active boards are ranked. Any board whose newest results are more than 45 days old shows for reference but drops out of the score.</p>
     <p class="lb-age" data-draw="age-reasoning" hidden></p>
     <div class="lb-weight-host" data-draw="weights-reasoning"></div>
+    <div class="lb-tier" id="tier-reasoning" role="group" aria-label="Evidence filter"></div>
+    <p class="lb-how">Supported scores need two publishers and 60% measured weight. Filters keep original ranks. “Needs” names each publisher whose removal costs the model its rank. Rank ranges include the original rank and only the tests where the model still qualified.</p>
+    <p class="lb-loss-note" id="loss-reasoning" role="status" hidden></p>
     <div class="lb-wrap">
       <table class="lb-table" data-source="models" data-row-key="id">
         <thead><tr>
@@ -703,6 +732,7 @@
           <th scope="col" data-field="reasoning">Score</th>
           <th scope="col" data-field="reasoning_move">Move</th>
           <th scope="col">Measured</th>
+          <th scope="col" class="lb-x">Rank range</th>
           <th scope="col" class="lb-x" data-field="lb_reasoning">LiveBench Reasoning</th>
           <th scope="col" class="lb-x" data-field="arc_agi_2">ARC-AGI-2 %</th>
           <th scope="col" class="lb-x" data-field="arc_agi_3">ARC-AGI-3 %</th>
@@ -844,7 +874,9 @@
   </section>
 
   <section class="lb-section lb-card" id="sources" role="tabpanel" aria-labelledby="tab-sources" hidden data-embeddable>
-    <h2>Sources</h2>
+    <h2>Evidence and reproducibility</h2>
+    <div data-draw="trust-report" data-source="sources"></div>
+    <h3>Sources</h3>
     <p class="lb-how">Every board checked, when its scores were last updated, and what it feeds. Boards marked stale or unreadable are left out of the scores.</p>
     <div class="lb-wrap">
       <table class="lb-table lb-src" data-source="sources" data-row-key="id">
@@ -868,7 +900,7 @@
       <h2 id="lb-watch-title">Your watchlist</h2>
       <label class="lb-field"><select class="dash-select" id="lb-watch-add" aria-label="Watch a model"></select></label>
     </div>
-    <p class="lb-how">Saved in this browser. On each visit, alerts compare the latest input and output rates with the prices you saved. Mark a drop as seen to track further drops from the new rates.</p>
+    <p class="lb-how">Saved in this browser. Alerts compare verified rates for the same provider, source, route and pricing terms. If those change or the saved terms are unknown, tracking starts again from the new quote. Mark a drop as seen to track further drops from the new rates.</p>
     <div data-draw="watch-list"></div>
     <div data-draw="watch-prices"></div>
   </section>
@@ -883,7 +915,7 @@
 
       <div class="lb-card" id="upcoming" data-embeddable>
         <h2>Coming soon</h2>
-        <p class="lb-how">Models expected to ship, soonest first. Confirmed means the maker or its leader said it; reported means credible press; rumored means leaks, testers or betting markets. A model leaves this list once it ships and shows up in the rankings.</p>
+        <p class="lb-how">Confirmed items cite the maker directly. Reported items cite other publications. Rumors are unverified. Only a dated release window from the maker gets a countdown.</p>
         <ul class="lb-news dash-skeleton" data-draw="upcoming-list" data-source="upcoming"></ul>
         <div data-draw="upcoming-more"></div>
       </div>
@@ -912,16 +944,16 @@
     <ul>
       <li>Each board is scaled so its leader scores 100. For percentage and index boards that is the model's score divided by the leader's.</li>
       <li>For LMArena's Elo boards, a model's expected win rate against the middle model on the board is divided by the leader's win rate, so a 30-point Elo gap counts for a few points, not a cliff.</li>
-      <li>Models present on every active board keep their exact weighted average. When a model is missing a full-range board, its expected score on that board is estimated linearly from overlapping models so skipping a harder board cannot inflate a score. In Coding, a model released by WebDev's snapshot date and absent from its top 15 is counted at the 15th-place score while WebDev is active; models launched after that snapshot are estimated linearly from overlapping boards.</li>
+      <li>Missing full-range results use a linear estimate fitted to overlapping models. Estimates can move scores in either direction. Coding uses the 15th-place WebDev value for missing models unless a later release is documented. This is a cutoff substitution. A small point gap alone does not establish a meaningful difference.</li>
       <li>Model versions are matched by name across boards. Where a board lists several effort settings, the best one is used, which is usually the highest effort.</li>
       <li>Measured coverage is the share of default weight with a direct result. A composite counts as available in job coverage. Coverage does not express statistical confidence. See the individual inputs on each model profile.</li>
       <li>Personal weight previews reuse the published estimates, omit excluded inputs, and require at least one positive-weight measurement. Changing the tie threshold groups nearby scores for the preview only.</li>
       <li>Move compares each rank with the previous daily refresh. "What changed" lists new models, new leaders, rank moves inside each top 15, and boards that published new results.</li>
       <li>Any board whose own date is more than 45 days old automatically drops out of the scores; see the Sources tab and tab banners for current board ages.</li>
       <li>Job scores require a measured skill or an eligible Overall score and 60% of the active weight. Only missing or expired boards change this threshold. Coverage always uses the full mix. Prices alone cannot qualify a model.</li>
-      <li>Confidence describes the evidence behind a score. High requires two benchmark publishers, at least 80% measured weight and no measurement older than 30 days at the snapshot. Moderate requires two publishers and 60%. Other results are Limited. Vals boards count as one publisher. Price counts toward measured weight only. Composite inputs inherit their underlying evidence.</li>
-      <li>Low token price is scored on a log scale from the priciest model (0) to the cheapest (100), counting input three times as much as output, which matches a typical mix.</li>
-      <li>Scores, news, and upcoming releases are checked twice daily (Morning and Afternoon US Central editions), then recomputed by a script attached to the rankings dataset.</li>
+      <li>The evidence rating describes coverage, publisher diversity and age. High requires two benchmark publishers, at least 80% measured weight and no measurement older than 30 days at the snapshot. Moderate requires two publishers and 60%. Other results are Limited. Vals boards count as one publisher. Price counts toward measured weight only. Composite inputs inherit their underlying evidence.</li>
+      <li>QA and bulk work use verified positive token prices on a log scale from the priciest model (0) to the cheapest (100). Input counts three times as much as output. Your own usage may differ.</li>
+      <li>Each edition shows its snapshot date. Source dates can differ. Sources &amp; audit lists the method version, sensitivity tests and corrections.</li>
     </ul>
   </details>
 </div>
@@ -941,7 +973,9 @@ LB.decisions = (() => {
   }
   function shortlist(jobs, { job, input, output, budget, open }) {
     const candidates = jobs.filter(r => r.job === job && (!open || r.open_weights === 'Open'));
-    const eligible = candidates.map(r => ({ ...r, cost: monthly(r, input, output) }))
+    const priced = candidates.filter(r => amount(r.price_in) && amount(r.price_out));
+    const supported = r => r.quote_status === 'verified' && ['High', 'Moderate'].includes(r.breakdown?.confidence?.level);
+    const eligible = priced.filter(supported).map(r => ({ ...r, cost: monthly(r, input, output) }))
       .filter(r => r.cost !== null && amount(r.score))
       .sort((a, b) => b.score - a.score || a.cost - b.cost || b.coverage - a.coverage || a.id.localeCompare(b.id));
     const best = eligible[0];
@@ -949,7 +983,7 @@ LB.decisions = (() => {
     const cheaper = pick && eligible.find(r => r.cost < pick.cost);
     const cheapest = eligible.reduce((low, r) => !low || r.cost < low.cost ? r : low, null);
     const choices = [...new Set([pick || cheapest, best, cheaper].filter(Boolean))];
-    return { pick, best, cheaper, cheapest, choices, count: eligible.length,
+    return { pick, best, cheaper, cheapest, choices, count: eligible.length, withheld: priced.filter(r => !supported(r)),
       unpriced: candidates.filter(r => !amount(r.price_in) || !amount(r.price_out)) };
   }
   // The preview reuses fitted values from the published build. It never refits a regression.
@@ -997,6 +1031,34 @@ LB.decisions = (() => {
   return { monthly, shortlist, preview, parse, hash };
 })();
 </script>
+<script id="lb-stability">
+LB.stability = (() => {
+  const publisher = id => ({lb:'LiveBench',aa:'Artificial Analysis',arc:'ARC',vals:'Vals',arena:'Arena',hle:'HLE'}[id] || id);
+  function dependency(s) {
+    if (!s?.total || !s.lost_publishers?.length) return '';
+    return 'Needs ' + s.lost_publishers.map(publisher).join(' + ');
+  }
+  function retention(s) {
+    if (!s?.total) return 'No publisher removal tests';
+    return 'Kept rank eligibility in ' + s.eligible + ' of ' + s.total + ' publisher removal tests.';
+  }
+  function warning(rows, key) {
+    const lostAll = rows.filter(r => {
+      const s = r.breakdowns?.[key]?.stability;
+      return s?.total > 0 && s.eligible === 0;
+    }).length;
+    if (!lostAll) return '';
+    if (rows.length === 1) return 'This model lost its rank in every publisher removal test.';
+    return lostAll + ' of ' + rows.length + ' models shown lost their rank in every publisher removal test.';
+  }
+  function outcomes(h) {
+    if (h.attempted == null) return '';
+    return h.attempted + ' tests · ' + h.lost + ' lost eligibility · ' + h.trials + ' comparable' +
+      (h.skipped ? ' · ' + h.skipped + ' without an estimate' : '');
+  }
+  return {publisher, dependency, retention, warning, outcomes};
+})();
+</script>
 <script>
 LB.finder = LB.decisions.parse(location.hash);
 LB.state = LB.state || { q: '', org: '', openOnly: false, selected: null, showAllChanges: false, showAllNews: false, showAllUpcoming: false, trend: 'overall', trendPick: [], job: 'qa', calcIn: 50, calcOut: 10, calcStrong: true };
@@ -1005,7 +1067,7 @@ LB.num = (v, d) => LB.isNum(v) ? Number(v).toFixed(d) : '—';
 LB.money = (v) => {
   if (!LB.isNum(v)) return '—';
   const n = Number(v);
-  return '$' + (n < 0.1 ? n.toFixed(3) : n.toFixed(2));
+  return '$' + n.toLocaleString('en-US', {minimumFractionDigits:2,maximumFractionDigits:8});
 };
 LB.parseDate = (v) => {
   if (!v || typeof v !== 'string') return null;
@@ -1146,6 +1208,10 @@ LB.table = (el, sourceId, rankKey, cols, opts) => {
   let rows = d.data.slice();
   if (rankKey) rows = rows.filter((r) => LB.isNum(r[rankKey])).sort((a, b) => a[rankKey] - b[rankKey]);
   if (!(opts && opts.noFilter)) rows = rows.filter(LB.pass);
+  if (sourceId === 'models' && rankKey) {
+    const key = rankKey.replace(/_rank$/, '');
+    if (LB.tiers?.[key]) rows = LB.filterEvidence(key, rows);
+  }
   const out = rows.map((r) => {
     const tr = document.createElement('tr');
     const key = opts && opts.key ? r[opts.key] : r.id;
@@ -1248,7 +1314,12 @@ const LEADS = {
 Object.entries(LEADS).forEach(([cat, c]) => {
   dash.draw(`lead-${cat}-name`, (el) => LB.text(el, ['models'], () => (LB.first(c.rank) || {}).model));
   dash.draw(`lead-${cat}-num`, (el) => LB.text(el, ['models'], () => { const a = LB.first(c.rank); return a ? c.num(a) : null; }));
-  dash.draw(`lead-${cat}-sub`, (el) => LB.text(el, ['models'], () => { const a = LB.first(c.rank); return a ? c.sub(a, LB.second(c.rank)) : null; }));
+  dash.draw(`lead-${cat}-sub`, (el) => LB.text(el, ['models'], () => {
+    const a = LB.first(c.rank), b = LB.second(c.rank);
+    if (!a) return null;
+    if (a.breakdowns?.[cat]?.tier === 'provisional') return 'Provisional · limited evidence';
+    return b ? c.sub(a,b) : 'Only ranked model';
+  }));
 });
 
 /* What changed */
@@ -1354,10 +1425,19 @@ LB.evidence = (name, score, detail) => {
   title.append(mk('span', 'lb-muted', ' · ' + detail.coverage + '% input coverage'));
   if (detail.confidence) {
     const c = detail.confidence, n = c.publishers.length;
-    title.append(mk('span', 'lb-support ' + c.level.toLowerCase(), ' · ' + c.level + ' confidence'));
+    title.append(mk('span', 'lb-support ' + c.level.toLowerCase(), ' · Evidence rating · ' + c.level));
     box.append(mk('p','lb-how', c.direct + '% measured weight across ' + n + ' benchmark publisher' +
       (n === 1 ? '' : 's') + (c.oldest ? ' · Oldest measurement ' + LB.date(c.oldest) : '') +
-      '. Confidence reflects coverage, source diversity and age. See methodology below.'));
+      '. The evidence rating reflects coverage, publisher diversity and age. A rank can still depend on one publisher.'));
+  }
+  if (detail.stability) {
+    const s = detail.stability;
+    const range = s.eligible ? ' Rank range including the original result · ' + LB.rankRange(s) + '.' : '';
+    box.append(mk('p','lb-how',LB.stability.retention(s) + range));
+    if (s.lost_publishers?.length) {
+      box.append(mk('p','lb-loss-note','This model loses its rank when we remove ' +
+        s.lost_publishers.map(LB.stability.publisher).join(' or ') + '.'));
+    }
   }
   const wrap = mk('div', 'lb-wrap'), table = mk('table', 'lb-table');
   const headers = table.createTHead().insertRow();
@@ -1392,6 +1472,7 @@ LB.scoreDetails = (r) => {
   const job = LB.rows('jobs').find(j => j.job === jobKey && j.id === r.id);
   const items = Object.entries(r.breakdowns || {}).map(([k, d]) => [k, k[0].toUpperCase()+k.slice(1), r[k], d]);
   if (job) items.push(['job', job.job_name, job.score, job.breakdown]);
+  e.append(LB.receipts(r));
   if (!items.length) return e;
   e.append(LB.node('h3', '', 'How the scores add up'));
   const selected = LB.lastTab === 'bestfor' || LB.lastTab === 'finder' || LB.lastTab === 'compare' ? 'job' : LB.lastTab;
@@ -1406,10 +1487,14 @@ LB.scoreDetails = (r) => {
 LB.coverage = (key) => ['breakdowns', (all, r, ctx) => {
   const d = all?.[key];
   if (!d) return '—';
-  const b = LB.button(d.coverage + '%', () => LB.openModel(ctx.target, b), 'lb-linkish');
-  const level = d.confidence?.level;
-  if (level) b.append(LB.node('small','lb-support ' + level.toLowerCase(),level + ' confidence'));
-  b.setAttribute('aria-label', r.model + ' ' + key + ' score breakdown, ' + d.coverage + '% measured' + (level ? ', ' + level + ' confidence' : ''));
+  const n = d.confidence?.publishers.length || 0;
+  const b = LB.button(d.coverage + '% · ' + n + (n === 1 ? ' source' : ' sources'), () => LB.openModel(ctx.target, b), 'lb-linkish');
+  const signal = [];
+  if (d.tier === 'provisional') signal.push('Provisional');
+  if (d.parts.some(p=>p.status==='estimated')) signal.push('Estimate');
+  if (d.parts.some(p=>p.status==='cutoff')) signal.push('Cutoff');
+  b.append(LB.node('small','lb-trace',signal.join(' · ') || 'Direct inputs'));
+  b.setAttribute('aria-label', r.model + ' ' + key + ' score breakdown, ' + d.coverage + '% measured, ' + n + ' publishers. ' + signal.join(', '));
   return b;
 }];
 
@@ -1476,25 +1561,157 @@ LB.weightEditor = (host, key) => {
   host.refresh = draw;
 };
 
+/* Evidence filters keep published rank numbers, including gaps. */
+LB.tiers = { overall:'supported', coding:'supported', reasoning:'supported' };
+LB.rankRange = s => s.best === s.worst ? '#' + s.best : '#' + s.best + '–' + s.worst;
+LB.filterEvidence = (key, rows) => {
+  const host = document.getElementById('tier-' + key);
+  const matches = (r, choice) => choice === 'all' || (r.breakdowns?.[key]?.tier || 'provisional') === choice;
+  if (!host.hasChildNodes()) {
+    for (const choice of ['supported','provisional','all']) {
+      const b = LB.button('', () => { LB.tiers[key] = choice; dash.draw('t-' + key); }, '');
+      b.dataset.choice = choice;
+      host.append(b);
+    }
+    host.append(LB.button('View audit', () => LB.showTab('sources',true), 'lb-linkish'));
+  }
+  for (const b of host.querySelectorAll('[data-choice]')) {
+    const choice = b.dataset.choice;
+    b.setAttribute('aria-pressed', choice === LB.tiers[key] ? 'true' : 'false');
+    b.textContent = choice[0].toUpperCase() + choice.slice(1) + ' · ' + rows.filter(r=>matches(r,choice)).length;
+  }
+  const visible = rows.filter(r=>matches(r,LB.tiers[key]));
+  const warning = document.getElementById('loss-' + key);
+  warning.textContent = LB.stability.warning(visible, key);
+  warning.hidden = !warning.textContent;
+  return visible;
+};
+LB.rankedName = key => (value, row, ctx) => {
+  const name = LB.name(value, row, ctx), s = row.breakdowns?.[key]?.stability;
+  const required = LB.stability.dependency(s);
+  if (required) {
+    const note = LB.node('small','lb-dependency ' + (s.eligible ? 'lb-muted' : 'lb-warn'),required);
+    note.title = LB.stability.retention(s);
+    name.append(note);
+  }
+  return name;
+};
+LB.rangeColumn = key => ['breakdowns', all => {
+  const s = all?.[key]?.stability;
+  if (!s?.total) return '—';
+  const cell = LB.node('span',s.eligible ? '' : 'lb-warn',s.eligible ? LB.rankRange(s) : 'Lost rank');
+  cell.append(LB.node('small','lb-trace', s.eligible + '/' + s.total + ' retained'));
+  return cell;
+},'lb-x'];
+
+LB.receipts = row => {
+  const mk = LB.node, box = mk('details','lb-records');
+  box.append(mk('summary','','Measurement sources and price checks'));
+  if (row.aliases) box.append(mk('div','lb-fine','Other names · ' + row.aliases));
+  if (row.quote) {
+    const q = row.quote, pricing = mk('div');
+    pricing.append(mk('strong', q.status === 'verified' ? 'lb-confirm' : 'lb-warn', 'Price ' + q.status + ' · '),
+      LB.external(row.price_source, q.source_url), mk('div','lb-fine',q.reason));
+    if (q.route) pricing.append(mk('div','lb-fine',q.route + ' · ' + q.observed_at));
+    if (row.observations?.price_in) pricing.append(mk('div','lb-fine',row.observations.price_in.config));
+    box.append(pricing);
+  }
+  const metrics = new Map();
+  for (const source of LB.rows('sources')) {
+    for (const metric of source.metrics || []) {
+      const value = metric === 'openrouter_tokens_t' ? row.tokens_week_t : row[metric] ?? row.task_tests?.[metric]?.score;
+      if (value != null) metrics.set(metric,{value,source});
+      const cost = row.task_tests?.[metric]?.cost;
+      if (cost != null) metrics.set(metric + '_cost_per_test',{value:cost,source});
+    }
+  }
+  const count = [...metrics.keys()].filter(m=>row.observations?.[m]).length;
+  if (metrics.size) box.append(mk('p','lb-how',count + ' of ' + metrics.size + ' benchmark, usage and cost records have retrieval times. Legacy records retain their board dates.'));
+  for (const [metric,{value,source}] of metrics) {
+    const rec = row.observations?.[metric], line = mk('div');
+    line.append(mk('strong','',metric.replaceAll('_',' ') + ' · ' + value + ' · '),
+      LB.external(source.name,rec?.source_url || source.url),
+      mk('div','lb-fine','Board ' + (source.board_date || 'date unknown') +
+        (rec ? ' · Observed ' + rec.observed_at : ' · Legacy record, observation details unavailable')));
+    if (rec) line.append(mk('div','lb-fine',rec.source_model + ' · ' + rec.config));
+    box.append(line);
+  }
+  return box;
+};
+
+dash.draw('trust-report', el => {
+  const mk = LB.node;
+  const meta = name => dash.data('sources').meta?.find(m=>m.label===name)?.value;
+  const audit = meta('Score audit'), release = meta('Release');
+  if (!audit) { el.textContent = LB.ok('sources') ? 'No audit in this snapshot.' : 'Waiting for source data.'; return; }
+  const source = LB.stability.publisher;
+  const grid = mk('div','lb-audit');
+  for (const [key,r] of Object.entries(audit)) {
+    const card = mk('section'), h = r.holdout;
+    const lost = r.omissions.filter(o=>o.ranked===0);
+    card.append(mk('strong','',key[0].toUpperCase()+key.slice(1)));
+    if (h.attempted != null) card.append(mk('div','lb-loss',LB.stability.outcomes(h)));
+    card.append(mk('b','',h.trials ? h.moved3 + ' of ' + h.trials : 'No comparable tests'),
+      mk('div','lb-fine','Rank moved 3+ places'));
+    if (h.trials) card.append(mk('p','lb-how','Mean shift ' + h.mae + ' pts · Median ' + h.median));
+    if (lost.length) card.append(mk('p','lb-warn','No eligible models without ' + lost.map(o=>source(o.source)).join(' or ') + '.'));
+    const detail = mk('details');
+    detail.append(mk('summary','','Publisher removal tests'));
+    if (!r.omissions.length) detail.append('No active inputs.');
+    for (const o of r.omissions) detail.append(mk('div','','Without ' + source(o.source) + ' · ' + o.ranked + ' ranked'));
+    card.append(detail);
+    grid.append(card);
+  }
+  const results = Object.values(audit).map(r => r.holdout);
+  const total = field => results.reduce((sum,h) => sum + h[field],0);
+  el.replaceChildren(mk('p','lb-how','We hide one measured result at a time and recalculate the rankings. We exclude board leaders and the limited Arena lists. Rank shifts use only trials where the model still ranked and received an estimate. This measures sensitivity to missing data. It cannot establish an error rate.'));
+  if (results.every(h=>h.attempted != null)) {
+    el.append(mk('p','lb-loss-note',LB.stability.outcomes({
+      attempted:total('attempted'), lost:total('lost'), trials:total('trials'), skipped:total('skipped')
+    })));
+  }
+  el.append(grid);
+  const coverage = meta('Observation coverage');
+  if (coverage) el.append(mk('p','lb-how',coverage.recorded + ' of ' + coverage.total + ' score, usage and cost inputs have timestamped records. ' +
+    (coverage.total - coverage.recorded) + ' legacy inputs have board dates only. The Supported filter measures publisher count and measured weight. It can include legacy records.'));
+  const models = LB.rows('models'), prices = models.filter(m=>m.quote);
+  if (prices.length) el.append(mk('p','lb-how',prices.filter(m=>m.quote.status==='verified').length + ' of ' + prices.length + ' price pairs match dated records for the exact model. Prices are checked at the snapshot date. Open a profile for the rate basis and observation time.'));
+  const info = mk('details','lb-records');
+  info.append(mk('summary','','Method ' + (release?.methodology_version || 'unversioned') + ' · Snapshot and corrections'));
+  if (release?.snapshot_id) info.append(mk('div','lb-fine','Snapshot · ' + release.snapshot_id));
+  info.append(LB.external('Methodology and reproduction guide','https://github.com/bryanhodges/ai-leaderboard/blob/main/TRUST.md'));
+  for (const c of [...(release?.corrections || [])].reverse()) {
+    const line=mk('div');
+    line.append(LB.external(c.date + ' · ' + c.subject,c.source_url),mk('p','lb-how',c.detail));
+    info.append(line);
+  }
+  for (const e of release?.exceptions || []) {
+    const line=mk('div');
+    line.append(LB.external('Reviewed change',e.source_url),mk('p','lb-how',e.reason));
+    info.append(line);
+  }
+  el.append(info);
+});
+
 /* Ranking tables */
 for (const key of ['overall', 'coding', 'reasoning']) {
   dash.draw('weights-' + key, host => { if (!host.childElementCount) LB.weightEditor(host, key); });
 }
 const mv = (key) => [key + '_move', (v, r) => LB.move(v, r)];
 dash.draw('t-overall', (el) => LB.table(el, 'models', 'overall_rank', [
-  ['overall_rank', LB.rank, 'lb-rank'], ['model', LB.name, 'lb-l lb-name'],
-  ['overall', LB.bar(100)], mv('overall'), LB.coverage('overall'),
+  ['overall_rank', LB.rank, 'lb-rank'], ['model', LB.rankedName('overall'), 'lb-l lb-name'],
+  ['overall', LB.bar(100)], mv('overall'), LB.coverage('overall'), LB.rangeColumn('overall'),
   ['aa_index', LB.s0, 'lb-x'], ['lb_overall', LB.s1, 'lb-x'], ['vals_index', LB.s1, 'lb-x'], ['arena_text', LB.s0, 'lb-x']
 ]));
 dash.draw('t-coding', (el) => LB.table(el, 'models', 'coding_rank', [
-  ['coding_rank', LB.rank, 'lb-rank'], ['model', LB.name, 'lb-l lb-name'],
-  ['coding', LB.bar(100)], mv('coding'), LB.coverage('coding'),
+  ['coding_rank', LB.rank, 'lb-rank'], ['model', LB.rankedName('coding'), 'lb-l lb-name'],
+  ['coding', LB.bar(100)], mv('coding'), LB.coverage('coding'), LB.rangeColumn('coding'),
   ['lb_coding', LB.s1, 'lb-x'], ['tbench', LB.s1, 'lb-x'],
   ['arena_webdev', (v, r) => LB.isNum(v) ? String(v) : (r.arena_webdev_below_cutoff ? 'not in top 15' : '—'), 'lb-x']
 ]));
 dash.draw('t-reasoning', (el) => LB.table(el, 'models', 'reasoning_rank', [
-  ['reasoning_rank', LB.rank, 'lb-rank'], ['model', LB.name, 'lb-l lb-name'],
-  ['reasoning', LB.bar(100)], mv('reasoning'), LB.coverage('reasoning'),
+  ['reasoning_rank', LB.rank, 'lb-rank'], ['model', LB.rankedName('reasoning'), 'lb-l lb-name'],
+  ['reasoning', LB.bar(100)], mv('reasoning'), LB.coverage('reasoning'), LB.rangeColumn('reasoning'),
   ['lb_reasoning', LB.s1, 'lb-x'], ['arc_agi_2', LB.s1, 'lb-x'], ['arc_agi_3', LB.s1, 'lb-x'], ['hle', LB.s1, 'lb-x']
 ]));
 dash.draw('t-value', (el) => LB.table(el, 'models', 'value_rank', [
@@ -1767,11 +1984,26 @@ dash.draw('trend-chart', (el) => {
 <script id="lb-tracking">
 LB.tracking = (() => {
   const valid = n => Number.isFinite(n) && n >= 0;
-  const priced = row => valid(row?.price_in) && valid(row?.price_out);
+  const rates = row => valid(row?.price_in) && valid(row?.price_out);
+  // Model rows nest quote metadata. Saved baselines and price history use flat records.
+  function terms(row) {
+    const q = row?.quote ?? row;
+    if (q?.status !== 'verified') return null;
+    const source = row.price_source ?? q.source;
+    const { source_url, route, config } = q;
+    if (![source, source_url, route, config].every(v => typeof v === 'string' && v.trim())) return null;
+    return { source, source_url, route, config };
+  }
+  function comparable(a, b) {
+    const left = terms(a), right = terms(b);
+    return !!(left && right && Object.keys(left).every(k => left[k] === right[k]));
+  }
+  const priced = row => rates(row) && !!terms(row);
   const thresholds = new Map([[0,'Any drop'], [5,'5% drop'], [10,'10% drop'], [20,'20% drop'], [-1,'Off']]);
   const save = (row, date, threshold = 0) => ({
     id: row.id, threshold,
-    ...(priced(row) ? { price_in: row.price_in, price_out: row.price_out, date } : {})
+    ...(priced(row) ? { price_in: row.price_in, price_out: row.price_out, date,
+      status:'verified', ...terms(row), observed_at: (row.quote ?? row).observed_at } : {})
   });
   function parse(value) {
     const items = new Map();
@@ -1779,30 +2011,44 @@ LB.tracking = (() => {
     try { rows = JSON.parse(value); } catch { return items; }
     if (Array.isArray(rows)) for (const row of rows) {
       if (typeof row?.id !== 'string' || !row.id || !thresholds.has(row.threshold)) continue;
-      if (priced(row) && (typeof row.date !== 'string' || !/^\d{4}-\d\d-\d\d$/.test(row.date) ||
+      if (rates(row) && (typeof row.date !== 'string' || !/^\d{4}-\d\d-\d\d$/.test(row.date) ||
           !Number.isFinite(Date.parse(row.date)) || new Date(row.date).toISOString().slice(0,10) !== row.date)) continue;
-      items.set(row.id, save(row, row.date, row.threshold));
+      const saved = save(row, row.date, row.threshold);
+      if (rates(row) && !priced(row)) saved.reset = 'legacy';
+      else if (row.reset === 'legacy' || row.reset === 'changed') saved.reset = row.reset;
+      items.set(row.id, saved);
     }
     return items;
   }
+  function current(saved, row, date) {
+    return priced(row) && saved.id === row.id && (!saved.date || date >= saved.date) &&
+      (!saved.observed_at || row.quote?.observed_at >= saved.observed_at);
+  }
+  function baseline(saved, row, date) {
+    if (!current(saved, row, date) || comparable(saved, row)) return saved;
+    const next = save(row, date, saved.threshold);
+    if (priced(saved)) next.reset = 'changed';
+    else if (rates(saved) || saved.reset === 'legacy') next.reset = 'legacy';
+    return next;
+  }
   function drops(saved, row, date) {
-    if (saved.threshold < 0 || !priced(saved) || !priced(row) || date < saved.date) return [];
+    if (saved.threshold < 0 || !current(saved, row, date) || !rates(saved) || !comparable(saved, row)) return [];
     return ['price_in', 'price_out'].filter(k =>
       row[k] < saved[k] && row[k] * 100 <= saved[k] * (100 - saved.threshold) + Number.EPSILON * 100 * saved[k]);
   }
   function series(days, id) {
-    return Object.keys(days || {}).sort().filter(date => priced(days[date]?.[id]))
+    return Object.keys(days || {}).sort().filter(date => rates(days[date]?.[id]))
       .map(date => ({ ...days[date][id], date, time: Date.parse(date + 'T00:00:00Z') }))
       .filter(p => Number.isFinite(p.time));
   }
-  return { priced, thresholds, save, parse, drops, series };
+  return { priced, thresholds, save, parse, baseline, comparable, drops, series };
 })();
 </script>
 
 <script>
 /* Personal watchlists never enter the share URL or the public release calendar. */
 (() => {
-  const { priced, thresholds, save, parse, drops, series } = LB.tracking;
+  const { priced, thresholds, save, parse, baseline, comparable, drops, series } = LB.tracking;
   const mk = LB.node, btn = LB.button;
   const key = 'ai-leaderboard.watch.v1';
   const add = document.getElementById('lb-watch-add');
@@ -1857,7 +2103,10 @@ LB.tracking = (() => {
     const prices = mk('div', 'lb-fine', priced(row) ? rate(row.price_in) + ' in · ' + rate(row.price_out) + ' out' : 'Price unavailable');
     prices.append(mk('small', null, priced(saved)
       ? 'Saved ' + LB.shortDate(saved.date) + ' · ' + rate(saved.price_in) + ' / ' + rate(saved.price_out)
-      : 'Waiting for a first quote'));
+      : 'Waiting for a verified quote'));
+    if (saved.reset && priced(saved)) prices.append(mk('small', null, saved.reset === 'legacy'
+      ? 'Tracking restarted at the saved rates because the previous quote lacked source details.'
+      : 'Tracking restarted at the saved rates because the source, route or pricing terms changed.'));
     const label = mk('label', 'lb-field');
     const select = mk('select', 'dash-select');
     select.setAttribute('aria-label', 'Price alert for ' + (row?.model || id));
@@ -1889,7 +2138,7 @@ LB.tracking = (() => {
       for (const k of alerts) {
         const percent = (1 - row[k] / saved[k]) * 100;
         const change = percent < 0.1 ? '<0.1' : Number(percent.toFixed(1));
-        line.append(mk('strong', null, (k === 'price_in' ? 'Input' : 'Output') + ' down ' + change + '% · ' + rate(saved[k]) + ' → ' + rate(row[k])));
+        line.append(mk('strong', null, (k === 'price_in' ? 'Input' : 'Output') + ' quote down ' + change + '% · ' + rate(saved[k]) + ' → ' + rate(row[k])));
       }
       line.append(btn('Mark seen', () => {
         items.set(id, save(row, snapshot(), saved.threshold));
@@ -1910,9 +2159,9 @@ LB.tracking = (() => {
     const models = new Map(LB.rows('models').map(r => [r.id, r]));
     let initiated = false;
     for (const [id, saved] of items) {
-      const row = models.get(id);
-      if (!priced(saved) && priced(row)) {
-        items.set(id, save(row, snapshot(), saved.threshold));
+      const next = baseline(saved, models.get(id), snapshot());
+      if (next !== saved) {
+        items.set(id, next);
         initiated = true;
       }
     }
@@ -1971,7 +2220,7 @@ LB.tracking = (() => {
       }
     }
     for (const [field, color] of [['price_in','var(--accent)'],['price_out','var(--color-ok)']]) {
-      const path = points.map((p,i) => i && p.time - points[i-1].time === 86400000
+      const path = points.map((p,i) => i && p.time - points[i-1].time === 86400000 && comparable(points[i-1], p)
         ? 'H' + x(p) + 'V' + y(p[field]) : 'M' + x(p) + ' ' + y(p[field])).join('');
       draw(svg,'path',{d:path, stroke:color, 'stroke-width':2.5, fill:'none', 'stroke-dasharray':field === 'price_out' ? '6 4' : 'none'});
       for (const p of points) {
@@ -2006,17 +2255,23 @@ LB.tracking = (() => {
     legend.append(mk('span', null, 'Input ' + rate(last.price_in)), mk('span', null, 'Output ' + rate(last.price_out)));
     el.append(mk('p','lb-how','USD per 1M tokens · Last recorded ' + LB.date(last.date) +
       ' · ' + last.source + (last.source_date ? ' as of ' + LB.date(last.source_date) : '')), legend);
+    const mirrored = p => p.source === 'OpenRouter' && !p.status && !p.source_url;
+    if (points.some(mirrored)) el.append(mk('p','lb-how','Legacy OpenRouter quotes came from BenchLM. The direct catalog can differ by route or rounding.'));
+    if (points.some((p,i) => i && !comparable(points[i-1], p))) {
+      el.append(mk('p','lb-how','Separate points indicate gaps or quotes with different or unknown pricing terms.'));
+    }
     plot(el, points);
     const details = mk('details');
     details.open = !!wasOpen;
     const wrap = mk('div','lb-wrap');
     const table = mk('table','lb-table');
     const header = table.createTHead().insertRow();
-    for (const title of ['Snapshot','Input','Output','Source','Source date']) header.append(mk('th',null,title));
+    for (const title of ['Snapshot','Input','Output','Source','Source date','Evidence']) header.append(mk('th',null,title));
     const body = table.createTBody();
     for (const p of points.reverse()) {
       const tr = body.insertRow();
-      for (const value of [LB.date(p.date),rate(p.price_in),rate(p.price_out),p.source,LB.date(p.source_date)]) tr.insertCell().textContent = value;
+      const source = mirrored(p) ? 'OpenRouter via BenchLM' : p.source;
+      for (const value of [LB.date(p.date),rate(p.price_in),rate(p.price_out),source,LB.date(p.source_date),p.status || 'Legacy']) tr.insertCell().textContent = value;
     }
     wrap.append(table);
     details.append(mk('summary',null,'View daily prices (' + points.length + ')'), wrap);
@@ -2264,7 +2519,7 @@ dash.draw('t-job', (el) => {
     ['score', LB.bar(100)], ['coverage', (v,r) => {
       const span = LB.node('span','', LB.isNum(v) ? v + '%' : '—');
       const level = r.breakdown?.confidence?.level;
-      if (level) span.append(LB.node('small','lb-support ' + level.toLowerCase(),level + ' confidence'));
+      if (level) span.append(LB.node('small','lb-support ' + level.toLowerCase(),'Evidence · ' + level));
       return span;
     }, 'lb-x'],
     ['price_in', LB.money, 'lb-x'], ['price_out', LB.money, 'lb-x']
@@ -2293,7 +2548,7 @@ dash.draw('t-cost', (el) => {
   LB.table(el, '__cost', '__rank', [
     ['__rank', LB.rank, 'lb-rank'], ['model', LB.name, 'lb-l lb-name'],
     ['__cost', LB.usd, 'lb-score'], ['overall', LB.s1],
-    ['price_in', LB.money, 'lb-x'], ['price_out', LB.money, 'lb-x'], ['price_source', (v) => v || '—', 'lb-x lb-l']
+    ['price_in', LB.money, 'lb-x'], ['price_out', LB.money, 'lb-x'], ['price_source', (v,r) => [v,r.quote?.status].filter(Boolean).join(' · ') || '—', 'lb-x lb-l']
   ], { rows: fake });
 });
 LB.ageNote = (el, ids) => {
@@ -2342,7 +2597,7 @@ dash.draw('news-list', (el) => {
     head.append(chip, title);
     const p = document.createElement('p'); p.textContent = n.detail;
     const meta = document.createElement('div'); meta.className = 'lb-muted';
-    meta.textContent = `${n.org} · ${LB.shortDate(n.date)} · ${n.source_name}`;
+    meta.textContent = `${n.org} · ${LB.shortDate(n.date)} · ${n.attribution || 'Reported'} · ${n.source_name}`;
     li.append(head, p, meta);
     return li;
   }));
@@ -2675,7 +2930,7 @@ LB.comparisonDetails = (el, models) => {
     fill();
     const map = modelMap();
     const results = shortlist(LB.rows('jobs').filter(j => map.has(j.id)), state);
-    const { pick, best, cheapest, choices, count, unpriced } = results;
+    const { pick, best, cheapest, choices, count, unpriced, withheld } = results;
     recommendations = choices.map(r => r.id);
     compare.disabled = !choices.length;
     const head = mk('div','lb-verdict');
@@ -2690,7 +2945,7 @@ LB.comparisonDetails = (el, models) => {
         delta.append(mk('strong','', 'Top score in budget'), mk('small','', usd(state.budget - pick.cost) + ' left per month'));
       }
     } else {
-      outcome.append(mk('strong','', cheapest ? 'No priced model fits this budget' : 'No priced models for this selection'));
+      outcome.append(mk('strong','', cheapest ? 'No eligible model fits this budget' : 'Insufficient evidence for a recommendation'));
       if (cheapest) delta.append(mk('strong','',usd(cheapest.cost) + '/mo minimum'),mk('small','',cheapest.model));
     }
     head.append(outcome, delta);
@@ -2709,14 +2964,24 @@ LB.comparisonDetails = (el, models) => {
       fillBar.style.width = r.coverage + '%'; meter.append(fillBar);
       const level = r.breakdown?.confidence?.level;
       card.append(figures,meter,mk('small','lb-support ' + (level || '').toLowerCase(),
-        (level ? level + ' confidence · ' : '') + r.coverage + '% coverage'),
+        (level ? 'Evidence · ' + level + ' · ' : '') + r.coverage + '% coverage'),
         mk('small','lb-muted', dates?.length ? 'Oldest score ' + LB.shortDate(dates[0]) : 'No score dates'),
         mk('small','lb-muted',priceDate(m) ? 'Prices from ' + LB.shortDate(priceDate(m)) : 'Price date unavailable'));
       list.append(card);
     }
     el.replaceChildren(head,list);
     if (choices.length) el.append(LB.evidence(pick ? 'Why ' + pick.model + '?' : 'Lowest-cost score', choices[0].score, choices[0].breakdown));
-    el.append(mk('div','lb-fine',count + ' of ' + (count+unpriced.length) + ' eligible models priced. Only priced models enter the shortlist.'));
+    el.append(mk('div','lb-fine',count + ' of ' + (count+unpriced.length+withheld.length) + ' models meet both requirements for a recommendation. Each needs a verified price and at least Moderate job evidence.'));
+    if (withheld.length) {
+      const extra = mk('details','lb-missing');
+      extra.append(mk('summary','', 'Withheld from recommendations (' + withheld.length + ')'));
+      for (const r of withheld) {
+        const row = mk('div');
+        row.append(profile(r), ' · ' + (r.quote_status === 'verified' ? 'Limited evidence' : 'Price ' + (r.quote_status || 'unverified')));
+        extra.append(row);
+      }
+      el.append(extra);
+    }
     if (unpriced.length) {
       const extra = mk('details','lb-missing');
       extra.append(mk('summary','', 'Missing prices (' + unpriced.length + ')'));
@@ -2783,11 +3048,13 @@ dash.draw('compare-models', el => {
     }
     row('Job score',jobs.map(j=>j?.score),LB.s1,1);
     row('Job coverage',jobs.map(j=>j?.coverage),v => v == null ? '—' : v+'%');
-    row('Job confidence',jobs.map(j=>j?.breakdown?.confidence?.level || '—'));
+    row('Job evidence',jobs.map(j=>j?.breakdown?.confidence?.level || '—'));
     for (const key of ['overall','coding','reasoning','value']) {
       row(key[0].toUpperCase()+key.slice(1), models.map(m=>m[key]), (v,i) => {
         const span = mk('span','',LB.s1(v)), d = models[i].breakdowns?.[key];
-        if (d) span.append(mk('small','lb-muted',d.coverage+'% measured' + (d.confidence ? ' · ' + d.confidence.level + ' confidence' : '')));
+        if (d) span.append(mk('small','lb-muted',d.coverage+'% measured' + (d.confidence ? ' · Evidence · ' + d.confidence.level : '')));
+        const required = LB.stability.dependency(d?.stability);
+        if (required) span.append(mk('small','lb-warn',required));
         return span;
       },1);
     }
@@ -2799,7 +3066,7 @@ dash.draw('compare-models', el => {
     row('Uptime checked', models.map(m=>m.providers?.date), LB.shortDate);
     row('Input / 1M',models.map(m=>m.price_in),LB.money,-1);
     row('Output / 1M',models.map(m=>m.price_out),LB.money,-1);
-    row('Price source',models.map(m=>[m.price_source,priceDate(m)].filter(Boolean).join(' · ') || 'Unknown'));
+    row('Price source',models.map(m=>[m.price_source,priceDate(m),m.quote?.status].filter(Boolean).join(' · ') || 'Unknown'));
     row('Weights',models.map(m=>m.open_weights));
     row('Context tokens',models.map(m=>m.specs?.context_tokens),v=>v?.toLocaleString('en-US') || 'Unknown',1);
     row('Input types',models.map(m=>m.specs?.inputs?.join(', ') || 'Unknown'));

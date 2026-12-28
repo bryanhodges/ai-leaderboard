@@ -16,9 +16,14 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-python@v6
         with:
           python-version: '3.14'
+      - name: Verify the snapshot and compare with the last published data
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python -I release_audit.py --base "$BASE"
       - name: Validate inputs, rebuild data and website, and check generated files
         run: python -I validate_data.py --check-generated
       - name: Run regression tests

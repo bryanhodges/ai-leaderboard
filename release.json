@@ -1,0 +1,65 @@
+{
+ "methodology_version": "1.1.0",
+ "corrections": [
+  {
+   "date": "2026-12-25",
+   "subject": "Popularity, Qwen Audio and xAI release dates",
+   "detail": "Using full token counts moved Claude Opus 5.5 from a tie for fourth to fifth in Popularity. The Qwen Audio news covered a benchmark result. We removed unsupported xAI countdowns and consolidated duplicate coverage of Claude 3D Builds.",
+   "source_url": "https://github.com/bryanhodges/ai-leaderboard/pull/13"
+  },
+  {
+   "date": "2026-12-28",
+   "subject": "OpenRouter quotes and model matching",
+   "detail": "Replaced BenchLM figures dated Dec 21 with exact OpenRouter catalog matches. Eight pairs differ, including Muse Glimmer 1.5 at $0.30 input and $1.20 output per million tokens, previously $0.13 and $0.90. Earlier quotes remain in history. A change in source can explain a difference.",
+   "source_url": "https://openrouter.ai/api/v1/models"
+  },
+  {
+   "date": "2026-12-28",
+   "subject": "Nemotron 3.5 Super VL usage",
+   "detail": "The Dec 27 weekly top ten lists 3.56 trillion tokens for the free route. The earlier morning edition assigned those tokens to the standard route at rank 8. We now list the free route separately.",
+   "source_url": "https://openrouter.ai/rankings"
+  }
+ ],
+ "exceptions": [
+  {
+   "id": "cf0d880dabe301ca33b1",
+   "reason": "Replaced the BenchLM mirror with OpenRouter’s own model catalog for direct route matching.",
+   "source_url": "https://openrouter.ai/api/v1/models"
+  },
+  {
+   "id": "05565a5035cf2b216c40",
+   "reason": "Checked prompt and completion rates for all 41 exact OpenRouter routes on Dec 28, including ten newly priced models. The largest changes affect DeepSeek Flash 1017, GLM 5.3 Flash, Kimi K3.1 Pro and Muse Glimmer 1.5.",
+   "source_url": "https://openrouter.ai/api/v1/models"
+  },
+  {
+   "id": "16d3f7bb0789c586cf92",
+   "reason": "Mistral 5 Nano now qualifies for bulk work and leads, ahead of the previous leader DeepSeek V4.1 Flash 1017. The mistralai/mistral-5-nano route lists $0.042 input and $0.12 output per million tokens. Price accounts for 55% of this job score.",
+   "source_url": "https://openrouter.ai/api/v1/models"
+  },
+  {
+   "id": "021fd11f873c8950dab5",
+   "reason": "Adding verified quotes changes the bulk and QA comparison groups and price scale. Bulk ranks moved at least five places for Ergo, Muse Spark 1.3 and Qwen4 Max. QA ranks moved that far for Mistral 5 Nano and Muse Ember 1.1. Their underlying skill results stayed the same.",
+   "source_url": "https://openrouter.ai/api/v1/models"
+  },
+  {
+   "id": "d2ca56dd107cdba8537b",
+   "reason": "The published OpenRouter ranking identifies nvidia/nemotron-3.5-super-vl:free. Its weekly usage belongs in the separate list of other routes.",
+   "source_url": "https://openrouter.ai/rankings"
+  },
+  {
+   "id": "b2f6dea33e831eedde74",
+   "reason": "Nemotron 3.5 Super VL lost its Popularity rank because the standard route is absent from this weekly top ten. Its other scores remain unchanged.",
+   "source_url": "https://openrouter.ai/rankings"
+  }
+ ],
+ "hashes": {
+  "build.py": "0bfb65e08489e28edd3c3cf9a8203d20911265b601d61a1b74f516fc09ac8fc3",
+  "stability.py": "0cbcddfb0ec8058a61e7dc50f7c3533f9c9afbf1eb961a86a3f0fed1a55a4ac7",
+  "provenance.py": "656d7e94d9a9295ac0752c634e75675bfae25154caeeb215e57df41d1a5912e7",
+  "benchmark_sources.py": "a16481ef0866d197c9598072bd5440dc84ab4180937bfb9ca9485fd2050eac2f",
+  "raw.json": "7f2a482e2dc5a284f97af2a2523a38393a2862a81f2d223a6e6addd1eafc4e3c",
+  "watchlist.json": "e167fba882452e9a928d72db07ede5a6324cd021ca2a4c38a46205908b7f02e5",
+  "history.json": "789d32c34b1ec522ff187eb74e6735e5eb4d47f73d314cb06b96a2b4e6a22138"
+ },
+ "snapshot_id": "c61d7622419768d346e72791a87ffd874ffe2bb0d88f9bf1bc032b28532d7e2c"
+}

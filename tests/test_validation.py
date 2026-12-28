@@ -85,6 +85,27 @@ class TestRefresh(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate news"):
             self.check()
 
+    def test_countdown_needs_a_maker_source_and_explicit_window(self):
+        item = self.watch["items"][0]
+        item.update(org="OpenAI", expected_by="2027-01-01", window_basis="Launch on January 1")
+        for status in ("rumored", "reported"):
+            item.update(status=status)
+            with self.assertRaisesRegex(ValueError, "countdown"):
+                self.check()
+        item.update(status="confirmed")
+        for host in ("example.com", "openai.com.example.com", "www.anthropic.com", "openai.com@example.com"):
+            item.update(url=f"https://{host}/release")
+            with self.assertRaises(ValueError):
+                self.check()
+        item.update(url="https://openai.com/release")
+        self.check()
+        for basis in (" ", None, 1):
+            item.update(window_basis=basis)
+            with self.assertRaisesRegex(ValueError, "window_basis"):
+                self.check()
+        item.update(expected_by="")
+        self.check()
+
     def test_daily_prices_allow_legacy_history_retired_models_and_free_rates(self):
         self.history["meta"] = [{"label": "Days", "value": 1}]
         self.check()
