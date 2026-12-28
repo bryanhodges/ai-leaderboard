@@ -2,13 +2,49 @@
  "rows": [
   {
    "kind": "down",
+   "category": "Speed",
+   "model": "GPT-6.1 Terra",
+   "model_id": "gpt-6.1-terra",
+   "from_value": 4,
+   "to_value": 5,
+   "weight": 57,
+   "n": 1,
+   "date": "2026-12-28",
+   "since": "2026-12-27"
+  },
+  {
+   "kind": "up",
+   "category": "Speed",
+   "model": "GPT-6.3 Astra",
+   "model_id": "gpt-6.3-astra",
+   "from_value": 5,
+   "to_value": 4,
+   "weight": 57,
+   "n": 2,
+   "date": "2026-12-28",
+   "since": "2026-12-27"
+  },
+  {
+   "kind": "down",
    "category": "Popularity",
    "model": "Claude Opus 5.5",
    "model_id": "opus-5.5",
    "from_value": 6,
    "to_value": 7,
    "weight": 55,
-   "n": 1,
+   "n": 3,
+   "date": "2026-12-28",
+   "since": "2026-12-27"
+  },
+  {
+   "kind": "down",
+   "category": "Speed",
+   "model": "Gemini 4 Neon",
+   "model_id": "gemini-4-neon",
+   "from_value": 6,
+   "to_value": 7,
+   "weight": 55,
+   "n": 4,
    "date": "2026-12-28",
    "since": "2026-12-27"
   },
@@ -20,7 +56,31 @@
    "from_value": 7,
    "to_value": 6,
    "weight": 55,
-   "n": 2,
+   "n": 5,
+   "date": "2026-12-28",
+   "since": "2026-12-27"
+  },
+  {
+   "kind": "up",
+   "category": "Speed",
+   "model": "Claude Sonnet 5.6",
+   "model_id": "sonnet-5.6",
+   "from_value": 7,
+   "to_value": 6,
+   "weight": 55,
+   "n": 6,
+   "date": "2026-12-28",
+   "since": "2026-12-27"
+  },
+  {
+   "kind": "board",
+   "category": "Overall, Value, Speed",
+   "model": "Artificial Analysis Intelligence Index",
+   "model_id": "",
+   "from_value": "2026-12-26",
+   "to_value": "2026-12-28",
+   "weight": 30,
+   "n": 7,
    "date": "2026-12-28",
    "since": "2026-12-27"
   },
@@ -32,7 +92,7 @@
    "from_value": "2026-12-26",
    "to_value": "2026-12-27",
    "weight": 30,
-   "n": 3,
+   "n": 8,
    "date": "2026-12-28",
    "since": "2026-12-27"
   },
@@ -44,7 +104,7 @@
    "from_value": "2026-12-23",
    "to_value": "2026-12-28",
    "weight": 30,
-   "n": 4,
+   "n": 9,
    "date": "2026-12-28",
    "since": "2026-12-27"
   },
@@ -56,7 +116,7 @@
    "from_value": "2026-12-23",
    "to_value": "2026-12-28",
    "weight": 30,
-   "n": 5,
+   "n": 10,
    "date": "2026-12-28",
    "since": "2026-12-27"
   },
@@ -68,7 +128,7 @@
    "from_value": "2026-12-14",
    "to_value": "2026-12-28",
    "weight": 30,
-   "n": 6,
+   "n": 11,
    "date": "2026-12-28",
    "since": "2026-12-27"
   }

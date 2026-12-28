@@ -8,7 +8,7 @@
    "id": "aa",
    "name": "Artificial Analysis Intelligence Index",
    "url": "https://artificialanalysis.ai/leaderboards/models",
-   "board_date": "2026-12-26",
+   "board_date": "2026-12-28",
    "read_how": "browser",
    "used_for": "Overall, Value, Speed",
    "status": "used",
@@ -1363,7 +1363,7 @@
   "aa_cost_per_task": {
    "fable-5.2": 32.67,
    "gpt-6.3-astra": 8.71,
-   "gemini-4-neon": 7.54,
+   "gemini-4-neon": 10.81,
    "opus-5.5": 12.22,
    "gemini-4-carbon": 8.75,
    "gemini-helium": 3.8,
@@ -1401,9 +1401,9 @@
    "muse-glimmer-1.5": 2.77
   },
   "aa_minutes_per_task": {
-   "fable-5.2": 51.6,
-   "gpt-6.3-astra": 18.5,
-   "gemini-4-neon": 20.8,
+   "fable-5.2": 51.3,
+   "gpt-6.3-astra": 16.0,
+   "gemini-4-neon": 22.1,
    "opus-5.5": 28.2,
    "gemini-4-carbon": 28.6,
    "gemini-helium": 12.1,
@@ -1435,7 +1435,7 @@
    "qwen4-35b-a3b": 49.2,
    "inkling-2-mini": 38.9,
    "nemotron-3.5-super-vl": 5.5,
-   "opus-5.6": 26.5,
+   "opus-5.6": 27.5,
    "sonnet-5.6": 21.9,
    "deepseek-v4.1-flash-1017": 10.3,
    "muse-glimmer-1.5": 11.3
@@ -2279,6 +2279,33 @@
   "opus-4.7": "OpenRouter"
  },
  "news": [
+  {
+   "date": "2026-12-28",
+   "kind": "product",
+   "org": "OpenAI",
+   "title": "GPT-Ada editable 3D animation preview",
+   "detail": "OpenAI shared a preview of GPT-Ada in its Voyager program driving professional 3D tools via code to generate fully editable characters, environments, and continuous physics simulations for animated films and playable games.",
+   "source_name": "Emergent, Dec 28, 2026",
+   "url": "https://emergent.sh/news/openai-previews-gpt-ada-editable-3d-animation"
+  },
+  {
+   "date": "2026-12-27",
+   "kind": "product",
+   "org": "Google",
+   "title": "Gemini Gems replaced with Skills",
+   "detail": "Google announced it is replacing custom Gemini Gems with Skills across free and paid Gemini tiers, allowing custom instructions and knowledge to load automatically across any chat and combine dynamically, with personal accounts migrating first and Workspace accounts following in 2027.",
+   "source_name": "Emergent, Dec 27, 2026",
+   "url": "https://emergent.sh/news/google-replaces-gemini-gems-skills"
+  },
+  {
+   "date": "2026-12-27",
+   "kind": "product",
+   "org": "Vercel",
+   "title": "AI Gateway Auto Routing public beta",
+   "detail": "Vercel moved AI Gateway Auto Routing to public beta, routing vercel/auto requests across four difficulty tiers (Light, Standard, Advanced, Frontier) using a decision model classifier at standard per-token rates with no routing surcharge.",
+   "source_name": "Emergent, Dec 27, 2026",
+   "url": "https://emergent.sh/news/vercel-ai-gateway-auto-routing-public-beta"
+  },
   {
    "date": "2026-12-26",
    "kind": "research",

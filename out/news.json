@@ -1,6 +1,39 @@
 {
  "rows": [
   {
+   "key": "2026-12-28:openai-gpt-ada-editable-3d-animation-preview",
+   "date": "2026-12-28",
+   "kind": "product",
+   "org": "OpenAI",
+   "title": "GPT-Ada editable 3D animation preview",
+   "detail": "OpenAI shared a preview of GPT-Ada in its Voyager program driving professional 3D tools via code to generate fully editable characters, environments, and continuous physics simulations for animated films and playable games.",
+   "source_name": "Emergent, Dec 28, 2026",
+   "url": "https://emergent.sh/news/openai-previews-gpt-ada-editable-3d-animation",
+   "attribution": "Reported"
+  },
+  {
+   "key": "2026-12-27:vercel-ai-gateway-auto-routing-public-beta",
+   "date": "2026-12-27",
+   "kind": "product",
+   "org": "Vercel",
+   "title": "AI Gateway Auto Routing public beta",
+   "detail": "Vercel moved AI Gateway Auto Routing to public beta, routing vercel/auto requests across four difficulty tiers (Light, Standard, Advanced, Frontier) using a decision model classifier at standard per-token rates with no routing surcharge.",
+   "source_name": "Emergent, Dec 27, 2026",
+   "url": "https://emergent.sh/news/vercel-ai-gateway-auto-routing-public-beta",
+   "attribution": "Reported"
+  },
+  {
+   "key": "2026-12-27:google-gemini-gems-replaced-with-skills",
+   "date": "2026-12-27",
+   "kind": "product",
+   "org": "Google",
+   "title": "Gemini Gems replaced with Skills",
+   "detail": "Google announced it is replacing custom Gemini Gems with Skills across free and paid Gemini tiers, allowing custom instructions and knowledge to load automatically across any chat and combine dynamically, with personal accounts migrating first and Workspace accounts following in 2027.",
+   "source_name": "Emergent, Dec 27, 2026",
+   "url": "https://emergent.sh/news/google-replaces-gemini-gems-skills",
+   "attribution": "Reported"
+  },
+  {
    "key": "2026-12-27:google-deepmind-gemini-dedicated-cryptanalysis-s",
    "date": "2026-12-27",
    "kind": "product",
