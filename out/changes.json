@@ -1,38 +1,134 @@
 {
  "rows": [
   {
+   "kind": "down",
+   "category": "Speed",
+   "model": "GPT-6.1 Terra",
+   "model_id": "gpt-6.1-terra",
+   "from_value": 4,
+   "to_value": 5,
+   "weight": 57,
+   "n": 1,
+   "date": "2026-12-28",
+   "since": "2026-12-27"
+  },
+  {
+   "kind": "up",
+   "category": "Speed",
+   "model": "GPT-6.3 Astra",
+   "model_id": "gpt-6.3-astra",
+   "from_value": 5,
+   "to_value": 4,
+   "weight": 57,
+   "n": 2,
+   "date": "2026-12-28",
+   "since": "2026-12-27"
+  },
+  {
+   "kind": "down",
+   "category": "Popularity",
+   "model": "Claude Opus 5.5",
+   "model_id": "opus-5.5",
+   "from_value": 6,
+   "to_value": 7,
+   "weight": 55,
+   "n": 3,
+   "date": "2026-12-28",
+   "since": "2026-12-27"
+  },
+  {
+   "kind": "down",
+   "category": "Speed",
+   "model": "Gemini 4 Neon",
+   "model_id": "gemini-4-neon",
+   "from_value": 6,
+   "to_value": 7,
+   "weight": 55,
+   "n": 4,
+   "date": "2026-12-28",
+   "since": "2026-12-27"
+  },
+  {
+   "kind": "up",
+   "category": "Popularity",
+   "model": "Kimi K3.1 Pro",
+   "model_id": "kimi-k3.1-pro",
+   "from_value": 7,
+   "to_value": 6,
+   "weight": 55,
+   "n": 5,
+   "date": "2026-12-28",
+   "since": "2026-12-27"
+  },
+  {
+   "kind": "up",
+   "category": "Speed",
+   "model": "Claude Sonnet 5.6",
+   "model_id": "sonnet-5.6",
+   "from_value": 7,
+   "to_value": 6,
+   "weight": 55,
+   "n": 6,
+   "date": "2026-12-28",
+   "since": "2026-12-27"
+  },
+  {
+   "kind": "entered",
+   "category": "Popularity",
+   "model": "Nemotron 3.5 Super VL",
+   "model_id": "nemotron-3.5-super-vl",
+   "from_value": null,
+   "to_value": 8,
+   "weight": 32,
+   "n": 7,
+   "date": "2026-12-28",
+   "since": "2026-12-27"
+  },
+  {
    "kind": "board",
-   "category": "Not scored",
-   "model": "Epoch Capabilities Index",
+   "category": "Overall, Value, Speed",
+   "model": "Artificial Analysis Intelligence Index",
    "model_id": "",
    "from_value": "2026-12-26",
-   "to_value": "2026-12-27",
+   "to_value": "2026-12-28",
    "weight": 30,
-   "n": 1,
-   "date": "2026-12-27",
-   "since": "2026-12-26"
+   "n": 8,
+   "date": "2026-12-28",
+   "since": "2026-12-27"
   },
   {
    "kind": "board",
    "category": "Popularity (not scored)",
    "model": "OpenRouter usage rankings (weekly tokens)",
    "model_id": "",
-   "from_value": "2026-12-25",
-   "to_value": "2026-12-26",
+   "from_value": "2026-12-26",
+   "to_value": "2026-12-27",
    "weight": 30,
-   "n": 2,
-   "date": "2026-12-27",
-   "since": "2026-12-26"
+   "n": 9,
+   "date": "2026-12-28",
+   "since": "2026-12-27"
+  },
+  {
+   "kind": "board",
+   "category": "Token prices, cost calculator",
+   "model": "OpenRouter list prices (via BenchLM)",
+   "model_id": "",
+   "from_value": "2026-12-14",
+   "to_value": "2026-12-21",
+   "weight": 30,
+   "n": 10,
+   "date": "2026-12-28",
+   "since": "2026-12-27"
   }
  ],
  "meta": [
   {
    "label": "Date",
-   "value": "2026-12-27"
+   "value": "2026-12-28"
   },
   {
    "label": "Compared with",
-   "value": "2026-12-26"
+   "value": "2026-12-27"
   }
  ]
 }
