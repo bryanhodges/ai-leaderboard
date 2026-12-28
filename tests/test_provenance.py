@@ -5,9 +5,11 @@ import json
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from collectors import livebench, openrouter, providers, rankings, specialists, vals
+import benchmark_sources
 import provenance
 import test_livebench
 from test_providers import response
@@ -65,6 +67,7 @@ class TestQuoteVerification(unittest.TestCase):
         self.assertEqual(quote["status"], "verified")
         self.assertEqual(quote["observed_at"], "2026-12-24T12:15:11Z")
         self.assertEqual(quote["route"], "lab/latest")
+        self.assertEqual(quote["config"], provenance.PRICE_CONFIG)
         self.assertEqual(quote["source_url"], openrouter.URL)
         self.assertEqual(provenance.prices(raw)["b"]["status"], "unverified")
         collect_prices(raw, NOW.replace(hour=15))
@@ -106,6 +109,41 @@ class TestQuoteVerification(unittest.TestCase):
 
 
 class TestBenchmarkObservations(unittest.TestCase):
+    def test_terminal_receipt_cannot_relabel_model_harness_or_source(self):
+        raw = {"read_on": "2026-12-24", "models": {"gpt-6.3-astra": {}, "opus-5.6": {}},
+               "sources": [{"id": "tbench", "url": vals.TBENCH_URL, "board_date": "2026-12-20",
+                            "metrics": ["tbench"]}], "scores": {"tbench": {}}}
+        page = vals_page(vals.TBENCH_URL, [("openai_gpt-6.3-astra", "Mini-SWE-agent", "71.72%"),
+                                         ("anthropic_claude-opus-5-6", "Mini-SWE-agent", "67.17%")])
+        vals.collect(raw, provenance.RecordingFetch(lambda _: page, NOW), "tbench")
+        provenance.validate(raw)
+        for field, bad in (("source_model", "anthropic_claude-opus-5-6"),
+                           ("source_model", "openai_gpt-6.3-astra-preview"),
+                           ("config", "Terminal-Bench 4.1 · OpenHands"),
+                           ("source_url", vals.VALS_URL), ("source_id", "vals")):
+            with self.subTest(field=field, bad=bad):
+                sample = deepcopy(raw)
+                sample["observations"]["tbench"]["gpt-6.3-astra"][field] = bad
+                if field in ("source_url", "source_id"):
+                    sample["sources"][0][field.removeprefix("source_")] = bad
+                with self.assertRaisesRegex(ValueError, "tbench"):
+                    provenance.validate(sample)
+
+    def test_manual_records_need_an_independent_model_and_variant_mapping(self):
+        raw = {"read_on": "2026-12-24", "models": {"one": {}},
+               "sources": [{"id": "aa", "url": "https://example.org/aa", "board_date": "2026-12-20",
+                            "metrics": ["aa_index"]}], "scores": {"aa_index": {"one": 20}}}
+        provenance.validate(raw)  # unchanged legacy scores are permitted
+        provenance.record(raw, provenance.RecordingFetch(None, NOW), "aa_index", {"one": "Model One"}, "high")
+        with self.assertRaisesRegex(ValueError, "aa_index"):
+            provenance.validate(raw)
+        pins = {("aa_index", "one"): ("aa", "https://example.org/aa", "Model One", "high")}
+        with patch.dict(benchmark_sources.MANUAL_RECORDS, pins):
+            provenance.validate(raw)
+            raw["observations"]["aa_index"]["one"]["config"] = "low"
+            with self.assertRaisesRegex(ValueError, "aa_index"):
+                provenance.validate(raw)
+
     def test_livebench_aliases_and_idempotence(self):
         fixture = test_livebench.TestLiveBench()
         fixture.setUp()
@@ -124,6 +162,13 @@ class TestBenchmarkObservations(unittest.TestCase):
         before = deepcopy(raw)
         livebench.collect(raw, fetch)
         self.assertEqual(raw, before)
+        for field, bad in (("source_model", "ergo-1.0"), ("source_model", "opus-5.6"),
+                           ("config", "LiveBench 2.0 · seven-suite release 2026-12-15")):
+            with self.subTest(field=field, bad=bad):
+                sample = deepcopy(raw)
+                sample["observations"]["lb_coding"]["opus-5.6"][field] = bad
+                with self.assertRaisesRegex(ValueError, "lb_coding"):
+                    provenance.validate(sample)
         raw["scores"]["lb_overall"]["opus-5.6"] += 1
         with self.assertRaisesRegex(ValueError, "lb_overall"):
             provenance.validate(raw)
@@ -146,6 +191,15 @@ class TestBenchmarkObservations(unittest.TestCase):
         self.assertIn("OpenHands", test["config"])
         self.assertEqual(test["value"], 0)
         self.assertEqual(test["board_date"], "2026-12-22")
+        for field, bad in (("source_model", "amazon_ergo-1.0"),
+                           ("source_model", "amazon_ergo-1.0-2026-12-23"),
+                           ("source_model", "amazon_ergo-1.0-2026-12-01"),
+                           ("config", "Vibe Code Bench v1.1.1 · Other")):
+            with self.subTest(field=field, bad=bad):
+                sample = deepcopy(raw)
+                sample["observations"]["webapps_cost_per_test"]["amazon-ergo"][field] = bad
+                with self.assertRaisesRegex(ValueError, "webapps"):
+                    provenance.validate(sample)
         earlier = data.replace(b"2026-12-22", b"2026-12-19")
         saved = deepcopy(raw)
         fetch = provenance.RecordingFetch(lambda _: earlier, NOW.replace(hour=19))

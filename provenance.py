@@ -9,6 +9,8 @@ from copy import deepcopy
 from datetime import date, datetime, timezone
 import re
 
+import benchmark_sources
+
 PRICE_METRICS = ("price_in", "price_out")
 PRICE_URLS = {
     "OpenRouter": "https://openrouter.ai/api/v1/models",
@@ -16,6 +18,9 @@ PRICE_URLS = {
     "DeepSeek": "https://api-docs.deepseek.com/quick_start/pricing",
 }
 PRICE_CONFIG = "Base prompt and completion rates in USD per million tokens"
+RANKINGS_URL = "https://openrouter.ai/rankings"
+RANKINGS_CONFIG = "OpenRouter weekly top ten · trillions of tokens"
+PROVIDERS_CONFIG = "OpenRouter endpoints · 24h uptime, 30m median latency and throughput"
 STALE_DAYS = 45
 
 
@@ -107,11 +112,16 @@ def observation(raw, metric, key):
                 return None
             if sid == "openrouter_prices" and row["config"] != PRICE_CONFIG:
                 return None
-        if metric in ("provider_stats", "openrouter_tokens_t"):
+        elif metric in ("provider_stats", "openrouter_tokens_t"):
             if row["source_model"] != raw["model_specs"][key]["provider_id"]:
                 return None
-            if metric == "provider_stats" and day != observed:
+            if metric == "provider_stats":
+                if day != observed or row["config"] != PROVIDERS_CONFIG:
+                    return None
+            elif sid != "openrouter" or url != RANKINGS_URL or row["config"] != RANKINGS_CONFIG:
                 return None
+        elif not benchmark_sources.matches(metric, key, row, raw["models"]):
+            return None
         return row
     except (KeyError, StopIteration, TypeError, ValueError):
         return None
@@ -129,12 +139,19 @@ def validate(raw):
     observed = raw.get("observations", {})
     if not isinstance(observed, dict):
         raise ValueError("raw.json: observations must be an object")
+    runs = {}
     for metric, rows in observed.items():
         if not isinstance(rows, dict) or not rows:
             raise ValueError(f"raw.json observations[{metric}]: expected model records")
         for key in rows:
-            if not observation(raw, metric, key):
+            row = observation(raw, metric, key)
+            if not row:
                 raise ValueError(f"raw.json observations[{metric}][{key}]: invalid or mismatched observation")
+            if metric in benchmark_sources.METRIC_SOURCE:
+                # A board's scores and costs must come from the same upstream run.
+                pair = row["source_id"], key
+                if runs.setdefault(pair, row["source_model"]) != row["source_model"]:
+                    raise ValueError(f"raw.json observations[{metric}][{key}]: inconsistent benchmark run")
     for key in observed.get("price_in", {}).keys() | observed.get("price_out", {}).keys():
         if not _pair(raw, key):
             raise ValueError(f"raw.json observations[{key}]: missing or mismatched price pair")
@@ -161,5 +178,6 @@ def prices(raw):
             status, reason = "unverified", "No matched, timestamped input and output quote for this route."
         result[key] = {"status": status, "reason": reason, "source_url": source.get("url"),
                        "route": quote["source_model"] if quote else None,
+                       "config": quote["config"] if quote else None,
                        "observed_at": quote["observed_at"] if quote else None}
     return result

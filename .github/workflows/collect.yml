@@ -43,11 +43,13 @@ jobs:
           args=()
           if [[ "$SOURCE" != all ]]; then args+=(--source "$SOURCE"); fi
           python -I collect.py --write --keep-going "${args[@]}" | tee collection.txt
-          skipped=$(awk '/^\[[a-z]+\] skipped, retaining/ {print $1}' collection.txt)
+          # The providers feed can retain individual routes while refreshing the rest.
+          skipped=$(awk '/^\[[a-z]+\] skipped, retaining/ ||
+            /^\[providers\] [0-9]+\/[0-9]+ models checked on [0-9-]+, [1-9][0-9]* skipped$/ {print $1}' collection.txt)
           if [[ -n "$skipped" ]]; then
             echo 'partial=true' >> "$GITHUB_OUTPUT"
             skipped=$(echo "$skipped" | paste -sd ' ' -)
-            echo "::warning::Some feeds failed. Check the collection log for details."
+            echo "::warning::Some feeds or provider routes failed. Check the collection log for details."
             echo "Retained prior data for $skipped. Check the collection log before merging." >> "$GITHUB_STEP_SUMMARY"
           fi
           if ! git diff --quiet -- raw.json; then

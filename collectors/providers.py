@@ -8,7 +8,7 @@ import re
 from time import monotonic
 
 from .openrouter import URL, _unique_fields
-from provenance import record
+from provenance import PROVIDERS_CONFIG, record
 
 MODEL_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9][A-Za-z0-9_.-]*")
 FIELDS = ("uptime_last_1d", "latency_last_30m", "throughput_last_30m")
@@ -96,8 +96,7 @@ def collect(raw, fetch, today):
     if not checked:
         raise ValueError(f"No provider snapshots passed validation. {failures[0]}")
     raw["provider_stats"] = stats
-    record(raw, fetch, "provider_stats", matched,
-           "OpenRouter endpoints · 24h uptime, 30m median latency and throughput")
+    record(raw, fetch, "provider_stats", matched, PROVIDERS_CONFIG)
     if stats == previous and not failures:
         return []
     return [f"{checked}/{len(keys)} models checked on {today}, {len(failures)} skipped", *failures]

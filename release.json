@@ -1,5 +1,5 @@
 {
- "methodology_version": "1.0.0",
+ "methodology_version": "1.1.0",
  "corrections": [
   {
    "date": "2026-12-25",
@@ -54,11 +54,12 @@
  ],
  "hashes": {
   "build.py": "0bfb65e08489e28edd3c3cf9a8203d20911265b601d61a1b74f516fc09ac8fc3",
-  "stability.py": "7a86aacba11eeedad590de9186f52168cd4064359dc0caf30d7e921be0e50ca5",
-  "provenance.py": "d7dc574ded61eac17a9b565e3f58002a908a2dfe5bebba34a98900bc6c63f586",
+  "stability.py": "0cbcddfb0ec8058a61e7dc50f7c3533f9c9afbf1eb961a86a3f0fed1a55a4ac7",
+  "provenance.py": "656d7e94d9a9295ac0752c634e75675bfae25154caeeb215e57df41d1a5912e7",
+  "benchmark_sources.py": "a16481ef0866d197c9598072bd5440dc84ab4180937bfb9ca9485fd2050eac2f",
   "raw.json": "7f2a482e2dc5a284f97af2a2523a38393a2862a81f2d223a6e6addd1eafc4e3c",
   "watchlist.json": "e167fba882452e9a928d72db07ede5a6324cd021ca2a4c38a46205908b7f02e5",
-  "history.json": "1b1a09dcba90aa4188f0870afe6b3332af9580ee3e2bcb32e0f5e586b7cba8e2"
+  "history.json": "789d32c34b1ec522ff187eb74e6735e5eb4d47f73d314cb06b96a2b4e6a22138"
  },
- "snapshot_id": "4496374b78ab4fc9ad8ad76ff0c3f9b116a404ff3f94e423cad3e7776bd7ea6a"
+ "snapshot_id": "c61d7622419768d346e72791a87ffd874ffe2bb0d88f9bf1bc032b28532d7e2c"
 }

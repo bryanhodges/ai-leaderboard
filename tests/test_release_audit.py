@@ -51,6 +51,29 @@ class ReleaseAudit(unittest.TestCase):
         audit.compare_inputs(self.raw, candidate, self.flag)
         self.assertIn("large measurements", self.flags)
 
+    def test_changing_model_or_harness_requires_fresh_evidence_and_review(self):
+        self.raw["observations"] = {"aa_index": {"a": {
+            "observed_at": "2026-12-20T12:00:00Z", "source_id": "aa",
+            "source_model": "Alpha v1", "config": "Standard",
+        }}}
+        for field, value in (("source_model", "Alpha v2"), ("config", "High effort"), ("source_id", "new")):
+            with self.subTest(field=field):
+                candidate = deepcopy(self.raw)
+                receipt = candidate["observations"]["aa_index"]["a"]
+                receipt[field] = value
+                with self.assertRaisesRegex(ValueError, "fresh observations"):
+                    audit.compare_inputs(self.raw, candidate, self.flag)
+                self.flags.clear()
+                receipt["observed_at"] = "2026-12-20T12:01:00Z"
+                audit.compare_inputs(self.raw, candidate, self.flag)
+                item, = self.flags["changed measurement identity"]
+                self.assertIn(field, item)
+                self.assertIn(value, item)
+                self.flags.clear()
+                receipt[field] = self.raw["observations"]["aa_index"]["a"][field]
+                audit.compare_inputs(self.raw, candidate, self.flag)
+                self.assertEqual(self.flags, {})
+
     def test_reusing_a_model_key_requires_review(self):
         self.raw["model_specs"] = {"a": {"provider_id": "lab/alpha-v1"}}
         self.raw["models"]["a"]["name"] = "Alpha"

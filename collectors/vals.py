@@ -5,50 +5,8 @@ import re
 from datetime import date
 from html.parser import HTMLParser
 
+from benchmark_sources import TBENCH_HARNESS, TBENCH_URL, VALS_URL, config, vals_model
 from provenance import record
-
-VALS_URL = "https://www.vals.ai/benchmarks/vals_index"
-TBENCH_URL = "https://www.vals.ai/benchmarks/terminal-bench-4-1"
-
-# Exact /models/ slugs. A display name can refer to several different runs.
-# In particular Mistral Large 4 Preview and the open release are separate rows.
-MODEL_IDS = {
-    "alibaba_qwen4-max": "qwen4-max",
-    "anthropic_claude-fable-5-2": "fable-5.2",
-    "anthropic_claude-haiku-5-5": "haiku-5.5",
-    "anthropic_claude-opus-5-5": "opus-5.5",
-    "anthropic_claude-opus-5-6": "opus-5.6",
-    "anthropic_claude-sonnet-5-5": "sonnet-5.5",
-    "anthropic_claude-sonnet-5-6": "sonnet-5.6",
-    "baseten_nemotron-3.5-super-vl-120b-a12b": "nemotron-3.5-super-vl",
-    "deepseek_deepseek-v4.1-flash-1017": "deepseek-v4.1-flash-1017",
-    "deepseek_deepseek-v4.1-flash-1214": "deepseek-v4.1-flash-1214",
-    "google_gemini-4-carbon": "gemini-4-carbon",
-    "google_gemini-4-hydrogen": "gemini-4-hydrogen",
-    "google_gemini-4-neon": "gemini-4-neon",
-    "google_gemini-helium": "gemini-helium",
-    "kimi_kimi-k3.1-pro": "kimi-k3.1-pro",
-    "meta_muse-ember-1-1": "muse-ember-1.1",
-    "meta_muse-glimmer-1.5-30b": "muse-glimmer-1.5",
-    "meta_muse-wonder": "muse-wonder",
-    "meta_muse-wonder-full": "muse-wonder-full",
-    "minimax_minimax-m3.1-flash": "minimax-m3.1-flash",
-    "minimax_minimax-m4": "minimax-m4",
-    "mistralai_mistral-5-flash": "mistral-5-flash",
-    "mistralai_mistral-5-nano": "mistral-5-nano",
-    "mistralai_mistral-large-4-oss": "mistral-large-4",
-    "openai_gpt-6.1-sol": "gpt-6.1-sol",
-    "openai_gpt-6.1-terra": "gpt-6.1-terra",
-    "openai_gpt-6.2-astra": "gpt-6.2-astra",
-    "openai_gpt-6.2-sol": "gpt-6.2-sol",
-    "openai_gpt-6.3-astra": "gpt-6.3-astra",
-    "stepfun_step-5-preview": "step-5",
-    "tencent_hy4": "tencent-hy4",
-    "thinkingmachines_inkling-2-mini": "inkling-2-mini",
-    "thinkingmachines_inkling-2-small": "inkling-2-small",
-    "zai_glm-5.3-flash": "glm-5.3-flash",
-    "zai_glm-5.4": "glm-5.4",
-}
 
 
 class Leaderboard(HTMLParser):
@@ -142,18 +100,10 @@ def _read(data, url, models):
         if len(cells) != len(headers) or not slug:
             raise ValueError(f"Incomplete Vals leaderboard row at {url}")
         fields = dict(zip(headers, cells))
-        key = MODEL_IDS.get(slug)
-        run = date.min
-        # The undated Ergo entry is an older, separate run. Never fall back to it.
-        ergo = re.fullmatch(r"amazon_ergo-1\.0-(\d{4}-\d{2}-\d{2})", slug)
-        if ergo:
-            key = "amazon-ergo"
-            run = date.fromisoformat(ergo[1])
-            if run > updated:
-                raise ValueError("Vals Ergo run is newer than the dataset")
+        key, run = vals_model(slug, updated)
         if key not in models:
             continue
-        if url == TBENCH_URL and fields["Harness"] != "Mini-SWE-agent":
+        if url == TBENCH_URL and fields["Harness"] != TBENCH_HARNESS:
             raise ValueError(f"Unexpected Terminal-Bench harness for {key}")
         if key in runs:
             if runs[key][0] == run:
@@ -200,9 +150,8 @@ def collect(raw, fetch, only=None):
     for source, updated, metrics, slugs, changed in changes:
         if changed:
             source.update(board_date=updated.isoformat(), status="used", read_how="fetch")
-        config = "Terminal-Bench 4.1 · Mini-SWE-agent" if source["id"] == "tbench" else "Vals Index"
         for name, scores in metrics.items():
             if changed:
                 raw["scores"][name].update(scores)
-            record(raw, fetch, name, slugs, config)
+            record(raw, fetch, name, slugs, config(source["id"], updated.isoformat()))
     return messages

@@ -5,9 +5,8 @@ import json
 import math
 import re
 
-from provenance import record
+from provenance import RANKINGS_CONFIG, RANKINGS_URL as URL, record
 
-URL = "https://openrouter.ai/rankings"
 CAPTION = "Model rankings by tokens processed"
 SIZE = 10
 ROUTE = re.compile(r"https://openrouter\.ai/([\w.-]+/[\w.:-]+)", re.ASCII)
@@ -149,7 +148,7 @@ def collect(raw, fetch):
         source.update(board_date=updated.isoformat(), read_how="fetch", status="used",
                       note=f"Top 10 by tokens processed in the week ending {updated}.")
     record(raw, fetch, "openrouter_tokens_t", {k: specs[k]["provider_id"] for k in scores},
-           "OpenRouter weekly top ten · trillions of tokens", replace=True)
+           RANKINGS_CONFIG, replace=True)
     if unchanged:
         return []
     return [f"openrouter: {updated}, {len(scores)} tracked models and {len(other)} other models"]

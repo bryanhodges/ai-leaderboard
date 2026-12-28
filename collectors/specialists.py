@@ -1,44 +1,9 @@
 """Import individual Vals AI task scores and the corresponding test costs."""
 from datetime import date
-import re
 
+from benchmark_sources import BOARDS, WEBAPPS_HARNESS, config, vals_model
 from collectors import vals
 from provenance import record
-
-BOARDS = {
-    "webapps": {
-        "name": "Vibe Code Bench v1.1.1",
-        "url": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
-        "used_for": "Web and UI building",
-        "note": "Vals AI web app scores using OpenHands. Costs are USD per test.",
-    },
-    "programbench": {
-        "name": "ProgramBench",
-        "url": "https://www.vals.ai/benchmarks/programbench",
-        "used_for": "Coding agents, Test automation and QA",
-        "note": "Vals AI measures how accurately a model reproduces program behavior. Costs are USD per test where reported.",
-    },
-    "excel": {
-        "name": "Excel Modeling Benchmark v1.1",
-        "url": "https://www.vals.ai/benchmarks/emb-v1-1",
-        "used_for": "Data analysis",
-        "note": "Vals AI financial modeling tasks in Excel. Costs are USD per test.",
-    },
-}
-
-# Some specialist boards include additional models. Keep versions explicit.
-MODEL_IDS = {
-    **vals.MODEL_IDS,
-    "anthropic_claude-fable-5-1": "fable-5.1",
-    "anthropic_claude-opus-4-7": "opus-4.7",
-    "google_gemini-3.8-flash": "gemini-3.8-flash",
-    "google_gemini-4-argon": "gemini-4-argon",
-    "grok_grok-4.7": "grok-4.7",
-    "meta_muse_spark_1_3": "muse-spark-1.3",
-    "openai_gpt-6-astra": "gpt-6-astra",
-    "openai_gpt-6-luna": "gpt-6-luna",
-    "xiaomi_mimo-v2.6-pro": "mimo-v2.6-pro",
-}
 
 
 def _read(data, name, models):
@@ -62,19 +27,11 @@ def _read(data, name, models):
     for slug, cells in page.rows[1:]:
         if not slug or len(cells) != len(headers):
             raise ValueError(f"Incomplete {name} row")
-        key = MODEL_IDS.get(slug)
-        run = date.min
-        # As on the Vals Index, use only the latest dated Ergo result.
-        ergo = re.fullmatch(r"amazon_ergo-1\.0-(\d{4}-\d{2}-\d{2})", slug)
-        if ergo:
-            key = "amazon-ergo"
-            run = date.fromisoformat(ergo[1])
-            if run > updated:
-                raise ValueError(f"Ergo run postdates {name}")
+        key, run = vals_model(slug, updated, specialist=True)
         if key not in models:
             continue
         fields = dict(zip(headers, cells))
-        if name == "webapps" and fields["Harness"] != "OpenHands":
+        if name == "webapps" and fields["Harness"] != WEBAPPS_HARNESS:
             raise ValueError(f"Unexpected {name} harness for {key}")
         if run in runs.setdefault(key, set()):
             raise ValueError(f"Duplicate {name} result for {key}")
@@ -118,10 +75,10 @@ def collect(raw, fetch, name):
         source.update(board_date=updated, status="used", read_how="fetch")
         raw["scores"][name] = scores
         raw.setdefault("task_costs", {})[name] = costs
-    config = spec["name"] + (" · OpenHands" if name == "webapps" else "")
-    record(raw, fetch, name, slugs, config)
+    settings = config(name, updated)
+    record(raw, fetch, name, slugs, settings)
     if costs:
-        record(raw, fetch, name + "_cost_per_test", {k: slugs[k] for k in costs}, config)
+        record(raw, fetch, name + "_cost_per_test", {k: slugs[k] for k in costs}, settings)
     if unchanged:
         return []
     return [f"{name}: {updated}, {len(scores)} scores, {len(costs)} costs"]

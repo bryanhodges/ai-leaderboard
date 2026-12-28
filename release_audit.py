@@ -15,7 +15,7 @@ import build
 import provenance
 from validate_data import check_date, check_url, read_json, records, require_text, validate_inputs
 
-METHOD = ("build.py", "stability.py", "provenance.py")
+METHOD = ("build.py", "stability.py", "provenance.py", "benchmark_sources.py")
 INPUTS = ("raw.json", "watchlist.json", "history.json")
 RELEASE = "release.json"
 
@@ -127,12 +127,20 @@ def compare_inputs(old, new, flag):
             flag("removed measurements", f"{metric}/{key}")
         for key in old_obs.keys() - new_obs.keys():
             flag("removed observations", f"{metric}/{key}")
-        for key in old_obs.keys() & new_obs.keys():
-            if new_obs[key]["observed_at"] < old_obs[key]["observed_at"]:
-                raise ValueError(f"Observation moved backwards: {metric}/{key}")
         for key, value in after.items():
             # A newer board date must never make an untouched legacy value look fresh.
             changed = before.get(key) != value or publishers.get(metric) in refreshed
+            if key in old_obs and key in new_obs:
+                left, right = old_obs[key], new_obs[key]
+                if right["observed_at"] < left["observed_at"]:
+                    raise ValueError(f"Observation moved backwards: {metric}/{key}")
+                # Even valid alternative runs can have different evaluation conditions.
+                # Review them and require a fresh observation even if the score is identical.
+                for field in ("source_id", "source_model", "config"):
+                    if left.get(field) != right.get(field):
+                        changed = True
+                        flag("changed measurement identity",
+                             f"{metric}/{key} {field} {left.get(field)!r} -> {right.get(field)!r}")
             if metric in ("price_in", "price_out"):
                 vendor = new["price_sources"][key]
                 changed |= old["price_sources"].get(key) != vendor or vendor.lower() + "_prices" in refreshed

@@ -51,6 +51,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
     "route": "Claude Opus 5.6",
+    "config": "Standard API rates in USD per million tokens",
     "observed_at": "2026-12-28T13:35:02Z"
    },
    "observations": {
@@ -323,7 +324,8 @@
       "best": 1,
       "worst": 1,
       "eligible": 4,
-      "total": 4
+      "total": 4,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -377,7 +379,8 @@
       "best": 2,
       "worst": 3,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -442,7 +445,10 @@
       "best": 1,
       "worst": 1,
       "eligible": 1,
-      "total": 2
+      "total": 2,
+      "lost_publishers": [
+       "arc"
+      ]
      },
      "tier": "supported"
     }
@@ -559,6 +565,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "openai/gpt-6.3-astra",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -830,7 +837,8 @@
       "best": 2,
       "worst": 3,
       "eligible": 4,
-      "total": 4
+      "total": 4,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -885,7 +893,8 @@
       "best": 1,
       "worst": 1,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -950,7 +959,10 @@
       "best": 2,
       "worst": 2,
       "eligible": 1,
-      "total": 2
+      "total": 2,
+      "lost_publishers": [
+       "arc"
+      ]
      },
      "tier": "supported"
     }
@@ -1073,6 +1085,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
     "route": "Claude Fable 5.2",
+    "config": "Standard API rates in USD per million tokens",
     "observed_at": "2026-12-28T13:35:02Z"
    },
    "observations": {
@@ -1346,7 +1359,8 @@
       "best": 2,
       "worst": 4,
       "eligible": 4,
-      "total": 4
+      "total": 4,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -1401,7 +1415,8 @@
       "best": 2,
       "worst": 6,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -1466,7 +1481,10 @@
       "best": 3,
       "worst": 3,
       "eligible": 1,
-      "total": 2
+      "total": 2,
+      "lost_publishers": [
+       "arc"
+      ]
      },
      "tier": "supported"
     }
@@ -1583,6 +1601,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "google/gemini-4-neon",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -1837,7 +1856,8 @@
       "best": 3,
       "worst": 4,
       "eligible": 4,
-      "total": 4
+      "total": 4,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -1892,7 +1912,8 @@
       "best": 7,
       "worst": 9,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -1957,7 +1978,11 @@
       "best": 9,
       "worst": 9,
       "eligible": 0,
-      "total": 2
+      "total": 2,
+      "lost_publishers": [
+       "arc",
+       "lb"
+      ]
      },
      "tier": "supported"
     }
@@ -2077,6 +2102,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
     "route": "Claude Sonnet 5.6",
+    "config": "Standard API rates in USD per million tokens",
     "observed_at": "2026-12-28T13:35:02Z"
    },
    "observations": {
@@ -2349,7 +2375,8 @@
       "best": 5,
       "worst": 6,
       "eligible": 4,
-      "total": 4
+      "total": 4,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -2403,7 +2430,8 @@
       "best": 3,
       "worst": 7,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -2468,7 +2496,10 @@
       "best": 5,
       "worst": 6,
       "eligible": 1,
-      "total": 2
+      "total": 2,
+      "lost_publishers": [
+       "arc"
+      ]
      },
      "tier": "supported"
     }
@@ -2591,6 +2622,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "google/gemini-4-carbon",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -2845,7 +2877,8 @@
       "best": 5,
       "worst": 6,
       "eligible": 4,
-      "total": 4
+      "total": 4,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -2900,7 +2933,8 @@
       "best": 4,
       "worst": 8,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -2965,7 +2999,10 @@
       "best": 6,
       "worst": 7,
       "eligible": 1,
-      "total": 2
+      "total": 2,
+      "lost_publishers": [
+       "arc"
+      ]
      },
      "tier": "supported"
     }
@@ -3085,6 +3122,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
     "route": "Claude Opus 5.5",
+    "config": "Standard API rates in USD per million tokens",
     "observed_at": "2026-12-28T13:35:02Z"
    },
    "observations": {
@@ -3366,7 +3404,8 @@
       "best": 7,
       "worst": 7,
       "eligible": 4,
-      "total": 4
+      "total": 4,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -3421,7 +3460,8 @@
       "best": 4,
       "worst": 8,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -3486,7 +3526,11 @@
       "best": 4,
       "worst": 4,
       "eligible": 0,
-      "total": 2
+      "total": 2,
+      "lost_publishers": [
+       "arc",
+       "lb"
+      ]
      },
      "tier": "supported"
     }
@@ -3615,6 +3659,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "google/gemini-helium",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -3868,7 +3913,8 @@
       "best": 8,
       "worst": 10,
       "eligible": 4,
-      "total": 4
+      "total": 4,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -3922,7 +3968,8 @@
       "best": 10,
       "worst": 19,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     }
@@ -4042,6 +4089,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "openai/gpt-6.2-sol",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -4295,7 +4343,8 @@
       "best": 9,
       "worst": 9,
       "eligible": 4,
-      "total": 4
+      "total": 4,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -4350,7 +4399,8 @@
       "best": 9,
       "worst": 12,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -4415,7 +4465,10 @@
       "best": 9,
       "worst": 12,
       "eligible": 1,
-      "total": 2
+      "total": 2,
+      "lost_publishers": [
+       "arc"
+      ]
      },
      "tier": "supported"
     }
@@ -4539,6 +4592,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
     "route": "Claude Sonnet 5.5",
+    "config": "Standard API rates in USD per million tokens",
     "observed_at": "2026-12-28T13:35:02Z"
    },
    "observations": {
@@ -4810,7 +4864,8 @@
       "best": 8,
       "worst": 10,
       "eligible": 4,
-      "total": 4
+      "total": 4,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -4865,7 +4920,8 @@
       "best": 6,
       "worst": 13,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -4930,7 +4986,10 @@
       "best": 11,
       "worst": 14,
       "eligible": 1,
-      "total": 2
+      "total": 2,
+      "lost_publishers": [
+       "arc"
+      ]
      },
      "tier": "supported"
     }
@@ -5053,6 +5112,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "google/gemini-4-hydrogen",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -5306,7 +5366,8 @@
       "best": 11,
       "worst": 11,
       "eligible": 4,
-      "total": 4
+      "total": 4,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -5360,7 +5421,8 @@
       "best": 14,
       "worst": 18,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -5425,7 +5487,11 @@
       "best": 11,
       "worst": 11,
       "eligible": 0,
-      "total": 2
+      "total": 2,
+      "lost_publishers": [
+       "arc",
+       "lb"
+      ]
      },
      "tier": "supported"
     }
@@ -5545,6 +5611,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "openai/gpt-6.1-terra",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -5798,7 +5865,8 @@
       "best": 12,
       "worst": 13,
       "eligible": 4,
-      "total": 4
+      "total": 4,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -5852,7 +5920,8 @@
       "best": 12,
       "worst": 17,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     }
@@ -5970,6 +6039,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "meta/muse-wonder",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -6225,7 +6295,8 @@
       "best": 12,
       "worst": 16,
       "eligible": 4,
-      "total": 4
+      "total": 4,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -6279,7 +6350,8 @@
       "best": 18,
       "worst": 30,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     }
@@ -6387,6 +6459,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "meta/muse-spark-1.3",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -6612,7 +6685,11 @@
       "best": 13,
       "worst": 17,
       "eligible": 2,
-      "total": 4
+      "total": 4,
+      "lost_publishers": [
+       "arena",
+       "lb"
+      ]
      },
      "tier": "provisional"
     },
@@ -6665,7 +6742,10 @@
       "best": 21,
       "worst": 25,
       "eligible": 2,
-      "total": 3
+      "total": 3,
+      "lost_publishers": [
+       "lb"
+      ]
      },
      "tier": "provisional"
     }
@@ -6772,6 +6852,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "minimax/minimax-m4",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -7043,7 +7124,8 @@
       "best": 13,
       "worst": 15,
       "eligible": 4,
-      "total": 4
+      "total": 4,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -7098,7 +7180,8 @@
       "best": 22,
       "worst": 27,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     }
@@ -7208,6 +7291,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://api-docs.deepseek.com/quick_start/pricing",
     "route": "deepseek-flash",
+    "config": "DeepSeek-V4.1-Flash-1214, peak rates in USD per million tokens, input cache miss",
     "observed_at": "2026-12-28T13:35:02Z"
    },
    "observations": {
@@ -7470,7 +7554,8 @@
       "best": 14,
       "worst": 17,
       "eligible": 4,
-      "total": 4
+      "total": 4,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -7524,7 +7609,8 @@
       "best": 19,
       "worst": 24,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -7589,7 +7675,10 @@
       "best": 13,
       "worst": 16,
       "eligible": 1,
-      "total": 2
+      "total": 2,
+      "lost_publishers": [
+       "arc"
+      ]
      },
      "tier": "supported"
     }
@@ -8099,6 +8188,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "moonshotai/kimi-k3.1-pro",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -8361,7 +8451,8 @@
       "best": 15,
       "worst": 19,
       "eligible": 4,
-      "total": 4
+      "total": 4,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -8415,7 +8506,8 @@
       "best": 10,
       "worst": 37,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     }
@@ -8786,6 +8878,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "qwen/qwen4-max",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -9020,7 +9113,11 @@
       "best": 17,
       "worst": 18,
       "eligible": 2,
-      "total": 4
+      "total": 4,
+      "lost_publishers": [
+       "aa",
+       "lb"
+      ]
      },
      "tier": "supported"
     },
@@ -9075,7 +9172,8 @@
       "best": 16,
       "worst": 39,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     }
@@ -9175,6 +9273,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "mistralai/mistral-5-flash",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -9428,7 +9527,8 @@
       "best": 16,
       "worst": 19,
       "eligible": 4,
-      "total": 4
+      "total": 4,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -9482,7 +9582,8 @@
       "best": 14,
       "worst": 19,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     }
@@ -9581,6 +9682,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "meta/muse-ember-1.1",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -9843,7 +9945,8 @@
       "best": 17,
       "worst": 20,
       "eligible": 4,
-      "total": 4
+      "total": 4,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -9897,7 +10000,8 @@
       "best": 24,
       "worst": 31,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     }
@@ -10005,6 +10109,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "z-ai/glm-5.4",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -10258,7 +10363,8 @@
       "best": 19,
       "worst": 23,
       "eligible": 4,
-      "total": 4
+      "total": 4,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -10312,7 +10418,8 @@
       "best": 25,
       "worst": 29,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     }
@@ -10558,6 +10665,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
     "route": "Claude Haiku 5.5",
+    "config": "Standard API rates in USD per million tokens for prompts up to 100,000 tokens",
     "observed_at": "2026-12-28T13:35:02Z"
    },
    "observations": {
@@ -10829,7 +10937,8 @@
       "best": 21,
       "worst": 22,
       "eligible": 4,
-      "total": 4
+      "total": 4,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -10883,7 +10992,8 @@
       "best": 17,
       "worst": 32,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -10948,7 +11058,10 @@
       "best": 17,
       "worst": 21,
       "eligible": 1,
-      "total": 2
+      "total": 2,
+      "lost_publishers": [
+       "arc"
+      ]
      },
      "tier": "supported"
     }
@@ -11071,6 +11184,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "mistralai/mistral-5-nano",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -11324,7 +11438,8 @@
       "best": 20,
       "worst": 23,
       "eligible": 4,
-      "total": 4
+      "total": 4,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -11378,7 +11493,8 @@
       "best": 25,
       "worst": 31,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     }
@@ -11477,6 +11593,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "deepseek/deepseek-v4.1-flash-1017",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -11739,7 +11856,8 @@
       "best": 20,
       "worst": 25,
       "eligible": 4,
-      "total": 4
+      "total": 4,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -11793,7 +11911,8 @@
       "best": 22,
       "worst": 34,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -11858,7 +11977,10 @@
       "best": 15,
       "worst": 17,
       "eligible": 1,
-      "total": 2
+      "total": 2,
+      "lost_publishers": [
+       "arc"
+      ]
      },
      "tier": "supported"
     }
@@ -12283,6 +12405,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "stepfun/step-5",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -12454,7 +12577,11 @@
       "best": 22,
       "worst": 25,
       "eligible": 2,
-      "total": 4
+      "total": 4,
+      "lost_publishers": [
+       "aa",
+       "vals"
+      ]
      },
      "tier": "provisional"
     },
@@ -12507,7 +12634,10 @@
       "best": 33,
       "worst": 36,
       "eligible": 2,
-      "total": 3
+      "total": 3,
+      "lost_publishers": [
+       "vals"
+      ]
      },
      "tier": "provisional"
     }
@@ -12607,6 +12737,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "x-ai/grok-4.7",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -12850,7 +12981,11 @@
       "best": 24,
       "worst": 26,
       "eligible": 2,
-      "total": 4
+      "total": 4,
+      "lost_publishers": [
+       "aa",
+       "lb"
+      ]
      },
      "tier": "supported"
     },
@@ -12903,7 +13038,10 @@
       "best": 38,
       "worst": 41,
       "eligible": 2,
-      "total": 3
+      "total": 3,
+      "lost_publishers": [
+       "lb"
+      ]
      },
      "tier": "provisional"
     },
@@ -12968,7 +13106,10 @@
       "best": 16,
       "worst": 20,
       "eligible": 1,
-      "total": 2
+      "total": 2,
+      "lost_publishers": [
+       "arc"
+      ]
      },
      "tier": "supported"
     }
@@ -13096,6 +13237,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "amazon/ergo-1.0",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -13350,7 +13492,8 @@
       "best": 20,
       "worst": 27,
       "eligible": 4,
-      "total": 4
+      "total": 4,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -13404,7 +13547,8 @@
       "best": 17,
       "worst": 21,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -13469,7 +13613,11 @@
       "best": 19,
       "worst": 19,
       "eligible": 0,
-      "total": 2
+      "total": 2,
+      "lost_publishers": [
+       "arc",
+       "lb"
+      ]
      },
      "tier": "supported"
     }
@@ -13627,6 +13775,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "meta/muse-glimmer-1.5",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -13881,7 +14030,8 @@
       "best": 24,
       "worst": 28,
       "eligible": 4,
-      "total": 4
+      "total": 4,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -13935,7 +14085,8 @@
       "best": 29,
       "worst": 34,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     }
@@ -14053,6 +14204,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "thinkingmachines/inkling-2-small",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -14324,7 +14476,8 @@
       "best": 26,
       "worst": 29,
       "eligible": 4,
-      "total": 4
+      "total": 4,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -14378,7 +14531,8 @@
       "best": 16,
       "worst": 40,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -14443,7 +14597,10 @@
       "best": 14,
       "worst": 18,
       "eligible": 1,
-      "total": 2
+      "total": 2,
+      "lost_publishers": [
+       "arc"
+      ]
      },
      "tier": "supported"
     }
@@ -14600,6 +14757,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "minimax/minimax-m3.1-flash",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -14852,7 +15010,11 @@
       "best": 27,
       "worst": 30,
       "eligible": 2,
-      "total": 4
+      "total": 4,
+      "lost_publishers": [
+       "lb",
+       "vals"
+      ]
      },
      "tier": "provisional"
     },
@@ -14906,7 +15068,8 @@
       "best": 35,
       "worst": 38,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     }
@@ -15061,6 +15224,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "xiaomi/mimo-v2.6-pro",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -15304,7 +15468,11 @@
       "best": 29,
       "worst": 31,
       "eligible": 2,
-      "total": 4
+      "total": 4,
+      "lost_publishers": [
+       "aa",
+       "lb"
+      ]
      },
      "tier": "supported"
     },
@@ -15357,7 +15525,10 @@
       "best": 40,
       "worst": 42,
       "eligible": 2,
-      "total": 3
+      "total": 3,
+      "lost_publishers": [
+       "lb"
+      ]
      },
      "tier": "provisional"
     }
@@ -15473,6 +15644,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "z-ai/glm-5.3-flash",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -15753,7 +15925,8 @@
       "best": 28,
       "worst": 32,
       "eligible": 4,
-      "total": 4
+      "total": 4,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -15807,7 +15980,8 @@
       "best": 26,
       "worst": 30,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -15872,7 +16046,11 @@
       "best": 23,
       "worst": 23,
       "eligible": 0,
-      "total": 2
+      "total": 2,
+      "lost_publishers": [
+       "arc",
+       "lb"
+      ]
      },
      "tier": "supported"
     }
@@ -16247,6 +16425,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "mistralai/mistral-large-4-0",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -16500,7 +16679,8 @@
       "best": 27,
       "worst": 33,
       "eligible": 4,
-      "total": 4
+      "total": 4,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -16554,7 +16734,8 @@
       "best": 33,
       "worst": 37,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     }
@@ -16647,6 +16828,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "openai/gpt-6-luna",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -16899,7 +17081,11 @@
       "best": 31,
       "worst": 34,
       "eligible": 2,
-      "total": 4
+      "total": 4,
+      "lost_publishers": [
+       "aa",
+       "lb"
+      ]
      },
      "tier": "supported"
     },
@@ -16952,7 +17138,10 @@
       "best": 29,
       "worst": 35,
       "eligible": 2,
-      "total": 3
+      "total": 3,
+      "lost_publishers": [
+       "lb"
+      ]
      },
      "tier": "provisional"
     },
@@ -17017,7 +17206,10 @@
       "best": 18,
       "worst": 22,
       "eligible": 1,
-      "total": 2
+      "total": 2,
+      "lost_publishers": [
+       "arc"
+      ]
      },
      "tier": "supported"
     }
@@ -17145,6 +17337,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "qwen/qwen4-35b-a3b",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -17334,7 +17527,11 @@
       "best": 32,
       "worst": 35,
       "eligible": 2,
-      "total": 4
+      "total": 4,
+      "lost_publishers": [
+       "aa",
+       "lb"
+      ]
      },
      "tier": "supported"
     },
@@ -17387,7 +17584,10 @@
       "best": 36,
       "worst": 39,
       "eligible": 2,
-      "total": 3
+      "total": 3,
+      "lost_publishers": [
+       "lb"
+      ]
      },
      "tier": "provisional"
     }
@@ -17575,6 +17775,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "thinkingmachines/inkling-2-mini",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -17846,7 +18047,8 @@
       "best": 29,
       "worst": 36,
       "eligible": 4,
-      "total": 4
+      "total": 4,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -17900,7 +18102,8 @@
       "best": 38,
       "worst": 43,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -17965,7 +18168,11 @@
       "best": 24,
       "worst": 24,
       "eligible": 0,
-      "total": 2
+      "total": 2,
+      "lost_publishers": [
+       "arc",
+       "lb"
+      ]
      },
      "tier": "supported"
     }
@@ -18105,6 +18312,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "nvidia/nemotron-3.5-super-vl",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -18358,7 +18566,8 @@
       "best": 30,
       "worst": 37,
       "eligible": 4,
-      "total": 4
+      "total": 4,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -18412,7 +18621,8 @@
       "best": 39,
       "worst": 44,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -18477,7 +18687,11 @@
       "best": 25,
       "worst": 25,
       "eligible": 0,
-      "total": 2
+      "total": 2,
+      "lost_publishers": [
+       "arc",
+       "lb"
+      ]
      },
      "tier": "supported"
     }
@@ -18618,6 +18832,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "openai/gpt-6.2-astra",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -18778,7 +18993,8 @@
       "best": 5,
       "worst": 8,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -18842,7 +19058,10 @@
       "best": 4,
       "worst": 4,
       "eligible": 1,
-      "total": 2
+      "total": 2,
+      "lost_publishers": [
+       "arc"
+      ]
      },
      "tier": "provisional"
     }
@@ -18966,6 +19185,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "openai/gpt-6-astra",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -19116,7 +19336,10 @@
       "best": 11,
       "worst": 11,
       "eligible": 2,
-      "total": 3
+      "total": 3,
+      "lost_publishers": [
+       "arena"
+      ]
      },
      "tier": "provisional"
     },
@@ -19180,7 +19403,10 @@
       "best": 7,
       "worst": 8,
       "eligible": 1,
-      "total": 2
+      "total": 2,
+      "lost_publishers": [
+       "arc"
+      ]
      },
      "tier": "provisional"
     }
@@ -19308,6 +19534,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "openai/gpt-6.1-sol",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -19486,7 +19713,8 @@
       "best": 12,
       "worst": 15,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     },
@@ -19550,7 +19778,10 @@
       "best": 8,
       "worst": 10,
       "eligible": 1,
-      "total": 2
+      "total": 2,
+      "lost_publishers": [
+       "arc"
+      ]
      },
      "tier": "provisional"
     }
@@ -19813,7 +20044,8 @@
       "best": 11,
       "worst": 32,
       "eligible": 3,
-      "total": 3
+      "total": 3,
+      "lost_publishers": []
      },
      "tier": "supported"
     }
@@ -19884,6 +20116,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "anthropic/claude-fable-5.1",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -20034,7 +20267,10 @@
       "best": 20,
       "worst": 22,
       "eligible": 2,
-      "total": 3
+      "total": 3,
+      "lost_publishers": [
+       "arena"
+      ]
      },
      "tier": "provisional"
     }
@@ -20214,7 +20450,10 @@
       "best": 24,
       "worst": 26,
       "eligible": 2,
-      "total": 3
+      "total": 3,
+      "lost_publishers": [
+       "arena"
+      ]
      },
      "tier": "provisional"
     }
@@ -20272,6 +20511,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "tencent/hy4",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -20413,7 +20653,10 @@
       "best": 27,
       "worst": 31,
       "eligible": 2,
-      "total": 3
+      "total": 3,
+      "lost_publishers": [
+       "vals"
+      ]
      },
      "tier": "provisional"
     }
@@ -20524,6 +20767,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "google/gemini-3.8-flash",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -20685,7 +20929,10 @@
       "best": 12,
       "worst": 15,
       "eligible": 1,
-      "total": 2
+      "total": 2,
+      "lost_publishers": [
+       "arc"
+      ]
      },
      "tier": "provisional"
     }
@@ -20815,6 +21062,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "google/gemini-4-argon",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -20976,7 +21224,10 @@
       "best": 10,
       "worst": 13,
       "eligible": 1,
-      "total": 2
+      "total": 2,
+      "lost_publishers": [
+       "arc"
+      ]
      },
      "tier": "provisional"
     }
@@ -21082,6 +21333,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "inclusionai/ling-3.2-flash",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -21207,6 +21459,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "baidu/ernie-5.5-flash-preview",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -21332,6 +21585,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "anthropic/claude-opus-4.7",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -21497,6 +21751,7 @@
     "reason": "Both rates match a dated observation for this exact route.",
     "source_url": "https://openrouter.ai/api/v1/models",
     "route": "anthropic/claude-opus-4.6",
+    "config": "Base prompt and completion rates in USD per million tokens",
     "observed_at": "2026-12-28T13:45:49Z"
    },
    "observations": {
@@ -21601,7 +21856,7 @@
  "meta": [
   {
    "label": "Built",
-   "value": "2026-12-28T19:05:05Z"
+   "value": "2026-12-28T19:15:40Z"
   },
   {
    "label": "Edition",

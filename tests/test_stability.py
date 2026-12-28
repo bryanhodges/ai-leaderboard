@@ -40,14 +40,14 @@ class Stability(unittest.TestCase):
         reasoning = result["reasoning"]
         self.assertEqual(reasoning["omissions"], [{"source": "arc", "ranked": 0}, {"source": "lb", "ranked": 1}])
         self.assertEqual(reasoning["models"], {
-            "a": {"best": 1, "worst": 1, "eligible": 1, "total": 2},
-            "b": {"best": 2, "worst": 2, "eligible": 0, "total": 2},
+            "a": {"best": 1, "worst": 1, "eligible": 1, "total": 2, "lost_publishers": ["arc"]},
+            "b": {"best": 2, "worst": 2, "eligible": 0, "total": 2, "lost_publishers": ["arc", "lb"]},
         })
-        empty = {"trials": 0, "mae": None, "median": None, "moved3": 0}
-        self.assertEqual(reasoning["holdout"], empty)
+        empty = {"attempted": 0, "lost": 0, "skipped": 0, "trials": 0, "mae": None, "median": None, "moved3": 0}
+        self.assertEqual(reasoning["holdout"], dict(empty, attempted=2, lost=2))
         self.assertEqual(result["overall"], {"omissions": [], "models": {}, "holdout": empty})
 
-    def test_holdout_skips_tied_maxima_and_ineligible_models_and_counts_three_places(self):
+    def test_holdout_excludes_tied_maxima_and_counts_lost_ranks_and_three_place_moves(self):
         raw = fixture({
             "lb": {"lb_coding": {"a": 100, "b": 100, "c": 100, "d": 80, "e": 10}},
             "tbench": {"tbench": {"a": 100, "b": 100, "c": 100, "d": 100}},
@@ -56,14 +56,34 @@ class Stability(unittest.TestCase):
         saved = copy.deepcopy((raw, baseline))
         result = stability.analyze(raw, baseline, refit, publisher_fn=build.publisher)
         coding = result["coding"]
-        # Only d's LiveBench result can be hidden. Its composite rises from 90
-        # to 100 and joins the three leaders, moving from fourth to first.
-        self.assertEqual(coding["holdout"], {"trials": 1, "mae": 10, "median": 10, "moved3": 1})
+        # Hiding e's only score removes its rank. Hiding d's LiveBench result
+        # raises its composite from 90 to 100 and moves it from fourth to first.
+        self.assertEqual(coding["holdout"], {"attempted": 2, "lost": 1, "skipped": 0,
+                                             "trials": 1, "mae": 10, "median": 10, "moved3": 1})
         self.assertEqual(coding["omissions"], [{"source": "lb", "ranked": 4}, {"source": "vals", "ranked": 5}])
-        self.assertEqual(coding["models"]["d"], {"best": 1, "worst": 4, "eligible": 2, "total": 2})
+        self.assertEqual(coding["models"]["d"], {"best": 1, "worst": 4, "eligible": 2,
+                                                "total": 2, "lost_publishers": []})
         repeated = stability.analyze(raw, baseline, refit, publisher_fn=build.publisher)
         self.assertEqual(json.dumps(result, allow_nan=False), json.dumps(repeated, allow_nan=False))
         self.assertEqual((raw, baseline), saved)
+
+    def test_holdout_counts_retained_ranks_without_an_estimate_separately(self):
+        raw = fixture({
+            "lb": {"lb_coding": {"a": 100, "b": 80}},
+            "tbench": {"tbench": {"a": 100, "b": 100}},
+        })
+
+        def without_estimates(sample):
+            result = refit(sample)
+            for details in result["breakdowns"]["coding"].values():
+                for part in details["parts"]:
+                    if part["status"] == "estimated":
+                        part["status"] = "missing"
+            return result
+
+        report = stability.analyze(raw, build.score(raw), without_estimates, publisher_fn=build.publisher)
+        self.assertEqual(report["coding"]["holdout"], {"attempted": 1, "lost": 0, "skipped": 1,
+                                                      "trials": 0, "mae": None, "median": None, "moved3": 0})
 
     def test_arena_is_omitted_but_never_masked_as_a_missing_top_list_entry(self):
         raw = fixture({
@@ -80,6 +100,7 @@ class Stability(unittest.TestCase):
         self.assertEqual(calls, [{"lb_coding"}, {"arena_webdev"}])
         self.assertEqual(coding["omissions"], [{"source": "arena", "ranked": 2}, {"source": "lb", "ranked": 3}])
         self.assertEqual(coding["holdout"]["trials"], 0)
+        self.assertEqual(coding["holdout"]["attempted"], 0)
 
 
 if __name__ == "__main__":
