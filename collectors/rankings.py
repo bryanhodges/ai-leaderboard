@@ -95,6 +95,10 @@ def _read(data):
         if not isinstance(item, dict) or len(row) != len(rows[0]):
             raise ValueError("Incomplete OpenRouter entry")
         position, name, author, tokens, _ = row
+        # A footnote in the visible table is absent from the matching JSON-LD
+        # name. Accept only that exact suffix and keep all identity checks.
+        if name.endswith(" *") and name[:-2] == item.get("name"):
+            name = name[:-2]
         link = item.get("item")
         route = ROUTE.fullmatch(link) if isinstance(link, str) else None
         if (not route or item.get("@type") != "ListItem"

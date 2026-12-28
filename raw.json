@@ -1,5 +1,5 @@
 {
- "_about": "Raw scores read by hand from each public leaderboard. A refresh session re-reads each source's url, edits the numbers, dates and status here, then runs build.py. Model keys are this file's own ids; 'aliases' notes how each board names the model.",
+ "_about": "Daily benchmark, price and provider snapshots. Run collect.py to check supported feeds. Keep stable model IDs for history. Read REFRESH.md before adding sources.",
  "read_on": "2026-12-27",
  "edition_date": "2026-12-27",
  "edition": "Afternoon",
@@ -25,7 +25,7 @@
    "url": "https://livebench.ai/",
    "board_date": "2026-12-16",
    "read_how": "browser",
-   "used_for": "Overall, Coding, Reasoning, Value, Open weights, Best model for…",
+   "used_for": "Overall, Coding, Reasoning, Value, Open weights, Best model for\u2026",
    "status": "used",
    "note": "Overall plus the Coding, Agentic, Design, Browser Use, Data Analysis, Research and Reasoning suites, and cost per successful task. Marks open-weight models. Claude Opus 5.6, Claude Sonnet 5.6 and Muse Glimmer 1.5 were added to this release after its date.",
    "metrics": [
@@ -72,7 +72,7 @@
    "url": "https://arcprize.org/leaderboard",
    "board_date": "2026-12-21",
    "read_how": "fetch",
-   "used_for": "Reasoning, Best model for…",
+   "used_for": "Reasoning, Best model for\u2026",
    "status": "used",
    "note": "Only labs' verified entries, not Kaggle winners. Every current model listed there is now included.",
    "metrics": [
@@ -86,7 +86,7 @@
    "url": "https://www.vals.ai/benchmarks/vals_index",
    "board_date": "2026-12-22",
    "read_how": "fetch",
-   "used_for": "Overall, Value, Best model for…",
+   "used_for": "Overall, Value, Best model for\u2026",
    "status": "used",
    "metrics": [
     "vals_index",
@@ -100,7 +100,7 @@
    "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
    "board_date": "2026-12-22",
    "read_how": "fetch",
-   "used_for": "Coding, Best model for…",
+   "used_for": "Coding, Best model for\u2026",
    "status": "used",
    "metrics": [
     "tbench"
@@ -220,6 +220,45 @@
    "status": "unreadable",
    "note": "The copies I could read didn't list GPT-6.x or Gemini 4 prices. Value uses each board's cost per task instead.",
    "metrics": []
+  },
+  {
+   "id": "webapps",
+   "name": "Vibe Code Bench v1.1.1",
+   "url": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
+   "used_for": "Web and UI building",
+   "note": "Vals AI web app scores using OpenHands. Costs are USD per test.",
+   "metrics": [
+    "webapps"
+   ],
+   "board_date": "2026-12-22",
+   "status": "used",
+   "read_how": "fetch"
+  },
+  {
+   "id": "programbench",
+   "name": "ProgramBench",
+   "url": "https://www.vals.ai/benchmarks/programbench",
+   "used_for": "Coding agents, Test automation and QA",
+   "note": "Vals AI measures how accurately a model reproduces program behavior. Costs are USD per test where reported.",
+   "metrics": [
+    "programbench"
+   ],
+   "board_date": "2026-12-21",
+   "status": "used",
+   "read_how": "fetch"
+  },
+  {
+   "id": "excel",
+   "name": "Excel Modeling Benchmark v1.1",
+   "url": "https://www.vals.ai/benchmarks/emb-v1-1",
+   "used_for": "Data analysis",
+   "note": "Vals AI financial modeling tasks in Excel. Costs are USD per test.",
+   "metrics": [
+    "excel"
+   ],
+   "board_date": "2026-12-22",
+   "status": "used",
+   "read_how": "fetch"
   }
  ],
  "models": {
@@ -2018,6 +2057,121 @@
    "muse-glimmer-1.5": 37.37,
    "mistral-5-flash": 46.97,
    "mistral-5-nano": 36.36
+  },
+  "webapps": {
+   "gpt-6.3-astra": 85.22,
+   "fable-5.2": 83.52,
+   "sonnet-5.6": 83.29,
+   "sonnet-5.5": 80.88,
+   "opus-5.6": 80.47,
+   "gemini-4-neon": 80.23,
+   "gpt-6.2-sol": 79.48,
+   "fable-5.1": 78.73,
+   "gpt-6.2-astra": 78.57,
+   "opus-5.5": 78.49,
+   "gpt-6-astra": 77.53,
+   "haiku-5.5": 76.59,
+   "minimax-m4": 76.43,
+   "gemini-4-hydrogen": 76.16,
+   "gemini-4-carbon": 75.77,
+   "gpt-6.1-terra": 75.52,
+   "gemini-4-argon": 75.36,
+   "gpt-6.1-sol": 75.1,
+   "gemini-helium": 74.88,
+   "deepseek-v4.1-flash-1017": 74.64,
+   "qwen4-max": 74.05,
+   "deepseek-v4.1-flash-1214": 72.93,
+   "mistral-5-nano": 72.9,
+   "mistral-5-flash": 72.3,
+   "kimi-k3.1-pro": 71.46,
+   "muse-ember-1.1": 70.94,
+   "grok-4.7": 69.07,
+   "tencent-hy4": 68.88,
+   "muse-wonder-full": 68.64,
+   "amazon-ergo": 68.51,
+   "muse-wonder": 67.09,
+   "inkling-2-small": 66.83,
+   "gpt-6-luna": 65.31,
+   "mimo-v2.6-pro": 64.78,
+   "glm-5.4": 64.11,
+   "mistral-large-4": 63.74,
+   "muse-spark-1.3": 61.2,
+   "muse-glimmer-1.5": 61.09,
+   "gemini-3.8-flash": 58.88,
+   "inkling-2-mini": 58.0,
+   "minimax-m3.1-flash": 57.27,
+   "step-5": 56.44,
+   "glm-5.3-flash": 19.42,
+   "nemotron-3.5-super-vl": 2.98
+  },
+  "programbench": {
+   "opus-5.6": 22.0,
+   "fable-5.2": 19.0,
+   "gpt-6.3-astra": 18.5,
+   "opus-5.5": 18.5,
+   "sonnet-5.6": 17.0,
+   "fable-5.1": 7.0,
+   "sonnet-5.5": 6.5,
+   "gpt-6-astra": 5.5,
+   "gpt-6.1-sol": 3.0,
+   "gemini-4-argon": 2.5,
+   "haiku-5.5": 2.5,
+   "minimax-m4": 1.5,
+   "gemini-3.8-flash": 1.0,
+   "grok-4.7": 0.5,
+   "muse-spark-1.3": 0.5,
+   "mimo-v2.6-pro": 0.5,
+   "inkling-2-small": 0.5,
+   "gpt-6-luna": 0.5,
+   "muse-wonder-full": 0.5,
+   "inkling-2-mini": 0.5,
+   "opus-4.7": 0.0,
+   "glm-5.3-flash": 0.0
+  },
+  "excel": {
+   "gpt-6.3-astra": 78.23,
+   "fable-5.2": 77.38,
+   "fable-5.1": 76.73,
+   "opus-5.6": 76.48,
+   "gemini-4-carbon": 76.47,
+   "gemini-4-neon": 76.46,
+   "gpt-6.2-astra": 76.03,
+   "sonnet-5.6": 76.0,
+   "sonnet-5.5": 75.9,
+   "opus-5.5": 75.84,
+   "gemini-4-hydrogen": 75.8,
+   "muse-wonder-full": 75.0,
+   "gemini-4-argon": 74.83,
+   "gpt-6.2-sol": 74.29,
+   "gemini-helium": 73.87,
+   "muse-ember-1.1": 73.61,
+   "gpt-6.1-terra": 73.33,
+   "gemini-3.8-flash": 72.87,
+   "minimax-m4": 72.83,
+   "gpt-6-astra": 72.68,
+   "muse-wonder": 72.5,
+   "mistral-5-nano": 71.57,
+   "grok-4.7": 71.5,
+   "gpt-6.1-sol": 71.09,
+   "qwen4-max": 70.83,
+   "kimi-k3.1-pro": 70.0,
+   "gpt-6-luna": 69.95,
+   "glm-5.4": 69.95,
+   "step-5": 69.55,
+   "inkling-2-small": 69.5,
+   "muse-glimmer-1.5": 69.36,
+   "deepseek-v4.1-flash-1214": 69.31,
+   "deepseek-v4.1-flash-1017": 69.17,
+   "mistral-large-4": 68.67,
+   "mistral-5-flash": 67.89,
+   "minimax-m3.1-flash": 67.84,
+   "mimo-v2.6-pro": 67.35,
+   "amazon-ergo": 66.99,
+   "glm-5.3-flash": 66.25,
+   "tencent-hy4": 66.18,
+   "inkling-2-mini": 66.02,
+   "haiku-5.5": 65.48,
+   "nemotron-3.5-super-vl": 52.77
   }
  },
  "openrouter_other": [
@@ -2430,5 +2584,3246 @@
    "source_name": "Google DeepMind Blog, Dec 27",
    "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
   }
- ]
+ ],
+ "task_costs": {
+  "webapps": {
+   "gpt-6.3-astra": 16.01,
+   "fable-5.2": 22.13,
+   "sonnet-5.6": 4.17,
+   "sonnet-5.5": 19.73,
+   "opus-5.6": 5.53,
+   "gemini-4-neon": 6.76,
+   "gpt-6.2-sol": 3.23,
+   "fable-5.1": 33.37,
+   "gpt-6.2-astra": 7.92,
+   "opus-5.5": 35.77,
+   "gpt-6-astra": 38.51,
+   "haiku-5.5": 6.07,
+   "minimax-m4": 3.22,
+   "gemini-4-hydrogen": 4.55,
+   "gemini-4-carbon": 8.25,
+   "gpt-6.1-terra": 6.0,
+   "gemini-4-argon": 8.11,
+   "gpt-6.1-sol": 6.23,
+   "gemini-helium": 2.1,
+   "deepseek-v4.1-flash-1017": 0.58,
+   "qwen4-max": 41.4,
+   "deepseek-v4.1-flash-1214": 0.56,
+   "mistral-5-nano": 0.73,
+   "mistral-5-flash": 1.33,
+   "kimi-k3.1-pro": 7.49,
+   "muse-ember-1.1": 0.05,
+   "grok-4.7": 15.83,
+   "tencent-hy4": 2.39,
+   "muse-wonder-full": 2.29,
+   "amazon-ergo": 2.44,
+   "muse-wonder": 1.8,
+   "inkling-2-small": 1.9,
+   "gpt-6-luna": 1.35,
+   "mimo-v2.6-pro": 1.04,
+   "glm-5.4": 7.3,
+   "mistral-large-4": 11.72,
+   "muse-spark-1.3": 2.1,
+   "muse-glimmer-1.5": 0.2,
+   "gemini-3.8-flash": 6.87,
+   "inkling-2-mini": 1.97,
+   "minimax-m3.1-flash": 1.15,
+   "step-5": 5.86,
+   "glm-5.3-flash": 4.7,
+   "nemotron-3.5-super-vl": 0.54
+  },
+  "programbench": {
+   "opus-5.6": 31.83,
+   "fable-5.2": 46.82,
+   "gpt-6.3-astra": 32.78,
+   "opus-5.5": 42.66,
+   "sonnet-5.6": 22.27,
+   "fable-5.1": 58.52,
+   "sonnet-5.5": 22.62,
+   "gpt-6-astra": 11.57,
+   "gpt-6.1-sol": 2.87,
+   "gemini-4-argon": 17.66,
+   "haiku-5.5": 6.83,
+   "minimax-m4": 4.03,
+   "gemini-3.8-flash": 10.93,
+   "grok-4.7": 46.49,
+   "muse-spark-1.3": 11.56,
+   "mimo-v2.6-pro": 0.73,
+   "inkling-2-small": 8.46,
+   "gpt-6-luna": 0.18,
+   "muse-wonder-full": 28.65,
+   "inkling-2-mini": 9.15,
+   "glm-5.3-flash": 1.6
+  },
+  "excel": {
+   "gpt-6.3-astra": 5.03,
+   "fable-5.2": 6.67,
+   "fable-5.1": 15.93,
+   "opus-5.6": 2.13,
+   "gemini-4-carbon": 5.76,
+   "gemini-4-neon": 3.82,
+   "gpt-6.2-astra": 2.8,
+   "sonnet-5.6": 1.4,
+   "sonnet-5.5": 6.53,
+   "opus-5.5": 9.33,
+   "gemini-4-hydrogen": 3.17,
+   "muse-wonder-full": 4.58,
+   "gemini-4-argon": 11.8,
+   "gpt-6.2-sol": 0.84,
+   "gemini-helium": 0.95,
+   "muse-ember-1.1": 0.06,
+   "gpt-6.1-terra": 0.56,
+   "gemini-3.8-flash": 8.24,
+   "minimax-m4": 0.96,
+   "gpt-6-astra": 5.83,
+   "muse-wonder": 5.6,
+   "mistral-5-nano": 0.17,
+   "grok-4.7": 6.48,
+   "gpt-6.1-sol": 1.14,
+   "qwen4-max": 1.0,
+   "kimi-k3.1-pro": 1.59,
+   "gpt-6-luna": 0.14,
+   "glm-5.4": 4.02,
+   "step-5": 1.33,
+   "inkling-2-small": 0.53,
+   "muse-glimmer-1.5": 0.55,
+   "deepseek-v4.1-flash-1214": 0.3,
+   "deepseek-v4.1-flash-1017": 0.33,
+   "mistral-large-4": 0.83,
+   "mistral-5-flash": 0.27,
+   "minimax-m3.1-flash": 0.27,
+   "mimo-v2.6-pro": 0.33,
+   "amazon-ergo": 0.64,
+   "glm-5.3-flash": 1.43,
+   "tencent-hy4": 0.62,
+   "inkling-2-mini": 1.01,
+   "haiku-5.5": 1.36,
+   "nemotron-3.5-super-vl": 1.29
+  }
+ },
+ "provider_stats": {
+  "amazon-ergo": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "AkashML (akashml/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Amazon Bedrock (amazon-bedrock/global)",
+     "uptime": 98.88888888888889,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Amazon Bedrock (amazon-bedrock/us)",
+     "uptime": 98.45758354755783,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Chutes (chutes/mxfp4)",
+     "uptime": 98.07692307692307,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Doubleword (doubleword/mxfp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Doubleword (doubleword/mxfp4/eu)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "InferenceNet (inference-net/mxfp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "InferenceNet (inference-net/mxfp4/us)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Morph (morph/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "PrimaLabs (primalabs/mxfp4)",
+     "uptime": 99.86754966887416,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Reka",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Wafer (wafer/mxfp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "deepseek-v4.1-flash-1017": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Alibaba",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Ambient (ambient/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Anyscale",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Baidu (baidu/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "BaseTen",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "BaseTen (baseten/fast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "BaseTen (baseten/us)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Cloudflare",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Cohere (cohere/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "CoreWeave (coreweave/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Crusoe (crusoe/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Crusoe (crusoe/fp8/fast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "DeepInfra (deepinfra/fp8)",
+     "uptime": 99.93055555555556,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "DeepInfra (deepinfra/fp8/flex)",
+     "uptime": 87.22222222222223,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "DigitalOcean",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Doubleword (doubleword/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Fireworks",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Fireworks (fireworks/flex)",
+     "uptime": 99.72222222222223,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Fireworks (fireworks/spot)",
+     "uptime": 99.92831541218638,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Fireworks (fireworks/spot/flex)",
+     "uptime": 99.78768577494692,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Fireworks (fireworks/ultrafast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Fireworks (fireworks/us)",
+     "uptime": 99.88290398126463,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Fireworks (fireworks/us/spot)",
+     "uptime": 97.97665369649805,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google (google-vertex/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Hyperbolic (hyperbolic/fp8)",
+     "uptime": 99.93055555555556,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Inceptron (inceptron/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "InferenceNet (inference-net/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "InferenceNet (inference-net/us)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Makora (makora/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Mistral (mistral/contributor)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Mistral (mistral/fp8)",
+     "uptime": 99.84152139461173,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Modal",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Modal (modal/fast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "ModelRun (modelrun/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Near AI",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Parasail (parasail/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Particle AI (particle-ai/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Particle AI (particle-ai/fp8/fast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Pearl Research (pearl-research/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "PrimaLabs",
+     "uptime": 99.51388888888889,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "PrimeIntellect",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Reka",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Relace (relace/fp8)",
+     "uptime": 99.86111111111111,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "River",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Sail Research (sail-research/fp4)",
+     "uptime": 99.47089947089947,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Sail Research (sail-research/fp4/us)",
+     "uptime": 99.93050729673384,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "SiliconFlow (siliconflow/fp8)",
+     "uptime": 99.59839357429718,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "StepFun (stepfun/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "StreamLake (streamlake/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Together",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Together (together/fast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Together (together/spot)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Together (together/us)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Venice (venice/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Wafer (wafer/mxfp4)",
+     "uptime": 99.93055555555556,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Wafer (wafer/us)",
+     "uptime": 99.93055555555556,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "deepseek-v4.1-flash-1214": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Alchemy (alchemy/fp8)",
+     "uptime": 99.16666666666667,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Alibaba",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Anyscale",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Baidu",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "BaseTen",
+     "uptime": 99.84375,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "BaseTen (baseten/fast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "BaseTen (baseten/us)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Chutes (chutes/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Cloudflare (cloudflare/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Cohere (cohere/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Confidential AI (confidential-ai/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "CoreWeave (coreweave/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Crusoe (crusoe/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "DeepInfra (deepinfra/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "DeepSeek",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "DekaLLM",
+     "uptime": 99.86111111111111,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "DigitalOcean",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Doubleword (doubleword/fp8)",
+     "uptime": 99.86111111111111,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Doubleword (doubleword/fp8/eu)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Doubleword (doubleword/fp8/us)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Featherless (featherless/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Fireworks",
+     "uptime": 99.86111111111111,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Fireworks (fireworks/flex)",
+     "uptime": 99.86111111111111,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Fireworks (fireworks/spot)",
+     "uptime": 99.78873239436619,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Fireworks (fireworks/spot/flex)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Fireworks (fireworks/ultrafast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Fireworks (fireworks/us)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Fireworks (fireworks/us/spot)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Friendli",
+     "uptime": 99.48415622697127,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Hyperbolic (hyperbolic/fp4)",
+     "uptime": 99.72222222222223,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Inceptron (inceptron/fp4)",
+     "uptime": 99.93045897079277,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Inferact vLLM (inferact-vllm/fast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "InferenceNet (inference-net/fast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "InferenceNet (inference-net/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "InferenceNet (inference-net/fp8/us)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "InferenceNet (inference-net/us/fast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Inworld (inworld/us)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Ionstream",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Krea (krea/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Makora (makora/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Modal",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Modal (modal/fast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "ModelRun (modelrun/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Morph (morph/fast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Morph (morph/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Nex AGI",
+     "uptime": 99.64209019327129,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Parasail (parasail/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Pareto Inference (pareto-inference/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Particle AI (particle-ai/us)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Particle AI (particle-ai/us/fast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Pearl Research (pearl-research/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Perplexity",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "PrimaLabs (primalabs/mxfp4)",
+     "uptime": 99.09722222222223,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "PrimeIntellect",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Reka",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Relace (relace/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "River",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Sail Research (sail-research/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Sail Research (sail-research/fp4/us)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "SiliconFlow (siliconflow/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "StepFun (stepfun/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "StreamLake (streamlake/fp8)",
+     "uptime": 99.86033519553072,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Tenstorrent (tenstorrent/fp8)",
+     "uptime": 99.14236706689536,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Together",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Together (together/spot)",
+     "uptime": 99.93055555555556,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Together (together/us)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Venice (venice/fp8)",
+     "uptime": 99.92401215805471,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Wafer (wafer/fast)",
+     "uptime": 99.89550679205851,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Wafer (wafer/mxfp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Wafer (wafer/us)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "ernie-5.5-flash": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Baidu",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "fable-5.1": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Anthropic",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Azure",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google (google-vertex/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "fable-5.2": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Anthropic",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Anthropic (anthropic/fast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Azure",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google (google-vertex/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "gemini-3.8-flash": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Google (google-vertex/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google (google-vertex/global/flex)",
+     "uptime": 98.45837615621788,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google (google-vertex/global/priority)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google AI Studio",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google AI Studio (google-ai-studio/flex)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google AI Studio (google-ai-studio/priority)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "gemini-4-argon": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Google (google-vertex/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google (google-vertex/global/priority)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "gemini-4-carbon": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Google (google-vertex/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google (google-vertex/global/priority)",
+     "uptime": null,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google AI Studio",
+     "uptime": 99.85283296541574,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google AI Studio (google-ai-studio/flex)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google AI Studio (google-ai-studio/priority)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "gemini-4-hydrogen": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Google (google-vertex/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google (google-vertex/global/priority)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google AI Studio",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google AI Studio (google-ai-studio/flex)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google AI Studio (google-ai-studio/priority)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "gemini-4-neon": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Google (google-vertex/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google (google-vertex/global/priority)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google AI Studio",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google AI Studio (google-ai-studio/flex)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google AI Studio (google-ai-studio/priority)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "gemini-helium": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Google (google-vertex/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google (google-vertex/global/priority)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google AI Studio",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google AI Studio (google-ai-studio/flex)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google AI Studio (google-ai-studio/priority)",
+     "uptime": null,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "glm-5.3-flash": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Baidu (baidu/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "BaseTen (baseten/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Cohere (cohere/nvfp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "CoreWeave (coreweave/nvfp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Crusoe (crusoe/fp4)",
+     "uptime": 99.37282229965156,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "DeepInfra (deepinfra/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "DekaLLM",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "DigitalOcean",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Doubleword (doubleword/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Fireworks",
+     "uptime": 99.55849889624724,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Fireworks (fireworks/flex)",
+     "uptime": 99.92957746478874,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Fireworks (fireworks/spot)",
+     "uptime": 98.84892086330936,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Fireworks (fireworks/spot/flex)",
+     "uptime": 98.95833333333334,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Fireworks (fireworks/us)",
+     "uptime": 99.85196150999259,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Fireworks (fireworks/us/spot)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Friendli",
+     "uptime": 94.58333333333333,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Hyperbolic (hyperbolic/zdr/bf16)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Inceptron (inceptron/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "InferenceNet (inference-net/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "InferenceNet (inference-net/us)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Inworld (inworld/us)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Ionstream (ionstream/nvfp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "KT (kt/fp8)",
+     "uptime": 99.375,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Makora (makora/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Mistral (mistral/contributor)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Mistral (mistral/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Modal (modal/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "ModelRun (modelrun/fp4)",
+     "uptime": 99.86101459346769,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Near AI (near-ai/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "OpenInference (open-inference/fp4)",
+     "uptime": 99.22752808988764,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Parasail (parasail/fast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Parasail (parasail/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Pareto Inference (pareto-inference/nvfp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Particle AI (particle-ai/nvfp4/fast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Particle AI (particle-ai/nvfp4/us)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Pearl Research (pearl-research/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Reka",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "River",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Sail Research (sail-research/fp4)",
+     "uptime": 99.54128440366972,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Sail Research (sail-research/us)",
+     "uptime": 96.91629955947137,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "SiliconFlow (siliconflow/fp8)",
+     "uptime": 97.96610169491525,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "StreamLake (streamlake/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Together",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Together (together/us)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Wafer (wafer/nvfp4)",
+     "uptime": 99.85925404644617,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Wafer (wafer/us)",
+     "uptime": 99.85964912280701,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Z.AI (z-ai/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "glm-5.4": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Alibaba",
+     "uptime": 87.87878787878788,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Amazon Bedrock (amazon-bedrock/global)",
+     "uptime": 99.71910112359551,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Amazon Bedrock (amazon-bedrock/us)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "BaseTen (baseten/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Crusoe",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "DeepInfra (deepinfra/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Friendli",
+     "uptime": 99.81916817359856,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Inferact vLLM (inferact-vllm/openrouter)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "InferenceNet (inference-net/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "InferenceNet (inference-net/fp4/us)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Inworld (inworld/us)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Mistral (mistral/nvfp4)",
+     "uptime": 99.92289899768697,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Modal",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Morph (morph/fast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Morph (morph/nvfp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Nex AGI (nex-agi/mxfp8)",
+     "uptime": 18.75,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Ornn (ornn/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Parasail (parasail/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Pearl Research (pearl-research/fp8)",
+     "uptime": 99.6078431372549,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "PrimaLabs (primalabs/mxfp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "PrimeIntellect",
+     "uptime": 99.92942836979535,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "River",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Thinking Machines (thinkingmachines/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Wafer (wafer/fp8)",
+     "uptime": 99.92553983618764,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Wafer (wafer/us)",
+     "uptime": 99.91666666666667,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Z.AI (z-ai/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "gpt-6-astra": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Amazon Bedrock (amazon-bedrock/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Azure",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "OpenAI",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "OpenAI (openai/fast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "OpenAI (openai/flex)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "OpenAI (openai/ultrafast)",
+     "uptime": null,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "gpt-6-luna": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Amazon Bedrock (amazon-bedrock/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Azure",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google (google-vertex/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "OpenAI",
+     "uptime": 61.18055555555556,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "OpenAI (openai/fast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "OpenAI (openai/flex)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "gpt-6.1-sol": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Amazon Bedrock (amazon-bedrock/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Azure",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "OpenAI",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "OpenAI (openai/fast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "OpenAI (openai/flex)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "OpenAI (openai/ultrafast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "gpt-6.1-terra": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Azure",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google (google-vertex/global)",
+     "uptime": 99.54075774971297,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "OpenAI",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "OpenAI (openai/fast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "OpenAI (openai/flex)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "gpt-6.2-astra": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Amazon Bedrock (amazon-bedrock/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Azure",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google (google-vertex/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "OpenAI",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "OpenAI (openai/fast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "OpenAI (openai/ultrafast)",
+     "uptime": null,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "gpt-6.2-sol": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Amazon Bedrock (amazon-bedrock/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Azure",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google (google-vertex/global)",
+     "uptime": 98.11912225705329,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "OpenAI",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "OpenAI (openai/fast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "OpenAI (openai/ultrafast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "gpt-6.3-astra": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Amazon Bedrock (amazon-bedrock/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Azure",
+     "uptime": 99.49367088607595,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google (google-vertex/global)",
+     "uptime": 97.08588957055214,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "OpenAI",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "OpenAI (openai/fast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "grok-4.7": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Amazon Bedrock (amazon-bedrock/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google (google-vertex/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "xAI",
+     "uptime": 99.93055555555556,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "xAI (xai/priority)",
+     "uptime": null,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "xAI (xai/zdr)",
+     "uptime": 99.70523212969786,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "xAI (xai/zdr/priority)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "haiku-5.5": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Amazon Bedrock",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Anthropic",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Azure (azure/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Claude Platform on AWS",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google (google-vertex/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "inkling-2-mini": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Chutes (chutes/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Darkbloom (darkbloom/nvfp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "DeepInfra (deepinfra/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Inferact vLLM (inferact-vllm/openrouter)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "NextBit (nextbit/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "PrimeIntellect (primeintellect/fast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "PrimeIntellect (primeintellect/flex)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "PrimeIntellect (primeintellect/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "inkling-2-small": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Cerebras (cerebras/fp16)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Cloudflare",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "DeepInfra (deepinfra/fp4)",
+     "uptime": 99.90645463049579,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "DigitalOcean",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Fireworks",
+     "uptime": 90.5852417302799,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Modal (modal/nvfp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "PrimeIntellect (primeintellect/fast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "PrimeIntellect (primeintellect/flex)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "PrimeIntellect (primeintellect/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Reka",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Together",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "kimi-k3.1-pro": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "AkashML (akashml/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Alibaba",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Alibaba (alibaba/prime)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Amazon Bedrock (amazon-bedrock/us-east-1)",
+     "uptime": 99.06542056074767,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Amazon Bedrock (amazon-bedrock/us-east-2)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Azure",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "BaseTen (baseten/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Chutes (chutes/mxfp4)",
+     "uptime": 94.11764705882352,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "DeepInfra (deepinfra/bf16)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "DigitalOcean",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Doubleword (doubleword/mxfp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Doubleword (doubleword/mxfp4/eu)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Featherless (featherless/mxfp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Fireworks",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Fireworks (fireworks/spot)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Fireworks (fireworks/ultrafast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Fireworks (fireworks/us)",
+     "uptime": 99.81515711645102,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Fireworks (fireworks/us/spot)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Inferact vLLM (inferact-vllm/openrouter)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "InferenceNet (inference-net/fast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "InferenceNet (inference-net/mxfp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "InferenceNet (inference-net/mxfp4/us)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "InferenceNet (inference-net/us/fast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Io Net (io-net/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "KT (kt/mxfp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Modal (modal/mxfp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Moonshot AI (moonshotai/highspeed)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Moonshot AI (moonshotai/mxfp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Morph (morph/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Nex AGI (nex-agi/mxfp4)",
+     "uptime": 99.85272459499264,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Ornn (ornn/mxfp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Parasail (parasail/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Particle AI (particle-ai/mxfp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Particle AI (particle-ai/mxfp4/fast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "PrimaLabs (primalabs/fast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "PrimaLabs (primalabs/mxfp4)",
+     "uptime": 99.71139971139971,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Reka",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Relace (relace/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Relace (relace/prime)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "River",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Sail Research (sail-research/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Sail Research (sail-research/fp4/us)",
+     "uptime": 99.65156794425087,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Tenstorrent (tenstorrent/fp8)",
+     "uptime": 93.57798165137615,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Thinking Machines (thinkingmachines/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Together",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Wafer (wafer/mxfp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Wafer (wafer/us)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "ling-3.2-flash": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "DeepInfra (deepinfra/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "mimo-v2.6-pro": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "DeepInfra (deepinfra/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Inworld (inworld/us)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "PrimaLabs (primalabs/fp8)",
+     "uptime": 99.70760233918129,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Xiaomi (xiaomi/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "minimax-m3.1-flash": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "DigitalOcean",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Doubleword (doubleword/nvfp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Fireworks",
+     "uptime": 99.60396039603961,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "InferenceNet (inference-net/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "InferenceNet (inference-net/fp4/us)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Minimax",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "ModelRun (modelrun/fp4)",
+     "uptime": 99.93050729673384,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Parasail (parasail/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "SambaNova",
+     "uptime": 90.66666666666666,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Together",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Venice",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "minimax-m4": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Fireworks",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Minimax",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Modal (modal/nvfp4)",
+     "uptime": 99.79035639412997,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "mistral-5-flash": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Mistral (mistral/contributor)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Mistral (mistral/zdr)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "mistral-5-nano": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Mistral (mistral/contributor)",
+     "uptime": 99.79152189020152,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Mistral (mistral/zdr)",
+     "uptime": 99.79166666666667,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "mistral-large-4": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Mistral (mistral/zdr)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "muse-ember-1.1": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Azure",
+     "uptime": 88.92005610098177,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google (google-vertex/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Meta",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "muse-glimmer-1.5": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Chutes (chutes/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "DeepInfra (deepinfra/fp4)",
+     "uptime": 99.9302649930265,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Inworld (inworld/us)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Io Net (io-net/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "PrimeIntellect (primeintellect/fp4)",
+     "uptime": 99.76635514018692,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "muse-spark-1.3": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Azure",
+     "uptime": 99.54699886749717,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google (google-vertex/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Meta",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "muse-wonder": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Azure",
+     "uptime": 86.0576923076923,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google (google-vertex/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Meta",
+     "uptime": 99.84276729559748,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "nemotron-3.5-super-vl": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "BaseTen (baseten/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "CoreWeave (coreweave/nvfp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Crusoe (crusoe/bf16)",
+     "uptime": 99.86807387862797,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Darkbloom (darkbloom/nvfp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "DeepInfra (deepinfra/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "PrimaLabs (primalabs/nvfp4)",
+     "uptime": 98.8929889298893,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "River",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Together",
+     "uptime": 99.7496871088861,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Together (together/us)",
+     "uptime": 98.34905660377359,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "opus-4.6": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Amazon Bedrock",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Anthropic",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Azure (azure/global)",
+     "uptime": null,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Claude Platform on AWS",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google (google-vertex/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "opus-4.7": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Amazon Bedrock (amazon-bedrock/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Anthropic",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Azure (azure/global)",
+     "uptime": null,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Claude Platform on AWS",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google (google-vertex/global)",
+     "uptime": null,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "opus-5.5": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Amazon Bedrock",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Anthropic",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Anthropic (anthropic/fast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Azure (azure/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Claude Platform on AWS",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google (google-vertex/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "opus-5.6": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Anthropic",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Azure (azure/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Claude Platform on AWS",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google (google-vertex/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "qwen4-35b-a3b": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "AkashML (akashml/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Alibaba",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Chutes (chutes/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "CoreWeave (coreweave/bf16)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Darkbloom (darkbloom/int4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "DeepInfra (deepinfra/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Featherless (featherless/bf16)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Inworld (inworld/us)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Io Net (io-net/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Modal (modal/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Morph (morph/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "NextBit (nextbit/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Pearl Research (pearl-research/fp8)",
+     "uptime": 99.2836676217765,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "PrimeIntellect (primeintellect/fast)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "PrimeIntellect (primeintellect/flex)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "PrimeIntellect (primeintellect/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Venice (venice/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Wafer (wafer/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "qwen4-max": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Alibaba",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Alibaba (alibaba/us-east-1)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "sonnet-5.5": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Amazon Bedrock",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Anthropic",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Azure (azure/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Claude Platform on AWS",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google (google-vertex/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "sonnet-5.6": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "Amazon Bedrock",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Anthropic",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Azure (azure/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Claude Platform on AWS",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Google (google-vertex/global)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "step-5": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "StepFun (stepfun/fp8)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Together",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  },
+  "tencent-hy4": {
+   "date": "2026-12-28",
+   "routes": [
+    {
+     "provider": "DeepInfra (deepinfra/fp8)",
+     "uptime": 99.01960784313727,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Tencent (tencent/fp4)",
+     "uptime": 99.85228951255539,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Together",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    },
+    {
+     "provider": "Venice (venice/fp4)",
+     "uptime": 100,
+     "latency_ms": null,
+     "tokens_s": null
+    }
+   ]
+  }
+ },
+ "references": {
+  "swe": {
+   "title": "SWE-rebench",
+   "date": "2026-12-15",
+   "url": "https://swe-rebench.com/",
+   "tasks": 100,
+   "runs": 3,
+   "results": {
+    "gemini-4-neon": {
+     "resolved": 82.7,
+     "pass_at_3": 87.0,
+     "cost_per_problem": 3.93,
+     "effort": "high"
+    },
+    "gpt-6.3-astra": {
+     "resolved": 79.3,
+     "pass_at_3": 83.0,
+     "cost_per_problem": 1.87,
+     "effort": "high"
+    },
+    "gpt-6.2-astra": {
+     "resolved": 78.3,
+     "pass_at_3": 84.0,
+     "cost_per_problem": 2.3,
+     "effort": "high"
+    },
+    "fable-5.2": {
+     "resolved": 78.0,
+     "pass_at_3": 84.0,
+     "cost_per_problem": 6.83,
+     "effort": "high"
+    },
+    "gpt-6.2-sol": {
+     "resolved": 72.7,
+     "pass_at_3": 81.0,
+     "cost_per_problem": 0.51,
+     "effort": "high"
+    },
+    "opus-5.5": {
+     "resolved": 68.3,
+     "pass_at_3": 82.0,
+     "cost_per_problem": 1.31,
+     "effort": "high"
+    },
+    "glm-5.4": {
+     "resolved": 48.7,
+     "pass_at_3": 73.0,
+     "cost_per_problem": 2.58,
+     "effort": "max"
+    },
+    "kimi-k3.1-pro": {
+     "resolved": 43.8,
+     "pass_at_3": 64.0,
+     "cost_per_problem": 1.32,
+     "effort": "max"
+    },
+    "qwen4-35b-a3b": {
+     "resolved": 29.7,
+     "pass_at_3": 49.0,
+     "cost_per_problem": 0.14,
+     "effort": "xhigh"
+    }
+   }
+  },
+  "swt": {
+   "title": "SWT-Bench Verified",
+   "url": "https://swtbench.com/",
+   "date": "2026-11-03",
+   "harness": "Claude Code",
+   "results": {
+    "opus-5.5": {
+     "success": 87.8,
+     "coverage_gain": 70.0
+    },
+    "sonnet-5.5": {
+     "success": 75.8,
+     "coverage_gain": 61.2
+    }
+   }
+  }
+ }
 }

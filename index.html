@@ -306,6 +306,31 @@
 .lb-evidence .lb-how { margin-bottom:6px; }
 .lb-score-details { margin:20px 0; }
 .lb-score-details h3 { margin-bottom:8px; }
+.lb-support { font-size:12px; font-weight:600; line-height:1.5; color:var(--color-fg-muted); }
+.lb-support.high { color:var(--color-ok); }
+.lb-support.limited { color:var(--color-fg); }
+.lb-profile-tests { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); gap:10px; margin:16px 0; }
+.lb-test-result { background:var(--color-bg); border:1px solid var(--color-border-line); border-radius:10px; padding:12px; }
+.lb-test-result strong { display:block; font-size:1.3rem; font-variant-numeric:tabular-nums; margin:6px 0; }
+.lb-test-result small { display:block; color:var(--color-fg-muted); font-size:12px; }
+.lb-route-box .lb-scroll { max-height:320px; }
+.lb-route-box .lb-table :is(th,td):first-child { min-width:120px; max-width:220px; overflow-wrap:anywhere; }
+.lb-route-box summary { cursor:pointer; padding:8px 0; }
+.lb-route-box summary small { margin-top:4px; color:var(--color-fg-muted); }
+#benchmarks .lb-model-link { white-space:normal; }
+#benchmarks .lb-bar b { min-width:58px; }
+#benchmarks .lb-bar i { background:var(--accent); opacity:.65; }
+#benchmarks .lb-scroll { margin-bottom:12px; }
+.lb-route-box .lb-scroll { margin-bottom:8px; }
+.lb-table small.lb-support { display:block; font-size:11px; }
+@media(max-width:650px) {
+  #benchmarks .lb-bar i { display:none; }
+  #benchmarks .lb-bar b { min-width:0; }
+  .lb-table small.lb-support { display:none; }
+}
+#benchmarks select { min-width:0; max-width:100%; }
+#benchmarks .lb-table td { font-variant-numeric:tabular-nums; }
+#benchmarks .lb-how { max-width:84ch; }
 .lb-d-head .lb-action { margin-top:12px; }
 .lb-versus { table-layout:fixed; }
 .lb .lb-versus :is(th,td) { text-align:left; vertical-align:top; white-space:normal; padding:11px 10px; line-height:1.45; overflow-wrap:anywhere; }
@@ -556,6 +581,7 @@
     <button type="button" id="tab-overall" class="lb-tab" role="tab" data-tab="overall" aria-selected="true" tabindex="0">Overall</button>
     <button type="button" id="tab-coding" class="lb-tab" role="tab" data-tab="coding" aria-selected="false" tabindex="-1">Coding</button>
     <button type="button" id="tab-bestfor" class="lb-tab" role="tab" data-tab="bestfor" aria-selected="false" tabindex="-1">Best for…</button>
+    <button type="button" id="tab-benchmarks" class="lb-tab" role="tab" data-tab="benchmarks" aria-selected="false" tabindex="-1">Benchmarks</button>
     <button type="button" id="tab-cost" class="lb-tab" role="tab" data-tab="cost" aria-selected="false" tabindex="-1">Cost</button>
     <button type="button" id="tab-reasoning" class="lb-tab" role="tab" data-tab="reasoning" aria-selected="false" tabindex="-1">Reasoning</button>
     <button type="button" id="tab-value" class="lb-tab" role="tab" data-tab="value" aria-selected="false" tabindex="-1">Value</button>
@@ -614,7 +640,7 @@
 
   <section class="lb-section lb-card" id="bestfor" role="tabpanel" aria-labelledby="tab-bestfor" hidden data-embeddable>
     <h2>Best model for…</h2>
-    <p class="lb-how">Pick a job to rank models for it. Each job blends the boards that test that kind of work, each scaled so its leader scores 100. A model needs at least <span data-draw="job-min">—</span> of a job's weight in real boards to be ranked, and missing boards are calibrated from overlapping models.</p>
+    <p class="lb-how">A job needs a skill result and at least <span data-draw="job-min">—</span> in observed inputs. A missing board reduces the threshold for everyone. Coverage still uses all default weights. Open a model for its confidence rating and supporting results.</p>
     <div class="lb-row">
       <label for="lb-job">Job</label>
       <select class="dash-select" id="lb-job" data-draw="job-select" aria-label="Job" data-source="jobs"></select>
@@ -766,6 +792,23 @@
     </div>
   </section>
 
+  <section class="lb-section lb-card" id="benchmarks" role="tabpanel" aria-labelledby="tab-benchmarks" hidden data-embeddable>
+    <div class="lb-toolbar">
+      <h2>Task benchmarks</h2>
+      <label class="lb-field">Test
+        <select class="dash-select" id="lb-task-test">
+          <option value="programbench">Rebuild a program</option>
+          <option value="webapps">Build a web app</option>
+          <option value="excel">Model finances in Excel</option>
+          <option value="swe">Fix repository issues · Reference</option>
+          <option value="swt">Reproduce bugs · Reference</option>
+        </select>
+      </label>
+    </div>
+    <div data-draw="task-results"></div>
+    <p class="lb-how">For a repeatable check on your own models, <a class="lb-source-link" href="https://github.com/bryanhodges/ai-leaderboard/tree/main/eval_lab" target="_blank" rel="noopener noreferrer">Leaderboard Lab</a> grades three tasks in regression testing, application logic and data analysis. Those runs stay separate from these published results.</p>
+  </section>
+
   <section class="lb-section lb-card" id="makers" role="tabpanel" aria-labelledby="tab-makers" hidden data-embeddable>
     <h2>Makers</h2>
     <p class="lb-how">Each lab's best model and how deep its lineup is: how many of its models sit in the top 10 for Overall and for Coding.</p>
@@ -875,7 +918,8 @@
       <li>Personal weight previews reuse the published estimates, omit excluded inputs, and require at least one positive-weight measurement. Changing the tie threshold groups nearby scores for the preview only.</li>
       <li>Move compares each rank with the previous daily refresh. "What changed" lists new models, new leaders, rank moves inside each top 15, and boards that published new results.</li>
       <li>Any board whose own date is more than 45 days old automatically drops out of the scores; see the Sources tab and tab banners for current board ages.</li>
-      <li>"Best model for…" shows each job's live weights when picked, counts only real (non-imputed) boards toward its minimum coverage rule, and uses the same missing-board calibration.</li>
+      <li>Job scores require a measured skill or an eligible Overall score and 60% of the active weight. Only missing or expired boards change this threshold. Coverage always uses the full mix. Prices alone cannot qualify a model.</li>
+      <li>Confidence describes the evidence behind a score. High requires two benchmark publishers, at least 80% measured weight and no measurement older than 30 days at the snapshot. Moderate requires two publishers and 60%. Other results are Limited. Vals boards count as one publisher. Price counts toward measured weight only. Composite inputs inherit their underlying evidence.</li>
       <li>Low token price is scored on a log scale from the priciest model (0) to the cheapest (100), counting input three times as much as output, which matches a typical mix.</li>
       <li>Scores, news, and upcoming releases are checked twice daily (Morning and Afternoon US Central editions), then recomputed by a script attached to the rankings dataset.</li>
     </ul>
@@ -1133,7 +1177,7 @@ LB.weeklyTokens = (v) => LB.isNum(v) ? Number(v) + 'T' : '—';
 LB.s0 = (v) => LB.num(v, 0);
 LB.redrawAll = () => {
   document.querySelectorAll('.lb-weight-host').forEach(host => host.refresh?.());
-  ['t-overall', 't-coding', 't-reasoning', 't-value', 't-speed', 't-open', 't-popularity', 't-job', 't-cost', 'value-chart', 'trend-chart'].forEach((n) => dash.draw(n));
+  ['t-overall', 't-coding', 't-reasoning', 't-value', 't-speed', 't-open', 't-popularity', 't-job', 't-cost', 'task-results', 'value-chart', 'trend-chart'].forEach((n) => dash.draw(n));
 };
 </script>
 
@@ -1308,6 +1352,13 @@ LB.evidence = (name, score, detail) => {
   const parts = detail.parts;
   const count = parts.filter(p => p.status === 'measured').length;
   title.append(mk('span', 'lb-muted', ' · ' + detail.coverage + '% input coverage'));
+  if (detail.confidence) {
+    const c = detail.confidence, n = c.publishers.length;
+    title.append(mk('span', 'lb-support ' + c.level.toLowerCase(), ' · ' + c.level + ' confidence'));
+    box.append(mk('p','lb-how', c.direct + '% measured weight across ' + n + ' benchmark publisher' +
+      (n === 1 ? '' : 's') + (c.oldest ? ' · Oldest measurement ' + LB.date(c.oldest) : '') +
+      '. Confidence reflects coverage, source diversity and age. See methodology below.'));
+  }
   const wrap = mk('div', 'lb-wrap'), table = mk('table', 'lb-table');
   const headers = table.createTHead().insertRow();
   for (const label of ['Input', 'Evidence', 'Scaled', 'Weight', 'Points']) {
@@ -1356,7 +1407,9 @@ LB.coverage = (key) => ['breakdowns', (all, r, ctx) => {
   const d = all?.[key];
   if (!d) return '—';
   const b = LB.button(d.coverage + '%', () => LB.openModel(ctx.target, b), 'lb-linkish');
-  b.setAttribute('aria-label', r.model + ' ' + key + ' score breakdown, ' + d.coverage + '% measured');
+  const level = d.confidence?.level;
+  if (level) b.append(LB.node('small','lb-support ' + level.toLowerCase(),level + ' confidence'));
+  b.setAttribute('aria-label', r.model + ' ' + key + ' score breakdown, ' + d.coverage + '% measured' + (level ? ', ' + level + ' confidence' : ''));
   return b;
 }];
 
@@ -1978,6 +2031,121 @@ LB.tracking = (() => {
 })();
 </script>
 
+<script id="lb-fields">
+LB.fields = (() => {
+  const percent = v => Number.isFinite(v) ? Number(v.toFixed(2)) + '%' : '—';
+  const solvedCost = (cost, pct) => Number.isFinite(cost) && cost >= 0 && Number.isFinite(pct) && pct > 0
+    ? cost * 100 / pct : null;
+  function uptime(sample) {
+    const obs = (sample?.routes || []).map(r => r.uptime).filter(Number.isFinite);
+    if (!obs.length) return '—';
+    const lo = percent(Math.min(...obs)), hi = percent(Math.max(...obs));
+    return lo === hi ? hi : lo + ' – ' + hi;
+  }
+  return { percent, solvedCost, uptime };
+})();
+</script>
+
+<script>
+(() => {
+  const mk = LB.node;
+  const { percent, solvedCost, uptime } = LB.fields;
+  const descriptions = {
+    programbench: 'How often did the rebuilt program pass every test? Estimated cost per solve divides mean test cost by the fraction fully resolved, including spend on failed attempts.',
+    webapps: 'How well did the model build working web apps in OpenHands? These scores contribute to the Web and UI job.',
+    excel: 'How well did the model build and edit financial spreadsheets? The Data analysis job uses this test in place of the broader Vals Index.',
+    swe: 'Final release · 100 repository issues, three trials each. Pass@3 counts issues solved at least once. Excluded from live scores.',
+    swt: 'Claude Code · Tests must fail on the buggy code and pass after the fix. Only submissions with one matching model and the same agent are shown. Excluded from live scores.'
+  };
+  const reference = id => dash.data('models').meta?.find(m => m.label === 'Reference benchmarks')?.value?.[id];
+  const board = id => reference(id) || LB.rows('sources').find(s => s.id === id);
+  const task = document.getElementById('lb-task-test');
+  task.onchange = () => dash.draw('task-results');
+  function table(host, headings) {
+    const wrap = mk('div','lb-scroll'), t = mk('table','lb-table');
+    const header = t.createTHead().insertRow();
+    headings.forEach((name,i) => {
+      const th = mk('th',i ? '' : 'lb-l', name);
+      th.scope = 'col'; header.append(th);
+    });
+    wrap.append(t); host.append(wrap);
+    return t.createTBody();
+  }
+  dash.draw('task-results', el => {
+    el.replaceChildren();
+    const key = task.value, source = board(key);
+    if (!source || !LB.ok('models')) {
+      el.textContent = LB.skel(el,['models','sources']) ? 'Loading results…' : 'Benchmark unavailable.';
+      return;
+    }
+    el.classList.remove('dash-skeleton');
+    const intro = mk('p','lb-how');
+    intro.append(LB.external(source.title || source.name,source.url), ' · ' + LB.date(source.date || source.board_date) + ' · ' + descriptions[key]);
+    el.append(intro);
+    const isSWE = key === 'swe', isSWT = key === 'swt', program = key === 'programbench';
+    const field = isSWE ? 'resolved' : isSWT ? 'success' : 'score';
+    const rows = LB.rows('models').filter(LB.pass).map(m => [m, source.results?.[m.id] || m.task_tests?.[key]])
+      .filter(([,r]) => Number.isFinite(r?.[field]))
+      .sort(([a,x],[b,y]) => y[field] - x[field] || a.model.localeCompare(b.model));
+    if (!rows.length) {
+      el.append(mk('p','lb-how',source.status === 'stale' ? 'This board has aged out of the rankings.' : 'No matching models. Try clearing the filters.'));
+      return;
+    }
+    const columns = isSWE ? ['Resolved', 'Pass@3', 'Per problem', 'Effort'] : isSWT ? ['Success', 'Coverage gain']
+      : program ? ['Resolved', 'Per test', 'Est. per solve'] : ['Score', 'Per test'];
+    const body = table(el, ['Model', ...columns]);
+    for (const [model,r] of rows) {
+      const tr = body.insertRow(), cell = tr.insertCell();
+      const button = LB.button(model.model, () => LB.openModel(model.id,button), 'lb-model-link');
+      cell.className = 'lb-l'; cell.append(button);
+      const values = isSWE ? [percent(r.pass_at_3), LB.money(r.cost_per_problem), r.effort]
+        : isSWT ? [percent(r.coverage_gain)] : [LB.money(r.cost)];
+      if (program) values.push(LB.money(solvedCost(r.cost, r.score)));
+      tr.insertCell().append(LB.bar(100,percent)(r[field]));
+      for (const v of values) tr.insertCell().textContent = v;
+    }
+    el.append(mk('p','lb-how',rows.length + ' matching models · Costs in USD · A dash means unavailable.'));
+  });
+
+  LB.profileTests = row => {
+    const section = mk('div'), tests = mk('div','lb-profile-tests');
+    for (const key of Object.keys(descriptions)) {
+      const source = board(key), result = source?.results?.[row.id] || row.task_tests?.[key];
+      if (!source || !result) continue;
+      const card = mk('div','lb-test-result');
+      const label = source.title || source.name;
+      const value = result.score ?? result.resolved ?? result.success;
+      const detail = key === 'swt' ? source.harness + ' · success'
+        : key === 'swe' ? percent(result.pass_at_3) + ' Pass@3 · ' + LB.money(result.cost_per_problem) + ' / problem'
+        : Number.isFinite(result.cost) ? LB.money(result.cost) + ' / test' : 'Cost unavailable';
+      card.append(LB.external(label,source.url), mk('strong','',percent(value)),
+        mk('small','',detail), mk('small','',LB.date(source.date || source.board_date) + (source.results ? ' · Reference only' : '')));
+      tests.append(card);
+    }
+    if (tests.childElementCount) section.append(mk('h3','','Task benchmarks'), tests);
+    const sample = row.providers;
+    if (!sample?.routes?.length) return section;
+    const box = mk('details','lb-evidence lb-route-box'), summary = mk('summary','','OpenRouter providers · ' + sample.routes.length + ' routes');
+    summary.append(mk('small','', '24h uptime range ' + uptime(sample) + ' · Checked ' + LB.date(sample.date)));
+    const timing = sample.routes.some(r => Number.isFinite(r.latency_ms) || Number.isFinite(r.tokens_s));
+    const note = timing ? 'First token and output rate are 30-minute medians.' : 'Latency and output rates were unavailable at this check.';
+    box.append(summary, mk('p','lb-how','Uptime is measured per route over the preceding day. ' + note + ' Missing values show as a dash. These observations do not affect model scores.'));
+    const columns = ['Provider route','24h uptime'];
+    if (timing) columns.push('First token (ms)','Tokens/s');
+    const body = table(box,columns);
+    for (const r of sample.routes) {
+      const tr = body.insertRow();
+      const values = [r.provider,percent(r.uptime)];
+      if (timing) values.push(LB.s1(r.latency_ms), LB.s1(r.tokens_s));
+      for (const v of values) tr.insertCell().textContent = v;
+    }
+    if (row.specs?.provider_id) box.append(LB.external('View endpoint data','https://openrouter.ai/api/v1/models/' + row.specs.provider_id + '/endpoints'));
+    section.append(box);
+    return section;
+  };
+})();
+</script>
+
 <script>
 /* Model profile */
 dash.draw('model-detail', (el) => {
@@ -2035,7 +2203,7 @@ dash.draw('model-detail', (el) => {
       ['OpenRouter tokens a week', 'tokens_week_t', LB.weeklyTokens]])
   );
   head.append(LB.addToComparison(r), LB.watchButton(r), LB.saveNote());
-  el.replaceChildren(head, cats, LB.scoreDetails(r), grid);
+  el.replaceChildren(head, cats, LB.scoreDetails(r), LB.profileTests(r), grid);
 });
 dash.draw('model-spark', (el) => {
   const d = dash.data('history');
@@ -2073,7 +2241,7 @@ dash.draw('lead-qa-sub', (el) => LB.text(el, ['jobs'], () => {
 }));
 dash.draw('job-min', (el) => LB.text(el, ['jobs'], () => {
   const m = (dash.data('jobs').meta || []).find((x) => x && x.label === 'Needs at least');
-  return m ? String(m.value).replace(" of a job's weight", '') : '60%';
+  return m ? String(m.value).replace(" of a job's weight", ' of active weight') : '60% of active weight';
 }));
 dash.draw('job-select', (sel) => {
   const seen = new Map();
@@ -2085,7 +2253,7 @@ dash.draw('job-select', (sel) => {
 });
 dash.draw('job-weights', (el) => LB.text(el, ['jobs'], () => {
   const r = LB.rows('jobs').find((x) => x.job === LB.state.job);
-  return r ? 'Built from: ' + r.weights + '.' : null;
+  return r ? 'Default weights · ' + r.weights + '.' : null;
 }));
 dash.draw('t-job', (el) => {
   const d = dash.data('jobs');
@@ -2093,7 +2261,12 @@ dash.draw('t-job', (el) => {
   const fake = d.status === 'ok' ? { status: 'ok', data: d.data.filter((r) => r.job === LB.state.job) } : { status: d.status, data: [] };
   LB.table(el, '__job', 'rank', [
     ['rank', LB.rank, 'lb-rank'], ['model', (v, r, ctx) => LB.name(v, models.get(r.id) || r, ctx), 'lb-l lb-name'],
-    ['score', LB.bar(100)], ['coverage', (v) => LB.isNum(v) ? v + '%' : '—', 'lb-x'],
+    ['score', LB.bar(100)], ['coverage', (v,r) => {
+      const span = LB.node('span','', LB.isNum(v) ? v + '%' : '—');
+      const level = r.breakdown?.confidence?.level;
+      if (level) span.append(LB.node('small','lb-support ' + level.toLowerCase(),level + ' confidence'));
+      return span;
+    }, 'lb-x'],
     ['price_in', LB.money, 'lb-x'], ['price_out', LB.money, 'lb-x']
   ], { key: 'key', modelKey: 'id', rows: fake });
 });
@@ -2534,7 +2707,9 @@ LB.comparisonDetails = (el, models) => {
       }
       const meter = mk('div','lb-meter'), fillBar = mk('i');
       fillBar.style.width = r.coverage + '%'; meter.append(fillBar);
-      card.append(figures,meter,mk('small','', r.coverage + '% input coverage'),
+      const level = r.breakdown?.confidence?.level;
+      card.append(figures,meter,mk('small','lb-support ' + (level || '').toLowerCase(),
+        (level ? level + ' confidence · ' : '') + r.coverage + '% coverage'),
         mk('small','lb-muted', dates?.length ? 'Oldest score ' + LB.shortDate(dates[0]) : 'No score dates'),
         mk('small','lb-muted',priceDate(m) ? 'Prices from ' + LB.shortDate(priceDate(m)) : 'Price date unavailable'));
       list.append(card);
@@ -2608,14 +2783,20 @@ dash.draw('compare-models', el => {
     }
     row('Job score',jobs.map(j=>j?.score),LB.s1,1);
     row('Job coverage',jobs.map(j=>j?.coverage),v => v == null ? '—' : v+'%');
+    row('Job confidence',jobs.map(j=>j?.breakdown?.confidence?.level || '—'));
     for (const key of ['overall','coding','reasoning','value']) {
       row(key[0].toUpperCase()+key.slice(1), models.map(m=>m[key]), (v,i) => {
         const span = mk('span','',LB.s1(v)), d = models[i].breakdowns?.[key];
-        if (d) span.append(mk('small','lb-muted',d.coverage+'% measured'));
+        if (d) span.append(mk('small','lb-muted',d.coverage+'% measured' + (d.confidence ? ' · ' + d.confidence.level + ' confidence' : '')));
         return span;
       },1);
     }
     row('AA min / task', models.map(m=>m.aa_minutes_per_task), LB.s1, -1);
+    for (const [id, label] of [['programbench','ProgramBench'], ['webapps','Web apps'], ['excel','Excel modeling']]) {
+      row(label, models.map(m=>m.task_tests?.[id]?.score), LB.fields.percent, 1);
+    }
+    row('Provider uptime', models.map(m=>m.providers), p => LB.fields.uptime(p));
+    row('Uptime checked', models.map(m=>m.providers?.date), LB.shortDate);
     row('Input / 1M',models.map(m=>m.price_in),LB.money,-1);
     row('Output / 1M',models.map(m=>m.price_out),LB.money,-1);
     row('Price source',models.map(m=>[m.price_source,priceDate(m)].filter(Boolean).join(' · ') || 'Unknown'));

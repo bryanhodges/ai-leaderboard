@@ -56,7 +56,7 @@ class TestCollect(unittest.TestCase):
             replace.assert_not_called()
 
     def test_second_feed_failure_or_invalid_result_never_publishes_first_feed(self):
-        def incomplete(raw, download):
+        def incomplete(raw, download, name):
             raw["scores"]["price_out"].clear()
             return []
 
@@ -66,8 +66,60 @@ class TestCollect(unittest.TestCase):
                     self.refresh(("prices", "vals"), write=True)
                 self.assertEqual(self.path.read_bytes(), self.original)
 
+    def test_keep_going_discards_partial_and_invalid_feeds(self):
+        def partial(raw, download, name):
+            raw["models"]["a"]["name"] = "discard"
+            raise ValueError("missing row")
+
+        def invalid(raw, download):
+            raw["scores"]["price_in"]["a"] = -5
+            return []
+
+        with patch.object(collect.vals, "collect", partial), patch.object(collect.rankings, "collect", invalid):
+            with self.assertRaisesRegex(ValueError, "No selected feed"):
+                self.refresh(("vals", "rankings"), write=True, keep_going=True)
+            self.assertEqual(self.path.read_bytes(), self.original)
+            self.refresh(("vals", "prices", "rankings"), write=True, keep_going=True)
+        result = json.loads(self.path.read_bytes())
+        self.assertEqual(result["models"]["a"]["name"], "A")
+        self.assertEqual(result["scores"]["price_in"]["a"], 3)
+
+    def test_unexpected_parser_failure_isolated_but_interrupts_still_stop(self):
+        with patch.object(collect.vals, "collect", side_effect=TypeError("changed upstream schema")):
+            with self.assertRaises(TypeError):
+                self.refresh(("vals", "prices"))
+            self.assertTrue(self.refresh(("vals", "prices"), keep_going=True))
+        with patch.object(collect.vals, "collect", side_effect=KeyboardInterrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                self.refresh(("prices", "vals"), keep_going=True, write=True)
+        self.assertEqual(self.path.read_bytes(), self.original)
+
+    def test_provider_only_refresh_leaves_rank_date_alone(self):
+        def populate(raw, download, today):
+            raw["provider_stats"] = {"a": {"date": today, "routes": [
+                {"provider": "Lab", "uptime": 90, "latency_ms": None, "tokens_s": None}]}}
+            return []
+        with patch.object(collect.providers, "collect", populate):
+            self.refresh(("providers",), write=True)
+        result = json.loads(self.path.read_bytes())
+        self.assertEqual(result["read_on"], "2026-07-01")
+        self.assertEqual(result["provider_stats"]["a"]["date"], "2026-07-02")
+
+    def test_credentials_are_sent_only_to_openrouter_provider_endpoints(self):
+        with patch.dict(collect.os.environ, {"OPENROUTER_API_KEY": "fixture"}), patch.object(collect, "build_opener") as opener:
+            response = opener.return_value.open.return_value.__enter__.return_value
+            response.status = 200
+            response.read.return_value = b"test"
+            for url in (collect.vals.VALS_URL, collect.openrouter.URL, collect.rankings.URL):
+                collect.fetch(url)
+                self.assertFalse(opener.return_value.open.call_args.args[0].has_header("Authorization"))
+            collect.fetch(collect.openrouter.URL + "/lab/model/endpoints")
+            request = opener.return_value.open.call_args.args[0]
+            self.assertEqual(request.get_header("Authorization"), "Bearer fixture")
+            self.assertFalse(request.headers.get("Authorization"))
+
     def test_reject_future_and_regressing_board_dates(self):
-        def change_date(raw, download):
+        def change_date(raw, download, name):
             raw["sources"][0]["board_date"] = day
             return []
 

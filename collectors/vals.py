@@ -169,11 +169,13 @@ def _read(data, url, models):
     }
 
 
-def collect(raw, fetch):
-    """Stage both boards before publishing any change. Keep old dates on failed checks."""
+def collect(raw, fetch, only=None):
+    """Stage the selected board, or the pair for callers requesting an atomic import."""
     sources = {s["id"]: s for s in raw["sources"]}
     changes, messages = [], []
     for sid, url in (("vals", VALS_URL), ("tbench", TBENCH_URL)):
+        if only and sid != only:
+            continue
         source = sources[sid]
         if source["url"] != url:
             raise ValueError(f"{sid} source changed. Review the benchmark version before collecting.")

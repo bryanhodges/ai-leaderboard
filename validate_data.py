@@ -93,6 +93,79 @@ def validate_specs(raw):
         check_date(spec.get("checked"), f"{where} checked")
 
 
+def check_number(value, where, maximum=None):
+    if not build.is_number(value) or value < 0 or (maximum is not None and value > maximum):
+        raise ValueError(f"{where}: invalid measurement {value!r}")
+
+
+def validate_provider_stats(raw):
+    stats = raw.get("provider_stats", {})
+    if not isinstance(stats, dict):
+        raise ValueError("raw.json: provider_stats must be an object")
+    for key, sample in stats.items():
+        where = f"raw.json provider_stats[{key}]"
+        if key not in raw.get("model_specs", {}) or not isinstance(sample, dict):
+            raise ValueError(f"{where}: expected a snapshot for a known route")
+        check_date(sample.get("date"), where)  # Independent of the benchmark snapshot.
+        routes = records(sample, "routes", where)
+        if not routes:
+            raise ValueError(f"{where}: empty provider list")
+        seen = set()
+        for route in routes:
+            require_text(route, where, "provider")
+            name = route["provider"].strip().casefold()
+            if name in seen or not name.isprintable():
+                raise ValueError(f"{where}: duplicate or invalid provider {name!r}")
+            seen.add(name)
+            for field in ("uptime", "latency_ms", "tokens_s"):
+                if route.get(field) is not None:
+                    check_number(route[field], f"{where} {field}", 100 if field == "uptime" else None)
+
+
+def validate_task_costs(raw):
+    costs = raw.get("task_costs", {})
+    expected = raw["scores"].keys() & {"programbench", "webapps", "excel"}
+    if not isinstance(costs, dict) or costs.keys() != expected:
+        raise ValueError("raw.json: task_costs must match the task benchmarks in scores")
+    for metric, prices in costs.items():
+        # An unsuccessful task can have no published cost. Never treat a missing rate as free.
+        if not isinstance(prices, dict) or prices.keys() - raw["scores"][metric].keys():
+            raise ValueError(f"raw.json task_costs[{metric}]: model IDs must have scores")
+        for key, price in prices.items():
+            check_number(price, f"raw.json task_costs[{metric}][{key}]")
+
+
+def validate_references(raw):
+    refs = raw.get("references", {})
+    if not isinstance(refs, dict) or refs.keys() - {"swe", "swt"}:
+        raise ValueError("raw.json: invalid references")
+    for name, ref in refs.items():
+        where = f"raw.json references[{name}]"
+        if not isinstance(ref, dict) or not isinstance(ref.get("results"), dict) or not ref["results"]:
+            raise ValueError(f"{where}: expected benchmark results")
+        require_text(ref, where, "title")
+        check_url(ref, where)
+        check_date(ref.get("date"), where, raw["read_on"])
+        if name == "swe":
+            for field in ("tasks", "runs"):
+                if type(ref.get(field)) is not int or ref[field] < 1:
+                    raise ValueError(f"{where}: invalid {field}")
+        else:
+            require_text(ref, where, "harness")
+        for key, row in ref["results"].items():
+            label = f"{where}[{key}]"
+            if key not in raw["models"] or not isinstance(row, dict):
+                raise ValueError(f"{label}: expected results for a known model")
+            if name == "swe":
+                require_text(row, label, "effort")
+                check_number(row.get("pass_at_3"), f"{label} pass_at_3", 100)
+                check_number(row.get("resolved"), f"{label} resolved", row["pass_at_3"])
+                check_number(row.get("cost_per_problem"), f"{label} cost_per_problem")
+            else:
+                for field in ("success", "coverage_gain"):
+                    check_number(row.get(field), f"{label} {field}", 100)
+
+
 def validate_daily_prices(history, snapshot):
     if "meta" not in history:
         return
@@ -134,6 +207,9 @@ def validate_inputs(raw, watch, history):
     for key, model in raw["models"].items():
         require_text(model, f"raw.json models[{key}]", "name", "org")
     validate_specs(raw)
+    validate_provider_stats(raw)
+    validate_task_costs(raw)
+    validate_references(raw)
 
     scores = raw["scores"]
     boards = build.SCORED_METRICS | {"openrouter_tokens_t"}

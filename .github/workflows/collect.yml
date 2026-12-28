@@ -9,7 +9,7 @@ on:
         description: Feeds to collect
         type: choice
         default: all
-        options: [all, livebench, vals, rankings, prices]
+        options: [all, livebench, vals, tbench, rankings, prices, programbench, webapps, excel, providers]
 
 permissions:
   contents: read
@@ -38,10 +38,16 @@ jobs:
         shell: bash
         env:
           SOURCE: ${{ inputs.source || 'all' }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           args=()
           if [[ "$SOURCE" != all ]]; then args+=(--source "$SOURCE"); fi
-          python -I collect.py --write "${args[@]}" | tee collection.txt
+          python -I collect.py --write --keep-going "${args[@]}" | tee collection.txt
+          skipped=$(awk '/^\[[a-z]+\] skipped, retaining/ {print $1}' collection.txt)
+          if [[ -n "$skipped" ]]; then
+            echo "::warning::Some feeds failed. Check the collection log for details."
+            echo "Retained prior data for $skipped. Check the collection log before merging." >> "$GITHUB_STEP_SUMMARY"
+          fi
           if ! git diff --quiet -- raw.json; then
             echo 'changed=true' >> "$GITHUB_OUTPUT"
           else
@@ -87,8 +93,15 @@ jobs:
           git commit -m "Refresh leaderboard data for $(date -u +%F)"
           git push origin "HEAD:refs/heads/$branch"
           run="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          if ! gh pr create --base main --head "$branch" --title "$(git log -1 --format=%s)" \
-            --body "Please review source dates, model matches, price changes and ranking movements. The [collection log and patch]($run) include the checked data. This run passed the offline build and regression tests."; then
-            echo "PR creation failed. Review the [candidate branch]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch) or use the run artifact." >> "$GITHUB_STEP_SUMMARY"
+          compare="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1"
+          if result=$(gh pr create --base main --head "$branch" --title "$(git log -1 --format=%s)" \
+            --body "Review dates, skipped feeds, prices and ranking changes in the [collection log and patch]($run). Offline checks passed." 2>&1); then
+            echo "Review the refresh at $result" >> "$GITHUB_STEP_SUMMARY"
+          elif [[ "$result" == *'GitHub Actions is not permitted to create or approve pull requests'* ]]; then
+            echo "::warning::Automatic PR creation is disabled. Open the checked branch from the run summary."
+            echo "[Create a review PR]($compare) from the validated candidate. GitHub Actions cannot open PRs in this repository." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "$result" >&2
+            echo "PR creation failed. [Review the branch]($compare) or use the patch." >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
