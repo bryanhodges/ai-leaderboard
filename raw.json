@@ -1,14 +1,14 @@
 {
  "_about": "Daily benchmark, price and provider snapshots. Run collect.py to check supported feeds. Keep stable model IDs for history. Read REFRESH.md before adding sources.",
- "read_on": "2026-12-27",
- "edition_date": "2026-12-27",
- "edition": "Afternoon",
+ "read_on": "2026-12-28",
+ "edition_date": "2026-12-28",
+ "edition": "Morning",
  "sources": [
   {
    "id": "aa",
    "name": "Artificial Analysis Intelligence Index",
    "url": "https://artificialanalysis.ai/leaderboards/models",
-   "board_date": "2026-12-26",
+   "board_date": "2026-12-28",
    "read_how": "browser",
    "used_for": "Overall, Value, Speed",
    "status": "used",
@@ -124,11 +124,11 @@
    "id": "openrouter",
    "name": "OpenRouter usage rankings (weekly tokens)",
    "url": "https://openrouter.ai/rankings",
-   "board_date": "2026-12-26",
+   "board_date": "2026-12-27",
    "read_how": "cached copy",
    "used_for": "Popularity (not scored)",
    "status": "used",
-   "note": "Top 10 by tokens processed in the week ending 2026-12-26.",
+   "note": "Top 10 by tokens processed in the week ending 2026-12-27.",
    "metrics": [
     "openrouter_tokens_t"
    ]
@@ -170,12 +170,12 @@
    "id": "openrouter_prices",
    "name": "OpenRouter list prices (via BenchLM)",
    "url": "https://benchlm.ai/hosts/openrouter",
-   "board_date": "2026-12-14",
+   "board_date": "2026-12-21",
    "read_how": "fetch",
    "used_for": "Token prices, cost calculator",
    "status": "used",
    "metrics": [],
-   "note": "OpenRouter's per-token prices for models whose makers' own price pages couldn't be read. Anthropic and DeepSeek prices come from their own pages. Still the Dec 14 read when checked on Dec 21."
+   "note": "OpenRouter's per-token prices for models whose makers' own price pages couldn't be read. Anthropic and DeepSeek prices come from their own pages. Dec 21 update from BenchLM."
   },
   {
    "id": "swebench",
@@ -1356,7 +1356,7 @@
   "aa_cost_per_task": {
    "fable-5.2": 32.67,
    "gpt-6.3-astra": 8.71,
-   "gemini-4-neon": 7.54,
+   "gemini-4-neon": 10.81,
    "opus-5.5": 12.22,
    "gemini-4-carbon": 8.75,
    "gemini-helium": 3.8,
@@ -1394,9 +1394,9 @@
    "muse-glimmer-1.5": 2.77
   },
   "aa_minutes_per_task": {
-   "fable-5.2": 51.6,
-   "gpt-6.3-astra": 18.5,
-   "gemini-4-neon": 20.8,
+   "fable-5.2": 51.3,
+   "gpt-6.3-astra": 16.0,
+   "gemini-4-neon": 22.1,
    "opus-5.5": 28.2,
    "gemini-4-carbon": 28.6,
    "gemini-helium": 12.1,
@@ -1428,7 +1428,7 @@
    "qwen4-35b-a3b": 49.2,
    "inkling-2-mini": 38.9,
    "nemotron-3.5-super-vl": 5.5,
-   "opus-5.6": 26.5,
+   "opus-5.6": 27.5,
    "sonnet-5.6": 21.9,
    "deepseek-v4.1-flash-1017": 10.3,
    "muse-glimmer-1.5": 11.3
@@ -1710,13 +1710,14 @@
    "haiku-5.5": 30.12
   },
   "openrouter_tokens_t": {
-   "deepseek-v4.1-flash-1214": 110.0,
-   "deepseek-v4.1-flash-1017": 29.6,
-   "gpt-6-luna": 7.39,
-   "glm-5.3-flash": 6.54,
-   "opus-5.5": 5.22,
-   "muse-ember-1.1": 6.48,
-   "kimi-k3.1-pro": 5.16
+   "deepseek-v4.1-flash-1214": 118.0,
+   "deepseek-v4.1-flash-1017": 29.1,
+   "gpt-6-luna": 7.69,
+   "glm-5.3-flash": 6.52,
+   "muse-ember-1.1": 6.51,
+   "kimi-k3.1-pro": 5.2,
+   "opus-5.5": 4.98,
+   "nemotron-3.5-super-vl": 3.56
   },
   "price_in": {
    "fable-5.2": 8,
@@ -1733,11 +1734,11 @@
    "gemini-4-neon": 3,
    "gemini-4-carbon": 4,
    "gemini-4-hydrogen": 1.5,
-   "kimi-k3.1-pro": 0.21,
+   "kimi-k3.1-pro": 0.23,
    "minimax-m4": 0.8,
    "qwen4-max": 1.43,
    "glm-5.4": 1.4,
-   "glm-5.3-flash": 0.074,
+   "glm-5.3-flash": 0.042,
    "muse-wonder": 4,
    "grok-4.7": 2,
    "muse-spark-1.3": 1.25,
@@ -1747,13 +1748,13 @@
    "ling-3.2-flash": 0.3,
    "ernie-5.5-flash": 0.28,
    "mimo-v2.6-pro": 0.43,
-   "inkling-2-small": 0.3,
-   "inkling-2-mini": 0.075,
+   "inkling-2-small": 0.15,
+   "inkling-2-mini": 0.025,
    "minimax-m3.1-flash": 0.15,
-   "qwen4-35b-a3b": 0.024,
+   "qwen4-35b-a3b": 0.02,
    "mistral-large-4": 0.7,
    "nemotron-3.5-super-vl": 0.15,
-   "deepseek-v4.1-flash-1017": 0.15,
+   "deepseek-v4.1-flash-1017": 0.098,
    "muse-glimmer-1.5": 0.13,
    "opus-5.6": 4,
    "sonnet-5.6": 2
@@ -1773,11 +1774,11 @@
    "gemini-4-neon": 15,
    "gemini-4-carbon": 20,
    "gemini-4-hydrogen": 7.5,
-   "kimi-k3.1-pro": 8.1,
+   "kimi-k3.1-pro": 8.99,
    "minimax-m4": 3.1,
    "qwen4-max": 4.28,
    "glm-5.4": 4.4,
-   "glm-5.3-flash": 0.24,
+   "glm-5.3-flash": 0.18,
    "muse-wonder": 20,
    "grok-4.7": 6,
    "muse-spark-1.3": 4.25,
@@ -1787,13 +1788,13 @@
    "ling-3.2-flash": 0.9,
    "ernie-5.5-flash": 1.13,
    "mimo-v2.6-pro": 0.87,
-   "inkling-2-small": 1,
-   "inkling-2-mini": 0.3,
+   "inkling-2-small": 0.5,
+   "inkling-2-mini": 0.099,
    "minimax-m3.1-flash": 0.6,
-   "qwen4-35b-a3b": 0.14,
+   "qwen4-35b-a3b": 0.15,
    "mistral-large-4": 2.1,
    "nemotron-3.5-super-vl": 0.47,
-   "deepseek-v4.1-flash-1017": 0.6,
+   "deepseek-v4.1-flash-1017": 0.29,
    "muse-glimmer-1.5": 0.9,
    "opus-5.6": 20,
    "sonnet-5.6": 10
@@ -2176,16 +2177,12 @@
  },
  "openrouter_other": [
   {
-   "model": "DeepSeek V4.1 Flash (base)",
-   "tokens_week_t": 10.7
-  },
-  {
    "model": "Hy4.1 flash (Tencent)",
-   "tokens_week_t": 9.64
+   "tokens_week_t": 13.9
   },
   {
-   "model": "Hy4 flash (Tencent)",
-   "tokens_week_t": 4.17
+   "model": "DeepSeek V4.1 Flash (base)",
+   "tokens_week_t": 10.4
   }
  ],
  "arena_boards": {
@@ -2242,6 +2239,33 @@
   "sonnet-5.6": "Anthropic"
  },
  "news": [
+  {
+   "date": "2026-12-28",
+   "kind": "product",
+   "org": "OpenAI",
+   "title": "GPT-Ada editable 3D animation preview",
+   "detail": "OpenAI shared a preview of GPT-Ada in its Voyager program driving professional 3D tools via code to generate fully editable characters, environments, and continuous physics simulations for animated films and playable games.",
+   "source_name": "Emergent, Dec 28, 2026",
+   "url": "https://emergent.sh/news/openai-previews-gpt-ada-editable-3d-animation"
+  },
+  {
+   "date": "2026-12-27",
+   "kind": "product",
+   "org": "Google",
+   "title": "Gemini Gems replaced with Skills",
+   "detail": "Google announced it is replacing custom Gemini Gems with Skills across free and paid Gemini tiers, allowing custom instructions and knowledge to load automatically across any chat and combine dynamically, with personal accounts migrating first and Workspace accounts following in 2027.",
+   "source_name": "Emergent, Dec 27, 2026",
+   "url": "https://emergent.sh/news/google-replaces-gemini-gems-skills"
+  },
+  {
+   "date": "2026-12-27",
+   "kind": "product",
+   "org": "Vercel",
+   "title": "AI Gateway Auto Routing public beta",
+   "detail": "Vercel moved AI Gateway Auto Routing to public beta, routing vercel/auto requests across four difficulty tiers (Light, Standard, Advanced, Frontier) using a decision model classifier at standard per-token rates with no routing surcharge.",
+   "source_name": "Emergent, Dec 27, 2026",
+   "url": "https://emergent.sh/news/vercel-ai-gateway-auto-routing-public-beta"
+  },
   {
    "date": "2026-12-26",
    "kind": "research",
