@@ -4,6 +4,7 @@ import copy
 from datetime import datetime, timedelta, timezone
 from http.client import HTTPException
 import json
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -15,12 +16,13 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
-from collectors import livebench, openrouter, rankings, vals
+from collectors import livebench, openrouter, providers, rankings, specialists, vals
 from validate_data import read_json, validate_inputs
 
 HOSTS = {"livebench.ai", "www.vals.ai", "openrouter.ai"}
 LIMIT = 12 * 1024 * 1024
-SOURCES = {"livebench": livebench, "vals": vals, "rankings": rankings, "prices": openrouter}
+SOURCES = {"livebench": livebench, "vals": vals, "tbench": vals, "rankings": rankings, "prices": openrouter,
+           "programbench": specialists, "webapps": specialists, "excel": specialists, "providers": providers}
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -33,6 +35,9 @@ def fetch(url):
     if parts.scheme != "https" or parts.netloc not in HOSTS:
         raise ValueError("Unsupported source URL")
     request = Request(url, headers={"User-Agent": "AI-Leaderboard/1.0 (+https://github.com/bryanhodges/ai-leaderboard)"})
+    token = os.environ.get("OPENROUTER_API_KEY")
+    if token and url.startswith(openrouter.URL + "/") and parts.path.endswith("/endpoints"):
+        request.add_unredirected_header("Authorization", "Bearer " + token)
     for attempt in range(3):
         try:
             with build_opener(NoRedirect()).open(request, timeout=25) as response:
@@ -61,8 +66,8 @@ def central_time(utc):
         return utc.astimezone(timezone(timedelta(hours=-5 if summer else -6)))
 
 
-def refresh(root, names, now, *, write=False, download=fetch):
-    """Apply the entire selection or leave all inputs untouched."""
+def refresh(root, names, now, *, write=False, download=fetch, keep_going=False):
+    """Validate each feed on a disposable copy. Strict by default for local runs."""
     path = root / "raw.json"
     original = read_json(path)
     watch = read_json(root / "watchlist.json")
@@ -72,28 +77,51 @@ def refresh(root, names, now, *, write=False, download=fetch):
     local = central_time(now)
     if today < original["read_on"] or local.date().isoformat() < original.get("edition_date", ""):
         raise ValueError("Cannot roll back the snapshot or edition date")
-    raw = copy.deepcopy(original)
+    raw = original
+    succeeded = 0
     for name in dict.fromkeys(names):
         module = SOURCES[name]
-        args = (today,) if name == "prices" else ()
-        messages = module.collect(raw, download, *args)
+        args = ()
+        if module in (providers, openrouter):
+            args = (today,)
+        elif module in (vals, specialists):
+            args = (name,)
+        draft = copy.deepcopy(raw)
+        try:
+            messages = module.collect(draft, download, *args)
+            if draft != raw:
+                previous = {s["id"]: s.get("board_date") or "" for s in raw["sources"]}
+                for source in draft["sources"]:
+                    board = source.get("board_date") or ""
+                    old = previous.get(source["id"], "")
+                    if board != old and not old <= board <= today:
+                        raise ValueError(f"Unexpected date for {source['id']}: {board}")
+                # Operational metadata does not create a synthetic day of rankings.
+                if name != "providers":
+                    draft.update(read_on=today, edition_date=local.date().isoformat(),
+                                 edition="Morning" if local.hour < 12 else "Afternoon")
+                validate_inputs(draft, watch, history)
+        except (Exception, SystemExit) as exc:
+            # Isolate unexpected parser errors too. build.validate_raw raises
+            # SystemExit on invalid values. Interrupts must still stop the job.
+            if not keep_going:
+                raise
+            print(f"[{name}] skipped, retaining previous observations: {type(exc).__name__} {exc}")
+            continue
+        succeeded += 1
+        raw = draft
         for line in messages or ["unchanged"]:
             print(f"[{name}] {line}")
 
+    if not succeeded:
+        raise ValueError("No selected feed passed validation")
     if raw == original:
         print("No changes.")
         return False
 
-    previous = {s["id"]: s.get("board_date") or "" for s in original["sources"]}
-    for source in raw["sources"]:
-        board = source.get("board_date") or ""
-        if board != previous[source["id"]] and not previous[source["id"]] <= board <= today:
-            raise ValueError(f"Unexpected date for {source['id']}: {board}")
-    raw.update(read_on=today, edition_date=local.date().isoformat(),
-               edition="Morning" if local.hour < 12 else "Afternoon")
     validate_inputs(raw, watch, history)
     for metric, scores in raw["scores"].items():
-        old = original["scores"][metric]
+        old = original["scores"].get(metric, {})
         for key in sorted(scores.keys() | old.keys()):
             if old.get(key) != scores.get(key):
                 print(f"  {metric} {key}: {old.get(key)} -> {scores.get(key)}")
@@ -114,8 +142,9 @@ if __name__ == "__main__":
     parser.add_argument("--source", action="append", choices=SOURCES,
                         help="Select one or more feeds by repeating this flag. Defaults to all.")
     parser.add_argument("--write", action="store_true", help="Replace raw.json only after validation.")
+    parser.add_argument("--keep-going", action="store_true", help="Keep validated feeds if another feed fails.")
     args = parser.parse_args()
     try:
-        refresh(ROOT, args.source or SOURCES, datetime.now(timezone.utc), write=args.write)
+        refresh(ROOT, args.source or SOURCES, datetime.now(timezone.utc), write=args.write, keep_going=args.keep_going)
     except (ValueError, KeyError, OSError, HTTPException) as exc:
         sys.exit(f"Collection failed. No update published. {exc}")

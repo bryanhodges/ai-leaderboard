@@ -92,6 +92,12 @@ class TestVals(unittest.TestCase):
                     vals.collect(self.raw, self.pages.__getitem__)
                 self.assertEqual(self.raw, before)
 
+    def test_terminal_and_index_can_succeed_independently(self):
+        del self.pages[vals.TBENCH_URL]
+        vals.collect(self.raw, self.pages.__getitem__, "vals")
+        self.assertEqual(self.raw["scores"]["tbench"], {"muse-wonder-full": 70})
+        self.assertEqual(self.raw["scores"]["vals_index"]["muse-wonder"], 60.01)
+
     def test_bad_cost_and_duplicate_run(self):
         index = self.pages[vals.VALS_URL]
         for invalid in (index.replace(b"$0.00", b"-"), index.replace(b"12-05", b"12-11")):

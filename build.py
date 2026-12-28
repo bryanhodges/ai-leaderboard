@@ -37,25 +37,26 @@ STALE_DAYS = 45       # a scored board older than this (by its own date) drops o
 NEWS_DAYS = 30        # news items shown on the page
 # "Best model for..." jobs: metric -> weight. "cheap" is a 0-100 score for low token
 # prices (log scale, 3 parts input to 1 part output); "overall" is the Overall score.
-# Every other metric is scaled so its board leader scores 100. A model needs at least
-# MIN_JOB_COVER of a job's weight in real (non-imputed) boards to be ranked for it.
+# Every other metric is scaled so its board leader scores 100. Eligibility uses
+# active boards. Reported coverage always uses the full default mix.
 JOBS = {
-    "qa": {"name": "Test automation and QA", "weights": {"lb_coding": 0.25, "tbench": 0.25, "lb_browser": 0.2, "lb_agentic": 0.15, "cheap": 0.15}},
-    "agents": {"name": "Coding agents", "weights": {"tbench": 0.4, "lb_agentic": 0.25, "lb_coding": 0.2, "arena_webdev": 0.15}},
+    "qa": {"name": "Test automation and QA", "weights": {"lb_coding": 0.2, "tbench": 0.25, "lb_browser": 0.15, "lb_agentic": 0.1, "programbench": 0.15, "cheap": 0.15}},
+    "agents": {"name": "Coding agents", "weights": {"tbench": 0.35, "lb_agentic": 0.15, "lb_coding": 0.15, "programbench": 0.2, "arena_webdev": 0.15}},
     "bulk": {"name": "Cheap bulk work", "weights": {"overall": 0.45, "cheap": 0.55}, "min_overall": VALUE_FLOOR},
     "reasoning": {"name": "Hard reasoning and research", "weights": {"lb_reasoning": 0.25, "arc_agi_2": 0.2, "arc_agi_3": 0.2, "lb_research": 0.2, "vals_index": 0.15}},
-    "data": {"name": "Data analysis", "weights": {"lb_data": 0.5, "vals_index": 0.3, "lb_reasoning": 0.2}},
-    "frontend": {"name": "Web and UI building", "weights": {"lb_design": 0.4, "arena_webdev": 0.35, "lb_coding": 0.25}},
+    "data": {"name": "Data analysis", "weights": {"lb_data": 0.4, "excel": 0.5, "lb_reasoning": 0.1}},
+    "frontend": {"name": "Web and UI building", "weights": {"lb_design": 0.25, "webapps": 0.35, "arena_webdev": 0.25, "lb_coding": 0.15}},
 }
 MIN_JOB_COVER = 0.6
+TASK_TESTS = {"programbench": "ProgramBench", "webapps": "Vibe Code Bench v1.1.1", "excel": "Excel Modeling v1.1"}
 METRIC_NAMES = {"aa_index": "Artificial Analysis index", "lb_overall": "LiveBench overall", "vals_index": "Vals Index",
                 "arena_text": "LMArena Text", "lb_coding": "LiveBench Coding", "tbench": "Terminal-Bench 4.1",
                 "arena_webdev": "LMArena WebDev", "lb_reasoning": "LiveBench Reasoning", "arc_agi_2": "ARC-AGI-2",
                 "arc_agi_3": "ARC-AGI-3", "hle": "Humanity's Last Exam", "lb_browser": "LiveBench Browser Use",
                 "lb_agentic": "LiveBench Agentic", "lb_research": "LiveBench Research", "lb_data": "LiveBench Data Analysis",
-                "lb_design": "LiveBench Design", "cheap": "low token price", "overall": "Overall score"}
+                "lb_design": "LiveBench Design", "cheap": "low token price", "overall": "Overall score", **TASK_TESTS}
 ELO_METRICS = {"arena_text", "arena_webdev"}
-PERCENT_METRICS = {"lb_overall", "lb_coding", "lb_agentic", "lb_reasoning", "lb_design", "lb_browser",
+PERCENT_METRICS = {*TASK_TESTS, "lb_overall", "lb_coding", "lb_agentic", "lb_reasoning", "lb_design", "lb_browser",
                    "lb_data", "lb_research", "vals_index", "tbench", "arc_agi_2", "arc_agi_3", "hle"}
 SCORED_METRICS = (
     {m for c in COMBOS.values() for m in c["weights"]}
@@ -294,7 +295,38 @@ def blend_scores(normed, weights, elig, regressable=None, *, inputs=None):
     return scores
 
 
-def score_breakdowns(inputs, weights, normed, raw, stale):
+def evidence_rating(parts, today, overall=None):
+    """Describe support, not a probability. Count each publisher once."""
+    publishers, dates = set(), []
+    direct = 0
+    for part in parts:
+        if part["status"] == "derived" and overall:
+            nested = overall["confidence"]
+            direct += part["default_weight"] * nested["direct"] / 100
+            publishers.update(nested["publishers"])
+            if nested["oldest"]:
+                dates.append(nested["oldest"])
+        if part["status"] != "measured":
+            continue
+        if part["date"]:
+            dates.append(part["date"])
+        direct += part["default_weight"]
+        source = part["source"]
+        if source and part["metric"] != "cheap":
+            if source in ("vals", "tbench", *TASK_TESTS):
+                source = "vals"
+            elif source in ELO_METRICS:
+                source = "arena"
+            publishers.add(source)
+    oldest = min(dates, default=None)
+    rating = "Limited"
+    if len(publishers) >= 2 and direct >= 60:
+        fresh = oldest and 0 <= days_between(oldest, today) <= 30
+        rating = "High" if direct >= 80 and fresh else "Moderate"
+    return {"level": rating, "publishers": sorted(publishers), "direct": round(direct), "oldest": oldest}
+
+
+def score_breakdowns(inputs, weights, normed, raw, stale, overall=None):
     """Explain a blend without changing its scores or eligibility.
 
     Coverage uses the configured weights, just like job eligibility. Effective
@@ -337,7 +369,8 @@ def score_breakdowns(inputs, weights, normed, raw, stale):
                 "default_weight": round(100 * w / configured, 8), "weight": round(100 * weight, 8),
                 "contribution": round(val * weight, 10) if val is not None else None,
             })
-        result[k] = {"coverage": round(100 * (covered / configured)), "parts": parts}
+        result[k] = {"coverage": round(100 * (covered / configured)), "parts": parts,
+                     "confidence": evidence_rating(parts, raw["read_on"], (overall or {}).get(k))}
     return result
 
 
@@ -445,18 +478,21 @@ def score(raw):
                 n_vals = norm(m, filled, boards)
                 if n_vals:
                     job_pct[m] = n_vals
+        # Only relax eligibility for whole missing feeds, never individual holes.
+        active_weight = sum(w_spec[m] for m, values in job_pct.items() if values)
         covs = {}
         for k in models:
             if spec.get("min_overall") is not None and overall.get(k, -1) < spec["min_overall"]:
                 continue
             real_w = sum(w for m, w in w_spec.items() if k in real_sets.get(m, ()))
             cover = real_w / tw if tw > 0 else 0.0
-            if cover >= MIN_JOB_COVER:
+            skill = any(m != "cheap" and k in real_sets.get(m, ()) for m in w_spec)
+            if skill and real_w + 1e-9 >= MIN_JOB_COVER * active_weight:
                 covs[k] = cover
         regressable = {m for m in job_pct if not (m in ELO_METRICS and not boards[m].get("impute"))}
         inputs = {}
         blended = blend_scores(job_pct, w_spec, list(covs), regressable, inputs=inputs)
-        job_breakdowns[j] = score_breakdowns(inputs, w_spec, job_pct, raw, stale)
+        job_breakdowns[j] = score_breakdowns(inputs, w_spec, job_pct, raw, stale, breakdowns["overall"])
         jobs[j] = {k: (blended[k], covs[k]) for k in blended}
     return {"combined": combined, "value": value, "speed": mins, "ranks": ranks,
             "imputed": imputed, "stale": stale, "jobs": jobs,
@@ -543,7 +579,7 @@ def main():
         if h["id"] not in first_seen or h["date"] < first_seen[h["id"]]:
             first_seen[h["id"]] = h["date"]
 
-    rows, price_only = [], []
+    rows, unranked = [], []
     for k, m in models.items():
         row = {
             "model": m["name"],
@@ -591,14 +627,21 @@ def main():
         row["value_floor"] = VALUE_FLOOR
         row["speed_floor"] = SPEED_FLOOR
         row["breakdowns"] = {n: b[k] for n, b in s["breakdowns"].items() if k in b}
+        row["task_tests"] = {
+            name: {"score": sc[name][k], "cost": raw.get("task_costs", {}).get(name, {}).get(k)}
+            for name in TASK_TESTS if k in sc.get(name, {})
+        }
+        if k in raw.get("provider_stats", {}):
+            row["providers"] = raw["provider_stats"][k]
         specs = raw.get("model_specs", {}).get(k)
         if specs is not None:
             row["specs"] = specs
         if any(row[c + "_rank"] is not None for c in CATS):
             rows.append(row)
-        elif row["price_in"] is not None and row["price_out"] is not None:
-            # Keep these in the calculator and profiles without counting them as ranked.
-            price_only.append(row)
+        elif (row["price_in"] is not None and row["price_out"] is not None
+              or row["task_tests"] or row.get("providers")):
+            # Allow profiles and comparisons without affecting ranks or maker counts.
+            unranked.append(row)
     rows.sort(key=lambda r: (r["overall_rank"] or 999, r["coding_rank"] or 999, r["model"]))
     by_id = {r["id"]: r for r in rows}
 
@@ -701,6 +744,7 @@ def main():
         {"label": "Built", "value": now},
         {"label": "Edition", "value": f"{edition_date} {edition} Edition".strip() if edition else edition_date},
         {"label": "Scores read on", "value": today},
+        {"label": "Reference benchmarks", "value": raw.get("references", {})},
         {"label": "Compared with", "value": prev_date or ""},
         {"label": "Value floor (Overall)", "value": VALUE_FLOOR},
         {"label": "Speed floor (AA index)", "value": SPEED_FLOOR},
@@ -713,7 +757,7 @@ def main():
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
             json.dump(obj, f, indent=1)
 
-    dump("models.json", {"rows": rows + price_only, "meta": meta})
+    dump("models.json", {"rows": rows + unranked, "meta": meta})
     src_rows = []
     for x in raw["sources"]:
         sr = {k: x.get(k, "") for k in ("id", "name", "url", "board_date", "read_how", "used_for", "status", "note")}
@@ -746,7 +790,7 @@ def main():
                              "price_in": sc.get("price_in", {}).get(k), "price_out": sc.get("price_out", {}).get(k)})
     job_rows.sort(key=lambda r: (list(JOBS).index(r["job"]), r["rank"], r["model"]))
     dump("jobs.json", {"rows": job_rows, "meta": [{"label": "Date", "value": today},
-                                                  {"label": "Needs at least", "value": f"{round(MIN_JOB_COVER * 100)}% of a job's weight"},
+                                                  {"label": "Needs at least", "value": f"{round(MIN_JOB_COVER * 100)}% of active weight"},
                                                   {"label": "Made by", "value": "build.py, JOBS"}]})
     news = []
     seen_news = set()

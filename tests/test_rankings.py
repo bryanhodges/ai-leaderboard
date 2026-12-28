@@ -64,6 +64,14 @@ class TestRankings(unittest.TestCase):
         rankings.collect(self.raw, lambda url: page().replace(b"2.5T", b"2.4T"))
         self.assertEqual(self.raw["scores"]["openrouter_tokens_t"]["main"], 2.4)
 
+    def test_display_footnote_preserves_route_and_does_not_hide_mismatches(self):
+        html = page().replace(b"<th>Mini</th>", b"<th>Mini <sup>*</sup></th>")
+        rankings.collect(self.raw, lambda url: html)
+        self.assertEqual(self.raw["scores"]["openrouter_tokens_t"]["small"], 0.25)
+        for label in (b"Max *", b"Mini **", b"Mini +"):
+            with self.assertRaisesRegex(ValueError, "identity"):
+                rankings.collect(self.raw, lambda url: html.replace(b"Mini <sup>*</sup>", label))
+
     def test_stale_board_is_ignored(self):
         self.raw["sources"][0]["board_date"] = "2026-12-24"
         before = deepcopy(self.raw)

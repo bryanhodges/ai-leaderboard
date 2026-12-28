@@ -203,6 +203,42 @@
    "note": "The copies I could read didn't list GPT-6.x or Gemini 4 prices. Value uses each board's cost per task instead.",
    "age_days": null,
    "scored": false
+  },
+  {
+   "id": "webapps",
+   "name": "Vibe Code Bench v1.1.1",
+   "url": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
+   "board_date": "2026-12-22",
+   "read_how": "fetch",
+   "used_for": "Web and UI building",
+   "status": "used",
+   "note": "Vals AI web app scores using OpenHands. Costs are USD per test.",
+   "age_days": 5,
+   "scored": true
+  },
+  {
+   "id": "programbench",
+   "name": "ProgramBench",
+   "url": "https://www.vals.ai/benchmarks/programbench",
+   "board_date": "2026-12-21",
+   "read_how": "fetch",
+   "used_for": "Coding agents, Test automation and QA",
+   "status": "used",
+   "note": "Vals AI measures how accurately a model reproduces program behavior. Costs are USD per test where reported.",
+   "age_days": 6,
+   "scored": true
+  },
+  {
+   "id": "excel",
+   "name": "Excel Modeling Benchmark v1.1",
+   "url": "https://www.vals.ai/benchmarks/emb-v1-1",
+   "board_date": "2026-12-22",
+   "read_how": "fetch",
+   "used_for": "Data analysis",
+   "status": "used",
+   "note": "Vals AI financial modeling tasks in Excel. Costs are USD per test.",
+   "age_days": 5,
+   "scored": true
   }
  ],
  "meta": [

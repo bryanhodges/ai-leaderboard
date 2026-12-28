@@ -22,6 +22,22 @@ Alerts appear when you load the site. There are no background messages or accoun
 
 Profiles and Watchlist show daily USD prices per million input and output tokens. Open the price table for exact rates, sources and source dates. Snapshot dates can be later than the underlying quote. Missing days remain gaps. The initial 187 observations use the final repository snapshot for each day from December 20 to 24, 2026. The builder retains up to 365 snapshots, including unranked models with price pairs.
 
+## Task benchmarks and operational performance
+
+In Rankings, open **Benchmarks** to compare measured results and test costs. Filters apply to the model list. The first three tests feed job recommendations. The two historical references have their own dates, cohorts and evaluation methods and never enter the weighted rankings.
+
+| Test | How to read it |
+|---|---|
+| [ProgramBench](https://www.vals.ai/benchmarks/programbench) | Share of programs passing all hidden tests. Estimated cost per solve divides mean spend per test by the fraction resolved. Missing cost or zero solves leaves that estimate blank. |
+| [Vibe Code Bench v1.1.1](https://www.vals.ai/benchmarks/vibe-code-v1-1-1) | Web app results with the OpenHands agent. |
+| [Excel Modeling v1.1](https://www.vals.ai/benchmarks/emb-v1-1) | Financial spreadsheet work. The Data analysis job uses this narrower signal in place of the [Vals Index](https://www.vals.ai/benchmarks/vals_index), which already includes it. |
+| [SWE-rebench](https://swe-rebench.com/) | Final 100-issue window, three trials per model. Pass@3 counts problems solved at least once. The reference excludes agents and an ambiguous DeepSeek version. |
+| [SWT-Bench Verified](https://swtbench.com/) | Tests that reproduce a bug and pass after the fix. The reference is limited to two exact, single-model Claude Code submissions from November 3, 2026. |
+
+Open a model profile for its dated OpenRouter provider routes. Compare shows the range of reported 24-hour uptime across routes, excluding missing observations. Uptime measures the service, not the correctness of model answers. The profile also shows 30-minute median time to first token and throughput when returned. [OpenRouter documents the endpoint fields and authentication limits](https://github.com/OpenRouterTeam/python-sdk/blob/main/docs/components/publicendpoint.mdx). Operational measurements stay separate from model scores.
+
+For your own experiments, [Leaderboard Lab](eval_lab/README.md) grades three original tasks offline. It reports repeatability across trials, time and spend per success when measured. Run results stay local.
+
 ## Boards it reads
 
 | Board | Used for |
@@ -51,6 +67,23 @@ Click a model to inspect its scaled inputs, source dates, effective weights and 
 
 In Overall, Coding and Reasoning, **Try different weights and ties** opens a local preview. Sliders reweight the published normalized inputs without refitting estimates. Measured-only mode drops estimates and cutoff substitutions. At least one positive-weight measurement must remain. The preview reports the measured share of the weights actually used. Optional tie bands group scores within a chosen distance of each group's highest score. These are user preferences, with no change to published ranks or history.
 
+### Job eligibility and confidence
+
+The updated mixes reduce the share assigned to LiveBench. These are design choices for the job finder. The seven main ranking formulas are unchanged.
+
+| Job | LiveBench | Other inputs |
+|---|---|---|
+| Test automation and QA | Coding 20%, browser 15%, agentic 10% | Terminal-Bench 25%, ProgramBench 15%, low price 15% |
+| Coding agents | Agentic 15%, coding 15% | Terminal-Bench 35%, ProgramBench 20%, WebDev 15% |
+| Data analysis | Data 40%, reasoning 10% | Excel Modeling 50% |
+| Web and UI | Design 25%, coding 15% | Vibe Code 35%, WebDev 25% |
+
+ProgramBench is a proxy for implementing specified behavior under tests. For direct evidence of test writing, see SWT-Bench Verified or run the lab. Spreadsheet performance is only one part of data analysis.
+
+A job requires an observed skill result or eligible Overall score and 60% of the weight still available across all models. A missing measurement for just one model cannot lower this threshold. When an entire feed expires, the surviving results can still qualify, while reported coverage continues to use the full mix. Estimates and cutoff substitutions never qualify as measurements.
+
+Confidence is a rule of thumb for the strength of evidence, not a statistical interval. **High** requires at least two benchmark publishers, 80% measured weight and no contributing measurement older than 30 days at the score snapshot. **Moderate** requires two publishers and 60% measured weight. Other scores are **Limited**. Multiple Vals boards count as one publisher, as do the suites within LiveBench. A price contributes to coverage and age only. Bulk inherits the underlying evidence for its Overall component. Different publishers can share benchmark tasks.
+
 ## Files
 
 | File | What it is |
@@ -76,7 +109,7 @@ python3 -I validate_data.py
 python3 -I build.py
 python3 -I build_web.py
 python3 -m unittest discover -s tests
-node --test tests/decisions.test.cjs tests/tracking.test.cjs
+node --test tests/decisions.test.cjs tests/tracking.test.cjs tests/fields.test.cjs
 python3 -I validate_data.py --check-generated
 ```
 
@@ -86,9 +119,9 @@ Run `build.py` from the folder holding `raw.json`. It validates the inputs, writ
 
 ## Daily refresh
 
-Run `python3 -I collect.py` to preview the public feeds. Use `--source livebench`, `--source vals`, `--source rankings` or `--source prices` to narrow the selection. Repeat the flag for multiple feeds. Add `--write` to replace `raw.json` after validation, then rebuild and test as above. A failed feed aborts the selected batch. An older board leaves its existing observations intact.
+Run `python3 -I collect.py` to preview public feeds, or repeat `--source` to select feeds. For example, `--source vals --source tbench` checks both the Vals Index and Terminal-Bench. Add `--write` to replace `raw.json` after validation, then rebuild and test as above. Local runs default to strict mode. The scheduled job uses `--keep-going` to discard an entire failed feed while keeping other valid updates. If every feed fails, the run fails without replacing the file.
 
-The **Collect leaderboard data** workflow runs at 12:37 UTC daily on the main repository and supports manual runs on `main`. It stages changes in a review PR, runs the offline checks before pushing, and uploads the collection log and `refresh.patch` for 14 days when data changes. A pending refresh PR is left untouched. Review its date before merging. A newer run's patch is available in Actions.
+The **Collect leaderboard data** workflow is scheduled for 12:37 UTC daily and supports manual runs on `main`. It runs offline checks before pushing, then proposes changes for review. It retains the collection log and `refresh.patch` for 14 days when data changes. A pending refresh PR is left untouched. Review its date before merging. A newer run's patch is available in Actions.
 
 For automatic PR creation, enable [Allow GitHub Actions to create and approve pull requests](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository) if repository policy permits. The workflow never approves or merges. If PR creation is disabled, use the candidate branch linked in the run summary, or apply the downloaded patch with `git apply --check refresh.patch` followed by `git apply refresh.patch` on a clean branch at the run's base commit.
 

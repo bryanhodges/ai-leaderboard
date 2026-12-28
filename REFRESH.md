@@ -7,11 +7,17 @@ Start with `python3 -I collect.py` for a read-only preview. Review changed value
 | Feed | Coverage and review |
 |---|---|
 | `livebench` | [LiveBench 2.0](https://livebench.ai/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The collector reads the release list as text, weights and rounds seven suite results, and computes cost per success from the published tables. Review new IDs and open-weight flags manually. |
-| `vals` | Vals Index, cost per test and Terminal-Bench 4.1. Review new slugs, versions and harnesses before changing the mappings in `collectors/vals.py`. |
+| `vals`, `tbench` | Select separately for the Vals Index with cost per test and Terminal-Bench 4.1. Review new slugs, versions and harnesses in `collectors/vals.py`. |
+| `programbench`, `excel`, `webapps` | Individual Vals task scores and reported USD per test. Keep exact model versions and the pinned OpenHands harness for web apps. Missing prices stay absent in `task_costs`. |
+| `providers` | [OpenRouter endpoints](https://openrouter.ai/docs/api_reference/models) by exact route. Keep the prior observation for a failed model. Each provider snapshot has its own UTC date. This feed alone never advances the score snapshot. Set an optional `OPENROUTER_API_KEY` environment variable or Actions secret for authenticated timing percentiles. The collector sends it only to OpenRouter model endpoint requests. |
 | `rankings` | OpenRouter's complete weekly top ten. Exact provider routes determine tracked models. Check the remaining entries under `openrouter_other`. |
 | `prices` | [OpenRouter base token rates](https://openrouter.ai/api/v1/models) for models already assigned to OpenRouter. Multiply prompt and completion rates by one million. This source uses the UTC retrieval date. Review the first switch from BenchLM for rounding and route differences. Anthropic and DeepSeek rates remain manual. |
 
-If a page changes format, a tracked benchmark row goes missing or validation fails, the batch stops without replacing the file. Check the parser and rerun a smaller selection if needed. No downloaded JavaScript is executed. The collector never accesses arena.ai. Check the remaining permitted boards, new model identities, specifications, news and release calendar by hand. Rebuild and test using the [repository instructions](README.md#rebuild-and-test).
+The strict local command stops on a failed feed. The scheduled workflow adds `--keep-going` so a broken source keeps its last validated values and dates. Review the warnings and collection log before merging. If automatic PR creation is disabled, the workflow links to the checked candidate in its run summary. Other publishing failures still fail the run.
+
+Keep `references` separate from daily scores. The final [SWE-rebench](https://swe-rebench.com/) snapshot was imported with `collectors/swerebench.py`. The [SWT-Bench Verified](https://swtbench.com/) reference records only Claude Code runs for Opus 5.5 and Sonnet 5.5 under the same published conditions. Never substitute a multi-model system's result for an individual model.
+
+No downloaded JavaScript is executed. The collector never accesses arena.ai. Check the remaining permitted boards, new model identities, specifications, news and release calendar by hand. Rebuild and test using the [repository instructions](README.md#rebuild-and-test).
 
 ## Manual artifact refresh
 

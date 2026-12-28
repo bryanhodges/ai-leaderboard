@@ -8133,7 +8133,10 @@
     "swebench": "2026-09-01",
     "aider": "2025-11-20",
     "aa_coding": "",
-    "openai_prices": ""
+    "openai_prices": "",
+    "webapps": "2026-12-22",
+    "programbench": "2026-12-21",
+    "excel": "2026-12-22"
    }
   },
   {
@@ -8289,7 +8292,10 @@
      "swebench": "2026-09-01",
      "aider": "2025-11-20",
      "aa_coding": "",
-     "openai_prices": ""
+     "openai_prices": "",
+     "webapps": "2026-12-22",
+     "programbench": "2026-12-21",
+     "excel": "2026-12-22"
     }
    }
   },
