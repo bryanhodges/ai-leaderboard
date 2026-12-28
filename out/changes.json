@@ -74,13 +74,25 @@
   },
   {
    "kind": "board",
+   "category": "Not scored",
+   "model": "Epoch Capabilities Index",
+   "model_id": "",
+   "from_value": "2026-12-27",
+   "to_value": "2026-12-28",
+   "weight": 30,
+   "n": 7,
+   "date": "2026-12-28",
+   "since": "2026-12-27"
+  },
+  {
+   "kind": "board",
    "category": "Overall, Value, Speed",
    "model": "Artificial Analysis Intelligence Index",
    "model_id": "",
    "from_value": "2026-12-26",
    "to_value": "2026-12-28",
    "weight": 30,
-   "n": 7,
+   "n": 8,
    "date": "2026-12-28",
    "since": "2026-12-27"
   },
@@ -92,7 +104,7 @@
    "from_value": "2026-12-26",
    "to_value": "2026-12-27",
    "weight": 30,
-   "n": 8,
+   "n": 9,
    "date": "2026-12-28",
    "since": "2026-12-27"
   },
@@ -104,7 +116,7 @@
    "from_value": "2026-12-23",
    "to_value": "2026-12-28",
    "weight": 30,
-   "n": 9,
+   "n": 10,
    "date": "2026-12-28",
    "since": "2026-12-27"
   },
@@ -116,7 +128,7 @@
    "from_value": "2026-12-23",
    "to_value": "2026-12-28",
    "weight": 30,
-   "n": 10,
+   "n": 11,
    "date": "2026-12-28",
    "since": "2026-12-27"
   },
@@ -128,7 +140,7 @@
    "from_value": "2026-12-14",
    "to_value": "2026-12-28",
    "weight": 30,
-   "n": 11,
+   "n": 12,
    "date": "2026-12-28",
    "since": "2026-12-27"
   }
