@@ -12,6 +12,28 @@
    "attribution": "Reported"
   },
   {
+   "key": "2026-12-28:openai-codex-cloud-live-ios-app-previews",
+   "date": "2026-12-28",
+   "kind": "product",
+   "org": "OpenAI",
+   "title": "Codex Cloud live iOS app previews",
+   "detail": "OpenAI added live iPhone and iPad app previews to Codex Cloud, enabling ChatGPT Plus, Pro, and Business subscribers to prototype SwiftUI applications directly alongside chat in a browser without local Xcode setup.",
+   "source_name": "MLQ.ai, Dec 28, 2026",
+   "url": "https://mlq.ai/news/openai-adds-live-iphone-and-ipad-app-previews-to-codex-cloud-with-no-xcode-setup/",
+   "attribution": "Reported"
+  },
+  {
+   "key": "2026-12-28:amazon-amazon-bedrock-managed-agents-for-openai",
+   "date": "2026-12-28",
+   "kind": "product",
+   "org": "Amazon",
+   "title": "Amazon Bedrock Managed Agents for OpenAI",
+   "detail": "Amazon Web Services launched Amazon Bedrock Managed Agents for OpenAI in preview across four regions, running the Codex agent loop as a managed service on Bedrock with AWS IAM SigV4 authentication and no extra orchestration fee during preview.",
+   "source_name": "MLQ.ai, Dec 28, 2026",
+   "url": "https://mlq.ai/news/aws-launches-bedrock-managed-agents-for-openai-in-4-regions/",
+   "attribution": "Reported"
+  },
+  {
    "key": "2026-12-27:vercel-ai-gateway-auto-routing-public-beta",
    "date": "2026-12-27",
    "kind": "product",
