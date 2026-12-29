@@ -1,6 +1,17 @@
 {
  "rows": [
   {
+   "key": "2026-12-29:anthropic-fraud-prevention-test-module-removed-f",
+   "date": "2026-12-29",
+   "kind": "product",
+   "org": "Anthropic",
+   "title": "Fraud prevention test module removed from Claude Desktop",
+   "detail": "Anthropic updated Claude Desktop to version 20.3155.2 to remove code from an inactive fraud prevention test that collected device telemetry from fewer than 10% of personal accounts to counter bulk account resale, confirming collected test data is being deleted.",
+   "source_name": "Anthropic Help Center, Dec 29",
+   "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+   "attribution": "Reported"
+  },
+  {
    "key": "2026-12-28:openai-gpt-ada-editable-3d-animation-preview",
    "date": "2026-12-28",
    "kind": "product",
@@ -20,6 +31,17 @@
    "detail": "OpenAI added live iPhone and iPad app previews to Codex Cloud, enabling ChatGPT Plus, Pro, and Business subscribers to prototype SwiftUI applications directly alongside chat in a browser without local Xcode setup.",
    "source_name": "MLQ.ai, Dec 28, 2026",
    "url": "https://mlq.ai/news/openai-adds-live-iphone-and-ipad-app-previews-to-codex-cloud-with-no-xcode-setup/",
+   "attribution": "Reported"
+  },
+  {
+   "key": "2026-12-28:moonshot-ai-kimi-k3-2-flash-api-opened-to-develo",
+   "date": "2026-12-28",
+   "kind": "product",
+   "org": "Moonshot AI",
+   "title": "Kimi K3.2 Flash API opened to developers",
+   "detail": "Moonshot AI opened developer API access for Kimi K3.2 Flash under model ID kimi-k3.2-flash at /bin/bash.30 input and .20 output per million tokens, supporting five reasoning effort levels with a 1M-token context window.",
+   "source_name": "ArabHardware, Dec 28, 2026",
+   "url": "https://arabhardware.net/en/news/kimi-k3-2-flash-api",
    "attribution": "Reported"
   },
   {
@@ -477,7 +499,7 @@
  "meta": [
   {
    "label": "Date",
-   "value": "2026-12-28"
+   "value": "2026-12-29"
   },
   {
    "label": "Window",
