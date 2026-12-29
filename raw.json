@@ -1,7 +1,7 @@
 {
  "_about": "Benchmark scores and token rates with dated source descriptions. observations stores value-specific evidence when captured. Records without an observation have only legacy board attribution.",
- "read_on": "2026-12-28",
- "edition_date": "2026-12-28",
+ "read_on": "2026-12-29",
+ "edition_date": "2026-12-29",
  "edition": "Afternoon",
  "sources": [
   {
@@ -124,11 +124,11 @@
    "id": "openrouter",
    "name": "OpenRouter usage rankings (weekly tokens)",
    "url": "https://openrouter.ai/rankings",
-   "board_date": "2026-12-27",
+   "board_date": "2026-12-28",
    "read_how": "fetch",
    "used_for": "Popularity (not scored)",
    "status": "used",
-   "note": "Top 10 by tokens processed in the week ending 2026-12-27.",
+   "note": "Top 10 by tokens processed in the week ending 2026-12-28.",
    "metrics": [
     "openrouter_tokens_t"
    ]
@@ -137,18 +137,18 @@
    "id": "epoch",
    "name": "Epoch Capabilities Index",
    "url": "https://epoch.ai/benchmarks",
-   "board_date": "2026-12-28",
+   "board_date": "2026-12-29",
    "read_how": "cached copy",
    "used_for": "Not scored",
    "status": "partial",
-   "note": "Only one score is readable as text: GPT-Ada set a record at 177 on Dec 21 (passing GPT-6.3 Astra's 175 from Dec 15). The rest is an interactive chart.",
+   "note": "Only one score is readable as text: GPT-Ada set a record at 178 on Dec 21 (passing GPT-6.3 Astra's 175 from Dec 15). The rest is an interactive chart.",
    "metrics": []
   },
   {
    "id": "anthropic_prices",
    "name": "Anthropic API pricing",
    "url": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "board_date": "2026-12-28",
+   "board_date": "2026-12-29",
    "read_how": "fetch",
    "used_for": "Token prices, cost calculator",
    "status": "used",
@@ -159,7 +159,7 @@
    "id": "deepseek_prices",
    "name": "DeepSeek API pricing",
    "url": "https://api-docs.deepseek.com/quick_start/pricing",
-   "board_date": "2026-12-28",
+   "board_date": "2026-12-29",
    "read_how": "fetch",
    "used_for": "Token prices, cost calculator",
    "status": "used",
@@ -1717,13 +1717,13 @@
    "haiku-5.5": 30.12
   },
   "openrouter_tokens_t": {
-   "deepseek-v4.1-flash-1214": 118.0,
-   "deepseek-v4.1-flash-1017": 29.1,
-   "gpt-6-luna": 7.69,
-   "glm-5.3-flash": 6.52,
-   "muse-ember-1.1": 6.51,
-   "kimi-k3.1-pro": 5.2,
-   "opus-5.5": 4.98
+   "deepseek-v4.1-flash-1214": 125.0,
+   "deepseek-v4.1-flash-1017": 27.6,
+   "gpt-6-luna": 7.54,
+   "glm-5.3-flash": 6.59,
+   "muse-ember-1.1": 6.32,
+   "kimi-k3.1-pro": 5.67,
+   "opus-5.5": 4.58
   },
   "price_in": {
    "fable-5.2": 8,
@@ -2204,15 +2204,15 @@
  "openrouter_other": [
   {
    "model": "Hy4.1 flash",
-   "tokens_week_t": 13.9
+   "tokens_week_t": 18.2
   },
   {
    "model": "DeepSeek V4.1 Flash (base)",
-   "tokens_week_t": 10.4
+   "tokens_week_t": 9.95
   },
   {
    "model": "Nemotron 3.5 Super VL (free)",
-   "tokens_week_t": 3.56
+   "tokens_week_t": 3.41
   }
  ],
  "arena_boards": {
@@ -2279,6 +2279,24 @@
   "opus-4.7": "OpenRouter"
  },
  "news": [
+  {
+   "date": "2026-12-29",
+   "kind": "product",
+   "org": "Anthropic",
+   "title": "Fraud prevention test module removed from Claude Desktop",
+   "detail": "Anthropic updated Claude Desktop to version 20.3155.2 to remove code from an inactive fraud prevention test that collected device telemetry from fewer than 10% of personal accounts to counter bulk account resale, confirming collected test data is being deleted.",
+   "source_name": "Anthropic Help Center, Dec 29",
+   "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+  },
+  {
+   "date": "2026-12-28",
+   "kind": "product",
+   "org": "Moonshot AI",
+   "title": "Kimi K3.2 Flash API opened to developers",
+   "detail": "Moonshot AI opened developer API access for Kimi K3.2 Flash under model ID kimi-k3.2-flash at /bin/bash.30 input and .20 output per million tokens, supporting five reasoning effort levels with a 1M-token context window.",
+   "source_name": "ArabHardware, Dec 28, 2026",
+   "url": "https://arabhardware.net/en/news/kimi-k3-2-flash-api"
+  },
   {
    "date": "2026-12-28",
    "kind": "product",
@@ -6193,8 +6211,8 @@
     "value": 8,
     "source_id": "anthropic_prices",
     "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
-    "board_date": "2026-12-28",
-    "observed_at": "2026-12-28T13:35:02Z",
+    "board_date": "2026-12-29",
+    "observed_at": "2026-12-29T20:00:00Z",
     "source_model": "Claude Fable 5.2",
     "config": "Standard API rates in USD per million tokens"
    },
@@ -6202,8 +6220,8 @@
     "value": 4,
     "source_id": "anthropic_prices",
     "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
-    "board_date": "2026-12-28",
-    "observed_at": "2026-12-28T13:35:02Z",
+    "board_date": "2026-12-29",
+    "observed_at": "2026-12-29T20:00:00Z",
     "source_model": "Claude Opus 5.5",
     "config": "Standard API rates in USD per million tokens"
    },
@@ -6211,8 +6229,8 @@
     "value": 2,
     "source_id": "anthropic_prices",
     "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
-    "board_date": "2026-12-28",
-    "observed_at": "2026-12-28T13:35:02Z",
+    "board_date": "2026-12-29",
+    "observed_at": "2026-12-29T20:00:00Z",
     "source_model": "Claude Sonnet 5.5",
     "config": "Standard API rates in USD per million tokens"
    },
@@ -6220,8 +6238,8 @@
     "value": 0.1,
     "source_id": "anthropic_prices",
     "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
-    "board_date": "2026-12-28",
-    "observed_at": "2026-12-28T13:35:02Z",
+    "board_date": "2026-12-29",
+    "observed_at": "2026-12-29T20:00:00Z",
     "source_model": "Claude Haiku 5.5",
     "config": "Standard API rates in USD per million tokens for prompts up to 100,000 tokens"
    },
@@ -6229,8 +6247,8 @@
     "value": 0.3,
     "source_id": "deepseek_prices",
     "source_url": "https://api-docs.deepseek.com/quick_start/pricing",
-    "board_date": "2026-12-28",
-    "observed_at": "2026-12-28T13:35:02Z",
+    "board_date": "2026-12-29",
+    "observed_at": "2026-12-29T20:00:00Z",
     "source_model": "deepseek-flash",
     "config": "DeepSeek-V4.1-Flash-1214, peak rates in USD per million tokens, input cache miss"
    },
@@ -6238,8 +6256,8 @@
     "value": 4,
     "source_id": "anthropic_prices",
     "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
-    "board_date": "2026-12-28",
-    "observed_at": "2026-12-28T13:35:02Z",
+    "board_date": "2026-12-29",
+    "observed_at": "2026-12-29T20:00:00Z",
     "source_model": "Claude Opus 5.6",
     "config": "Standard API rates in USD per million tokens"
    },
@@ -6247,8 +6265,8 @@
     "value": 2,
     "source_id": "anthropic_prices",
     "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
-    "board_date": "2026-12-28",
-    "observed_at": "2026-12-28T13:35:02Z",
+    "board_date": "2026-12-29",
+    "observed_at": "2026-12-29T20:00:00Z",
     "source_model": "Claude Sonnet 5.6",
     "config": "Standard API rates in USD per million tokens"
    },
@@ -6627,8 +6645,8 @@
     "value": 40,
     "source_id": "anthropic_prices",
     "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
-    "board_date": "2026-12-28",
-    "observed_at": "2026-12-28T13:35:02Z",
+    "board_date": "2026-12-29",
+    "observed_at": "2026-12-29T20:00:00Z",
     "source_model": "Claude Fable 5.2",
     "config": "Standard API rates in USD per million tokens"
    },
@@ -6636,8 +6654,8 @@
     "value": 20,
     "source_id": "anthropic_prices",
     "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
-    "board_date": "2026-12-28",
-    "observed_at": "2026-12-28T13:35:02Z",
+    "board_date": "2026-12-29",
+    "observed_at": "2026-12-29T20:00:00Z",
     "source_model": "Claude Opus 5.5",
     "config": "Standard API rates in USD per million tokens"
    },
@@ -6645,8 +6663,8 @@
     "value": 10,
     "source_id": "anthropic_prices",
     "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
-    "board_date": "2026-12-28",
-    "observed_at": "2026-12-28T13:35:02Z",
+    "board_date": "2026-12-29",
+    "observed_at": "2026-12-29T20:00:00Z",
     "source_model": "Claude Sonnet 5.5",
     "config": "Standard API rates in USD per million tokens"
    },
@@ -6654,8 +6672,8 @@
     "value": 0.5,
     "source_id": "anthropic_prices",
     "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
-    "board_date": "2026-12-28",
-    "observed_at": "2026-12-28T13:35:02Z",
+    "board_date": "2026-12-29",
+    "observed_at": "2026-12-29T20:00:00Z",
     "source_model": "Claude Haiku 5.5",
     "config": "Standard API rates in USD per million tokens for prompts up to 100,000 tokens"
    },
@@ -6663,8 +6681,8 @@
     "value": 1.2,
     "source_id": "deepseek_prices",
     "source_url": "https://api-docs.deepseek.com/quick_start/pricing",
-    "board_date": "2026-12-28",
-    "observed_at": "2026-12-28T13:35:02Z",
+    "board_date": "2026-12-29",
+    "observed_at": "2026-12-29T20:00:00Z",
     "source_model": "deepseek-flash",
     "config": "DeepSeek-V4.1-Flash-1214, peak rates in USD per million tokens, input cache miss"
    },
@@ -6672,8 +6690,8 @@
     "value": 20,
     "source_id": "anthropic_prices",
     "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
-    "board_date": "2026-12-28",
-    "observed_at": "2026-12-28T13:35:02Z",
+    "board_date": "2026-12-29",
+    "observed_at": "2026-12-29T20:00:00Z",
     "source_model": "Claude Opus 5.6",
     "config": "Standard API rates in USD per million tokens"
    },
@@ -6681,8 +6699,8 @@
     "value": 10,
     "source_id": "anthropic_prices",
     "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
-    "board_date": "2026-12-28",
-    "observed_at": "2026-12-28T13:35:02Z",
+    "board_date": "2026-12-29",
+    "observed_at": "2026-12-29T20:00:00Z",
     "source_model": "Claude Sonnet 5.6",
     "config": "Standard API rates in USD per million tokens"
    },
@@ -12602,65 +12620,65 @@
   },
   "openrouter_tokens_t": {
    "deepseek-v4.1-flash-1214": {
-    "value": 118.0,
+    "value": 125.0,
     "source_id": "openrouter",
     "source_url": "https://openrouter.ai/rankings",
-    "board_date": "2026-12-27",
-    "observed_at": "2026-12-28T13:38:15Z",
+    "board_date": "2026-12-28",
+    "observed_at": "2026-12-29T20:00:00Z",
     "source_model": "deepseek/deepseek-v4.1-flash-1214",
     "config": "OpenRouter weekly top ten \u00b7 trillions of tokens"
    },
    "deepseek-v4.1-flash-1017": {
-    "value": 29.1,
+    "value": 27.6,
     "source_id": "openrouter",
     "source_url": "https://openrouter.ai/rankings",
-    "board_date": "2026-12-27",
-    "observed_at": "2026-12-28T13:38:15Z",
+    "board_date": "2026-12-28",
+    "observed_at": "2026-12-29T20:00:00Z",
     "source_model": "deepseek/deepseek-v4.1-flash-1017",
     "config": "OpenRouter weekly top ten \u00b7 trillions of tokens"
    },
    "gpt-6-luna": {
-    "value": 7.69,
+    "value": 7.54,
     "source_id": "openrouter",
     "source_url": "https://openrouter.ai/rankings",
-    "board_date": "2026-12-27",
-    "observed_at": "2026-12-28T13:38:15Z",
+    "board_date": "2026-12-28",
+    "observed_at": "2026-12-29T20:00:00Z",
     "source_model": "openai/gpt-6-luna",
     "config": "OpenRouter weekly top ten \u00b7 trillions of tokens"
    },
    "glm-5.3-flash": {
-    "value": 6.52,
+    "value": 6.59,
     "source_id": "openrouter",
     "source_url": "https://openrouter.ai/rankings",
-    "board_date": "2026-12-27",
-    "observed_at": "2026-12-28T13:38:15Z",
+    "board_date": "2026-12-28",
+    "observed_at": "2026-12-29T20:00:00Z",
     "source_model": "z-ai/glm-5.3-flash",
     "config": "OpenRouter weekly top ten \u00b7 trillions of tokens"
    },
    "muse-ember-1.1": {
-    "value": 6.51,
+    "value": 6.32,
     "source_id": "openrouter",
     "source_url": "https://openrouter.ai/rankings",
-    "board_date": "2026-12-27",
-    "observed_at": "2026-12-28T13:38:15Z",
+    "board_date": "2026-12-28",
+    "observed_at": "2026-12-29T20:00:00Z",
     "source_model": "meta/muse-ember-1.1",
     "config": "OpenRouter weekly top ten \u00b7 trillions of tokens"
    },
    "kimi-k3.1-pro": {
-    "value": 5.2,
+    "value": 5.67,
     "source_id": "openrouter",
     "source_url": "https://openrouter.ai/rankings",
-    "board_date": "2026-12-27",
-    "observed_at": "2026-12-28T13:38:15Z",
+    "board_date": "2026-12-28",
+    "observed_at": "2026-12-29T20:00:00Z",
     "source_model": "moonshotai/kimi-k3.1-pro",
     "config": "OpenRouter weekly top ten \u00b7 trillions of tokens"
    },
    "opus-5.5": {
-    "value": 4.98,
+    "value": 4.58,
     "source_id": "openrouter",
     "source_url": "https://openrouter.ai/rankings",
-    "board_date": "2026-12-27",
-    "observed_at": "2026-12-28T13:38:15Z",
+    "board_date": "2026-12-28",
+    "observed_at": "2026-12-29T20:00:00Z",
     "source_model": "anthropic/claude-opus-5.5",
     "config": "OpenRouter weekly top ten \u00b7 trillions of tokens"
    }
