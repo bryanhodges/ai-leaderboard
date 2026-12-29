@@ -1,8 +1,8 @@
 {
  "_about": "Benchmark scores and token rates with dated source descriptions. observations stores value-specific evidence when captured. Records without an observation have only legacy board attribution.",
- "read_on": "2026-12-28",
- "edition_date": "2026-12-28",
- "edition": "Afternoon",
+ "read_on": "2026-12-29",
+ "edition_date": "2026-12-29",
+ "edition": "Morning",
  "sources": [
   {
    "id": "aa",
@@ -124,11 +124,11 @@
    "id": "openrouter",
    "name": "OpenRouter usage rankings (weekly tokens)",
    "url": "https://openrouter.ai/rankings",
-   "board_date": "2026-12-27",
+   "board_date": "2026-12-28",
    "read_how": "fetch",
    "used_for": "Popularity (not scored)",
    "status": "used",
-   "note": "Top 10 by tokens processed in the week ending 2026-12-27.",
+   "note": "Top 10 by tokens processed in the week ending 2026-12-28.",
    "metrics": [
     "openrouter_tokens_t"
    ]
@@ -137,7 +137,7 @@
    "id": "epoch",
    "name": "Epoch Capabilities Index",
    "url": "https://epoch.ai/benchmarks",
-   "board_date": "2026-12-28",
+   "board_date": "2026-12-29",
    "read_how": "cached copy",
    "used_for": "Not scored",
    "status": "partial",
@@ -1717,13 +1717,13 @@
    "haiku-5.5": 30.12
   },
   "openrouter_tokens_t": {
-   "deepseek-v4.1-flash-1214": 118.0,
-   "deepseek-v4.1-flash-1017": 29.1,
-   "gpt-6-luna": 7.69,
-   "glm-5.3-flash": 6.52,
-   "muse-ember-1.1": 6.51,
-   "kimi-k3.1-pro": 5.2,
-   "opus-5.5": 4.98
+   "deepseek-v4.1-flash-1214": 125.0,
+   "deepseek-v4.1-flash-1017": 27.6,
+   "gpt-6-luna": 7.54,
+   "glm-5.3-flash": 6.59,
+   "muse-ember-1.1": 6.32,
+   "kimi-k3.1-pro": 5.67,
+   "opus-5.5": 4.58
   },
   "price_in": {
    "fable-5.2": 8,
@@ -2204,15 +2204,15 @@
  "openrouter_other": [
   {
    "model": "Hy4.1 flash",
-   "tokens_week_t": 13.9
+   "tokens_week_t": 18.2
   },
   {
    "model": "DeepSeek V4.1 Flash (base)",
-   "tokens_week_t": 10.4
+   "tokens_week_t": 9.95
   },
   {
    "model": "Nemotron 3.5 Super VL (free)",
-   "tokens_week_t": 3.56
+   "tokens_week_t": 3.41
   }
  ],
  "arena_boards": {
@@ -2279,6 +2279,24 @@
   "opus-4.7": "OpenRouter"
  },
  "news": [
+  {
+   "date": "2026-12-29",
+   "kind": "product",
+   "org": "Google",
+   "title": "Google Flow 60-second video creation agent",
+   "detail": "Google launched a redesigned Flow agent in early access for Google AI Ultra subscribers on desktop web, capable of planning, generating, scoring, and editing multi-shot videos up to 60 seconds with scene mapping, voiceover, and music syncing inside a single chat thread.",
+   "source_name": "Emergent, Dec 29, 2026",
+   "url": "https://emergent.sh/news/google-flow-agent-60-second-video-early-access"
+  },
+  {
+   "date": "2026-12-29",
+   "kind": "product",
+   "org": "Anthropic",
+   "title": "Anthropic halts Claude Desktop fraud telemetry experiment",
+   "detail": "Anthropic disabled an unannounced fraud-prevention telemetry tool (codenamed Umber Finch) in Claude Desktop after user backlash over device and network scanning, confirming the test reached under 10% of personal desktop accounts and that gathered data is being deleted.",
+   "source_name": "The Rundown AI, Dec 29, 2026",
+   "url": "https://www.therundown.ai/news/anthropic-claude-desktop-hidden-data-collection-test"
+  },
   {
    "date": "2026-12-28",
    "kind": "product",
@@ -12602,65 +12620,65 @@
   },
   "openrouter_tokens_t": {
    "deepseek-v4.1-flash-1214": {
-    "value": 118.0,
+    "value": 125.0,
     "source_id": "openrouter",
     "source_url": "https://openrouter.ai/rankings",
-    "board_date": "2026-12-27",
-    "observed_at": "2026-12-28T13:38:15Z",
+    "board_date": "2026-12-28",
+    "observed_at": "2026-12-29T14:00:00Z",
     "source_model": "deepseek/deepseek-v4.1-flash-1214",
     "config": "OpenRouter weekly top ten \u00b7 trillions of tokens"
    },
    "deepseek-v4.1-flash-1017": {
-    "value": 29.1,
+    "value": 27.6,
     "source_id": "openrouter",
     "source_url": "https://openrouter.ai/rankings",
-    "board_date": "2026-12-27",
-    "observed_at": "2026-12-28T13:38:15Z",
+    "board_date": "2026-12-28",
+    "observed_at": "2026-12-29T14:00:00Z",
     "source_model": "deepseek/deepseek-v4.1-flash-1017",
     "config": "OpenRouter weekly top ten \u00b7 trillions of tokens"
    },
    "gpt-6-luna": {
-    "value": 7.69,
+    "value": 7.54,
     "source_id": "openrouter",
     "source_url": "https://openrouter.ai/rankings",
-    "board_date": "2026-12-27",
-    "observed_at": "2026-12-28T13:38:15Z",
+    "board_date": "2026-12-28",
+    "observed_at": "2026-12-29T14:00:00Z",
     "source_model": "openai/gpt-6-luna",
     "config": "OpenRouter weekly top ten \u00b7 trillions of tokens"
    },
    "glm-5.3-flash": {
-    "value": 6.52,
+    "value": 6.59,
     "source_id": "openrouter",
     "source_url": "https://openrouter.ai/rankings",
-    "board_date": "2026-12-27",
-    "observed_at": "2026-12-28T13:38:15Z",
+    "board_date": "2026-12-28",
+    "observed_at": "2026-12-29T14:00:00Z",
     "source_model": "z-ai/glm-5.3-flash",
     "config": "OpenRouter weekly top ten \u00b7 trillions of tokens"
    },
    "muse-ember-1.1": {
-    "value": 6.51,
+    "value": 6.32,
     "source_id": "openrouter",
     "source_url": "https://openrouter.ai/rankings",
-    "board_date": "2026-12-27",
-    "observed_at": "2026-12-28T13:38:15Z",
+    "board_date": "2026-12-28",
+    "observed_at": "2026-12-29T14:00:00Z",
     "source_model": "meta/muse-ember-1.1",
     "config": "OpenRouter weekly top ten \u00b7 trillions of tokens"
    },
    "kimi-k3.1-pro": {
-    "value": 5.2,
+    "value": 5.67,
     "source_id": "openrouter",
     "source_url": "https://openrouter.ai/rankings",
-    "board_date": "2026-12-27",
-    "observed_at": "2026-12-28T13:38:15Z",
+    "board_date": "2026-12-28",
+    "observed_at": "2026-12-29T14:00:00Z",
     "source_model": "moonshotai/kimi-k3.1-pro",
     "config": "OpenRouter weekly top ten \u00b7 trillions of tokens"
    },
    "opus-5.5": {
-    "value": 4.98,
+    "value": 4.58,
     "source_id": "openrouter",
     "source_url": "https://openrouter.ai/rankings",
-    "board_date": "2026-12-27",
-    "observed_at": "2026-12-28T13:38:15Z",
+    "board_date": "2026-12-28",
+    "observed_at": "2026-12-29T14:00:00Z",
     "source_model": "anthropic/claude-opus-5.5",
     "config": "OpenRouter weekly top ten \u00b7 trillions of tokens"
    }

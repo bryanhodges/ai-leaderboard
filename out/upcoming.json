@@ -88,14 +88,14 @@
    "key": "grok-4.8",
    "model": "Grok 4.8",
    "org": "xAI",
-   "expected": "Beta targeted shortly after Christmas 2026",
+   "expected": "Closed beta within SpaceX/Tesla; public release date unconfirmed",
    "expected_by": "",
    "days_left": null,
    "overdue": false,
    "status": "reported",
-   "basis": "On Dec 24, Elon Musk said xAI was aiming for a Grok 4.8 beta using a 1.8T looped model. On Dec 27, he shared unreleased Artificial Analysis Index scores of 56.8 for the 1.8T model (behind Claude Opus 5.6 and Gemini 4 Neon) while confirming no public release has shipped yet.",
-   "source_name": "CellCog, Dec 27",
-   "url": "https://cellcog.ai/blog/grok-4-8-release-date/",
+   "basis": "On Dec 28, Elon Musk clarified that Grok 4.8 (1.8T parameters) is in closed beta testing strictly within SpaceX, Tesla, and trusted partners, with no public release timeline announced yet.",
+   "source_name": "Tesla North, Dec 28",
+   "url": "https://teslanorth.com/2026/12/28/musk-grok-4-8-beta-limited-spacex-tesla-partners/",
    "added": "2026-12-20"
   },
   {
@@ -228,7 +228,7 @@
  "meta": [
   {
    "label": "Date",
-   "value": "2026-12-28"
+   "value": "2026-12-29"
   },
   {
    "label": "Made by",
