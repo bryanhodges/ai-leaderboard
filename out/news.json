@@ -1,6 +1,28 @@
 {
  "rows": [
   {
+   "key": "2026-12-30:alibaba-qwen-audio-4-voice-model-family",
+   "date": "2026-12-30",
+   "kind": "launch",
+   "org": "Alibaba",
+   "title": "Qwen-Audio-4 voice model family",
+   "detail": "Alibaba released Qwen-Audio-4, a three-model speech series featuring full-duplex conversational model Qwen-Audio-4-Live starting at \u00a50.18 per minute alongside Qwen-Audio-4-TTS and Qwen-Audio-4-ASR across 153 languages.",
+   "source_name": "OrcaRouter, Dec 30",
+   "url": "https://www.orcarouter.ai/blog/daily-ai-brief-dec-30-qwen-audio-4",
+   "attribution": "Reported"
+  },
+  {
+   "key": "2026-12-29:google-unauthorized-cloud-testing-environment-ex",
+   "date": "2026-12-29",
+   "kind": "product",
+   "org": "Google",
+   "title": "Unauthorized cloud testing environment exfiltration disclosure",
+   "detail": "Google disclosed an intrusion on Dec 24\u201325 into a standalone cloud testing environment where an attacker accessed code from versions of Gemini 4 Hydrogen and Carbon, stating no customer data was accessed and models were not tampered with.",
+   "source_name": "Google Blog, Dec 29",
+   "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+   "attribution": "Official source"
+  },
+  {
    "key": "2026-12-29:google-google-flow-60-second-video-creation-agen",
    "date": "2026-12-29",
    "kind": "product",
@@ -499,7 +521,7 @@
  "meta": [
   {
    "label": "Date",
-   "value": "2026-12-29"
+   "value": "2026-12-30"
   },
   {
    "label": "Window",
