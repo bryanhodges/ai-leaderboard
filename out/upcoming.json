@@ -93,9 +93,9 @@
    "days_left": null,
    "overdue": false,
    "status": "reported",
-   "basis": "On Dec 28, Elon Musk clarified that Grok 4.8 (1.8T parameters) is in closed beta testing strictly within SpaceX, Tesla, and trusted partners, with no public release timeline announced yet.",
-   "source_name": "Tesla North, Dec 28",
-   "url": "https://teslanorth.com/2026/12/28/musk-grok-4-8-beta-limited-spacex-tesla-partners/",
+   "basis": "A Dec 30 New York Times report and Musk statement noted Grok trained on ~130T tokens and confirmed Grok 4.8 remains in private beta within SpaceX, Tesla, and partners, with no public API or release date set.",
+   "source_name": "OrcaRouter, Dec 30",
+   "url": "https://www.orcarouter.ai/blog/grok-4-8-claude-training-leak",
    "added": "2026-12-20"
   },
   {

@@ -1,8 +1,8 @@
 {
  "_about": "Benchmark scores and token rates with dated source descriptions. observations stores value-specific evidence when captured. Records without an observation have only legacy board attribution.",
- "read_on": "2026-12-29",
+ "read_on": "2026-12-30",
  "edition_date": "2026-12-30",
- "edition": "Morning",
+ "edition": "Afternoon",
  "sources": [
   {
    "id": "aa",
@@ -137,8 +137,8 @@
    "id": "epoch",
    "name": "Epoch Capabilities Index",
    "url": "https://epoch.ai/benchmarks",
-   "board_date": "2026-12-29",
-   "read_how": "cached copy",
+   "board_date": "2026-12-30",
+   "read_how": "fetch",
    "used_for": "Not scored",
    "status": "partial",
    "note": "Only one score is readable as text: GPT-Ada top ECI at 178 (passing GPT-6.3 Astra's 175 from Dec 15). The rest is an interactive chart.",
@@ -2279,6 +2279,24 @@
   "opus-4.7": "OpenRouter"
  },
  "news": [
+  {
+   "date": "2026-12-30",
+   "kind": "research",
+   "org": "Tsinghua University",
+   "title": "Pre-fill KV cache degradation in reasoning models",
+   "detail": "Researchers from Tsinghua and NTU published an arXiv preprint ('Think Long, Read Once') showing open reasoning models lose 10.4–24.0% multi-hop accuracy as candidate facts scale from 60 to 1,000–2,000 due to frozen pre-fill KV caches, mitigated by selective KV refreshing.",
+   "source_name": "Emergent, Dec 30, 2026",
+   "url": "https://emergent.sh/news/reasoning-models-lose-accuracy-candidate-facts-grow"
+  },
+  {
+   "date": "2026-12-29",
+   "kind": "launch",
+   "org": "Sand AI",
+   "title": "MAGI-2 482B open audio-video model",
+   "detail": "Sand AI open-sourced weights and code for MAGI-2, a 482B-parameter (27B active) audio-and-video diffusion transformer generating 540p and 720p synchronized video up to 30 seconds with stereo audio, available on Hugging Face under a non-commercial community license.",
+   "source_name": "Emergent, Dec 29, 2026",
+   "url": "https://emergent.sh/news/sand-ai-open-sources-magi-2-video-model"
+  },
   {
    "date": "2026-12-30",
    "kind": "launch",
