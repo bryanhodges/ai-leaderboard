@@ -14,7 +14,7 @@
     "aa_cost_per_task",
     "aa_minutes_per_task"
    ],
-   "age_days": 1,
+   "age_days": 2,
    "scored": true
   },
   {
@@ -37,7 +37,7 @@
     "lb_research",
     "lb_cost_per_success"
    ],
-   "age_days": 13,
+   "age_days": 14,
    "scored": true
   },
   {
@@ -52,7 +52,7 @@
    "metrics": [
     "arena_text"
    ],
-   "age_days": 37,
+   "age_days": 38,
    "scored": true
   },
   {
@@ -67,7 +67,7 @@
    "metrics": [
     "arena_webdev"
    ],
-   "age_days": 14,
+   "age_days": 15,
    "scored": true
   },
   {
@@ -83,7 +83,7 @@
     "arc_agi_2",
     "arc_agi_3"
    ],
-   "age_days": 8,
+   "age_days": 9,
    "scored": true
   },
   {
@@ -99,7 +99,7 @@
     "vals_index",
     "vals_cost_per_test"
    ],
-   "age_days": 7,
+   "age_days": 8,
    "scored": true
   },
   {
@@ -114,7 +114,7 @@
    "metrics": [
     "tbench"
    ],
-   "age_days": 7,
+   "age_days": 8,
    "scored": true
   },
   {
@@ -129,7 +129,7 @@
    "metrics": [
     "hle"
    ],
-   "age_days": 103,
+   "age_days": 104,
    "scored": false
   },
   {
@@ -144,15 +144,15 @@
    "metrics": [
     "openrouter_tokens_t"
    ],
-   "age_days": 1,
+   "age_days": 2,
    "scored": false
   },
   {
    "id": "epoch",
    "name": "Epoch Capabilities Index",
    "url": "https://epoch.ai/benchmarks",
-   "board_date": "2026-12-29",
-   "read_how": "cached copy",
+   "board_date": "2026-12-30",
+   "read_how": "fetch",
    "used_for": "Not scored",
    "status": "partial",
    "note": "Only one score is readable as text: GPT-Ada top ECI at 178 (passing GPT-6.3 Astra's 175 from Dec 15). The rest is an interactive chart.",
@@ -170,7 +170,7 @@
    "status": "used",
    "note": "Standard USD per million tokens. Haiku 5.5 input price applies to prompts up to 100,000 tokens.",
    "metrics": [],
-   "age_days": 1,
+   "age_days": 2,
    "scored": false
   },
   {
@@ -183,7 +183,7 @@
    "status": "used",
    "note": "Peak rates for deepseek-flash (DeepSeek-V4.1-Flash-1214), input cache miss. Off-peak rates are half.",
    "metrics": [],
-   "age_days": 1,
+   "age_days": 2,
    "scored": false
   },
   {
@@ -196,7 +196,7 @@
    "status": "used",
    "note": "Base prompt and completion rates from the OpenRouter models API, converted to USD per million tokens. The date is when prices were retrieved.",
    "metrics": [],
-   "age_days": 1,
+   "age_days": 2,
    "scored": false
   },
   {
@@ -209,7 +209,7 @@
    "status": "stale",
    "note": "Archived by Vals AI on Sep 1, 2026 because scores saturated; no current models. SWE-Bench Pro on Scale's site is also behind (newest Muse Spark 1.1). Left out.",
    "metrics": [],
-   "age_days": 119,
+   "age_days": 120,
    "scored": false
   },
   {
@@ -222,7 +222,7 @@
    "status": "stale",
    "note": "Last updated Nov 20, 2025.",
    "metrics": [],
-   "age_days": 404,
+   "age_days": 405,
    "scored": false
   },
   {
@@ -263,7 +263,7 @@
    "metrics": [
     "webapps"
    ],
-   "age_days": 7,
+   "age_days": 8,
    "scored": true
   },
   {
@@ -278,7 +278,7 @@
    "metrics": [
     "programbench"
    ],
-   "age_days": 8,
+   "age_days": 9,
    "scored": true
   },
   {
@@ -293,14 +293,14 @@
    "metrics": [
     "excel"
    ],
-   "age_days": 7,
+   "age_days": 8,
    "scored": true
   }
  ],
  "meta": [
   {
    "label": "Read on",
-   "value": "2026-12-29"
+   "value": "2026-12-30"
   },
   {
    "label": "Score audit",
@@ -450,11 +450,11 @@
      "stability.py": "0cbcddfb0ec8058a61e7dc50f7c3533f9c9afbf1eb961a86a3f0fed1a55a4ac7",
      "provenance.py": "656d7e94d9a9295ac0752c634e75675bfae25154caeeb215e57df41d1a5912e7",
      "benchmark_sources.py": "a16481ef0866d197c9598072bd5440dc84ab4180937bfb9ca9485fd2050eac2f",
-     "raw.json": "24e2c374e8d91e8672e43768311908a60222bf3a06f0ebbcfc4c36b2ed396def",
-     "watchlist.json": "f24e6e9db3a7d0e033a4f56cd542fb016838acba3435973e503d55eb4489fcaa",
-     "history.json": "e1ce6879bd383944ec9702fcf125de3b2661738524e991adbef94c941d992305"
+     "raw.json": "ba7d2c1d7cc3180be981029719935d56de85f4b54324a08a9bfb1c4289a0f514",
+     "watchlist.json": "26b194a9ec087a65e7177565baedeb0e4dcb0208448557bc0da4c0ba1c17777c",
+     "history.json": "85fc9fff937b2aa124a8624aaae1201d30a5377d36c663fba66250c3923eba6b"
     },
-    "snapshot_id": "8982428bfd9a9a85b85f58df8bb04ba3bb47075db926c81dcbec44269cfc15cc"
+    "snapshot_id": "c50c2061e492c30f25fb05a61dc9eef0d91a7ff7acece6cb24c03ead3dc91772"
    }
   },
   {
