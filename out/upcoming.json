@@ -37,9 +37,9 @@
    "days_left": null,
    "overdue": false,
    "status": "reported",
-   "basis": "DeepSeek named it on Sept 10 when V4.1 Flash launched, without a date. A December rumor of V5 or V4.2 was reportedly denied by a DeepSeek figure.",
-   "source_name": "AIVerso upcoming models, Dec 20",
-   "url": "https://aiverso.net/compare/upcoming-ai-models",
+   "basis": "DeepSeek named it when V4.1 Flash launched. Dec 29\u201330 online speculation regarding a 'V4.1 Pro-1230' release coincided with DeepSeek Harness v0.4.0-rc.2 maintenance tags, but no model weights or API endpoints were published.",
+   "source_name": "OrcaRouter, Dec 30",
+   "url": "https://www.orcarouter.ai/blog/deepseek-v4-1-pro-1230-leak",
    "added": "2026-12-20"
   },
   {
@@ -228,7 +228,7 @@
  "meta": [
   {
    "label": "Date",
-   "value": "2026-12-29"
+   "value": "2026-12-30"
   },
   {
    "label": "Made by",
